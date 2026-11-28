@@ -10,3 +10,6 @@ Cada ficha lleva al enlace de afiliado de Luis en PadelPROShop.
 - Nada se publica sin el OK de Luis.
 - Fichas: datos oficiales de marca y tiendas + texto propio. Nada copiado de las tiendas. Enlaces de afiliado con rel="sponsored" y aviso de afiliación visible.
 - Tono: frases cortas, directo, cercano, español de España. Nunca «fichaje»/«fichar».
+- Páginas legales: /aviso-legal/, /privacidad/, /cookies/ y /en/legal-notice/, /en/privacy-policy/, /en/cookie-policy/ (HTML estático, estilos en css/base.css). Dicen que la web no usa cookies, ni analítica, ni formularios, y que el buscador guarda las respuestas en el navegador. **Si se añade analítica, newsletter, formularios, vídeos incrustados o cualquier cookie, actualizar privacidad y cookies antes de publicarlo (y la fecha).**
+- Huecos legales sin rellenar: `<mark class="pend" data-k="nif|dom|mail">`. No publicar con huecos.
+- Fuentes: Barlow y Barlow Condensed servidas desde /fonts (css/fuentes.css). No enlazar Google Fonts: enviaría la IP de cada visitante a Google y la política de privacidad dice que no.

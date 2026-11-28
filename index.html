@@ -6,12 +6,13 @@
 <title>PalaReview · Muy pronto</title>
 <meta name="robots" content="noindex">
 <meta name="description" content="PalaReview: el buscador de palas de pádel. Fichas con datos oficiales, rankings y comparador.">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="icon" href="/img/favicon-32.png" sizes="32x32" type="image/png">
-<link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<link rel="alternate" hreflang="es" href="https://palareview.com/">
+<link rel="alternate" hreflang="en" href="https://palareview.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://palareview.com/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="css/fuentes.css">
 <style>
 *{box-sizing:border-box}
 html,body{height:100%}
@@ -20,13 +21,18 @@ main{max-width:640px}
 .logo{display:block;height:63px;width:auto;max-width:100%}
 h1{font:700 clamp(40px,7vw,64px)/1.02 'Barlow Condensed',sans-serif;margin:28px 0 14px;letter-spacing:-.01em}
 p{margin:0;opacity:.92}
+.legal{display:flex;flex-wrap:wrap;gap:4px 20px;margin-top:36px;font-size:15px}
+.legal a{color:#fff;font-weight:600;text-decoration:none;padding:10px 0}
+.legal a:hover{text-decoration:underline}
+.legal a:focus-visible{outline:3px solid #e3f04a;outline-offset:2px}
 </style>
 </head>
 <body>
 <main>
-<img class="logo" src="/img/palareview-logo-negativo.svg" alt="PalaReview" width="330" height="63">
+<img class="logo" src="img/palareview-logo-negativo.svg" alt="PalaReview" width="330" height="63">
 <h1>Muy pronto</h1>
 <p>El buscador de palas de pádel. Fichas con datos oficiales, rankings y comparador para encontrar la pala que va con tu juego.</p>
+<nav class="legal" aria-label="Legal"><a href="aviso-legal/">Aviso legal</a><a href="privacidad/">Privacidad</a><a href="cookies/">Cookies</a><a href="en/" hreflang="en" lang="en">English</a></nav>
 </main>
 </body>
 </html>

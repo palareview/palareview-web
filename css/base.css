@@ -1,0 +1,81 @@
+/* PalaReview · estilos base (páginas legales y comunes)
+   VOICE   claro y tranquilo: un reglamento bien maquetado, sin letra pequeña escondida
+   IDEA    la hoja de normas del club: título en banda azul pista, texto limpio debajo
+   PICTURE el ✓ del logo marca cada punto del resumen «En corto»
+   COLOUR  blanco, azul pista #1d4fd6, amarillo bola #e3f04a solo para el ✓ y el foco
+   TYPE    Barlow Condensed 700 en títulos + Barlow en texto, servidas desde la propia web */
+
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1222);--ink:light-dark(#0c1626,#edf1fa);--mut:light-dark(#4b5568,#a9b4c8);--line:light-dark(#dde3ee,#26324c);--soft:light-dark(#eef2fd,#121c33);--court:light-dark(#1d4fd6,#1a44b5);--court2:light-dark(#173fae,#123590);--link:light-dark(#1d4fd6,#8eabff);--ball:#e3f04a;--ballink:#17220a}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Barlow Condensed',Barlow,sans-serif;font-weight:700;line-height:1.05;letter-spacing:-.01em;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,56px)}
+h2{font-size:clamp(26px,3vw,32px)}
+h3{font-size:21px}
+p,ul,ol,dl{margin:0}
+a{color:var(--link);text-underline-offset:.15em}
+a:focus-visible{outline:3px solid var(--ball);outline-offset:2px;border-radius:4px}
+.in{max-width:1240px;margin-inline:auto}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+
+/* cabecera */
+.top{--line:light-dark(#dde3ee,rgba(255,255,255,.3));--mut:light-dark(#4b5568,#c9d3e6);background:light-dark(#ffffff,#123590);border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+.top .in{display:flex;align-items:center;gap:12px 16px;flex-wrap:wrap;min-height:68px;padding-block:8px}
+.logo{display:block;line-height:0}
+.logo img{height:34px;width:auto}
+.endorse{font-size:14px;font-weight:600;color:var(--mut);text-decoration:none;border-left:1px solid var(--line);padding:4px 0 4px 12px}
+.endorse:hover{color:var(--ink)}
+.lang{margin-left:auto;display:inline-flex;align-items:center;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);color:var(--ink);font-weight:600;font-size:15px;text-decoration:none}
+.lang:hover{border-color:var(--ink)}
+
+/* título */
+.hero{background:var(--court);color:#fff}
+.hero .in{max-width:820px;margin-inline:0}
+.hero .lead{font-size:19px;margin-top:12px;max-width:640px}
+.hero .upd{font-size:15px;margin-top:16px;opacity:.85}
+
+/* documento */
+.doc{display:grid;grid-template-columns:minmax(0,230px) minmax(0,760px);gap:clamp(24px,4vw,64px);align-items:start}
+.toc{position:sticky;top:24px;display:grid;gap:2px;font-size:15px}
+.toc b{font-weight:600;color:var(--mut);margin-bottom:6px}
+.toc a{display:block;padding:6px 10px;border-radius:8px;color:var(--ink);text-decoration:none}
+.toc a:hover{background:var(--soft)}
+.body{display:grid;gap:36px}
+.body section{display:grid;gap:12px}
+.body ul{padding-left:1.2em;display:grid;gap:6px}
+.body li::marker{color:var(--link)}
+.note{font-size:15px;color:var(--mut)}
+
+.short{background:var(--soft);border-radius:18px;padding:clamp(18px,3vw,26px);display:grid;gap:14px}
+.short ul{list-style:none;padding:0;display:grid;gap:10px}
+.short li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;align-items:start}
+.short li svg{width:26px;height:26px;margin-top:1px}
+
+.data{display:grid;margin:4px 0 0;border-top:1px solid var(--line)}
+.data div{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.data dt{color:var(--mut)}
+.data dd{margin:0;font-weight:600;overflow-wrap:anywhere}
+
+.tbl{width:100%;border-collapse:collapse;font-size:16px}
+.tbl th,.tbl td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{color:var(--mut);font-weight:600}
+
+/* hueco por rellenar: visible a propósito hasta que Luis pase el dato */
+.pend{background:var(--ball);color:var(--ballink);padding:1px 6px;border-radius:4px;font-weight:600}
+
+/* pie */
+.foot{background:var(--court2);color:#fff}
+.foot .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:20px 40px}
+.foot .logo img{height:40px}
+.foot nav{display:flex;flex-wrap:wrap;gap:4px 18px}
+.foot nav a{color:#fff;font-weight:600;text-decoration:none;padding:8px 0}
+.foot nav a:hover,.foot nav a[aria-current=page]{text-decoration:underline}
+.foot p{opacity:.9;margin-top:12px;font-size:16px}
+.foot .bp{display:inline-flex;align-items:center;min-height:44px;margin-top:14px;padding:8px 18px;border-radius:999px;border:2px solid #fff;color:#fff;font-weight:700;text-decoration:none}
+.foot .bp:hover{background:rgba(255,255,255,.12)}
+
+@media(max-width:900px){.doc{grid-template-columns:minmax(0,1fr)}.toc{position:static;display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}.toc b{display:none}.toc a{flex:none;border:1.5px solid var(--line);border-radius:999px;padding:8px 14px}}
+@media(max-width:600px){body{font-size:16px}.foot .in{grid-template-columns:minmax(0,1fr)}.data div{grid-template-columns:minmax(0,1fr);gap:2px}.endorse{display:none}.tbl{font-size:15px}}

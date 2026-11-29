@@ -9,6 +9,7 @@ Cada ficha lleva al enlace de afiliado de Luis en PadelPROShop.
 - **Dos idiomas: español (raíz) e inglés (/en/)**, como bolapadel.es. Todo el contenido en los dos.
 - Nada se publica sin el OK de Luis.
 - Fichas: datos oficiales de marca y tiendas + texto propio. Nada copiado de las tiendas. Enlaces de afiliado con rel="sponsored" y aviso de afiliación visible.
+- **Fondo blanco en toda la web** (Luis, 29/11: «No me gusta el fondo de color»). Sin bandas ni cajas con fondo de color: el azul, para dibujos, líneas, enlaces y la opción elegida; el amarillo, para comprar. Excepción: la portada provisional «Muy pronto» sigue azul hasta el lanzamiento.
 - Tono: frases cortas, directo, cercano, español de España. Nunca «fichaje»/«fichar».
 - Páginas legales: /aviso-legal/, /privacidad/, /cookies/ y /en/legal-notice/, /en/privacy-policy/, /en/cookie-policy/ (HTML estático, estilos en css/base.css). Dicen que la web no usa cookies, ni analítica, ni formularios, y que el buscador guarda las respuestas en el navegador. **Si se añade analítica, newsletter, formularios, vídeos incrustados o cualquier cookie, actualizar privacidad y cookies antes de publicarlo (y la fecha).**
 - Huecos legales sin rellenar: `<mark class="pend" data-k="nif|dom|mail">`. No publicar con huecos.

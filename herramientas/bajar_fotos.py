@@ -9,7 +9,7 @@ Para cada pala: https://padelproshop.com/products/<handle>.js -> primera foto (o
 pedida a 900 px al CDN de la tienda y guardada en WebP en dos tamaños: <handle>.webp (640 px) y <handle>-p.webp (260 px).
 Las fotos se sirven desde palareview.com, nunca desde la tienda (lo dice la política de privacidad).
 """
-import io, json, pathlib, sys, time, urllib.request
+import io, json, pathlib, sys, time, urllib.error, urllib.request
 from PIL import Image
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent
@@ -21,9 +21,16 @@ OTRA_FOTO = {  # la primera foto de la tienda no vale (es de otro producto o un 
 }
 UA = {"User-Agent": "PalaReview/1.0 (+https://palareview.com; fotos con permiso de PadelPROShop)"}
 
-def get(url):
-    with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
-        return r.read()
+def get(url, intentos=5):
+    """Descarga una URL. Si la tienda pide ir más despacio (429) o falla un momento, espera y lo reintenta."""
+    for n in range(intentos):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=30) as r:
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code not in (429, 500, 502, 503, 504) or n == intentos - 1:
+                raise
+            time.sleep(int(e.headers.get("Retry-After") or 0) or 15 * (n + 1))
 
 def guardar(img, ruta, lado):
     im = img.copy()

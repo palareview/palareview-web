@@ -88,7 +88,7 @@ T = {
     pie_aff="Algunos enlaces son de afiliado: si compras desde aquí, la tienda nos paga una comisión y a ti no te cuesta más. Con el código BOLAPADEL tienes un 10 % de descuento en PadelPROShop.",
     no_t="Página no encontrada · PalaReview", no_h="Esta página no existe", no_p="Puede que la hayamos movido. Empieza por el buscador o mira todas las palas.",
     silueta="Silueta de la {}, forma {}",
-    foto_alt="Pala {}", foto_de="Foto: PadelPROShop.", perfil="Forma y balance",
+    foto_alt="Pala {}", perfil="Forma y balance",
  ),
  "en": dict(
     nav=[("home#buscador", "Finder"), ("palas", "Rackets"), ("rankings", "Rankings"), ("comparar", "Compare"), ("guias", "Guides")],
@@ -135,7 +135,7 @@ T = {
     pie_aff="Some links are affiliate links: if you buy through them, the shop pays us a commission at no extra cost to you. With the code BOLAPADEL you get 10% off at PadelPROShop.",
     no_t="Page not found · PalaReview", no_h="This page doesn't exist", no_p="We may have moved it. Start with the finder or browse all the rackets.",
     silueta="Outline of the {}, {} shape",
-    foto_alt="{} padel racket", foto_de="Photo: PadelPROShop.", perfil="Shape and balance",
+    foto_alt="{} padel racket", perfil="Shape and balance",
  ),
 }
 
@@ -490,7 +490,7 @@ def p_pala(p, lang):
 <div class="axes">{ax(*t['ejes'][0], p['pow'], lang)}{ax(*t['ejes'][1], wpos(p), lang)}<p class="note">{t['ejes_nota_sin'] if p.get('bal_estimado') else t['ejes_nota']}</p></div>
 <h2>{t['asi']}</h2>{''.join(f'<p>{escape(x)}</p>' for x in p['texto'][lang])}
 <div class="fit"><div><h3>{t['si']}</h3><p>{escape(tr(p['si'], lang))}</p></div><div><h3>{t['no']}</h3><p>{escape(tr(p['no'], lang))}</p></div></div>
-<h2>{t['tecnica']}</h2><dl class="spec">{spec}</dl><p class="src">{t['datos'].format(escape(tr(p['fuentes'], lang)))}{' ' + t['foto_de'] if ft else ''}</p></div></div>
+<h2>{t['tecnica']}</h2><dl class="spec">{spec}</dl><p class="src">{t['datos'].format(escape(tr(p['fuentes'], lang)))}</p></div></div>
 <h2 class="simh">{t['parecidas']}</h2><div class="grid">{''.join(tarjeta(x, lang, cur) for x in sim)}</div>
 </div></div>
 <div class="buybar"><div><b>{escape(p['modelo'])}</b><span class="pr">{eur(p['precio'], lang)}</span></div><a class="buy" href="{escape(compra(p, lang))}" target="_blank" rel="sponsored noopener">{t['ver']}</a></div>"""

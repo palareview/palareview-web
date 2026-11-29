@@ -1260,8 +1260,8 @@
    }
   },
   {
-   "id": "adidas-metalbone-3-5-hrd-2026",
-   "slug": "adidas-metalbone-3-5-hrd-2026",
+   "id": "adidas-metalbone-3-5-hrd-plus-2026",
+   "slug": "adidas-metalbone-3-5-hrd-plus-2026",
    "marca": "Adidas",
    "modelo": "Metalbone 3.5 HRD+ 2026",
    "forma": "diamante",
@@ -9392,8 +9392,8 @@
    }
   },
   {
-   "id": "oxdog-pure-pro-2026",
-   "slug": "oxdog-pure-pro-2026",
+   "id": "oxdog-pure-pro-plus-2026",
+   "slug": "oxdog-pure-pro-plus-2026",
    "marca": "Oxdog",
    "modelo": "Pure Pro + 2026",
    "forma": "redonda",
@@ -9656,8 +9656,8 @@
    }
   },
   {
-   "id": "oxdog-ultimate-pro-2026-2",
-   "slug": "oxdog-ultimate-pro-2026-2",
+   "id": "oxdog-ultimate-pro-plus-2026",
+   "slug": "oxdog-ultimate-pro-plus-2026",
    "marca": "Oxdog",
    "modelo": "Ultimate Pro + 2026",
    "forma": "diamante",
@@ -11835,8 +11835,8 @@
    }
   },
   {
-   "id": "starvie-astrum-black-2027",
-   "slug": "starvie-astrum-black-2027",
+   "id": "starvie-astrum-plus-black-2027",
+   "slug": "starvie-astrum-plus-black-2027",
    "marca": "StarVie",
    "modelo": "Astrum+ Black 2027",
    "forma": "lágrima",
@@ -12049,8 +12049,8 @@
    }
   },
   {
-   "id": "starvie-drax-2027",
-   "slug": "starvie-drax-2027",
+   "id": "starvie-drax-plus-2027",
+   "slug": "starvie-drax-plus-2027",
    "marca": "StarVie",
    "modelo": "Drax+ 2027",
    "forma": "lágrima",
@@ -12260,8 +12260,8 @@
    }
   },
   {
-   "id": "starvie-metheora-2027",
-   "slug": "starvie-metheora-2027",
+   "id": "starvie-metheora-plus-2027",
+   "slug": "starvie-metheora-plus-2027",
    "marca": "StarVie",
    "modelo": "Metheora+ 2027",
    "forma": "lágrima",
@@ -12400,8 +12400,8 @@
    }
   },
   {
-   "id": "starvie-raptor-2027",
-   "slug": "starvie-raptor-2027",
+   "id": "starvie-raptor-plus-2027",
+   "slug": "starvie-raptor-plus-2027",
    "marca": "StarVie",
    "modelo": "Raptor + 2027",
    "forma": "lágrima",
@@ -12540,8 +12540,8 @@
    }
   },
   {
-   "id": "starvie-triton-balance-2027",
-   "slug": "starvie-triton-balance-2027",
+   "id": "starvie-triton-balance-plus-2027",
+   "slug": "starvie-triton-balance-plus-2027",
    "marca": "StarVie",
    "modelo": "Triton Balance+ 2027",
    "forma": "diamante",
@@ -12610,8 +12610,8 @@
    }
   },
   {
-   "id": "starvie-triton-power-2027",
-   "slug": "starvie-triton-power-2027",
+   "id": "starvie-triton-power-plus-2027",
+   "slug": "starvie-triton-power-plus-2027",
    "marca": "StarVie",
    "modelo": "Triton Power+ 2027",
    "forma": "diamante",
@@ -13049,10 +13049,10 @@
    }
   },
   {
-   "id": "wilson-wilson-defy-ls-v1-se-2-2026",
-   "slug": "wilson-wilson-defy-ls-v1-se-2-2026",
+   "id": "wilson-defy-ls-v1-se-2-2026",
+   "slug": "wilson-defy-ls-v1-se-2-2026",
    "marca": "Wilson",
-   "modelo": "Wilson Defy LS V1 SE 2 2026",
+   "modelo": "Defy LS V1 SE 2 2026",
    "forma": "diamante",
    "peso": [
     355,
@@ -13115,10 +13115,10 @@
    }
   },
   {
-   "id": "wilson-wilson-defy-pro-v1-se-2-2026",
-   "slug": "wilson-wilson-defy-pro-v1-se-2-2026",
+   "id": "wilson-defy-pro-v1-se-2-2026",
+   "slug": "wilson-defy-pro-v1-se-2-2026",
    "marca": "Wilson",
-   "modelo": "Wilson Defy PRO V1 SE 2 2026",
+   "modelo": "Defy PRO V1 SE 2 2026",
    "forma": "diamante",
    "peso": [
     360,
@@ -13185,10 +13185,10 @@
    }
   },
   {
-   "id": "wilson-wilson-endure-ls-v1-2026",
-   "slug": "wilson-wilson-endure-ls-v1-2026",
+   "id": "wilson-endure-ls-v1-2026",
+   "slug": "wilson-endure-ls-v1-2026",
    "marca": "Wilson",
-   "modelo": "Wilson Endure LS V1 2026",
+   "modelo": "Endure LS V1 2026",
    "forma": "redonda",
    "peso": [
     355,
@@ -13255,10 +13255,10 @@
    }
   },
   {
-   "id": "wilson-wilson-endure-pro-v1-2026",
-   "slug": "wilson-wilson-endure-pro-v1-2026",
+   "id": "wilson-endure-pro-v1-2026",
+   "slug": "wilson-endure-pro-v1-2026",
    "marca": "Wilson",
-   "modelo": "Wilson Endure Pro V1 2026",
+   "modelo": "Endure Pro V1 2026",
    "forma": "redonda",
    "peso": [
     365,
@@ -13325,10 +13325,10 @@
    }
   },
   {
-   "id": "wilson-wilson-endure-v1-2026",
-   "slug": "wilson-wilson-endure-v1-2026",
+   "id": "wilson-endure-v1-2026",
+   "slug": "wilson-endure-v1-2026",
    "marca": "Wilson",
-   "modelo": "Wilson Endure V1 2026",
+   "modelo": "Endure V1 2026",
    "forma": "redonda",
    "peso": [
     365,
@@ -13395,10 +13395,10 @@
    }
   },
   {
-   "id": "wilson-wilson-optix-v2-power-red-2026",
-   "slug": "wilson-wilson-optix-v2-power-red-2026",
+   "id": "wilson-optix-v2-power-red-2026",
+   "slug": "wilson-optix-v2-power-red-2026",
    "marca": "Wilson",
-   "modelo": "Wilson Optix V2 Power Red 2026",
+   "modelo": "Optix V2 Power Red 2026",
    "forma": "lágrima",
    "peso": [
     360,

@@ -40,7 +40,7 @@ JUGADORES = {"Ale Galán": "Ale Galán", "Agustín Tapia": "Agustín Tapia", "Ag
              "Sofía Araújo": "Sofía Araújo", "Sanyo Gutiérrez": "Sanyo Gutiérrez", "Tamara Icardo": "Tamara Icardo", "L. Campagnolo": "L. Campagnolo", "A. Sanchez": "A. Sanchez",
              "Marta Ortega": "Marta Ortega"}
 MARCA = {"Star Vie": "StarVie", "Vibor-a": "Vibor-A", "Nox": "Nox", "LOK": "LOK"}
-PREFIJO = re.compile(r"^(adidas|babolat|bullpadel|drop shot|head|joma|lacoste|lok|nox|oxdog|siux|starvie|vibor-a)\s+", re.I)
+PREFIJO = re.compile(r"^(adidas|babolat|bullpadel|drop shot|head|joma|lacoste|lok|nox|oxdog|siux|starvie|vibor-a|wilson)\s+", re.I)
 FORMA = {"D": "diamante", "R": "redonda", "L": "lágrima", "G": "geométrica"}
 NIVEL = {"A": ("Avanzado", "Advanced"), "I": ("Intermedio", "Intermediate"), "N": ("Iniciación", "Beginner")}
 ESTILO = {"diamante": ("Potencia", "Power"), "geométrica": ("Potencia", "Power"), "lágrima": ("Polivalente", "All-round"), "redonda": ("Control", "Control")}
@@ -51,7 +51,7 @@ TACTO = {"duro": ("Duro", "Hard"), "seco": ("Seco", "Dry"), "firme": ("Firme", "
          "intermedio": ("Intermedio", "Intermediate"), "blando": ("Blando", "Soft"), "suave": ("Suave", "Soft")}
 
 def slug(s):
-    s = unicodedata.normalize("NFD", s).encode("ascii", "ignore").decode().lower()
+    s = unicodedata.normalize("NFD", s.replace("+", " plus ")).encode("ascii", "ignore").decode().lower()
     return re.sub(r"[^a-z0-9]+", "-", s).strip("-")
 
 def elige(h, opciones, sal=0):

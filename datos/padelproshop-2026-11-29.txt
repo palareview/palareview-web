@@ -1,0 +1,221 @@
+# Catálogo de palas 2026-2027 disponibles en PadelPROShop, sacado el 29/11/2026 de las fichas de la tienda.
+# Columnas: handle|título|marca|PVP|forma(D diamante, R redonda, L lágrima, G geométrica)|peso|nivel(A avanzado, I intermedio, N iniciación)|marco|cara|goma|superficie|balance|balance medido|tacto|colección|género
+# Sin packs, sin palas sin forma o sin peso. Solo datos (nada de textos de la tienda).
+pala-adidas-arrow-hit-2026|Adidas Arrow Hit Attk 2026|Adidas|399.95|D|355-365g|A|Fibra de carbono|Fibra de carbono|Soft Eva Performance|Rugosa||||2026|H
+pala-adidas-arrow-hit-2026-ctrl|Adidas Arrow Hit Ctrl 2026|Adidas|399.95|R|360-375g|A|Fibra de carbono|Fibra carbono|Soft Eva Performance|Rugosa||||2026|H
+pala-adidas-arrow-hit-carbon-2026|Adidas Arrow Hit Carbon 2026|Adidas|269.95|D|360-375G|A|Fibra de carbono|Fibra de carbono 3k|Eva Soft Performance|Rugosa||||2026|H
+pala-adidas-arrow-hit-carbon-ctrl-2026|Adidas Arrow Hit Carbon Ctrl 2026|Adidas|269.95|R|360-375G|A|Fibra de carbono|Fibra de carbono 3k|Eva Soft Performance|Spin Blade Decal||||2026|H
+pala-adidas-arrow-hit-light-2026-a-sanchez|Adidas Arrow Hit Light 2026 A. Sanchez|Adidas|299.95|D|345-360g|A|Fibra de carbono||Soft Performance EVA|||||2026|M
+pala-adidas-arrow-hit-pro-edt-2026|Adidas Arrow Hit Pro EDT 2026|Adidas|450|D|360-375g|A|Fibra de carbono|ASC|Eva Soft Performance|Rugosa|equilibrado|||2026|M
+pala-adidas-cross-it-light-pro-edt-2026|Adidas Cross It Light Pro EDT 2026|Adidas|359.95|R|345-360|A|Fibra de carbono|24K ALUMINIZED CARBON|Eva Soft Energy|Rugosa|equilibrado|||2026|M
+pala-adidas-crossit-carbon-ctrl-2026|Adidas Cross It Carbon Ctrl 2026|Adidas|279.95|R|360-375g|A|Fibra de carbono|Carbono 6K|Eva Soft Performance|Rugosa||||2026|
+pala-adidas-crossit-carbont-2026|Adidas Cross It Carbon 2026|Adidas|279.95|D|360-375g|A|Fibra de carbono|Carbono 6K|EVA Soft Performance|Rugosa||||2026|H
+pala-adidas-crossit-ctrl-2026|Adidas Cross It CTRL 2026|Adidas|349.95|R|360-375g|A|Fibra de carbono|Carbon Aluminized 15K|EVA High Memory|Rugosa||||2026|H
+pala-adidas-crossit-light-2026|Adidas Cross It Light 2026 Marta Ortega|Adidas|300|R|345-360g|A|Fibra de carbono|Carbon Aluminized 24K|Eva Soft Energy|Rugosa 3D||||2026|M
+pala-adidas-crossit-team-ctrl-2026|Adidas Cross It Team Ctrl 2026|Adidas|179.95|D|360-375G|I||Fibra de vidrio|Eva Soft Performance|Spin Blade Decal||||2026|H
+pala-adidas-crossit-team-light-2026|Adidas Cross It Team Light 2026|Adidas|179.95|R|345-360G|I|Fibra de vidrio|Fibra de vidrio|Eva Soft Performance|Spin Blade Decal||||2026|H
+pala-adidas-drive-black-2026|Adidas Drive Black 2026|Adidas|79.95|R|360-375G|N|Fibra de vidrio|Fibra de vidrio|Eva Soft Performance|Smart Holes Lineal||||2026|H
+pala-adidas-drive-light-2026|Adidas Drive Light 2026|Adidas|79.95|L|345-360G|N|Fibra de vidrio|Fibra de vidrio|Eva Soft Performance|Smart Holes Lineal|medio|||2026|H
+pala-adidas-driveblue-2026|Adidas Drive Blue 2026|Adidas|79.95|R|360-375G|N|Fibra de vidrio|Fibra de vidrio|Eva Soft Performance|Smart Holes Lineal||||2026|H
+pala-adidas-match-black-green-2026|Adidas Match Black/Green 2026|Adidas|74.95|L|360-375G|N|Fibra de vidrio|Fibra de vidrio|Eva Soft Performance|Smart Holes Lineal|medio|||2026|H
+pala-adidas-match-black-orange-2026|Adidas Match Black/Orange 2026|Adidas|74.95|L|360-375G|N|Fibra de vidrio|Fibra de vidrio|Eva Soft Performance|Smart Holes Lineal|medio|||2026|M
+pala-adidas-match-light-2026|Adidas Match Light 2026|Adidas|74.95|L|345-360G|N|Fibra de vidrio|Fibra de vidrio|Eva Soft Performance||medio|||2026|H
+pala-adidas-metalbone-2026|Adidas Metalbone 3.5 2026 Ale Galán|Adidas|389.95|D|345-360g|A|Fibra de carbono|Carbono Aluminizado 16K|Eva Soft Performance|Rugosa 3D||||2026|
+pala-adidas-metalbone-ctrl-2026|Adidas Metalbone Ctrl 2026|Adidas|390|R|345-360g|A|Fibra de carbono|Carbono Aluminizado 16K|Eva Soft Performance|Rugosa||||2026|H
+pala-adidas-metalbone-hrd-2026|Adidas Metalbone 3.5 HRD+ 2026|Adidas|389.95|D|350-365|A|Fibra de carbono|Carbono Aluminized 16K|Eva High Memory|Rugosa||||2026|H
+pala-adidas-metalbone-reserve-edt-2026|Adidas Metalbone Reserve EDT 2026|Adidas|325|D|360-375g|A|Fibra de carbono|Carbono 16K|EVA Soft Performance||alto|||2026|H
+pala-adidas-metalbone-superlight-2026|Adidas Metalbone Superlight 2026|Adidas|149.95|D|330-345G|N|Fibra de vidrio|Fibra de vidrio|Eva Soft Performance|Smart Holes Curve||||2026|H
+pala-adidas-metalbone-team-2026|Adidas Metalbone Team 2026|Adidas|199.95|D|360-375G|A|Fibra de vidrio|Fibra de vidrio|Eva Soft Performance|||||2026|H
+pala-adidas-metalbone-zz-carbon-2026|Adidas Metalbone ZZ Carbon 2026|Adidas|299.9|R|360-375g|A|Fibra de carbono|Carbon 3K|Eva Soft Performance|Smart Holes Curve||||2026|H
+pala-adidas-rx-series-2027|Adidas RX Series 2026|Adidas|120|R|360-375g|N|Fibra de vidrio|Fibra de vidrio|EVA|Lisa||||2026|H
+pala-adidas-world-cup-alemania-2026|Adidas World Cup Alemania 2026|Adidas|159.95|R|360-375g|I|Fibra de vidrio|Fibra de vidrio|Soft Performance|||||2026|H
+pala-adidas-world-cup-argentina-2026|Adidas World Cup Argentina 2026|Adidas|159.95|R|360-375g|I|Fibra de vidrio|Fibra de vidrio|Soft Performance|||||2026|H
+pala-adidas-world-cup-belgica-2026|Adidas World Cup Bélgica 2026|Adidas|159.95|R|360-375|I|Fibra de vidrio|Fibra de vidrio|Soft Performance|||||2026|H
+pala-adidas-world-cup-colombia-2026|Adidas World Cup Colombia 2026|Adidas|159.95|R|360-375g|I|Fibra de vidrio|Fibra de vidrio|Soft Performance|||||2026|H
+pala-adidas-world-cup-espana-2026|Adidas World Cup España 2026|Adidas|159.95|R|360-375g|I|Fibra de vidrio|Fibra de vidrio|Soft Performance|||||2026|H
+pala-adidas-world-cup-francia-2026|Adidas World Cup Francia 2026|Adidas|159.95|R|360-375g|I|Fibra de vidrio|Fibra de vidrio|Soft Performance|||||2026|H
+pala-adidas-world-cup-holanda-2026|Adidas World Cup Holanda 2026|Adidas|159.95|R|360-375g|I|Fibra de vidrio|Fibra de vidrio|Soft Performance|||||2026|H
+pala-adidas-world-cup-italia-2026|Adidas World Cup Italia 2026|Adidas|159.95|R|360-375|I|Fibra de vidrio|Fibra de vidrio|Soft Performance|||||2026|H
+pala-adidas-world-cup-mexico-2026|Adidas World Cup México 2026|Adidas|159.95|R|360-375g|I|Fibra de vidrio|Fibra de vidrio|Soft Performance|||||2026|H
+pala-adidas-world-cup-usa-2026|Adidas World Cup EEUU 2026|Adidas|159.95|R|360-375g|I|Fibra de vidrio|Fibra de vidrio|Soft Performance|||||2026|H
+pala-at10-genius-18k-alum-buenos-aires-exclusive-edition-2026|AT10 Genius 18K Alum Buenos Aires Exclusive Edition 2026|Nox|390|L|360-375g|A|Fibra de carbono|Carbono 18K|Black EVA|Rugosa 3D||||2026|H
+pala-babolat-counter-veron-2026|Babolat Counter Veron 2026|Babolat|240|R|365g|I|Fibra de carbono|Carbono Flex|Black EVA|Rugosa 3D||||2026|H
+pala-babolat-counter-viper-2026|Babolat Counter Viper 2026|Babolat|319.95|R|365g|A|Fibra de carbono|Carbono 3K|X-EVA|Rugosa 3D|alto||||
+pala-babolat-technical-origin-2026|Babolat Technical Origin 2026|Babolat|149.9|D|355|I|Fibra de vidrio|Fibra de vidrio|EVA||medio|||2026|H
+pala-babolat-technical-veron-3-0|Babolat Technical Veron 3.0 2026|Babolat|220|D|360g|I|Composición híbrida|Carbono Flex|Black EVA|||||2026|H
+pala-babolat-technical-viper-3-0-2026|Babolat Technical Viper 3.0 2026|Babolat|370|D|370g|A|Fibra de carbono|Carbono 3K|Hard EVA|Rugosa 3D||||2026|H
+pala-babolat-technical-viper-soft-3-0-2026|Babolat Technical Viper Soft 3.0 2026|Babolat|280|D|365g|I|Fibra de carbono|Soft Carbono|Black EVA|Rugosa 3D||||2026|H
+pala-babolat-veron-3-0-2026-j-lebron|Babolat Veron 3.0 2026 J. Lebrón|Babolat|239.95|D|360g|A|Fibra de carbono|Carbon Flex|Black EVA|Rugosa 3D||||2026|H
+pala-babolat-veron-3-1-2027-j-lebron|Babolat Veron 3.1 2027 J. Lebrón|Babolat|239.9|D|360|I|Fibra de carbono|Carbon Flex|EVA negra|Rugosa 3D||||2027|H
+pala-babolat-viper-3-0-2026-j-lebron|Babolat Viper 3.0 2026 J. Lebrón|Babolat|389.95|D|370g|A|Fibra de carbono|Carbono 3K||Rugosa||270mm||2026|H
+pala-babolat-viper-3-1-2027-j-lebron|Babolat Viper 3.1 2027 J. Lebrón|Babolat|389.9|D|370|A|Fibra de carbono|Carbono 3K|Hard EVA|Rugosa 3D||||2027|H
+pala-babolat-viper-juan-lebron-3-0-fw|Babolat Viper Juan Lebron 3.0 FW 2026|Babolat|390|D|365-375|A|Fibra de carbono|Carbono 3K|Hard EVA|Rugosa 3D||||2026|H
+pala-babolat-viper-soft-3-1-2027-j-lebron|Babolat Viper Soft 3.1 2027 J. Lebrón|Babolat|299.9|D|365|A|Fibra de carbono|Soft Carbon|EVA negra|Rugosa 3D|||suave|2027|H
+pala-bullpadel-5-geo-226|Bullpadel Vertex 05 Geo 2026|Bullpadel|339.95|D|365-375g|A|Fibra de carbono|X-Tend Carbon 3K|Multieva|Rugosa||||2026|
+pala-bullpadel-elite-02-2027|Bullpadel Elite 02 2027|Bullpadel|294.95|L|350-360g|A|Fibra de carbono|Fibrix|MultiEVA|3D Grain|medio|25,5cm|intermedio|2027|M
+pala-bullpadel-elite-02-fip-world-cup-espana-2026-gemma-triay|Bullpadel Elite 02 FIP World Cup España 2026 Gemma Triay|Bullpadel|339.99|L|350-360g|A|Fibra de carbono|Fibrix|MultiEVA|3D Grain|medio|25,5cm|intermedio|2026|M
+pala-bullpadel-elite-woman-226|Bullpadel Elite Woman 2026|Bullpadel|269.95|D|350-360g|A|Composición híbrida|Fibrix|Multieva|Rugosa||||2026|M
+pala-bullpadel-flow-2027|Bullpadel Flow 2027|Bullpadel|269.95|D|350-360|A|Fibra de carbono|Fibrix|MultiEva|3D Grain|alto||intermedio|2027|M
+pala-bullpadel-flow-legend-226|Bullpadel Flow Legend 2026|Bullpadel|249.95|D|350-360g|A|Composición híbrida|Fibrix|Multieva|Rugosa||||2026|M
+pala-bullpadel-hack-04-hybrid-cloud-paquito-navarro-2026|Bullpadel Hack 04 Hybrid Cloud Paquito Navarro 2026|Bullpadel|269.95|L|365-375g|I|Fibra de vidrio|Fibra de vidrio|EVA|Rugosa 3D|||blando|2026|H
+pala-bullpadel-hack-04-premier-padel-2026|Bullpadel Hack 04 Premier Padel 2026|Bullpadel|380|D|365-375g|A|Fibra de carbono|X-Tend Carbon 12K|EVA|Rugosa 3D||||2026|H
+pala-bullpadel-hack-05-2027|Bullpadel Hack 05 2027|Bullpadel|349.9|D|365-375g|A|Fibra de carbono|Tricarbon 18K|MultiEVA|Rugosa 3D|alto|26,5cm|intermedio|2027|H
+pala-bullpadel-hack-05-comfort-2027|Bullpadel Hack 05 Comfort 2027|Bullpadel|259.95|D|360-370g|A|Composición híbrida|Fibrix|MultiEVA|Rugosa 3D|alto|26,5cm|intermedio|2027|H
+pala-bullpadel-hack-05-fip-world-cup-espana-2026-paquito-navarro|Bullpadel Hack 05 FIP World Cup España 2026 Paquito Navarro|Bullpadel|399.99|D|365-375g|A|Fibra de carbono|Tricarbon 18K|MultiEVA|3D Grain|alto|26,5cm|intermedio|2026|H
+pala-bullpadel-hack-05-hybrid-2027|Bullpadel Hack 05 Hybrid 2027|Bullpadel|349.95|L|365-375g|A|Fibra de carbono|Carbon 18K|MultiEVA|Rugosa 3D|bajo|26,5cm|intermedio|2027|H
+pala-bullpadel-hack-4-226|Bullpadel Hack 04 2026|Bullpadel|319.95|D|365-375g|A|Fibra de carbono|TriCarbon 18K|Multieva|Rugosa||||2025|H
+pala-bullpadel-hack-4-comfort-226|Bullpadel Hack 04 Comfort 2026|Bullpadel|249.95|D|360-370g|A|Composición híbrida|Fibrix|Multieva|Rugosa||||2026|H
+pala-bullpadel-hack-4-hybrid-226|Bullpadel Hack 04 Hybrid 2026|Bullpadel|319.95|D|365-375g|A|Fibra de carbono|Carbono Aluminizado 18K|Multieva|Rugosa||||2025|H
+pala-bullpadel-icon-2027|Bullpadel Icon 2027|Bullpadel|274.95|D|370-375g|A|Fibra de carbono|X-TEND CARBON 12K|MultiEVA|3D Grain|alto|26,5cm|intermedio|2027|H
+pala-bullpadel-icon-226|Bullpadel Icon 2026|Bullpadel|279.95|D|365-375g|A|Fibra de carbono|X-Tend Carbon 12K|Eva|Rugosa|alto|||2026|H
+pala-bullpadel-impulse-ctr-2026|Bullpadel Impulse CTRL 2026 (Exclusiva PadelPROShop)|Bullpadel|150|R|360-370g|N|Fibra de vidrio|Polyglass|SoftEVA|Lisa||||2026|H
+pala-bullpadel-impulse-pwr-2026|Bullpadel Impulse PWR 2026 (Exclusiva PadelPROShop)|Bullpadel|150|L|360-370g|N|Fibra de vidrio|Polyglass|SoftEVA|Lisa||||2026|H
+pala-bullpadel-impulse-w-2026|Bullpadel Impulse W 2026 (Exclusiva PadelPROShop)|Bullpadel|150|R|340-360|N|Fibra de vidrio|Polyglass|SoftEVA|Lisa||||2026|M
+pala-bullpadel-ionic-control-26|Bullpadel Ionic Control 2026|Bullpadel|179.95|R|365-375g|I|Fibra de vidrio|Glaphite|Multieva|Rugosa||||2026|H
+pala-bullpadel-neuron-02-2027|Bullpadel Neuron 02 2027|Bullpadel|339.95|L|365-375|A|Fibra de carbono|X-TEND CARBON 3K|HardEVA|3d Grain|medio|25,5cm|firme|2027|H
+pala-bullpadel-neuron-02-edge-2027|Bullpadel Neuron 02 Edge 2027|Bullpadel|339.95|G|365-375g|A|Fibra de carbono|X-TEND CARBON 3K|HardEVA|3D Grain|alto|||2027|H
+pala-bullpadel-neuron-02-edge-comfort-2027|Bullpadel Neuron 02 Comfort 2027|Bullpadel|259.95|G|360-370|A|Fibra de carbono|Fibrix|MultiEVA|3D Grain|alto|||2027|H
+pala-bullpadel-neuron-02-premiere-padel-2026|Bullpadel Neuron 02 Premier Padel 2026|Bullpadel|380|D|365-375g|A|Fibra de carbono|X-Tend Carbon 3K|Multieva|Rugosa|bajo|||2026|H
+pala-bullpadel-neuron-2-226|Bullpadel Neuron 02 2026|Bullpadel|319.95|D|365-375g|A|Fibra de carbono|X-Tend Carbon 3K|Multieva|Rugosa|bajo|||2026|H
+pala-bullpadel-neuron-2-geo|Bullpadel Neuron 02 EDGE 2026|Bullpadel|319.95|D|365-375|A|Fibra de carbono|X-Tend Carbon 3K|Multieva|Lisa|elevado||seco|2026|H
+pala-bullpadel-pearl-226-bea-gonzalez|Bullpadel Pearl Bea González 2026|Bullpadel|279.95|D|355-365g|A|Composición híbrida|Fibrix|Multieva|Rugosa||||2026|M
+pala-bullpadel-pearl-bea-gonzalez-2027|Bullpadel Pearl Bea González 2027|Bullpadel|294.95|D|355-365g|A|Composición híbrida|Fibrix|Multieva|Rugosa||||2027|M
+pala-bullpadel-vertex-05-2027|Bullpadel Vertex 05 2027|Bullpadel|349.95|D|365-375g|A|Fibra de carbono|Xtend Carbon 12K|MultiEVA|Top Spin||25,5cm|intermedio|2027|H
+pala-bullpadel-vertex-05-geo-2026-premier-padel|Bullpadel Vertex 05 Geo 2026 Premier Padel|Bullpadel|379|D|355-365g|A|Fibra de carbono|X-Tend Carbon 3K|Multieva|Rugosa||||2026|H
+pala-bullpadel-vertex-05-geo-2027|Bullpadel Vertex 05 GEO 2027|Bullpadel|349.95|G|365-375|A|Fibra de carbono|X-TREND CARBON 3K|MultiEVA|Top Spin||||2027|H
+pala-bullpadel-vertex-05-hybrid-2027|Bullpadel Vertex 05 Hybrid 2027|Bullpadel|349.95|L|365-375|A|Fibra de carbono|X-TEND CARBON 12K|MultiEVA|Top Spin|bajo|25,5cm|intermedio|2027|H
+pala-bullpadel-vertex-05-light-2026-premier-padel|Bullpadel Vertex 05 Light 2026 Premier Padel|Bullpadel|285|D|350-360g|A|Composición híbrida|Fibrix|EVA|Rugosa|||medio|2026|M
+pala-bullpadel-vertex-05-w-2027|Bullpadel Vertex 05 W 2027|Bullpadel|294.95|D|350-360g|A||Fibrix|MultiEVA|Top Spin|alto|25,5cm|intermedio|2027|M
+pala-bullpadel-vertex-05-w-cloud-delfi-brea2026|Bullpadel Vertex 05 W Cloud 2026 Delfi Brea|Bullpadel|269.95|D|350-360g|I|Fibra de vidrio|Fibra de vidrio|EVA|Rugosa||||2026|M
+pala-bullpadel-vertex-5-226|Bullpadel Vertex 05 2026|Bullpadel|339.95|D|365-375g|A|Fibra de carbono|X-Tend Carbon 12K|Multieva|Rugosa||||2026|H
+pala-bullpadel-vertex-5-hybrid|Bullpadel Vertex 05 Hybrid 2026|Bullpadel|339.95|D|365-375g|A|Fibra de carbono|X-Tend Carbon 12K|Multieva|Rugosa||||2026|
+pala-bullpadel-vertex-5-women-226|Bullpadel Vertex 05 Woman 2026|Bullpadel|279.95|D|350-365g|I|Fibra de carbono|X-Tend Carbon 3K|Multieva|Rugosa|medio-alto|||2026|M
+pala-bullpadel-wonder-2027|Bullpadel Wonder 2027|Bullpadel|284.95|L|350-360|A|Fibra de carbono|Fibrix|MultiEVA|3D Grain|medio||intermedio|2027|M
+pala-bullpadel-xplo-02-2027|Bullpadel Xplo 02 2027|Bullpadel|329.95|G|365-375g|A|Fibra de carbono|X-TEND CARBON 3K|Multieva|3D Grain|alto|||2027|H
+pala-bullpadel-xplo-02-comfort-2027|Bullpadel Xplo 02 Comfort 2027|Bullpadel|249.95|G|365-375g|A|Fibra de carbono|Fibrix|MultiEVA|3D Grain|alto|26,5cm|intermedio|2027|H
+pala-bullpadel-xplo-226|Bullpadel Xplo 2026|Bullpadel|319.95|D|365-375g|A|Fibra de carbono|Xtend - Carbon 12K|Multieva|Rugosa|alto|||2026|H
+pala-bullpadel-xplo-comfort-226|Bullpadel Xplo Comfort 2026|Bullpadel|239.95|D|360-370g|A|Composición híbrida|Fibrix|Multieva|Rugosa|alto|||2026|H
+pala-bullpadel-xplo-premier-padel-2026|Bullpadel Xplo Premier Padel 2026|Bullpadel|380|D|365-375g|A|Fibra de carbono|Carbono 3K|EVA|Rugosa 3D|alto|||2026|H
+pala-drop-shot-axion-comfort-1-0-2026|Drop Shot Axion Comfort 1.0 2026|Drop Shot|239.95|L|360-375g|A|Fibra de carbono|Fibra de carbono|EVA|Rugosa 3D||||2026|H
+pala-drop-shot-canyon-pro-attack-soft-2026|Drop Shot Canyon Pro Attack Soft 2026|Drop Shot|279.95|D|360-375g|A|Fibra de carbono|Carbono 12K|EVA Soft|Rugosa 3D|alto||medio|2026|H
+pala-drop-shot-cayon-pro-comfort-2-0-2026|Drop Shot Canyon Pro Comfort 2.0 2026|Drop Shot|229.95|R|360-375G|A|Fibra de carbono|Fibra de carbono|EVA|Rugosa 3D||||2026|H
+pala-drop-shot-cyber-attack-2026|Drop Shot Cyber Attack 2026|Drop Shot|299.95|L|360-375g|A|Fibra de carbono|Fibra de carbono|EVA Pro High Density||medio-alto|||2026|H
+pala-drop-shot-explorer-pro-comfort-2-0-2026|Drop Shot Explorer Pro Comfort 2.0 2026 L. Campagnolo|Drop Shot|219.95|R|360-375g|A|Fibra de carbono|Fibra de carbono|EVA|Rugosa 3D|||suave|2026|H
+pala-head-bolt-bk-pr|Head Bolt Bk/Pr 2026|Head|99.9|L|350-360g|N|Fibra de vidrio|Fibra de vidrio|Foam|Lisa|||blando|2025|H
+pala-head-bolt-red-black-2026|Head Bolt Red/Black 2026|Head|100|L|360-370g|I|Fibra de vidrio|Fibra de vidrio|Foam|Lisa|||blando|2026|H
+pala-head-bolt-white-grey-2026|Head Bolt White/Grey 2026|Head|100|L|350g|N|Fibra de vidrio|Fibra de vidrio|Power Foam|Lisa|medio||suave|2026|H
+pala-head-coello-motion-2026|Head Coello Motion 2026|Head|349.95|D|360g|I|Composición híbrida|Fibra de vidrio|Power Foam|Rugosa||||2026|H
+pala-head-coello-pro-2026|Head Coello Pro 2026|Head|349.95|D|370g|A|Fibra de carbono|||||||2026|H
+pala-head-coello-team-2026|Head Coello Team 2026|Head|219.95|D|360g|I|Composición híbrida|Fibra de vidrio|Power Foam|Rugosa|medio-alto|||2026|H
+pala-head-extreme-motion-2026|Head Extreme Motion 2026|Head|240|D|360g|A|Fibra de carbono|Carbono UD|Power Foam|Rugosa 3D|alto|||2026|H
+pala-head-extreme-pro-2026|Head Extreme Pro 2026|Head|280|D|370g|A|Fibra de carbono|Carbono UD|Power Foam|Rugosa 3D|alto|||2026|H
+pala-head-radical-pro-26|Head Radical Pro 2026|Head|239.95|L|370g|A|Fibra de carbono|Carbono|Foam||bajo|||2026|H
+pala-head-radical-team-light-26|Head Radical Team Light 2026|Head|149.95|R|340g|N|Fibra de vidrio|Fibra de Vidrio|Foam|Lisa|bajo|||2026|H
+pala-joma-blast-pro-hard-beige-2027|Joma Blast Pro Hard Beige 2027|Joma|180|L|360-370g|A|Fibra de carbono|Carbono 12K|Black EVA Hard|Rugosa 3D|medio-alto|||2027|H
+pala-joma-blast-pro-hrd-2026-juanlu-esbri|Joma Blast Pro HRD 2026 Juanlu Esbri|Joma|250|L|360-370g|A|Fibra de carbono|Carbono 12 K|Black EVA|Rugosa 3D||||2026|H
+pala-joma-blast-pro-soft-burdeos-beige-2027|Joma Blast Pro Soft Burdeos/Beige 2027|Joma|180|D|350-360g|A|Fibra de carbono|Carbono 12K|Black EVA Soft|Rugosa 3D|medio-alto|||2027|H
+pala-joma-gold-evo-negro-oro-2027|Joma Gold Evo Negro/Oro 2027|Joma|189.99|D|360-370g|A|Fibra de carbono|Carbono 8K|Black EVA Hard|Rugosa 3D|medio|||2027|H
+pala-joma-hyper-pro-hrd-2026-vero-virseda|Joma Hyper Pro HRD 2026 Vero Virseda|Joma|250|D|360-370g|A|Composición híbrida|Carbono 12K|Black Eva Hard|Rugosa 3D||||2026|M
+pala-joma-hyper-pro-hrd-black-beige-2026|Joma Hyper Pro HRD Black/Beige 2026|Joma|180|D|360-370g|A|Fibra de carbono|Carbono 12k|Black EVA||alto|||2026|
+pala-joma-hyper-pro-hrd-verde-verde-2027|Joma Hyper Pro HRD Verde/Verde 2027|Joma|180|D|360-370g|A|Fibra de carbono|Carbono 12K|Black EVA Hard|Rugosa 3D|medio-alto||seco|2027|H
+pala-joma-hyper-pro-sft-green-black-2026|Joma Hyper Pro SFT Green/Black 2026|Joma|180|D|350-360g|A|Fibra de carbono|Carbono 12k|Black EVA||alto|||2026|H
+pala-joma-hyper-pro-soft-negro-gris-verde-2027|Joma Hyper Pro Soft Negro/Gris/Verde 2027|Joma|180|D|350-360g|A|Fibra de carbono|Carbono 12K|Black EVA Soft|Rugosa 3D|medio-alto|||2027|H
+pala-joma-tournament-evo-negro-gris-claro-2027|Joma Tournament Evo Negro/Gris Claro 2027|Joma|189.99|R|350-360g|A|Fibra de carbono|Carbono 8K|Black EVA Soft|Rugosa 3D|medio-alto|||2027|H
+pala-joma-valkiria-flex-blue-white-2026|Joma Valkiria Flex Blue/White 2026|Joma|90|R|350-360g|I|Fibra de carbono|||||||2026|M
+pala-joma-valkiria-pro-hrd-black-gray-2026|Joma Valkiria Pro HRD Black/Gray 2026|Joma|150|R|350-360g|A|Fibra de carbono|Carbono 12K|Black EVA|||||2026|
+pala-joma-valkiria-pro-soft-marino-violeta-2027|Joma Valkiria Pro Soft Marino/Violeta 2027|Joma|150|R|350-360g|A|Fibra de carbono|Carbono 12K|Black EVA Soft|Rugosa 3D|medio|||2027|M
+pala-lacoste-l-max-2026|Lacoste L-Max 2026|Lacoste|349.9|D|360g|A|Fibra de carbono|Carbono 18K||Rugosa 3D||25,5cm||2026|H
+pala-lacoste-l-soft-2026|Lacoste L-Soft 2026|Lacoste|249.9|D|345g|I|Composición híbrida|||Rugosa 3D||26,5cm||2026|H
+pala-lok-be-hype-gen-2-2026|LOK Be Hype Gen 2 2026|LOK|110|D|360-375g|N|Fibra de vidrio|Fibra de vidrio|EVA|Lisa||||2026|H
+pala-lok-carb-on-flow-gen-2-2026|LOK Carb-on Flow Gen 2 2026|LOK|250|D|360-375g|A|Fibra de carbono|Carbono C6|EVA|Lisa||||2026|H
+pala-lok-carb-on-hype-gen-2-2026|LOK Carb-on Hype Gen 2 2026|LOK|250|D|360-375g|A||Carbono Flex Fiber|EVA|Rugosa||||2026|H
+pala-lok-easy-flow-gen-2-2026|LOK Easy Flow Gen 2 2026|LOK|180|D|360-375g|I|Fibra de carbono|Carbono Flex Fiber|EVA|Lisa||||2026|H
+pala-lok-easy-hype-gen-2-2026|LOK Easy Hype Gen 2 2026|LOK|180|D|360-375g|I||Flex Fiber|EVA|Lisa|alto|||2026|H
+pala-lok-jungle-2026|LOK Jungle 2026|LOK|300|D|360-375g|A|Fibra de carbono|Carbono C18|EVA|Rugosa||||2026|H
+pala-lok-jungle-lite-2026|LOK Jungle Lite 2026|LOK|180|D|360-375g|I|Fibra de vidrio|Fibra de vidrio|EVA|Lisa||||2026|H
+pala-lok-maxx-flow-gen-2-2026|LOK Maxx Flow Gen 2 2026|LOK|300|R|360-375g|A|Fibra de carbono|Carbono C18|EVA|Rugosa||||2026|M
+pala-lok-maxx-hype-gen-2-2026-mike-yanguas|LOK Maxx Hype Gen 2 2026 Mike Yanguas|LOK|299.9|D|360-375g|A|Fibra de carbono|Carbono 18|EVA|Rugosa||||2026|H
+pala-nox-at10-genius-12k-xtrem-by-agustin-tapia-2027|NOX AT10 Genius 12K Xtrem by Agustín Tapia 2027|Nox|389.95|L|360-375g|A||Carbono 12K Alum Xtrem|MLD Black EVA|Dual Spin|||intermedio|2027|H
+pala-nox-at10-genius-18k-alum-by-agustin-tapia-2027|NOX AT10 Genius 18K Alum by Agustín Tapia 2027|Nox|389.95|L|360-375g|A|Fibra de carbono|Carbono 18K Alum|MLD Black EVA|Dual Spin|||intermedio|2027|H
+pala-nox-at10-genius-attack-12k-xtrem-by-agustin-tapia-2027|NOX AT10 Genius Attack 12K Xtrem by Agustín Tapia 2027|Nox|389.95|D|360-375g|A|Fibra de carbono|Carbono 12K Alum Xtrem|MLD Black EVA|Dual Spin|alto|||2027|H
+pala-nox-at10-genius-attack-18k-by-agustin-tapia-2027|NOX AT10 Genius Attack 18K by Agustín Tapia 2027|Nox|389.95|D|360-375g|A|Fibra de carbono|Carbono 18K Alum|MLD Black EVA|Dual Spin|alto||intermedio|2027|H
+pala-nox-at10-genuis-18k-alum-by-agustin-tapia|NOX AT10 Genius 18K by Agustin Tapia 2026|Nox|390|L|360-375g|A|Fibra de carbono|Carbon Fiber 18K Alum|MLD Black Eva|Rugosa||||2026|H
+pala-nox-at10-pro-cup-hard-by-agustin-tapia-2027|NOX AT10 Pro Cup Hard by Agustín Tapia 2027|Nox|199.95|L|360-375g|A|Fibra de vidrio|Fibra de vidrio aluminizada|HR3 Hard EVA|Exclusive Spin|||medio|2027|H
+pala-nox-at10-pro-cup-soft-by-agustin-tapia-2027|NOX AT10 Pro Cup Soft by Agustín Tapia 2027|Nox|199.95|L|360-375g|A|Fibra de carbono|Fibra de vidrio aluminizada|HR3 Soft EVA|Exclusive Spin|||suave|2027|H
+pala-nox-ea10-ventus-hybrid-12k-xtrem-by-edu-alonso-2027|NOX EA10 Ventus Hybrid 12K Xtrem by Edu Alonso 2027|Nox|349.95|L|360-375g|A|Fibra de carbono|Carbon Fiber 12K Xtrem|MLD Black EVA|Dual Spin|equilibrado||intermedio|2027|H
+pala-nox-equation-hard-advanced-2026|NOX Equation HARD Advanced 2026|Nox|124.95|R|355-365g|I|Composición híbrida|Fiber Glass 3K|HR3 HARD EVA|Exclusive Spin|medio|||2026|H
+pala-nox-equation-hard-advanced-2027|NOX Equation Hard Advanced 2027|Nox|124.95|R|355-365g|I|Fibra de carbono|Fibra de vidrio 3K|HR3 Hard EVA|Rugosa 3D|medio||intermedio|2027|H
+pala-nox-equation-soft-advanced-2027|NOX Equation Soft Advanced 2027|Nox|124.95|R|355-365g|I|Fibra de carbono|Fibra de vidrio 3K|HR3 Soft EVA|Rugosa 3D|medio||intermedio|2027|H
+pala-nox-ml10-pro-cup-coorp-by-miguel-lamperti-2027|NOX ML10 Pro Cup Coorp by Miguel Lamperti 2027|Nox|149.95|R|360-375g|I|Composición híbrida|Fibra de vidrio aluminizada|HR3|Lisa|||suave|2027|H
+pala-nox-ml10-pro-cup-rough-by-miguel-lamperti-2027|NOX ML10 Pro Cup Rough by Miguel Lamperti 2027|Nox|149.95|R|360-375g|I|Fibra de carbono|Fibra de vidrio aluminizada|HR3|Rugosa||||2027|H
+pala-nox-ml10-pro-cup-silver-by-miguel-lamperti-2027|NOX ML10 Pro Cup Silver by Miguel Lamperti 2027|Nox|149.95|R|350-365g|I|Fibra de carbono|Fibra de vidrio aluminizada|HR3|Lisa|||suave|2027|M
+pala-nox-ml10-ventus-control-3k-by-miguel-lamperti-2027|NOX ML10 Ventus Control 3K by Miguel Lamperti 2027|Nox|349.95|L|360-375g|A|Fibra de carbono|Carbono 3K|HR3 Black EVA|Dual Spin|equilibrado||seco|2027|H
+pala-nox-ventus-hybrid-12k-lite-2027-marina-guinart|NOX Ventus Hybrid 12K Lite 2027 Marina Guinart|Nox|299.95|L|350-360g|A|Fibra de carbono|Carbono 12K|MLD Black EVA|Dual Spin|medio||intermedio|2027|M
+pala-nox-vk10-ventus-control-12k-by-aranzazu-osoro-2027|NOX VK10 Ventus Control 12K by Aranzazu Osoro 2027|Nox|299.95|R|360-375g|A|Fibra de carbono|Carbono 12K|MLD Black EVA|Dual Spin|||intermedio|2027|M
+pala-oxdog-hyper-pro-2-0-2026|Oxdog Hyper Pro 2.0 2026|Oxdog|319|L|365g|A|Fibra de carbono|HES Carbon|Media+||alto|||2026|H
+pala-oxdog-pure-pro-2026|Oxdog Pure Pro + 2026|Oxdog|299|R|370g|I|Fibra de carbono|HES Carbon|Dura||alto|||2026|H
+pala-oxdog-pure-tour-x-2026|Oxdog Pure Tour X 2026|Oxdog|249|R|365g|I|Fibra de carbono|HES Carbon 8K|Media||medio|||2026|H
+pala-oxdog-ultimate-nxt-gen-2026|Oxdog Ultimate NXT-GEN 2026|Oxdog|179|D|345g|I|Fibra de carbono|HES Carbon 8K|Media||medio|||2026|M
+pala-oxdog-ultimate-p-ro-2026|Oxdog Ultimate Pro 2026|Oxdog|329|D|365g|I|Fibra de carbono|HES Carbon|Media+|||||2026|H
+pala-oxdog-ultimate-pro-2026|Oxdog Ultimate Pro + 2026|Oxdog|339|D|370g|I|Fibra de carbono|HES Carbon|Dura||alto|||2026|H
+pala-oxdog-ultimate-pro-light-2027|Oxdog Ultimate Pro Light 2027|Oxdog|319|D|350g|A|Fibra de carbono|HES Carbon 8K|Medium+|Rugosa|alto|||2027|
+pala-oxdog-ultimate-pro-smash-2026|Oxdog Ultimate Pro Smash 2026|Oxdog|329|D|370g|I|Fibra de carbono|HES Carbon (Doble Patrón Hexagonal)|Media+||alto|||2026|H
+pala-siux-astra-control-2026|Siux Astra Control 2026|Siux|149|R|355-375G|I|Fibra de vidrio|Fibra de vidrio 3K|EVA|Rugosa|||suave|2026|H
+pala-siux-beat-control-3-2026|Siux Beat Control 3 2026|Siux|149|R|355-375G|N||Fibra de vidrio|EVA|Lisa|bajo||suave|2026|H
+pala-siux-diablo-elite-2027|Siux Diablo Elite 2027 Tino Libaak|Siux|269.9|L|355-375g|A|Fibra de carbono|Carbono 3K SC Comfort|EVA Mid|Rugosa||||2027|H
+pala-siux-diablo-elite-6-2026|Siux Diablo Elite 6 2026|Siux|269.95|L|355-375g|A|Fibra de carbono|Carbono 3K|EVA|Rugosa|medio|||2026|H
+pala-siux-diablo-pro-mexico-2026|Siux Diablo Pro Mexico 2026|Siux|349.9|L|355-375g|A|Fibra de carbono|Carbono 24K|EVA|Rugosa 3D||||2026|H
+pala-siux-diablo-pro-se-2026|Siux Diablo Pro SE 2026|Siux|349.95|L|355-375g|A|Fibra de carbono|Carbono 24K|EVA · media|Rugosa||||2026|H
+pala-siux-electra-elite-2027|Siux Electra Elite 2027 Franco Stupaczuk|Siux|269.9|L|355-375g|A|Fibra de carbono|Carbono 3K SC Comfort|EVA Mid|Rugosa|medio|||2027|H
+pala-siux-electra-pro-fire-red-2026|Siux Electra Pro Fire Red 2026|Siux|349.95|L|355-375g|A|Fibra de carbono|Carbono 12K|EVA|Rugosa|medio|||2026|H
+pala-siux-electra-pro-red-2027-franco-stupaczuk|Siux Electra Pro Red 2027 Franco Stupaczuk|Siux|359.9|L|355-375g|A|Fibra de carbono|Carbono 3K SC Power|EVA Mid|Rugosa|medio||firme|2027|H
+pala-siux-electra-pro-shadow-red-2026|Siux Electra ST5 Pro Shadow Red 2026 Franco Stupaczuk|Siux|349.95|L|355-375g|A|Fibra de carbono|Carbono 12K|EVA|Rugosa|medio|||2026|H
+pala-siux-electra-pro-white-2027-franco-stupaczuk|Siux Electra Pro White 2027 Franco Stupaczuk|Siux|359.9|L|355-375g|A|Fibra de carbono|Carbono 3K SC Power|EVA Mid|Rugosa|medio||firme|2027|H
+pala-siux-electra-st2-flex-exclusiva-padelproshop-2026|Siux Electra ST2 Flex 2026 (Exclusiva PadelPROShop)|Siux|250|L|355-375g|I|Fibra de vidrio|Fibra de vidrio|EVA Soft|Rugosa|medio||medio|2026|H
+pala-siux-fenix-elite-2027|Siux Fenix Elite 2027|Siux|269.9|D|355-375g|A|Fibra de carbono|Carbono 3K SC Comfort|EVA Hard|Rugosa|alto|||2027|H
+pala-siux-fenix-pro-black-2026|Siux Fenix Pro Black 2026|Siux|349.95|D|355-375g|A|Fibra de carbono|Carbono 12K|EVA|Rugosa|alto|||2026|H
+pala-siux-fenix-pro-black-2027-leo-augsburger|Siux Fenix Pro Black 2027 Leo Augsburger|Siux|359.9|D|355-375g|A|Fibra de carbono|Carbono 3K SC Power|EVA Hard|Rugosa 3D|alto|||2027|H
+pala-siux-fenix-pro-glow-purple-2026|Siux Fenix Pro Glow Purple 2026 Leo Augsburger|Siux|349.95|D|355-375g|A||Carbono 12K|EVA|Rugosa 3D|alto|||2026|H
+pala-siux-fenix-pro-purple-2027-leo-augsburger|Siux Fenix Pro Purple 2027 Leo Augsburger|Siux|359.9|D|355-375g|A|Fibra de carbono|Carbono 3K SC Power|EVA Hard|Rugosa 3D|alto|||2027|H
+pala-siux-fenix-pro-se-fep-2026|Siux Fenix Pro SE Federación Española 2026|Siux|349|D|360-375g|A|Fibra de carbono|Carbono 12K|EVA Hard|Lisa|alto||duro|2026|H
+pala-siux-gea-2-2026|Siux Gea 2 2026|Siux|269.95|R|355-375g|I|Fibra de carbono|Amplitex 3K|Bio EVA|Rugosa||||2026|H
+pala-siux-obsidian-elite-2027|Siux Obsidian Elite 2027|Siux|269.9|L|355-375g|A|Fibra de carbono|Carbono 3K SC Comfort|EVA Soft|Rugosa|bajo|||2027|H
+pala-siux-obsidian-pro-black-2027|Siux Obsidian Pro Black 2027|Siux|359.9|L|355-375g|A|Fibra de carbono|Carbono 16K|EVA Soft|Rugosa 3D|bajo|||2027|H
+pala-siux-obsidian-pro-silver-2027|Siux Obsidian Pro Silver 2027|Siux|359.9|L|355-375g|A|Fibra de carbono|Carbono 16K|EVA Soft|Rugosa 3D|bajo|||2027|H
+pala-siux-pegasus-elite-2027|Siux Pegasus Elite 2027 Alex Chozas|Siux|269.9|L|355-375g|A|Fibra de carbono|Carbono 3K SC Comfort|EVA Hard|Rugosa|medio||duro|2027|H
+pala-siux-pegasus-pro-2026-lava-orange|Siux Pegasus Pro 2026 Lava Orange Alex Chozas|Siux|349.95|L|355-375g|A|Fibra de carbono|Carbono 12K|EVA|Rugosa 3D|medio|||2026|H
+pala-siux-pegasus-pro-2026-strom-grey|Siux Pegasus Pro 2026 Storm Grey|Siux|349.95|L|355-375G|A|Fibra de carbono|Carbono 12K|EVA|Rugosa 3D|medio|||2026|H
+pala-siux-pegasus-pro-black-2027|Siux Pegasus Pro Black 2027 Alex Chozas|Siux|359.9|L|355-375g|A|Fibra de carbono|Carbono 12K|EVA Hard|Rugosa 3D|medio||duro|2027|H
+pala-siux-pegasus-pro-silver-2027|Siux Pegasus Pro Silver 2027 Alex Chozas|Siux|359.9|L|355-375g|A|Fibra de carbono|Carbono 12K|EVA Hard|Rugosa 3D|medio||duro|2027|H
+pala-siux-trilogy-elite-6-2026|Siux Trilogy Elite 6 2026|Siux|269.95|R|355-375g|A|Fibra de carbono|Carbono 3K|EVA|Rugosa|||firme||M
+pala-siux-trilogy-pro-ash-green-2026|Siux Trilogy Pro Ash Green 2026|Siux|349.95|R|355-375g|A||Carbono 24K|EVA|Rugosa 3D||||2026|H
+pala-siux-trilogy-pro-noir-fog-2026|Siux Trilogy Pro Noir Fog 2026|Siux|349.95|R|355-375g|A|Fibra de carbono|Carbono 24K|EVA|Rugosa 3D||||2026|H
+pala-siux-valkiria-elite-2027|Siux Valkiria Elite 2027 Sofía Araújo|Siux|269.9|L|340-360g|A|Fibra de carbono|Carbono 3K SC Comfort|EVA Soft|Rugosa|medio|||2027|M
+pala-siux-valkiria-pro-2027-sofia-araujo|Siux Valkiria Pro 2027 Sofía Araújo|Siux|359.9|L|340-360g|A|Fibra de carbono|Carbono 12K|EVA Soft|Rugosa 3D|medio||medio|2027|M
+pala-siux-velox-rulo-black-2026|Siux Velox Rulo Black (Exclusiva PadelPROShop) 2026|Siux|129.95|L|355-375|N|Fibra de vidrio|Fibra de Vidrio|EVA SOFT||medio||medio|2026|H
+pala-siux-velox-rulo-light-2026|Siux Velox Rulo Light (Exclusiva PadelPROShop) 2026|Siux|129.95|L|355-375|N|Fibra de vidrio|Fibra de Vidrio|EVA SOFT||medio||medio|2026|H
+pala-starvie-astrum-black-2027|StarVie Astrum+ Black 2027|Star Vie|280|L|350-370gr|I|Fibra de carbono|12K Carbon Hyper|M-EVA BALANCE|Rugosa|medio|||2027|H
+pala-starvie-black-titan-2026|StarVie Black Titan 2026|Star Vie|320|D|350-366g|A|Fibra de carbono|Carbono 24K Master|H-Eva Power|Rugosa|||firme|2026|H
+pala-starvie-black-titan-blue-2027|StarVie Black Titan Blue 2027|Star Vie|310|L|350-370gr|A|Fibra de carbono|24K Carbon Master|H-EVA POWER|Rugosa|alto|||2027|H
+pala-starvie-drax-2027|StarVie Drax+ 2027|Star Vie|220|L|350-370gr|I|Fibra de carbono|12K Carbon Hyper|M-EVA BALANCE|Rugosa|medio|||2027|H
+pala-starvie-eternal-2027|StarVie Eternal 2027 by Sanyo Gutiérrez|Star Vie|330|L|350-370gr|A|Fibra de carbono|18K Carbon Hybrid|M-Eva Balance|Top Spin||||2027|H
+pala-starvie-kyra-2027|StarVie Kyra 2027|Star Vie|110|R|340-360gr|N|Composición híbrida|X-Glass Tech|S-EVA FLEX||bajo||blando|2027|M
+pala-starvie-metheora-2027|StarVie Metheora+ 2027|Star Vie|270|L|350-370gr|I|Fibra de carbono|12K Carbon Hyper|M-EVA BALANCE|Rugosa|medio|||2027|H
+pala-starvie-phantom-2027|StarVie Phantom 2027|Star Vie|255|R|347-365gr|I|Fibra de carbono|12K Carbon Hyper|M-EVA BALANCE|Rugosa|bajo|||2027|H
+pala-starvie-raptor-red-2027|StarVie Raptor + 2027|Star Vie|320|L|350-370gr|A|Fibra de carbono|3D Carbon|M-EVA BALANCE|Rugosa||||2027|H
+pala-starvie-shade-2027|StarVie Shade 2027|Star Vie|140|R|350-370gr|N|Composición híbrida|Aluminized X-Glass|S-EVA FLEX|Rugosa|bajo|||2027|H
+pala-starvie-triton-balance-2027|StarVie Triton Balance+ 2027|Star Vie|295|D|350-370gr|A|Fibra de carbono|18K Carbon|M-EVA BALANCE|Rugosa||||2027|H
+pala-starvie-triton-power-2027|StarVie Triton Power+ 2027|Star Vie|295|D|350-370gr|A|Fibra de carbono|18K Carbon|M-EVA BALANCE|Rugosa|alto|||2027|H
+pala-starvie-triton-t-one-tamara-icardo-2027|StarVie Triton T-One 2027 Tamara Icardo|Star Vie|310|D|347-366gr|A|Fibra de carbono|18K Carbon Hybrid|M-EVA-BALANCE|Rugosa|medio|||2027|M
+pala-vibor-a-3k-black-2026|VIBOR-A 3K Black 2026|Vibor-a|378|L|360-375g|A|Fibra de carbono|Carbono 3K|EVA|Lisa|medio||medio|2026|H
+pala-vibor-a-black-mamba-evo-pro-black|VIBOR-A Black Mamba Evo Pro Black 2026|Vibor-a|264|R|360-375g|A|Fibra de carbono|Carbono|EVA|Rugosa|medio-bajo||suave|2026|H
+pala-vibor-a-black-mamba-evo-pro-white-226|VIBOR-A Black Mamba Evo Pro White 2026|Vibor-a|265|R|360-375g|A|Fibra de carbono|Carbono|EVA|Rugosa||||2026|
+pala-vibor-a-black-mamba-radical-12k-3-226|VIBOR-A Black Mamba Radical 12K 3.0 2026|Vibor-a|340|L|360-375g|A|Fibra de carbono|Carbono|EVA|Rugosa||||2026|
+pala-vibor-a-black-mamba-yarara-pro-white-2-226|VIBOR-A Black Mamba Yarara Pro White 2.0 2026|Vibor-a|378|L|360-375g|A|Fibra de carbono|Carbono|EVA|Lisa|||medio|2026|H
+pala-wilson-defy-ls-v1-se-2-2026|Wilson Defy LS V1 SE 2 2026|Wilson|239.95|D|355-365g|A|Composición híbrida||Foam|Rugosa 3D|alto|||2026|H
+pala-wilson-defy-pro-v1-se-2-2026|Wilson Defy PRO V1 SE 2 2026|Wilson|339.95|D|360-375g|A|Fibra de carbono|Carbono 15k|Power Foam|Rugosa 3D|alto|||2026|H
+pala-wilson-endure-ls-v1-2026|Wilson Endure LS V1 2026|Wilson|220|R|355g|I|Fibra de carbono|Fibra de carbono|Foam|Rugosa||||2026|H
+pala-wilson-endure-pro-v1-2026|Wilson Endure Pro V1 2026|Wilson|320|R|365g|A|Fibra de carbono|Carbono 3K|Foam|Rugosa||||2026|H
+pala-wilson-endure-v1-2026|Wilson Endure V1 2026|Wilson|270|R|365g|I|Fibra de carbono|Fibra de carbono|Foam|Rugosa||||2026|H
+pala-wilson-optix-v2-power-red-2026|Wilson Optix V2 Power Red 2026|Wilson|130|L|360g|I|Fibra de vidrio|Fibra de vidrio|Foam|Lisa||||2026|H
+pegasus-elite-4-2026|Siux Pegasus Elite 4 2026|Siux|269.95|L|355-375g|A|Fibra de carbono|Carbono 3K|EVA|Rugosa|medio|||2026|

@@ -20,7 +20,11 @@ LANZADA = False          # True el día del lanzamiento: quita el noindex de tod
 ANIO = 2026
 FECHA_PRECIOS = {"es": "noviembre de 2026", "en": "November 2026"}
 
-PALAS = json.loads((RAIZ / "datos/palas.json").read_text(encoding="utf-8"))["palas"]
+_MANUALES = json.loads((RAIZ / "datos/palas.json").read_text(encoding="utf-8"))["palas"]
+_CATALOGO = json.loads((RAIZ / "datos/palas-catalogo.json").read_text(encoding="utf-8"))["palas"]
+_h = {p.get("handle") for p in _MANUALES}
+PALAS = _MANUALES + [p for p in _CATALOGO if p.get("handle") not in _h]   # las fichas hechas a mano mandan
+DESTACADAS = 12   # palas en la portada
 GUIAS = json.loads((RAIZ / "datos/guias.json").read_text(encoding="utf-8"))["guias"]
 LANGS = ("es", "en")
 OTRO = {"es": "en", "en": "es"}
@@ -33,9 +37,10 @@ RUTAS = {
 }
 SALIDA = ["index.html", "404.html", "sitemap.xml", "robots.txt", "palas", "comparar", "rankings", "guias", "quienes-somos", "aviso-legal", "privacidad", "cookies", "en"]
 
-FORMA = {"es": {"redonda": "Redonda", "lágrima": "Lágrima", "híbrida": "Híbrida", "diamante": "Diamante"},
-         "en": {"redonda": "Round", "lágrima": "Teardrop", "híbrida": "Hybrid", "diamante": "Diamond"}}
-FORMA_HASH = {"redonda": "redonda", "lágrima": "lagrima", "híbrida": "hibrida", "diamante": "diamante"}
+FORMA = {"es": {"redonda": "Redonda", "lágrima": "Lágrima", "híbrida": "Híbrida", "diamante": "Diamante", "geométrica": "Geométrica"},
+         "en": {"redonda": "Round", "lágrima": "Teardrop", "híbrida": "Hybrid", "diamante": "Diamond", "geométrica": "Geometric"}}
+FORMA_HASH = {"redonda": "redonda", "lágrima": "lagrima", "híbrida": "hibrida", "diamante": "diamante", "geométrica": "geometrica"}
+NIVEL_K = {"Iniciación": "iniciacion", "Intermedio": "intermedio", "Intermedio / avanzado": "intermedio", "Avanzado": "avanzado", "Experto": "avanzado"}
 
 T = {
  "es": dict(
@@ -51,7 +56,12 @@ T = {
     rankings="Rankings", rankings_sub="Ordenados con los datos de cada marca.", ver_ranking="Ver ranking",
     todas="Todas las palas", todas_sub="Cada pala con sus datos oficiales. Filtra por forma u ordénalas.", chip_todas="Todas",
     ordenar="Ordenar", orden=[("pegada", "Más pegada"), ("control", "Más control"), ("ligera", "Más ligeras"), ("precio", "Más baratas")],
-    vacio="Todavía no hay palas de esta forma.", ver_todas="Ver todas las palas",
+    vacio="No hay palas con estos filtros.", ver_todas="Ver todas las palas", ver_n="Ver las {} palas", cuenta="{} palas",
+    muestra="Palas", muestra_sub="Una muestra. En total hay {}, todas con sus datos oficiales.",
+    marca_lbl="Marca", todas_marcas="Todas", nivel_lbl="Nivel", todos_niveles="Todos",
+    niveles=[("iniciacion", "Iniciación"), ("intermedio", "Intermedio"), ("avanzado", "Avanzado")],
+    top="Las {} primeras de {}.", ejes_nota_sin="Calculado con la forma y el peso: la marca no da el balance.",
+    exclusiva="Exclusiva PadelPROShop",
     guias="Guías de compra", guias_sub="Lo que hay que saber antes de gastarte el dinero.", leer="Leer guía",
     about_h="Quiénes somos", about=["Soy Luis González. Fundé Bola Pádel, un medio digital de pádel.", "Cuento el circuito profesional. Quién gana, quién cambia de pareja, qué se mueve.", "PalaReview nace para lo que viene después: elegir tu pala.", "Aquí tienes cada pala con sus datos oficiales, explicados para que se entiendan. Un comparador. Un buscador que te orienta según tu nivel y tu juego. Y el enlace para comprarla."],
     como=[("Datos oficiales", "Peso, balance, forma y materiales salen de la web de cada marca y de las tiendas. Si no coinciden, lo decimos."), ("Texto nuestro", "Contamos para quién es cada pala, sin tecnicismos y sin copiar la descripción de la tienda."), ("Enlaces de afiliado", "Si compras desde aquí, la tienda nos paga una comisión. A ti no te cuesta ni un euro más.")],
@@ -63,7 +73,7 @@ T = {
     ejes=(("Control", "Potencia"), ("Ligera", "Pesada")), ejes_nota="Calculado con la forma, el balance y el peso que da la marca.",
     entre="Entre {} y {}: {} de 100",
     asi="Así juega", si="Para ti si…", no="Mejor otra si…", tecnica="Ficha técnica", datos="Datos: {}.", parecidas="Parecidas",
-    campos=dict(forma="Forma", peso="Peso", balance="Balance", cara="Cara", nucleo="Núcleo", marco="Marco", rugosidad="Rugosidad", tacto="Tacto", perfil="Perfil", superficie="Superficie", nivel="Nivel", estilo="Juego", jugador="Jugador"),
+    campos=dict(forma="Forma", peso="Peso", balance="Balance", cara="Cara", nucleo="Núcleo", marco="Marco", rugosidad="Rugosidad", tacto="Tacto", perfil="Perfil", superficie="Superficie", nivel="Nivel", estilo="Juego", jugador="Jugador", coleccion="Colección", versiones="Versiones"),
     perfil_cmp="Control ↔ Potencia", precio="Precio",
     pala_t="{}: forma, peso y balance · PalaReview",
     palas_t="Todas las palas de pádel · PalaReview", palas_d="Todas las palas de PalaReview con sus datos oficiales: forma, peso, balance y precio. Filtra por forma y ordénalas.",
@@ -92,7 +102,12 @@ T = {
     rankings="Rankings", rankings_sub="Ranked with each brand's specs.", ver_ranking="See ranking",
     todas="All rackets", todas_sub="Every racket with its official specs. Filter by shape or sort them.", chip_todas="All",
     ordenar="Sort", orden=[("pegada", "Most power"), ("control", "Most control"), ("ligera", "Lightest"), ("precio", "Cheapest")],
-    vacio="No rackets of this shape yet.", ver_todas="See all rackets",
+    vacio="No rackets match these filters.", ver_todas="See all rackets", ver_n="See all {} rackets", cuenta="{} rackets",
+    muestra="Rackets", muestra_sub="A sample. There are {} in total, all with their official specs.",
+    marca_lbl="Brand", todas_marcas="All", nivel_lbl="Level", todos_niveles="All",
+    niveles=[("iniciacion", "Beginner"), ("intermedio", "Intermediate"), ("avanzado", "Advanced")],
+    top="The top {} of {}.", ejes_nota_sin="Calculated from shape and weight: the brand doesn't give the balance.",
+    exclusiva="PadelPROShop exclusive",
     guias="Buying guides", guias_sub="What to know before you spend your money.", leer="Read guide",
     about_h="About us", about=["I'm Luis González. I founded Bola Pádel, a padel news site.", "I cover the pro tour. Who wins, who switches partners, what's moving.", "PalaReview is for what comes next: choosing your racket.", "Here you'll find each racket with its official specs, explained so they make sense. A comparison tool. A finder that guides you by your level and your game. And the link to buy it."],
     como=[("Official specs", "Weight, balance, shape and materials come from each brand's website and from shops. If they don't match, we say so."), ("Our own words", "We explain who each racket is for, without jargon and without copying the shop's description."), ("Affiliate links", "If you buy from here, the shop pays us a commission. It doesn't cost you a cent more.")],
@@ -104,7 +119,7 @@ T = {
     ejes=(("Control", "Power"), ("Light", "Heavy")), ejes_nota="Calculated from the shape, balance and weight the brand gives.",
     entre="Between {} and {}: {} out of 100",
     asi="How it plays", si="For you if…", no="Pick another if…", tecnica="Specs", datos="Data: {}.", parecidas="Similar rackets",
-    campos=dict(forma="Shape", peso="Weight", balance="Balance", cara="Face", nucleo="Core", marco="Frame", rugosidad="Texture", tacto="Feel", perfil="Profile", superficie="Hitting surface", nivel="Level", estilo="Style", jugador="Player"),
+    campos=dict(forma="Shape", peso="Weight", balance="Balance", cara="Face", nucleo="Core", marco="Frame", rugosidad="Texture", tacto="Feel", perfil="Profile", superficie="Hitting surface", nivel="Level", estilo="Style", jugador="Player", coleccion="Season", versiones="Versions"),
     perfil_cmp="Control ↔ Power", precio="Price",
     pala_t="{}: shape, weight and balance · PalaReview",
     palas_t="All padel rackets · PalaReview", palas_d="Every racket on PalaReview with its official specs: shape, weight, balance and price. Filter by shape and sort them.",
@@ -139,7 +154,12 @@ RANKINGS = [
      "t": {"es": "Por menos de 300 €", "en": "Under €300"},
      "d": {"es": "De la más barata a la más cara, con el precio de referencia.", "en": "From cheapest to most expensive, at reference price."},
      "f": lambda a: sorted([p for p in a if p["precio"] < 300], key=lambda p: p["precio"])},
+    {"id": "iniciacion", "slug": {"es": "para-empezar", "en": "for-beginners"},
+     "t": {"es": "Para empezar", "en": "For beginners"},
+     "d": {"es": "Las que la tienda pone para iniciación, de más control a menos.", "en": "The ones the shop rates for beginners, from most to least control."},
+     "f": lambda a: sorted([p for p in a if tr(p["nivel"], "es") == "Iniciación"], key=lambda p: (p["pow"], p["precio"]))},
 ]
+TOP = 20
 
 # ------------------------------------------------------------------ utilidades
 def tr(v, lang):
@@ -176,14 +196,19 @@ def compra(p, lang):
 
 # --------------------------------------------------------- dibujo de cada pala
 SH = {"redonda": dict(yw=140, k=78, a=80, b=92, tw=40, c=70), "lágrima": dict(yw=120, k=70, a=68, b=110, tw=36, c=62),
-      "híbrida": dict(yw=108, k=58, a=58, b=118, tw=34, c=58), "diamante": dict(yw=94, k=42, a=46, b=130, tw=32, c=52)}
-SS = {"redonda": 1, "lágrima": 2, "híbrida": 2.2, "diamante": 3}
+      "híbrida": dict(yw=108, k=58, a=58, b=118, tw=34, c=58), "diamante": dict(yw=94, k=42, a=46, b=130, tw=32, c=52),
+      "geométrica": dict(yw=130, k=0, a=0, b=0, tw=32, c=0)}
+SS = {"redonda": 1, "lágrima": 2, "híbrida": 2.2, "diamante": 3, "geométrica": 2.8}
+GEO_HEAD = "M130 0L205 12L252 70L256 135L198 250L162 300L98 300L62 250L4 135L8 70L55 12Z"
+GEO_OUT = "M130 0L205 12L252 70L256 135L198 250L162 300L152 332L152 446Q152 455 143 455L117 455Q108 455 108 446L108 332L98 300L62 250L4 135L8 70L55 12Z"
 
 def _head(s):
+    if s["yw"] == 130: return GEO_HEAD
     return (f"M130 0C{130+s['k']} 0 260 {s['yw']-s['a']} 260 {s['yw']}C260 {s['yw']+s['b']} {130+s['tw']} {300-s['c']} {130+s['tw']} 300"
             f"L{130-s['tw']} 300C{130-s['tw']} {300-s['c']} 0 {s['yw']+s['b']} 0 {s['yw']}C0 {s['yw']-s['a']} {130-s['k']} 0 130 0Z")
 
 def _outline(s):
+    if s["yw"] == 130: return GEO_OUT
     return (f"M130 0C{130+s['k']} 0 260 {s['yw']-s['a']} 260 {s['yw']}C260 {s['yw']+s['b']} {130+s['tw']} {300-s['c']} {130+s['tw']} 300"
             f"L152 332L152 446Q152 455 143 455L117 455Q108 455 108 446L108 332L{130-s['tw']} 300C{130-s['tw']} {300-s['c']} 0 {s['yw']+s['b']} 0 {s['yw']}"
             f"C0 {s['yw']-s['a']} {130-s['k']} 0 130 0Z")
@@ -204,7 +229,7 @@ def dibujo(forma, bal, nombre, lang, modo=0):
     vb = "-12 -12 444 480" if modo == 2 and by else "-12 -12 284 480"
     label = escape(T[lang]["silueta"].format(nombre, FORMA[lang][forma].lower()))
     return (f'<svg viewBox="{vb}" role="img" aria-label="{label}"><defs><clipPath id="{cid}"><path d="{hd}" transform="{sc(.8)}"/></clipPath></defs>'
-            f'<path class="fc" d="{_outline(s)}"/><path class="fr" d="{hd}" transform="{sc(.93)}"/><g class="ho" clip-path="url(#{cid})">{HOLES}</g>'
+            f'<path class="fc" d="{_outline(s)}"/><path class="fr" d="{hd}" transform="{sc(.93)}"/><g class="ho" clip-path="url(#{cid})"><use href="#agujeros"/></g>'
             f'<path class="gr" d="{GRIP}"/><path class="ht" d="M130 264C147 282 151 302 147 324L113 324C109 302 113 282 130 264Z"/>'
             f'<path class="ol" d="{_outline(s)}"/>{ball}{cota}</svg>')
 
@@ -215,7 +240,8 @@ for p in PALAS:
     niv = tr(p["nivel"], "es")
     p["exp"] = "Experto" in niv
     p["adv"] = "Avanzado" in niv or "Experto" in niv
-    p["duro"] = tr(p.get("tacto", ""), "es") == "Duro"
+    p["duro"] = tr(p.get("tacto") or "", "es") in ("Duro", "Seco", "Firme")
+    p["ini"] = niv == "Iniciación"
 BY_ID = {p["id"]: p for p in PALAS}
 
 def puntua(p, st):
@@ -224,10 +250,12 @@ def puntua(p, st):
     if st["peso"] == "ligera": s -= max(0, p["avg"] - 352) * 2.2
     if st["peso"] == "normal": s -= abs(p["avg"] - 366) * .8
     if st["nivel"] == "empiezo":
-        s -= p["pow"] * .35
+        s -= p["pow"] * .35 + (20 if p["adv"] else 0) - (10 if p["ini"] else 0)
         if p["precio"] > 300: s -= 12
         if p["duro"]: s -= 20
     if st["nivel"] == "intermedio" and p["exp"]: s -= 15
+    if st["nivel"] == "intermedio" and p["ini"]: s -= 8
+    if st["nivel"] == "avanzado" and p["ini"]: s -= 20
     if st["nivel"] == "avanzado" and p["adv"]: s += 6
     return s
 
@@ -241,7 +269,7 @@ def ax(l, r, v, lang):
 
 def tarjeta(p, lang, cur):
     t = T[lang]; url = rel(cur, ruta(lang, "pala", p["slug"]))
-    return (f'<article class="card" data-forma="{FORMA_HASH[p["forma"]]}" data-pow="{p["pow"]}" data-avg="{p["avg"]:g}" data-precio="{p["precio"]:g}">'
+    return (f'<article class="card" data-forma="{FORMA_HASH[p["forma"]]}" data-marca="{escape(p["marca"])}" data-nivel="{NIVEL_K.get(tr(p["nivel"], "es"), "avanzado")}" data-pow="{p["pow"]}" data-avg="{p["avg"]:g}" data-precio="{p["precio"]:g}">'
             f'<a class="cd" href="{url}"><div class="mini" data-dibujo="{p["id"]}">{dibujo(p["forma"], p["balance_mm"], p["name"], lang)}</div>'
             f'<div><p class="br">{escape(p["marca"])}</p><h3>{escape(p["modelo"])}</h3><p class="mt">{FORMA[lang][p["forma"]]} · {peso_txt(p)} · {escape(tr(p["estilo"], lang))}</p></div></a>'
             f'<div class="cf"><span class="pr">{eur(p["precio"], lang)}</span><a class="buy sm" href="{escape(compra(p, lang))}" target="_blank" rel="sponsored noopener">{t["ver"]}</a></div></article>')
@@ -255,10 +283,10 @@ def resultado(p, lang, cur):
 
 def datos_js(lang, cur, extra=None):
     t = T[lang]
-    d = {"lang": lang, "txt": {"ver": t["ver"], "ficha": t["ficha"], "ninguna": t["ninguna"]},
+    d = {"lang": lang, "txt": {"ver": t["ver"], "ficha": t["ficha"], "ninguna": t["ninguna"], "silueta": t["silueta"], "formas": FORMA[lang]},
          "palas": [{"id": p["id"], "name": p["name"], "marca": p["marca"], "modelo": p["modelo"], "formaTxt": FORMA[lang][p["forma"]],
-                    "pesoTxt": peso_txt(p), "avg": p["avg"], "pow": p["pow"], "precio": p["precio"], "precioTxt": eur(p["precio"], lang),
-                    "duro": p["duro"], "exp": p["exp"], "adv": p["adv"], "si": tr(p["si"], lang),
+                    "pesoTxt": peso_txt(p), "avg": p["avg"], "pow": p["pow"], "forma": p["forma"], "bal": p["balance_mm"], "precio": p["precio"], "precioTxt": eur(p["precio"], lang),
+                    "duro": p["duro"], "exp": p["exp"], "adv": p["adv"], "ini": p["ini"], "si": tr(p["si"], lang),
                     "url": rel(cur, ruta(lang, "pala", p["slug"])), "buy": compra(p, lang)} for p in PALAS]}
     if extra: extra(d)
     return '<script type="application/json" id="pr-datos">' + json.dumps(d, ensure_ascii=False).replace("</", "<\\/") + "</script>"
@@ -306,6 +334,7 @@ def pagina(lang, key, arg, cur, titulo, desc, cuerpo, nav_key=None, jsonld=None,
 <link rel="stylesheet" href="{up}css/sitio.css">
 {ld}</head>
 <body{f' class="{body_class}"' if body_class else ''}>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="agujeros">{HOLES}</g></defs></svg>
 <header class="top"><div class="in">
 <a class="logo" href="{rel(cur, ruta(lang, 'home'))}" aria-label="{t['inicio']}">{LOGO.format(up=up, w=178, h=34)}</a>
 <a class="endorse" href="{t['bp_url']}">{t['endorse']}</a>
@@ -351,7 +380,7 @@ def p_home(lang):
 <h2>{t['rankings']}</h2><p class="sub">{t['rankings_sub']}</p>
 <div class="rk">{rk}</div>
 </div></div>
-{bloque_rejilla(lang, cur, "h2")}
+{bloque_muestra(lang, cur)}
 {bloque_guias(lang, cur)}
 {bloque_about(lang, cur, "h2")}
 {datos_js(lang, cur)}"""
@@ -360,17 +389,37 @@ def p_home(lang):
     return cur, pagina(lang, "home", None, cur, t["home_t"], t["home_d"], cuerpo, jsonld=ld, js=True)
 
 def bloque_rejilla(lang, cur, hn):
+    """Todas las palas, con filtros (página /palas/)."""
     t = T[lang]
+    formas = [f for f in ("diamante", "geométrica", "lágrima", "híbrida", "redonda") if any(p["forma"] == f for p in PALAS)]
     chips = f'<button type="button" data-v="todas" aria-pressed="true">{t["chip_todas"]}</button>' + "".join(
-        f'<button type="button" data-v="{FORMA_HASH[f]}" aria-pressed="false">{FORMA[lang][f]}</button>' for f in ("diamante", "lágrima", "híbrida", "redonda"))
+        f'<button type="button" data-v="{FORMA_HASH[f]}" aria-pressed="false">{FORMA[lang][f]}</button>' for f in formas)
+    marcas = "".join(f'<option value="{escape(m)}">{escape(m)}</option>' for m in sorted({p["marca"] for p in PALAS}, key=str.lower))
+    niveles = "".join(f'<option value="{k}">{n}</option>' for k, n in t["niveles"])
     ords = "".join(f'<option value="{v}">{n}</option>' for v, n in t["orden"])
-    cards = "".join(tarjeta(p, lang, cur) for p in sorted(PALAS, key=lambda p: -p["pow"]))
-    return f"""<div class="band line" id="palas"><div class="in">
-<div class="gh"><div><{hn}>{t['todas']}</{hn}><p class="sub">{t['todas_sub']}</p></div>
-<div class="ctrl"><div class="chips" id="fchips" role="group" aria-label="{t['campos']['forma']}">{chips}</div>
-<label class="sel" for="orden">{t['ordenar']}<select id="orden">{ords}</select></label></div></div>
+    cards = "".join(tarjeta(p, lang, cur) for p in sorted(PALAS, key=lambda p: (-p["pow"], p["precio"])))
+    return f"""<div class="band" id="palas"><div class="in">
+<div class="gh"><div><{hn}>{t['todas']}</{hn}><p class="sub">{t['todas_sub']} <span id="cuenta" data-plantilla="{t['cuenta']}">{t['cuenta'].format(len(PALAS))}</span></p></div></div>
+<div class="ctrl" style="margin-bottom:20px"><div class="chips" id="fchips" role="group" aria-label="{t['campos']['forma']}">{chips}</div>
+<label class="sel" for="fmarca">{t['marca_lbl']}<select id="fmarca"><option value="">{t['todas_marcas']}</option>{marcas}</select></label>
+<label class="sel" for="fnivel">{t['nivel_lbl']}<select id="fnivel"><option value="">{t['todos_niveles']}</option>{niveles}</select></label>
+<label class="sel" for="orden">{t['ordenar']}<select id="orden">{ords}</select></label></div>
 <div class="grid" id="grid">{cards}</div>
 <p class="empty" id="vacio" hidden>{t['vacio']}</p>
+</div></div>"""
+
+def destacadas():
+    manual = [p for p in PALAS if not p.get("auto")]
+    nuevas = sorted([p for p in PALAS if p.get("auto") and p.get("coleccion") == "2027" and p.get("jugador")], key=lambda p: -p["precio"])
+    return (manual + nuevas)[:DESTACADAS]
+
+def bloque_muestra(lang, cur):
+    t = T[lang]
+    cards = "".join(tarjeta(p, lang, cur) for p in destacadas())
+    return f"""<div class="band line" id="palas"><div class="in">
+<h2>{t['muestra']}</h2><p class="sub">{t['muestra_sub'].format(len(PALAS))}</p>
+<div class="grid" style="margin-top:22px">{cards}</div>
+<p style="margin-top:20px"><a class="ghost" href="{rel(cur, ruta(lang, 'palas'))}">{t['ver_n'].format(len(PALAS))}</a></p>
 </div></div>"""
 
 def bloque_guias(lang, cur):
@@ -392,7 +441,7 @@ def bloque_about(lang, cur, hn):
 
 def p_palas(lang):
     t = T[lang]; cur = ruta(lang, "palas")
-    cuerpo = bloque_rejilla(lang, cur, "h1").replace('class="band line"', 'class="band"', 1)
+    cuerpo = bloque_rejilla(lang, cur, "h1")
     return cur, pagina(lang, "palas", None, cur, t["palas_t"], t["palas_d"], cuerpo, nav_key="palas", js=True)
 
 def p_pala(p, lang):
@@ -400,21 +449,23 @@ def p_pala(p, lang):
     filas = [("forma", FORMA[lang][p["forma"]]), ("peso", peso_txt(p)), ("balance", tr(p["balance"], lang)), ("cara", tr(p.get("cara"), lang)),
              ("nucleo", tr(p.get("nucleo"), lang)), ("marco", tr(p.get("marco"), lang)), ("rugosidad", tr(p.get("rugosidad"), lang)),
              ("tacto", tr(p.get("tacto"), lang)), ("perfil", p.get("perfil")), ("superficie", p.get("superficie")),
-             ("nivel", tr(p["nivel"], lang)), ("estilo", tr(p["estilo"], lang)), ("jugador", p.get("jugador"))]
+             ("nivel", tr(p["nivel"], lang)), ("estilo", tr(p["estilo"], lang)), ("jugador", p.get("jugador")),
+             ("coleccion", p.get("coleccion")), ("versiones", tr(p.get("versiones"), lang))]
     spec = "".join(f"<div><dt>{c[k]}</dt><dd>{escape(v)}</dd></div>" for k, v in filas if v)
-    sim = sorted([x for x in PALAS if x is not p], key=lambda x: abs(x["pow"] - p["pow"]))[:3]
+    sim = sorted([x for x in PALAS if x is not p], key=lambda x: abs(x["pow"] - p["pow"]) + abs(x["avg"] - p["avg"]) * .5
+                 + (0 if tr(x["nivel"], "es") == tr(p["nivel"], "es") else 15) + (0 if x["marca"] != p["marca"] else 4))[:3]
     boton = t["ver_tienda"] if p.get("handle") else t["buscar_tienda"]
     pc = f'{FORMA[lang][p["forma"]]} · {peso_txt(p)}' + ("" if p["balance_mm"] else f' · balance {escape(tr(p["balance"], lang).lower())}')
     cuerpo = f"""<div class="band"><div class="in">
 <a class="back" href="{rel(cur, ruta(lang, 'palas'))}">{t['volver_palas']}</a>
 <div class="pg"><div class="plate">{dibujo(p['forma'], p['balance_mm'], p['name'], lang, 2)}<p class="pc">{pc}</p></div>
 <div class="info"><p class="br">{escape(p['marca'])}</p><h1>{escape(p['modelo'])}</h1>{f'<p class="who">{escape(t["de_jug"].format(p["jugador"]))}</p>' if p.get('jugador') else ''}
-<div class="tags"><span>{FORMA[lang][p['forma']]}</span><span>{escape(tr(p['estilo'], lang))}</span><span>{escape(tr(p['nivel'], lang))}</span></div>
+<div class="tags"><span>{FORMA[lang][p['forma']]}</span><span>{escape(tr(p['estilo'], lang))}</span><span>{escape(tr(p['nivel'], lang))}</span>{f"<span>{t['exclusiva']}</span>" if p.get('exclusiva') else ''}</div>
 <div class="buyrow"><div><span class="pr big">{eur(p['precio'], lang)}</span><span class="pn">{t['precio_nota'].format(FECHA_PRECIOS[lang])}</span><span class="dc">{t['codigo']}</span></div>
 <a class="buy" href="{escape(compra(p, lang))}" target="_blank" rel="sponsored noopener">{boton}</a>
 <a class="ghost" href="{rel(cur, ruta(lang, 'comparar'))}#{p['id']}">{t['comparar_btn']}</a>
 <p class="aff">{t['aff']}</p></div>
-<div class="axes">{ax(*t['ejes'][0], p['pow'], lang)}{ax(*t['ejes'][1], wpos(p), lang)}<p class="note">{t['ejes_nota']}</p></div>
+<div class="axes">{ax(*t['ejes'][0], p['pow'], lang)}{ax(*t['ejes'][1], wpos(p), lang)}<p class="note">{t['ejes_nota_sin'] if p.get('bal_estimado') else t['ejes_nota']}</p></div>
 <h2>{t['asi']}</h2>{''.join(f'<p>{escape(x)}</p>' for x in p['texto'][lang])}
 <div class="fit"><div><h3>{t['si']}</h3><p>{escape(tr(p['si'], lang))}</p></div><div><h3>{t['no']}</h3><p>{escape(tr(p['no'], lang))}</p></div></div>
 <h2>{t['tecnica']}</h2><dl class="spec">{spec}</dl><p class="src">{t['datos'].format(escape(tr(p['fuentes'], lang)))}</p></div></div>
@@ -441,12 +492,10 @@ def p_comparar(lang):
                            f'<span class="pr">{eur(p["precio"], lang)}</span>',
                            f'<a class="buy sm" href="{escape(compra(p, lang))}" target="_blank" rel="sponsored noopener">{t["ver"]}</a>']
     sels = "".join(f'<label for="c{i}">{t["pala_n"].format(i+1)}<select id="c{i}"></select></label>' for i in range(3))
-    dibujos = "".join(f'<div data-dibujo="{p["id"]}">{dibujo(p["forma"], p["balance_mm"], p["name"], lang, 1)}</div>' for p in PALAS)
     cuerpo = f"""<div class="band"><div class="in">
 <h1>{t['comparar_h']}</h1><p class="sub">{t['comparar_sub']}</p>
 <div class="csel">{sels}</div>
 <div id="cv"></div>
-<div hidden>{dibujos}</div>
 <p class="note">{t['aff']}</p>
 </div></div>
 {datos_js(lang, cur, extra)}"""
@@ -461,7 +510,7 @@ def p_rankings(lang):
     return cur, pagina(lang, "rankings", None, cur, t["rankings_t"], t["rankings_d"], cuerpo, nav_key="rankings")
 
 def p_ranking(r, lang):
-    t = T[lang]; cur = ruta(lang, "ranking", r["slug"][lang]); lista = r["f"](PALAS)
+    t = T[lang]; cur = ruta(lang, "ranking", r["slug"][lang]); total = r["f"](PALAS); lista = total[:TOP]
     items = "".join(f'<li><span class="no">{i}</span><a class="mini" href="{rel(cur, ruta(lang, "pala", p["slug"]))}" aria-label="{t["ficha"]} {escape(p["name"])}">{dibujo(p["forma"], p["balance_mm"], p["name"], lang)}</a>'
                     f'<div><p class="br">{escape(p["marca"])}</p><h3><a href="{rel(cur, ruta(lang, "pala", p["slug"]))}">{escape(p["modelo"])}</a></h3>'
                     f'<p class="mt">{FORMA[lang][p["forma"]]} · {peso_txt(p)} · balance {escape(tr(p["balance"], lang).lower())}</p></div>'
@@ -469,7 +518,7 @@ def p_ranking(r, lang):
                     for i, p in enumerate(lista, 1))
     cuerpo = f"""<div class="band"><div class="in">
 <a class="back" href="{rel(cur, ruta(lang, 'rankings'))}">{t['volver_rankings']}</a>
-<h1>{r['t'][lang]}</h1><p class="sub">{r['d'][lang]}</p>
+<h1>{r['t'][lang]}</h1><p class="sub">{r['d'][lang]}{' ' + t['top'].format(TOP, len(total)) if len(total) > TOP else ''}</p>
 <ol class="rkl">{items}</ol>
 <p class="note" style="margin-top:16px">{t['aff']}</p>
 </div></div>"""

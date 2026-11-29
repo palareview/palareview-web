@@ -1,0 +1,35 @@
+name: Precios de las palas
+on:
+  schedule:
+    - cron: "37 4 * * *"
+  workflow_dispatch:
+  push:
+    branches: [web]
+    paths:
+      - "herramientas/precios.py"
+      - ".github/workflows/precios.yml"
+permissions:
+  contents: write
+concurrency:
+  group: precios-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  precios:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python3 herramientas/precios.py
+      - run: python3 construir.py
+      - name: Subir los precios nuevos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "Sin cambios"; exit 0; fi
+          git commit -m "Precios del día desde PadelPROShop"
+          git pull --rebase
+          git push

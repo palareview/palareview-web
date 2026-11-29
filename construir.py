@@ -18,11 +18,14 @@ import legales  # noqa: E402
 DOMINIO = "https://palareview.com"
 LANZADA = False          # True el día del lanzamiento: quita el noindex de todas las páginas
 ANIO = 2026
-FECHA_PRECIOS = {"es": "noviembre de 2026", "en": "November 2026"}
+FECHA_PRECIOS = {"es": "noviembre de 2026", "en": "November 2026"}   # solo si no hay datos/precios.json
 
 _MANUALES = json.loads((RAIZ / "datos/palas.json").read_text(encoding="utf-8"))["palas"]
 _CATALOGO = json.loads((RAIZ / "datos/palas-catalogo.json").read_text(encoding="utf-8"))["palas"]
 _h = {p.get("handle") for p in _MANUALES}
+_PRF = RAIZ / "datos/precios.json"   # lo rehace cada día herramientas/precios.py (GitHub Actions)
+PRECIOS = json.loads(_PRF.read_text(encoding="utf-8")) if _PRF.exists() else {"fecha": None, "palas": {}}
+DESCUENTO = 10   # % del código BOLAPADEL sobre el precio de venta (también en palas rebajadas)
 PALAS = _MANUALES + [p for p in _CATALOGO if p.get("handle") not in _h]   # las fichas hechas a mano mandan
 DESTACADAS = 12   # palas en la portada
 GUIAS = json.loads((RAIZ / "datos/guias.json").read_text(encoding="utf-8"))["guias"]
@@ -67,7 +70,9 @@ T = {
     como=[("Datos oficiales", "Peso, balance, forma y materiales salen de la web de cada marca y de las tiendas. Si no coinciden, lo decimos."), ("Texto nuestro", "Contamos para quién es cada pala, sin tecnicismos y sin copiar la descripción de la tienda."), ("Enlaces de afiliado", "Si compras desde aquí, la tienda nos paga una comisión. A ti no te cuesta ni un euro más.")],
     about_t="Quiénes somos · PalaReview", about_d="PalaReview es el buscador de palas de Bola Pádel, el medio de Luis González. Cómo trabajamos y de dónde salen los datos.",
     ver="Ver precio", ver_tienda="Ver precio en PadelPROShop", buscar_tienda="Buscar en PadelPROShop", ficha="Ver ficha de la",
-    volver_palas="← Todas las palas", de_jug="La pala de {}", precio_nota="Precio de referencia ({}). El de hoy, en la tienda.",
+    volver_palas="← Todas las palas", de_jug="La pala de {}", precio_nota="Precios del {}. Pueden cambiar: el que vale es el de la tienda.",
+    con_cod="con BOLAPADEL", pvp_l="PVP", en_tienda="En PadelPROShop", con_codigo="con el código BOLAPADEL (−10 %)",
+    ahorras="Te ahorras {} sobre el PVP.", agotada="Ahora mismo está agotada en la tienda.",
     codigo="Código BOLAPADEL: 10 % de descuento", comparar_btn="Comparar",
     aff="Enlace de afiliado: si compras, PalaReview cobra una comisión. A ti no te cuesta más.",
     ejes=(("Control", "Potencia"), ("Ligera", "Pesada")), ejes_nota="Calculado con la forma, el balance y el peso que da la marca.",
@@ -114,7 +119,9 @@ T = {
     como=[("Official specs", "Weight, balance, shape and materials come from each brand's website and from shops. If they don't match, we say so."), ("Our own words", "We explain who each racket is for, without jargon and without copying the shop's description."), ("Affiliate links", "If you buy from here, the shop pays us a commission. It doesn't cost you a cent more.")],
     about_t="About us · PalaReview", about_d="PalaReview is the racket finder from Bola Pádel, Luis González's padel news site. How we work and where the data comes from.",
     ver="See price", ver_tienda="See price at PadelPROShop", buscar_tienda="Search at PadelPROShop", ficha="See the specs of the",
-    volver_palas="← All rackets", de_jug="{}'s racket", precio_nota="Reference price ({}). Today's price is in the shop.",
+    volver_palas="← All rackets", de_jug="{}'s racket", precio_nota="Prices as of {}. They may change: the shop's price is the one that counts.",
+    con_cod="with BOLAPADEL", pvp_l="RRP", en_tienda="At PadelPROShop", con_codigo="with code BOLAPADEL (−10%)",
+    ahorras="You save {} on the RRP.", agotada="Out of stock in the shop right now.",
     codigo="Code BOLAPADEL: 10% off", comparar_btn="Compare",
     aff="Affiliate link: if you buy, PalaReview earns a commission. It costs you nothing extra.",
     ejes=(("Control", "Power"), ("Light", "Heavy")), ejes_nota="Calculated from the shape, balance and weight the brand gives.",
@@ -154,7 +161,7 @@ RANKINGS = [
      "f": lambda a: sorted(a, key=lambda p: (p["avg"], p["precio"]))},
     {"id": "menos-300", "slug": {"es": "por-menos-de-300-euros", "en": "under-300-euros"},
      "t": {"es": "Por menos de 300 €", "en": "Under €300"},
-     "d": {"es": "De la más barata a la más cara, con el precio de referencia.", "en": "From cheapest to most expensive, at reference price."},
+     "d": {"es": "De la más barata a la más cara, con el precio con el código BOLAPADEL.", "en": "From cheapest to most expensive, at the price with code BOLAPADEL."},
      "f": lambda a: sorted([p for p in a if p["precio"] < 300], key=lambda p: p["precio"])},
     {"id": "iniciacion", "slug": {"es": "para-empezar", "en": "for-beginners"},
      "t": {"es": "Para empezar", "en": "For beginners"},
@@ -251,7 +258,19 @@ def dibujo(forma, bal, nombre, lang, modo=0):
             f'<path class="gr" d="{GRIP}"/><path class="ht" d="M130 264C147 282 151 302 147 324L113 324C109 302 113 282 130 264Z"/>'
             f'<path class="ol" d="{_outline(s)}"/>{ball}{cota}</svg>')
 
+_MESES_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
+if PRECIOS.get("fecha"):
+    _a, _m, _d = (int(x) for x in PRECIOS["fecha"].split("-"))
+    FECHA_PRECIOS = {"es": f"{_d}/{_m}/{_a}", "en": f"{_d} {_MESES_EN[_m - 1]} {_a}"}
+
 for p in PALAS:
+    # precio: el de venta en PadelPROShop, el PVP si la tienda lo da y es mayor, y el final con BOLAPADEL (redondeado hacia arriba)
+    _pr = PRECIOS["palas"].get(p.get("handle") or "")
+    p["venta"] = _pr["venta"] if _pr else p["precio"]
+    p["pvp"] = _pr["pvp"] if _pr and _pr.get("pvp") and _pr["pvp"] > _pr["venta"] else None
+    p["hay"] = _pr.get("hay", True) if _pr else True
+    _c = round(p["venta"] * 100)
+    p["precio"] = (_c * (100 - DESCUENTO) + 99) // 100 / 100
     p["avg"] = sum(p["peso"]) / 2
     p["pow"] = round(((SS[p["forma"]] * .55 + p["bal_cat"] * .45) - 1) / 2 * 100)
     p["name"] = f"{p['marca']} {p['modelo']}"
@@ -275,6 +294,7 @@ def puntua(p, st):
     if st["nivel"] == "intermedio" and p["ini"]: s -= 8
     if st["nivel"] == "avanzado" and p["ini"]: s -= 20
     if st["nivel"] == "avanzado" and p["adv"]: s += 6
+    if not p["hay"]: s -= 40
     return s
 
 def wpos(p):
@@ -285,25 +305,30 @@ def ax(l, r, v, lang):
     return (f'<div class="ax"><span>{l}</span><div class="trk" role="img" aria-label="{escape(T[lang]["entre"].format(l.lower(), r.lower(), round(v)))}">'
             f'<i style="left:{v:.0f}%"></i></div><span class="r">{r}</span></div>')
 
+def pz(p, lang):
+    """Precio compacto: PVP tachado (si lo hay), precio final con BOLAPADEL y la etiqueta."""
+    tach = f'<s>{eur(p["pvp"], lang)}</s>' if p["pvp"] else ""
+    return f'<span class="pw">{tach}<span class="pr">{eur(p["precio"], lang)}</span><small>{T[lang]["con_cod"]}</small></span>'
+
 def tarjeta(p, lang, cur):
     t = T[lang]; url = rel(cur, ruta(lang, "pala", p["slug"]))
     return (f'<article class="card" data-forma="{FORMA_HASH[p["forma"]]}" data-marca="{escape(p["marca"])}" data-nivel="{NIVEL_K.get(tr(p["nivel"], "es"), "avanzado")}" data-pow="{p["pow"]}" data-avg="{p["avg"]:g}" data-precio="{p["precio"]:g}">'
             f'<a class="cd" href="{url}"><div class="mini">{img_pala(p, lang, cur) or dibujo(p["forma"], p["balance_mm"], p["name"], lang)}</div>'
             f'<div><p class="br">{escape(p["marca"])}</p><h3>{escape(p["modelo"])}</h3><p class="mt">{FORMA[lang][p["forma"]]} · {peso_txt(p)} · {escape(tr(p["estilo"], lang))}</p></div></a>'
-            f'<div class="cf"><span class="pr">{eur(p["precio"], lang)}</span><a class="buy sm" href="{escape(compra(p, lang))}" target="_blank" rel="sponsored noopener">{t["ver"]}</a></div></article>')
+            f'<div class="cf">{pz(p, lang)}<a class="buy sm" href="{escape(compra(p, lang))}" target="_blank" rel="sponsored noopener">{t["ver"]}</a></div></article>')
 
 def resultado(p, lang, cur):
     t = T[lang]; url = rel(cur, ruta(lang, "pala", p["slug"]))
     return (f'<article class="rc"><a class="draw" href="{url}" aria-label="{t["ficha"]} {escape(p["name"])}">{img_pala(p, lang, cur) or dibujo(p["forma"], p["balance_mm"], p["name"], lang, 1)}</a>'
             f'<div style="display:grid;gap:8px"><div><p class="br">{escape(p["marca"])}</p><h3><a href="{url}">{escape(p["modelo"])}</a></h3>'
             f'<p class="mt">{FORMA[lang][p["forma"]]} · {peso_txt(p)}</p></div><p class="si">{escape(tr(p["si"], lang))}</p>'
-            f'<div class="rb"><span class="pr">{eur(p["precio"], lang)}</span><a class="buy sm" href="{escape(compra(p, lang))}" target="_blank" rel="sponsored noopener">{t["ver"]}</a></div></div></article>')
+            f'<div class="rb">{pz(p, lang)}<a class="buy sm" href="{escape(compra(p, lang))}" target="_blank" rel="sponsored noopener">{t["ver"]}</a></div></div></article>')
 
 def datos_js(lang, cur, extra=None):
     t = T[lang]
-    d = {"lang": lang, "txt": {"ver": t["ver"], "ficha": t["ficha"], "ninguna": t["ninguna"], "silueta": t["silueta"], "formas": FORMA[lang]},
+    d = {"lang": lang, "txt": {"conCod": t["con_cod"], "ver": t["ver"], "ficha": t["ficha"], "ninguna": t["ninguna"], "silueta": t["silueta"], "formas": FORMA[lang]},
          "palas": [{"id": p["id"], "name": p["name"], "marca": p["marca"], "modelo": p["modelo"], "formaTxt": FORMA[lang][p["forma"]],
-                    "pesoTxt": peso_txt(p), "avg": p["avg"], "pow": p["pow"], "forma": p["forma"], "bal": p["balance_mm"], "precio": p["precio"], "precioTxt": eur(p["precio"], lang),
+                    "pesoTxt": peso_txt(p), "avg": p["avg"], "pow": p["pow"], "forma": p["forma"], "bal": p["balance_mm"], "precio": p["precio"], "precioTxt": eur(p["precio"], lang), "pvpTxt": eur(p["pvp"], lang) if p["pvp"] else "", "hay": p["hay"],
                     "duro": p["duro"], "exp": p["exp"], "adv": p["adv"], "ini": p["ini"], "si": tr(p["si"], lang),
                     "url": rel(cur, ruta(lang, "pala", p["slug"])), "buy": compra(p, lang),
                     "foto": foto(p, cur) or "", "fotoG": foto(p, cur, True) or "", "alt": T[lang]["foto_alt"].format(p["name"])} for p in PALAS]}
@@ -483,7 +508,9 @@ def p_pala(p, lang):
 <div class="pg"><div class="plate">{plate}<p class="pc">{pc}</p></div>
 <div class="info"><p class="br">{escape(p['marca'])}</p><h1>{escape(p['modelo'])}</h1>{f'<p class="who">{escape(t["de_jug"].format(p["jugador"]))}</p>' if p.get('jugador') else ''}
 <div class="tags"><span>{FORMA[lang][p['forma']]}</span><span>{escape(tr(p['estilo'], lang))}</span><span>{escape(tr(p['nivel'], lang))}</span>{f"<span>{t['exclusiva']}</span>" if p.get('exclusiva') else ''}</div>
-<div class="buyrow"><div><span class="pr big">{eur(p['precio'], lang)}</span><span class="pn">{t['precio_nota'].format(FECHA_PRECIOS[lang])}</span><span class="dc">{t['codigo']}</span></div>
+<div class="buyrow"><div class="precios">{f'<p class="pv">{t["pvp_l"]} <s>{eur(p["pvp"], lang)}</s> · {t["en_tienda"]} {eur(p["venta"], lang)}</p>' if p['pvp'] else f'<p class="pv">{t["en_tienda"]} {eur(p["venta"], lang)}</p>'}
+<p class="fin"><span class="pr big">{eur(p['precio'], lang)}</span> <span class="dc">{t['con_codigo']}</span></p>
+{f'<p class="ah">{t["ahorras"].format(eur(round(p["pvp"] - p["precio"], 2), lang))}</p>' if p['pvp'] else ''}{f'<p class="ago">{t["agotada"]}</p>' if not p['hay'] else ''}<p class="pn">{t['precio_nota'].format(FECHA_PRECIOS[lang])}</p></div>
 <a class="buy" href="{escape(compra(p, lang))}" target="_blank" rel="sponsored noopener">{boton}</a>
 <a class="ghost" href="{rel(cur, ruta(lang, 'comparar'))}#{p['id']}">{t['comparar_btn']}</a>
 <p class="aff">{t['aff']}</p></div>
@@ -493,7 +520,7 @@ def p_pala(p, lang):
 <h2>{t['tecnica']}</h2><dl class="spec">{spec}</dl><p class="src">{t['datos'].format(escape(tr(p['fuentes'], lang)))}</p></div></div>
 <h2 class="simh">{t['parecidas']}</h2><div class="grid">{''.join(tarjeta(x, lang, cur) for x in sim)}</div>
 </div></div>
-<div class="buybar"><div><b>{escape(p['modelo'])}</b><span class="pr">{eur(p['precio'], lang)}</span></div><a class="buy" href="{escape(compra(p, lang))}" target="_blank" rel="sponsored noopener">{t['ver']}</a></div>"""
+<div class="buybar"><div><b>{escape(p['modelo'])}</b>{pz(p, lang)}</div><a class="buy" href="{escape(compra(p, lang))}" target="_blank" rel="sponsored noopener">{t['ver']}</a></div>"""
     desc = f"{FORMA[lang][p['forma']]} · {peso_txt(p)} · balance {tr(p['balance'], lang)}. {tr(p['si'], lang)}"
     ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "PalaReview", "item": DOMINIO + "/" + ruta(lang, "home")},
@@ -512,7 +539,7 @@ def p_comparar(lang):
                            f'<div class="trk" role="img" aria-label="{escape(T[lang]["entre"].format("control", t["ejes"][0][1].lower(), p["pow"]))}"><i style="left:{p["pow"]}%"></i></div>',
                            escape(tr(p.get("cara"), lang) or "—"), escape(tr(p.get("nucleo"), lang) or "—"), escape(tr(p.get("rugosidad"), lang) or "—"),
                            escape(tr(p.get("tacto"), lang) or "—"), escape(tr(p["nivel"], lang)), escape(tr(p["estilo"], lang)),
-                           f'<span class="pr">{eur(p["precio"], lang)}</span>',
+                           pz(p, lang),
                            f'<a class="buy sm" href="{escape(compra(p, lang))}" target="_blank" rel="sponsored noopener">{t["ver"]}</a>']
     sels = "".join(f'<label for="c{i}">{t["pala_n"].format(i+1)}<select id="c{i}"></select></label>' for i in range(3))
     cuerpo = f"""<div class="band"><div class="in">
@@ -537,7 +564,7 @@ def p_ranking(r, lang):
     items = "".join(f'<li><span class="no">{i}</span><a class="mini" href="{rel(cur, ruta(lang, "pala", p["slug"]))}" aria-label="{t["ficha"]} {escape(p["name"])}">{img_pala(p, lang, cur) or dibujo(p["forma"], p["balance_mm"], p["name"], lang)}</a>'
                     f'<div><p class="br">{escape(p["marca"])}</p><h3><a href="{rel(cur, ruta(lang, "pala", p["slug"]))}">{escape(p["modelo"])}</a></h3>'
                     f'<p class="mt">{FORMA[lang][p["forma"]]} · {peso_txt(p)} · balance {escape(tr(p["balance"], lang).lower())}</p></div>'
-                    f'<span class="pr">{eur(p["precio"], lang)}</span><a class="buy sm" href="{escape(compra(p, lang))}" target="_blank" rel="sponsored noopener">{t["ver"]}</a></li>'
+                    f'{pz(p, lang)}<a class="buy sm" href="{escape(compra(p, lang))}" target="_blank" rel="sponsored noopener">{t["ver"]}</a></li>'
                     for i, p in enumerate(lista, 1))
     cuerpo = f"""<div class="band"><div class="in">
 <a class="back" href="{rel(cur, ruta(lang, 'rankings'))}">{t['volver_rankings']}</a>

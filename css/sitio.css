@@ -164,6 +164,9 @@ select{min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-ra
 .buyrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px 16px;padding:16px 0;border-block:1px solid var(--line)}
 .buyrow>div{display:grid;gap:4px;margin-right:auto}
 .pr.big{font-size:38px}
+.pw{display:grid;gap:2px;line-height:1.1}.pw s{font-size:13px;color:var(--mut)}.pw small{font-size:12px;font-weight:700;color:var(--draw)}
+.precios{display:grid;gap:4px}.precios p{margin:0}.precios .pv{font-size:15px;color:var(--mut)}.precios .fin{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.precios .ah{font-weight:700}.precios .ago{font-weight:700;color:#b42318}
 .pn{font-size:13px;color:var(--mut)}
 .dc{font-size:14px;font-weight:700;color:var(--draw)}
 .aff{font-size:13px;color:var(--mut);flex-basis:100%}

@@ -12,6 +12,7 @@ const GEO_HEAD = 'M130 0L205 12L252 70L256 135L198 250L162 300L98 300L62 250L4 1
 const GEO_OUT = 'M130 0L205 12L252 70L256 135L198 250L162 300L152 332L152 446Q152 455 143 455L117 455Q108 455 108 446L108 332L98 300L62 250L4 135L8 70L55 12Z';
 let GRIP = ''; for (let y = 342; y <= 438; y += 11) GRIP += `M108 ${y + 8}L152 ${y}`;
 let uid = 0;
+const precio = p => `<span class="pw">${p.pvpTxt ? `<s>${esc(p.pvpTxt)}</s>` : ''}<span class="pr">${esc(p.precioTxt)}</span><small>${esc(D.txt.conCod)}</small></span>`;
 const imagen = (p, g) => (g ? p.fotoG : p.foto) ? `<img src="${esc(g ? p.fotoG : p.foto)}" alt="${esc(p.alt)}" loading="lazy" decoding="async">` : dibujo(p);
 const dibujo = p => {
   const geo = p.forma === 'geométrica', s = SH[p.forma] || SH['lágrima'];
@@ -39,13 +40,13 @@ if (res && D) {
     if (st.nivel === 'intermedio' && p.exp) s -= 15;
     if (st.nivel === 'intermedio' && p.ini) s -= 8;
     if (st.nivel === 'avanzado' && p.ini) s -= 20;
-    if (st.nivel === 'avanzado' && p.adv) s += 6;
+    if (st.nivel === 'avanzado' && p.adv) s += 6; if (!p.hay) s -= 40;
     return s;
   };
   const pinta = () => {
     $$('.seg').forEach(g => $$('button', g).forEach(b => b.setAttribute('aria-pressed', String(st[g.dataset.q] === b.dataset.v))));
     const top = D.palas.map(p => ({p, s: score(p)})).sort((a, b) => b.s - a.s).slice(0, 3);
-    res.innerHTML = top.map(({p}) => `<article class="rc"><a class="draw" href="${esc(p.url)}" aria-label="${esc(D.txt.ficha)} ${esc(p.name)}">${imagen(p)}</a><div style="display:grid;gap:8px"><div><p class="br">${esc(p.marca)}</p><h3><a href="${esc(p.url)}">${esc(p.modelo)}</a></h3><p class="mt">${esc(p.formaTxt)} · ${esc(p.pesoTxt)}</p></div><p class="si">${esc(p.si)}</p><div class="rb"><span class="pr">${esc(p.precioTxt)}</span><a class="buy sm" href="${esc(p.buy)}" target="_blank" rel="sponsored noopener">${esc(D.txt.ver)}</a></div></div></article>`).join('');
+    res.innerHTML = top.map(({p}) => `<article class="rc"><a class="draw" href="${esc(p.url)}" aria-label="${esc(D.txt.ficha)} ${esc(p.name)}">${imagen(p)}</a><div style="display:grid;gap:8px"><div><p class="br">${esc(p.marca)}</p><h3><a href="${esc(p.url)}">${esc(p.modelo)}</a></h3><p class="mt">${esc(p.formaTxt)} · ${esc(p.pesoTxt)}</p></div><p class="si">${esc(p.si)}</p><div class="rb">${precio(p)}<a class="buy sm" href="${esc(p.buy)}" target="_blank" rel="sponsored noopener">${esc(D.txt.ver)}</a></div></div></article>`).join('');
   };
   $$('.seg').forEach(g => g.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;

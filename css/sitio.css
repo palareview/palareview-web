@@ -142,7 +142,10 @@ select{min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-ra
 .links a:hover{border-color:var(--ink)}
 
 /* fotos de las palas (fondo blanco de la tienda) */
-.mini img,.rc .draw img,.cd3 .draw img{width:100%;height:100%;object-fit:contain}
+.mini img{width:100%;height:100%;object-fit:contain}
+.rc .draw:has(img),.cd3 .draw:has(img){display:flex;align-items:center;justify-content:center;overflow:hidden}
+.rc .draw img,.cd3 .draw img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain}
+@media(max-width:640px){.plate .perfil svg{height:150px}}
 .plate .foto{width:100%;height:auto;max-height:440px;object-fit:contain}
 .plate .perfil{margin:0;display:grid;justify-items:center;gap:4px;border-top:1px solid var(--line);padding-top:12px;width:100%}
 .plate .perfil svg{height:200px}

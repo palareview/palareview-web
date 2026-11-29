@@ -40,7 +40,7 @@ if (res && D) {
     if (st.nivel === 'intermedio' && p.exp) s -= 15;
     if (st.nivel === 'intermedio' && p.ini) s -= 8;
     if (st.nivel === 'avanzado' && p.ini) s -= 20;
-    if (st.nivel === 'avanzado' && p.adv) s += 6; if (!p.hay) s -= 40;
+    if (st.nivel === 'avanzado' && p.adv) s += 6; if (!p.hay) s -= 40; s += (p.prioN || 0) * 10;
     return s;
   };
   const pinta = () => {
@@ -63,10 +63,10 @@ if (grid && $('#fchips')) {
   const chips = $('#fchips'), orden = $('#orden'), fmarca = $('#fmarca'), fnivel = $('#fnivel'), vacio = $('#vacio'), cuenta = $('#cuenta');
   const tarjetas = $$('.card', grid);
   let forma = 'todas';
-  const ORD = {pegada: (x, y) => y.dataset.pow - x.dataset.pow, control: (x, y) => x.dataset.pow - y.dataset.pow, ligera: (x, y) => x.dataset.avg - y.dataset.avg, precio: (x, y) => x.dataset.precio - y.dataset.precio};
+  const ORD = {destacadas: (x, y) => y.dataset.prio - x.dataset.prio, pegada: (x, y) => y.dataset.pow - x.dataset.pow, control: (x, y) => x.dataset.pow - y.dataset.pow, ligera: (x, y) => x.dataset.avg - y.dataset.avg, precio: (x, y) => x.dataset.precio - y.dataset.precio};
   const aplica = () => {
     let n = 0;
-    tarjetas.sort(ORD[orden.value] || ORD.pegada).forEach(t => {
+    tarjetas.sort(ORD[orden.value] || ORD.destacadas).forEach(t => {
       t.hidden = (forma !== 'todas' && t.dataset.forma !== forma) || (fmarca.value && t.dataset.marca !== fmarca.value) || (fnivel.value && t.dataset.nivel !== fnivel.value);
       if (!t.hidden) n++;
       grid.append(t);

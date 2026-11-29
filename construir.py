@@ -58,7 +58,7 @@ T = {
     nota_buscador="Las ordenamos con los datos de cada pala: forma, balance, peso y precio.", tres="Las tres que mejor encajan",
     rankings="Rankings", rankings_sub="Ordenados con los datos de cada marca.", ver_ranking="Ver ranking",
     todas="Todas las palas", todas_sub="Cada pala con sus datos oficiales. Filtra por forma u ordénalas.", chip_todas="Todas",
-    ordenar="Ordenar", orden=[("pegada", "Más pegada"), ("control", "Más control"), ("ligera", "Más ligeras"), ("precio", "Más baratas")],
+    ordenar="Ordenar", orden=[("destacadas", "Destacadas"), ("pegada", "Más pegada"), ("control", "Más control"), ("ligera", "Más ligeras"), ("precio", "Más baratas")],
     vacio="No hay palas con estos filtros.", ver_todas="Ver todas las palas", ver_n="Ver las {} palas", cuenta="{} palas",
     muestra="Palas", muestra_sub="Una muestra. En total hay {}, todas con sus datos oficiales.",
     marca_lbl="Marca", todas_marcas="Todas", nivel_lbl="Nivel", todos_niveles="Todos",
@@ -107,7 +107,7 @@ T = {
     nota_buscador="We rank them with each racket's specs: shape, balance, weight and price.", tres="The three that fit best",
     rankings="Rankings", rankings_sub="Ranked with each brand's specs.", ver_ranking="See ranking",
     todas="All rackets", todas_sub="Every racket with its official specs. Filter by shape or sort them.", chip_todas="All",
-    ordenar="Sort", orden=[("pegada", "Most power"), ("control", "Most control"), ("ligera", "Lightest"), ("precio", "Cheapest")],
+    ordenar="Sort", orden=[("destacadas", "Featured"), ("pegada", "Most power"), ("control", "Most control"), ("ligera", "Lightest"), ("precio", "Cheapest")],
     vacio="No rackets match these filters.", ver_todas="See all rackets", ver_n="See all {} rackets", cuenta="{} rackets",
     muestra="Rackets", muestra_sub="A sample. There are {} in total, all with their official specs.",
     marca_lbl="Brand", todas_marcas="All", nivel_lbl="Level", todos_niveles="All",
@@ -150,23 +150,23 @@ RANKINGS = [
     {"id": "potencia", "slug": {"es": "las-que-mas-pegan", "en": "most-powerful"},
      "t": {"es": "Las que más pegan", "en": "The hardest hitters"},
      "d": {"es": "Ordenadas por forma y balance: diamante y balance alto, arriba del todo.", "en": "Sorted by shape and balance: diamond and high balance at the top."},
-     "f": lambda a: sorted(a, key=lambda p: (-p["pow"], p["precio"]))},
+     "f": lambda a: sorted(a, key=lambda p: (-p["pow"], -p["prio"]))},
     {"id": "control", "slug": {"es": "las-mas-de-control", "en": "most-control"},
      "t": {"es": "Las más de control", "en": "The most control"},
      "d": {"es": "Al revés: redondas y de balance bajo, arriba del todo.", "en": "The other way round: round shapes and low balance at the top."},
-     "f": lambda a: sorted(a, key=lambda p: (p["pow"], p["avg"]))},
+     "f": lambda a: sorted(a, key=lambda p: (p["pow"], p["avg"], -p["prio"]))},
     {"id": "ligeras", "slug": {"es": "las-mas-ligeras", "en": "lightest"},
      "t": {"es": "Las más ligeras", "en": "The lightest"},
      "d": {"es": "Ordenadas por el peso medio que da la marca.", "en": "Sorted by the average weight the brand gives."},
-     "f": lambda a: sorted(a, key=lambda p: (p["avg"], p["precio"]))},
+     "f": lambda a: sorted(a, key=lambda p: (p["avg"], -p["prio"]))},
     {"id": "menos-300", "slug": {"es": "por-menos-de-300-euros", "en": "under-300-euros"},
      "t": {"es": "Por menos de 300 €", "en": "Under €300"},
-     "d": {"es": "De la más barata a la más cara, con el precio con el código BOLAPADEL.", "en": "From cheapest to most expensive, at the price with code BOLAPADEL."},
-     "f": lambda a: sorted([p for p in a if p["precio"] < 300], key=lambda p: p["precio"])},
+     "d": {"es": "Las que te salen por menos de 300 € con el código BOLAPADEL. Primero, las más nuevas y de gama más alta.", "en": "The ones that cost you under €300 with code BOLAPADEL. Newest and highest-end first."},
+     "f": lambda a: sorted([p for p in a if p["precio"] < 300], key=lambda p: -p["prio"])},
     {"id": "iniciacion", "slug": {"es": "para-empezar", "en": "for-beginners"},
      "t": {"es": "Para empezar", "en": "For beginners"},
      "d": {"es": "Las que la tienda pone para iniciación, de más control a menos.", "en": "The ones the shop rates for beginners, from most to least control."},
-     "f": lambda a: sorted([p for p in a if tr(p["nivel"], "es") == "Iniciación"], key=lambda p: (p["pow"], p["precio"]))},
+     "f": lambda a: sorted([p for p in a if tr(p["nivel"], "es") == "Iniciación"], key=lambda p: (p["pow"], -p["prio"]))},
 ]
 TOP = 20
 
@@ -271,6 +271,9 @@ for p in PALAS:
     p["hay"] = _pr.get("hay", True) if _pr else True
     _c = round(p["venta"] * 100)
     p["precio"] = (_c * (100 - DESCUENTO) + 99) // 100 / 100
+    # prioridad (Luis, 29/11): primero las más caras y las de colección más nueva
+    _y = re.search(r"20\d\d", str(p.get("coleccion") or "") + " " + p["modelo"])
+    p["anio"] = int(_y.group()) if _y else 0
     p["avg"] = sum(p["peso"]) / 2
     p["pow"] = round(((SS[p["forma"]] * .55 + p["bal_cat"] * .45) - 1) / 2 * 100)
     p["name"] = f"{p['marca']} {p['modelo']}"
@@ -279,6 +282,13 @@ for p in PALAS:
     p["adv"] = "Avanzado" in niv or "Experto" in niv
     p["duro"] = tr(p.get("tacto") or "", "es") in ("Duro", "Seco", "Firme")
     p["ini"] = niv == "Iniciación"
+ANIO_NUEVO = max(p["anio"] for p in PALAS)
+for p in PALAS:   # valor = PVP (o precio de venta) + 100 € si es de la colección más nueva
+    p["prio"] = round((p["pvp"] or p["venta"]) + (100 if p["anio"] == ANIO_NUEVO else 0), 2)
+_pmin, _pmax = min(p["prio"] for p in PALAS), max(p["prio"] for p in PALAS)
+for p in PALAS:
+    p["prio_n"] = (p["prio"] - _pmin) / ((_pmax - _pmin) or 1)   # 0 = la de menos prioridad, 1 = la de más
+PRIO = lambda p: -p["prio"]
 BY_ID = {p["id"]: p for p in PALAS}
 
 def puntua(p, st):
@@ -295,6 +305,7 @@ def puntua(p, st):
     if st["nivel"] == "avanzado" and p["ini"]: s -= 20
     if st["nivel"] == "avanzado" and p["adv"]: s += 6
     if not p["hay"]: s -= 40
+    s += p["prio_n"] * 10   # empujón a las más caras y nuevas
     return s
 
 def wpos(p):
@@ -312,7 +323,7 @@ def pz(p, lang):
 
 def tarjeta(p, lang, cur):
     t = T[lang]; url = rel(cur, ruta(lang, "pala", p["slug"]))
-    return (f'<article class="card" data-forma="{FORMA_HASH[p["forma"]]}" data-marca="{escape(p["marca"])}" data-nivel="{NIVEL_K.get(tr(p["nivel"], "es"), "avanzado")}" data-pow="{p["pow"]}" data-avg="{p["avg"]:g}" data-precio="{p["precio"]:g}">'
+    return (f'<article class="card" data-forma="{FORMA_HASH[p["forma"]]}" data-marca="{escape(p["marca"])}" data-nivel="{NIVEL_K.get(tr(p["nivel"], "es"), "avanzado")}" data-pow="{p["pow"]}" data-avg="{p["avg"]:g}" data-precio="{p["precio"]:g}" data-prio="{p["prio"]:g}">'
             f'<a class="cd" href="{url}"><div class="mini">{img_pala(p, lang, cur) or dibujo(p["forma"], p["balance_mm"], p["name"], lang)}</div>'
             f'<div><p class="br">{escape(p["marca"])}</p><h3>{escape(p["modelo"])}</h3><p class="mt">{FORMA[lang][p["forma"]]} · {peso_txt(p)} · {escape(tr(p["estilo"], lang))}</p></div></a>'
             f'<div class="cf">{pz(p, lang)}<a class="buy sm" href="{escape(compra(p, lang))}" target="_blank" rel="sponsored noopener">{t["ver"]}</a></div></article>')
@@ -328,7 +339,7 @@ def datos_js(lang, cur, extra=None):
     t = T[lang]
     d = {"lang": lang, "txt": {"conCod": t["con_cod"], "ver": t["ver"], "ficha": t["ficha"], "ninguna": t["ninguna"], "silueta": t["silueta"], "formas": FORMA[lang]},
          "palas": [{"id": p["id"], "name": p["name"], "marca": p["marca"], "modelo": p["modelo"], "formaTxt": FORMA[lang][p["forma"]],
-                    "pesoTxt": peso_txt(p), "avg": p["avg"], "pow": p["pow"], "forma": p["forma"], "bal": p["balance_mm"], "precio": p["precio"], "precioTxt": eur(p["precio"], lang), "pvpTxt": eur(p["pvp"], lang) if p["pvp"] else "", "hay": p["hay"],
+                    "pesoTxt": peso_txt(p), "avg": p["avg"], "pow": p["pow"], "forma": p["forma"], "bal": p["balance_mm"], "precio": p["precio"], "precioTxt": eur(p["precio"], lang), "pvpTxt": eur(p["pvp"], lang) if p["pvp"] else "", "hay": p["hay"], "prioN": round(p["prio_n"], 3),
                     "duro": p["duro"], "exp": p["exp"], "adv": p["adv"], "ini": p["ini"], "si": tr(p["si"], lang),
                     "url": rel(cur, ruta(lang, "pala", p["slug"])), "buy": compra(p, lang),
                     "foto": foto(p, cur) or "", "fotoG": foto(p, cur, True) or "", "alt": T[lang]["foto_alt"].format(p["name"])} for p in PALAS]}
@@ -441,7 +452,7 @@ def bloque_rejilla(lang, cur, hn):
     marcas = "".join(f'<option value="{escape(m)}">{escape(m)}</option>' for m in sorted({p["marca"] for p in PALAS}, key=str.lower))
     niveles = "".join(f'<option value="{k}">{n}</option>' for k, n in t["niveles"])
     ords = "".join(f'<option value="{v}">{n}</option>' for v, n in t["orden"])
-    cards = "".join(tarjeta(p, lang, cur) for p in sorted(PALAS, key=lambda p: (-p["pow"], p["precio"])))
+    cards = "".join(tarjeta(p, lang, cur) for p in sorted(PALAS, key=PRIO))
     return f"""<div class="band" id="palas"><div class="in">
 <div class="gh"><div><{hn}>{t['todas']}</{hn}><p class="sub">{t['todas_sub']} <span id="cuenta" data-plantilla="{t['cuenta']}">{t['cuenta'].format(len(PALAS))}</span></p></div></div>
 <div class="ctrl" style="margin-bottom:20px"><div class="chips" id="fchips" role="group" aria-label="{t['campos']['forma']}">{chips}</div>
@@ -453,9 +464,14 @@ def bloque_rejilla(lang, cur, hn):
 </div></div>"""
 
 def destacadas():
-    manual = [p for p in PALAS if not p.get("auto")]
-    nuevas = sorted([p for p in PALAS if p.get("auto") and p.get("coleccion") == "2027" and p.get("jugador")], key=lambda p: -p["precio"])
-    return (manual + nuevas)[:DESTACADAS]
+    # las de más prioridad, como mucho 2 por marca para que la portada no sea de una sola marca
+    elegidas, por_marca = [], {}
+    for p in sorted([p for p in PALAS if p["hay"]], key=PRIO):
+        if por_marca.get(p["marca"], 0) < 2:
+            elegidas.append(p); por_marca[p["marca"]] = por_marca.get(p["marca"], 0) + 1
+        if len(elegidas) == DESTACADAS:
+            break
+    return elegidas
 
 def bloque_muestra(lang, cur):
     t = T[lang]
@@ -497,7 +513,7 @@ def p_pala(p, lang):
              ("coleccion", p.get("coleccion")), ("versiones", tr(p.get("versiones"), lang))]
     spec = "".join(f"<div><dt>{c[k]}</dt><dd>{escape(v)}</dd></div>" for k, v in filas if v)
     sim = sorted([x for x in PALAS if x is not p], key=lambda x: abs(x["pow"] - p["pow"]) + abs(x["avg"] - p["avg"]) * .5
-                 + (0 if tr(x["nivel"], "es") == tr(p["nivel"], "es") else 15) + (0 if x["marca"] != p["marca"] else 4))[:3]
+                 + (0 if tr(x["nivel"], "es") == tr(p["nivel"], "es") else 15) + (0 if x["marca"] != p["marca"] else 4) - x["prio_n"] * 8)[:3]
     boton = t["ver_tienda"] if p.get("handle") else t["buscar_tienda"]
     pc = f'{FORMA[lang][p["forma"]]} · {peso_txt(p)}' + ("" if p["balance_mm"] else f' · balance {escape(tr(p["balance"], lang).lower())}')
     ft = img_pala(p, lang, cur, True, "foto")

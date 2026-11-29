@@ -88,6 +88,7 @@ T = {
     pie_aff="Algunos enlaces son de afiliado: si compras desde aquí, la tienda nos paga una comisión y a ti no te cuesta más. Con el código BOLAPADEL tienes un 10 % de descuento en PadelPROShop.",
     no_t="Página no encontrada · PalaReview", no_h="Esta página no existe", no_p="Puede que la hayamos movido. Empieza por el buscador o mira todas las palas.",
     silueta="Silueta de la {}, forma {}",
+    foto_alt="Pala {}", foto_de="Foto: PadelPROShop.", perfil="Forma y balance",
  ),
  "en": dict(
     nav=[("home#buscador", "Finder"), ("palas", "Rackets"), ("rankings", "Rankings"), ("comparar", "Compare"), ("guias", "Guides")],
@@ -134,6 +135,7 @@ T = {
     pie_aff="Some links are affiliate links: if you buy through them, the shop pays us a commission at no extra cost to you. With the code BOLAPADEL you get 10% off at PadelPROShop.",
     no_t="Page not found · PalaReview", no_h="This page doesn't exist", no_p="We may have moved it. Start with the finder or browse all the rackets.",
     silueta="Outline of the {}, {} shape",
+    foto_alt="{} padel racket", foto_de="Photo: PadelPROShop.", perfil="Shape and balance",
  ),
 }
 
@@ -193,6 +195,22 @@ def compra(p, lang):
     dest = f"{pre}/products/{p['handle']}" if p.get("handle") else f"{pre}/search?q={p['busqueda']}"
     return (f"https://padelproshop.com/discount/BOLAPADEL?redirect={quote(dest, safe='')}"
             f"&utm_source=palareview&utm_medium=web&utm_campaign=fichas&utm_content={p['id']}")
+
+# ------------------------------------------------------------ fotos de las palas
+def foto(p, cur, grande=False):
+    """Ruta relativa a la foto de la pala (img/palas/<handle>.webp), si ya está bajada; si no, None."""
+    h = p.get("handle")
+    if not h or not (RAIZ / "img/palas" / f"{h}.webp").exists():
+        return None
+    return rel(cur, f"img/palas/{h}{'' if grande else '-p'}.webp")
+
+def img_pala(p, lang, cur, grande=False, clase=""):
+    u = foto(p, cur, grande)
+    if not u:
+        return None
+    lado = 640 if grande else 260
+    return (f'<img{f" class={chr(34)}{clase}{chr(34)}" if clase else ""} src="{u}" alt="{escape(T[lang]["foto_alt"].format(p["name"]))}" '
+            f'width="{lado}" height="{lado}"{"" if grande else " loading=" + chr(34) + "lazy" + chr(34)} decoding="async">')
 
 # --------------------------------------------------------- dibujo de cada pala
 SH = {"redonda": dict(yw=140, k=78, a=80, b=92, tw=40, c=70), "lágrima": dict(yw=120, k=70, a=68, b=110, tw=36, c=62),
@@ -270,13 +288,13 @@ def ax(l, r, v, lang):
 def tarjeta(p, lang, cur):
     t = T[lang]; url = rel(cur, ruta(lang, "pala", p["slug"]))
     return (f'<article class="card" data-forma="{FORMA_HASH[p["forma"]]}" data-marca="{escape(p["marca"])}" data-nivel="{NIVEL_K.get(tr(p["nivel"], "es"), "avanzado")}" data-pow="{p["pow"]}" data-avg="{p["avg"]:g}" data-precio="{p["precio"]:g}">'
-            f'<a class="cd" href="{url}"><div class="mini" data-dibujo="{p["id"]}">{dibujo(p["forma"], p["balance_mm"], p["name"], lang)}</div>'
+            f'<a class="cd" href="{url}"><div class="mini">{img_pala(p, lang, cur) or dibujo(p["forma"], p["balance_mm"], p["name"], lang)}</div>'
             f'<div><p class="br">{escape(p["marca"])}</p><h3>{escape(p["modelo"])}</h3><p class="mt">{FORMA[lang][p["forma"]]} · {peso_txt(p)} · {escape(tr(p["estilo"], lang))}</p></div></a>'
             f'<div class="cf"><span class="pr">{eur(p["precio"], lang)}</span><a class="buy sm" href="{escape(compra(p, lang))}" target="_blank" rel="sponsored noopener">{t["ver"]}</a></div></article>')
 
 def resultado(p, lang, cur):
     t = T[lang]; url = rel(cur, ruta(lang, "pala", p["slug"]))
-    return (f'<article class="rc"><a class="draw" href="{url}" aria-label="{t["ficha"]} {escape(p["name"])}">{dibujo(p["forma"], p["balance_mm"], p["name"], lang, 1)}</a>'
+    return (f'<article class="rc"><a class="draw" href="{url}" aria-label="{t["ficha"]} {escape(p["name"])}">{img_pala(p, lang, cur) or dibujo(p["forma"], p["balance_mm"], p["name"], lang, 1)}</a>'
             f'<div style="display:grid;gap:8px"><div><p class="br">{escape(p["marca"])}</p><h3><a href="{url}">{escape(p["modelo"])}</a></h3>'
             f'<p class="mt">{FORMA[lang][p["forma"]]} · {peso_txt(p)}</p></div><p class="si">{escape(tr(p["si"], lang))}</p>'
             f'<div class="rb"><span class="pr">{eur(p["precio"], lang)}</span><a class="buy sm" href="{escape(compra(p, lang))}" target="_blank" rel="sponsored noopener">{t["ver"]}</a></div></div></article>')
@@ -287,14 +305,15 @@ def datos_js(lang, cur, extra=None):
          "palas": [{"id": p["id"], "name": p["name"], "marca": p["marca"], "modelo": p["modelo"], "formaTxt": FORMA[lang][p["forma"]],
                     "pesoTxt": peso_txt(p), "avg": p["avg"], "pow": p["pow"], "forma": p["forma"], "bal": p["balance_mm"], "precio": p["precio"], "precioTxt": eur(p["precio"], lang),
                     "duro": p["duro"], "exp": p["exp"], "adv": p["adv"], "ini": p["ini"], "si": tr(p["si"], lang),
-                    "url": rel(cur, ruta(lang, "pala", p["slug"])), "buy": compra(p, lang)} for p in PALAS]}
+                    "url": rel(cur, ruta(lang, "pala", p["slug"])), "buy": compra(p, lang),
+                    "foto": foto(p, cur) or "", "fotoG": foto(p, cur, True) or "", "alt": T[lang]["foto_alt"].format(p["name"])} for p in PALAS]}
     if extra: extra(d)
     return '<script type="application/json" id="pr-datos">' + json.dumps(d, ensure_ascii=False).replace("</", "<\\/") + "</script>"
 
 LOGO = ('<picture><source srcset="{up}img/palareview-logo-oscuro.svg" media="(prefers-color-scheme: dark)">'
         '<img src="{up}img/palareview-logo.svg" alt="PalaReview" width="{w}" height="{h}"></picture>')
 
-def pagina(lang, key, arg, cur, titulo, desc, cuerpo, nav_key=None, jsonld=None, js=False, body_class="", alt=None):
+def pagina(lang, key, arg, cur, titulo, desc, cuerpo, nav_key=None, jsonld=None, js=False, body_class="", alt=None, og_img=None):
     """alt: (key, arg) de la página equivalente en el otro idioma; por defecto, la misma clave."""
     t = T[lang]; o = OTRO[lang]; up = rel(cur, "") if cur else ""
     up = "../" * cur.count("/")
@@ -325,7 +344,7 @@ def pagina(lang, key, arg, cur, titulo, desc, cuerpo, nav_key=None, jsonld=None,
 <meta property="og:locale" content="{'es_ES' if lang == 'es' else 'en_GB'}">
 <meta property="og:title" content="{escape(titulo)}">
 <meta property="og:description" content="{escape(desc)}">
-<meta property="og:url" content="{canon}">
+<meta property="og:url" content="{canon}">{f'{chr(10)}<meta property="og:image" content="{og_img}">' if og_img else ''}
 <link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
 <link rel="icon" href="{up}img/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="{up}img/apple-touch-icon.png">
@@ -456,9 +475,12 @@ def p_pala(p, lang):
                  + (0 if tr(x["nivel"], "es") == tr(p["nivel"], "es") else 15) + (0 if x["marca"] != p["marca"] else 4))[:3]
     boton = t["ver_tienda"] if p.get("handle") else t["buscar_tienda"]
     pc = f'{FORMA[lang][p["forma"]]} · {peso_txt(p)}' + ("" if p["balance_mm"] else f' · balance {escape(tr(p["balance"], lang).lower())}')
+    ft = img_pala(p, lang, cur, True, "foto")
+    plate = (f'{ft}<figure class="perfil">{dibujo(p["forma"], p["balance_mm"], p["name"], lang, 2)}<figcaption>{t["perfil"]}</figcaption></figure>'
+             if ft else dibujo(p["forma"], p["balance_mm"], p["name"], lang, 2))
     cuerpo = f"""<div class="band"><div class="in">
 <a class="back" href="{rel(cur, ruta(lang, 'palas'))}">{t['volver_palas']}</a>
-<div class="pg"><div class="plate">{dibujo(p['forma'], p['balance_mm'], p['name'], lang, 2)}<p class="pc">{pc}</p></div>
+<div class="pg"><div class="plate">{plate}<p class="pc">{pc}</p></div>
 <div class="info"><p class="br">{escape(p['marca'])}</p><h1>{escape(p['modelo'])}</h1>{f'<p class="who">{escape(t["de_jug"].format(p["jugador"]))}</p>' if p.get('jugador') else ''}
 <div class="tags"><span>{FORMA[lang][p['forma']]}</span><span>{escape(tr(p['estilo'], lang))}</span><span>{escape(tr(p['nivel'], lang))}</span>{f"<span>{t['exclusiva']}</span>" if p.get('exclusiva') else ''}</div>
 <div class="buyrow"><div><span class="pr big">{eur(p['precio'], lang)}</span><span class="pn">{t['precio_nota'].format(FECHA_PRECIOS[lang])}</span><span class="dc">{t['codigo']}</span></div>
@@ -468,7 +490,7 @@ def p_pala(p, lang):
 <div class="axes">{ax(*t['ejes'][0], p['pow'], lang)}{ax(*t['ejes'][1], wpos(p), lang)}<p class="note">{t['ejes_nota_sin'] if p.get('bal_estimado') else t['ejes_nota']}</p></div>
 <h2>{t['asi']}</h2>{''.join(f'<p>{escape(x)}</p>' for x in p['texto'][lang])}
 <div class="fit"><div><h3>{t['si']}</h3><p>{escape(tr(p['si'], lang))}</p></div><div><h3>{t['no']}</h3><p>{escape(tr(p['no'], lang))}</p></div></div>
-<h2>{t['tecnica']}</h2><dl class="spec">{spec}</dl><p class="src">{t['datos'].format(escape(tr(p['fuentes'], lang)))}</p></div></div>
+<h2>{t['tecnica']}</h2><dl class="spec">{spec}</dl><p class="src">{t['datos'].format(escape(tr(p['fuentes'], lang)))}{' ' + t['foto_de'] if ft else ''}</p></div></div>
 <h2 class="simh">{t['parecidas']}</h2><div class="grid">{''.join(tarjeta(x, lang, cur) for x in sim)}</div>
 </div></div>
 <div class="buybar"><div><b>{escape(p['modelo'])}</b><span class="pr">{eur(p['precio'], lang)}</span></div><a class="buy" href="{escape(compra(p, lang))}" target="_blank" rel="sponsored noopener">{t['ver']}</a></div>"""
@@ -477,7 +499,8 @@ def p_pala(p, lang):
         {"@type": "ListItem", "position": 1, "name": "PalaReview", "item": DOMINIO + "/" + ruta(lang, "home")},
         {"@type": "ListItem", "position": 2, "name": t["nav"][1][1], "item": DOMINIO + "/" + ruta(lang, "palas")},
         {"@type": "ListItem", "position": 3, "name": p["name"], "item": DOMINIO + "/" + cur}]}
-    return cur, pagina(lang, "pala", p["slug"], cur, t["pala_t"].format(p["name"]), desc, cuerpo, nav_key="palas", jsonld=ld, body_class="vp")
+    og = DOMINIO + "/" + f"img/palas/{p['handle']}.webp" if ft else None
+    return cur, pagina(lang, "pala", p["slug"], cur, t["pala_t"].format(p["name"]), desc, cuerpo, nav_key="palas", jsonld=ld, body_class="vp", og_img=og)
 
 def p_comparar(lang):
     t = T[lang]; c = t["campos"]; cur = ruta(lang, "comparar")
@@ -511,7 +534,7 @@ def p_rankings(lang):
 
 def p_ranking(r, lang):
     t = T[lang]; cur = ruta(lang, "ranking", r["slug"][lang]); total = r["f"](PALAS); lista = total[:TOP]
-    items = "".join(f'<li><span class="no">{i}</span><a class="mini" href="{rel(cur, ruta(lang, "pala", p["slug"]))}" aria-label="{t["ficha"]} {escape(p["name"])}">{dibujo(p["forma"], p["balance_mm"], p["name"], lang)}</a>'
+    items = "".join(f'<li><span class="no">{i}</span><a class="mini" href="{rel(cur, ruta(lang, "pala", p["slug"]))}" aria-label="{t["ficha"]} {escape(p["name"])}">{img_pala(p, lang, cur) or dibujo(p["forma"], p["balance_mm"], p["name"], lang)}</a>'
                     f'<div><p class="br">{escape(p["marca"])}</p><h3><a href="{rel(cur, ruta(lang, "pala", p["slug"]))}">{escape(p["modelo"])}</a></h3>'
                     f'<p class="mt">{FORMA[lang][p["forma"]]} · {peso_txt(p)} · balance {escape(tr(p["balance"], lang).lower())}</p></div>'
                     f'<span class="pr">{eur(p["precio"], lang)}</span><a class="buy sm" href="{escape(compra(p, lang))}" target="_blank" rel="sponsored noopener">{t["ver"]}</a></li>'

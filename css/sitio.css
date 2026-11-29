@@ -115,7 +115,7 @@ label.sel,.csel label{display:grid;gap:4px;font-weight:600;font-size:14px}
 select{min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:16px}
 .card{border:1px solid var(--line);border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:12px}
-.cd{display:grid;grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:center;text-decoration:none;flex:1}
+.cd{display:grid;grid-template-columns:88px minmax(0,1fr);gap:14px;align-items:center;text-decoration:none;flex:1}
 .cd:hover h3{text-decoration:underline}
 .mini{height:122px;color:var(--draw);display:grid;place-items:center}
 .mini svg{height:100%;width:auto;max-width:100%}
@@ -140,6 +140,13 @@ select{min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-ra
 .links{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
 .links a{min-height:44px;display:inline-flex;align-items:center;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);font-weight:600;text-decoration:none}
 .links a:hover{border-color:var(--ink)}
+
+/* fotos de las palas (fondo blanco de la tienda) */
+.mini img,.rc .draw img,.cd3 .draw img{width:100%;height:100%;object-fit:contain}
+.plate .foto{width:100%;height:auto;max-height:440px;object-fit:contain}
+.plate .perfil{margin:0;display:grid;justify-items:center;gap:4px;border-top:1px solid var(--line);padding-top:12px;width:100%}
+.plate .perfil svg{height:200px}
+.plate .perfil figcaption{font-size:14px;font-weight:600;color:var(--mut)}
 
 /* ficha */
 .pg{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,48px);align-items:start}

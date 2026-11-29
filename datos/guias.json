@@ -1,0 +1,72 @@
+{
+  "guias": [
+    {
+      "id": "forma",
+      "slug": {"es": "redonda-lagrima-o-diamante", "en": "round-teardrop-or-diamond"},
+      "formas": ["redonda", "lágrima", "diamante"], "balance": 0,
+      "titulo": {"es": "Redonda, lágrima o diamante: cuál te va", "en": "Round, teardrop or diamond: which one suits you"},
+      "intro": {"es": "La forma decide dónde está el punto dulce. Y eso decide casi todo.", "en": "Shape decides where the sweet spot is. And that decides almost everything."},
+      "bloques": {
+        "es": [
+          ["Redonda", "El punto dulce está en el centro y es grande. Perdona los golpes que no salen limpios. Es la pala de control: si empiezas, o si tu juego es defender y construir, empieza por aquí."],
+          ["Lágrima", "El punto medio. Algo más de pegada arriba sin perder del todo el control. Para el que hace un poco de todo."],
+          ["Diamante", "El peso y el punto dulce se van hacia arriba. Más potencia en el remate y menos margen cuando la bola te pilla abajo. Para quien tiene técnica y ataca mucho."],
+          ["Híbrida", "Así llaman las marcas a las que se quedan entre dos formas. Mira el balance para saber hacia qué lado tiran."]
+        ],
+        "en": [
+          ["Round", "The sweet spot sits in the centre and it's big. It forgives shots that don't come off clean. It's the control racket: if you're starting out, or your game is defending and building, start here."],
+          ["Teardrop", "The middle ground. A bit more punch up top without giving up all the control. For players who do a bit of everything."],
+          ["Diamond", "Weight and sweet spot move up the head. More power on the smash and less margin when the ball catches you low. For players with technique who attack a lot."],
+          ["Hybrid", "What brands call rackets that sit between two shapes. Check the balance to see which way they lean."]
+        ]
+      },
+      "enlaces": [["forma", "redonda"], ["forma", "lágrima"], ["forma", "diamante"]]
+    },
+    {
+      "id": "peso-balance",
+      "slug": {"es": "peso-y-balance", "en": "weight-and-balance"},
+      "formas": ["lágrima"], "balance": 255,
+      "titulo": {"es": "Peso y balance, sin líos", "en": "Weight and balance, made simple"},
+      "intro": {"es": "Dos palas que pesan lo mismo pueden sentirse muy distintas. La culpa es del balance.", "en": "Two rackets of the same weight can feel very different. Blame the balance."},
+      "bloques": {
+        "es": [
+          ["Peso", "Más peso da estabilidad y pegada, pero cansa más y llega más tarde a la bola rápida. Menos peso da manejo en la red y menos cansancio, pero la pala empuja menos sola."],
+          ["Balance", "Dice dónde se concentra el peso. Se mide en centímetros desde el final del mango: cuanto más alto, más peso en la cabeza."],
+          ["Balance alto", "Más inercia arriba y más pegada en el remate. A cambio, cuesta más mover la pala abajo y en la red."],
+          ["Balance bajo", "El peso cerca de la mano. Más manejo y más control."],
+          ["Pesos que se cambian", "Algunas palas traen contrapesos para mover el balance a tu gusto, como la Nox AT10 Genius o la Adidas Metalbone 3.5."]
+        ],
+        "en": [
+          ["Weight", "More weight gives stability and punch, but it tires you more and gets to fast balls later. Less weight gives you speed at the net and less fatigue, but the racket drives the ball less on its own."],
+          ["Balance", "It tells you where the weight sits. It's measured in centimetres from the end of the handle: the higher it is, the more weight in the head."],
+          ["High balance", "More inertia up top and more punch on the smash. In return, the racket is harder to move low and at the net."],
+          ["Low balance", "Weight close to the hand. More manoeuvrability and more control."],
+          ["Swappable weights", "Some rackets come with weights to shift the balance to your liking, like the Nox AT10 Genius or the Adidas Metalbone 3.5."]
+        ]
+      },
+      "enlaces": [["ranking", "ligeras"], ["pala", "at10-genius"], ["pala", "metalbone-35"]]
+    },
+    {
+      "id": "primera-pala",
+      "slug": {"es": "tu-primera-pala", "en": "your-first-racket"},
+      "formas": ["redonda"], "balance": 0,
+      "titulo": {"es": "Tu primera pala: qué mirar", "en": "Your first racket: what to look for"},
+      "intro": {"es": "La pala de un profesional está hecha para su nivel. No para el tuyo.", "en": "A pro's racket is made for their level. Not yours."},
+      "bloques": {
+        "es": [
+          ["La forma", "Redonda o, como mucho, lágrima. Punto dulce amplio y centrado: es lo que más perdona."],
+          ["El tacto", "Mejor cómodo que duro. Vas a dar muchas bolas descentradas y el brazo lo agradece."],
+          ["El peso", "Una pala manejable te deja aprender el golpe sin pelearte con ella."],
+          ["El precio", "No hace falta gastar 350 €. En esta lista, la ML10 Pro Cup Light cuesta menos de 150 € y la Counter Veron, 240 €. Ojo: las tiendas las ponen para nivel intermedio o avanzado; cuando entre el catálogo completo, aquí irán también palas de iniciación."]
+        ],
+        "en": [
+          ["Shape", "Round or, at most, teardrop. A wide, central sweet spot: it's the most forgiving."],
+          ["Feel", "Comfortable beats hard. You'll hit plenty of balls off-centre and your arm will thank you."],
+          ["Weight", "A manageable racket lets you learn the stroke without fighting it."],
+          ["Price", "You don't need to spend €350. On this list, the ML10 Pro Cup Light costs under €150 and the Counter Veron €240. Note: shops rate both for intermediate or advanced players; once the full catalogue is in, beginner rackets will be here too."]
+        ]
+      },
+      "enlaces": [["pala", "ml10-light"], ["pala", "counter-veron"], ["ranking", "control"]]
+    }
+  ]
+}

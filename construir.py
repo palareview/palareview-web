@@ -1,0 +1,603 @@
+#!/usr/bin/env python3
+"""Construye palareview.com (español en la raíz, inglés en /en/).
+
+    python3 construir.py                       # genera la web en la raíz del repo
+    python3 construir.py --vista-previa DIR    # además, copia en DIR con enlaces a index.html (para verla fuera de GitHub Pages)
+
+Datos: datos/palas.json y datos/guias.json. Textos legales: contenido/legales.py.
+Solo usa la biblioteca estándar de Python.
+"""
+import json, pathlib, re, shutil, sys
+from html import escape
+from urllib.parse import quote
+
+RAIZ = pathlib.Path(__file__).resolve().parent
+sys.path.insert(0, str(RAIZ / "contenido"))
+import legales  # noqa: E402
+
+DOMINIO = "https://palareview.com"
+LANZADA = False          # True el día del lanzamiento: quita el noindex de todas las páginas
+ANIO = 2026
+FECHA_PRECIOS = {"es": "noviembre de 2026", "en": "November 2026"}
+
+PALAS = json.loads((RAIZ / "datos/palas.json").read_text(encoding="utf-8"))["palas"]
+GUIAS = json.loads((RAIZ / "datos/guias.json").read_text(encoding="utf-8"))["guias"]
+LANGS = ("es", "en")
+OTRO = {"es": "en", "en": "es"}
+
+RUTAS = {
+    "es": {"home": "", "palas": "palas/", "pala": "palas/{}/", "comparar": "comparar/", "rankings": "rankings/", "ranking": "rankings/{}/",
+           "guias": "guias/", "guia": "guias/{}/", "about": "quienes-somos/", "aviso": "aviso-legal/", "priv": "privacidad/", "cook": "cookies/"},
+    "en": {"home": "en/", "palas": "en/rackets/", "pala": "en/rackets/{}/", "comparar": "en/compare/", "rankings": "en/rankings/", "ranking": "en/rankings/{}/",
+           "guias": "en/guides/", "guia": "en/guides/{}/", "about": "en/about/", "aviso": "en/legal-notice/", "priv": "en/privacy-policy/", "cook": "en/cookie-policy/"},
+}
+SALIDA = ["index.html", "404.html", "sitemap.xml", "robots.txt", "palas", "comparar", "rankings", "guias", "quienes-somos", "aviso-legal", "privacidad", "cookies", "en"]
+
+FORMA = {"es": {"redonda": "Redonda", "lágrima": "Lágrima", "híbrida": "Híbrida", "diamante": "Diamante"},
+         "en": {"redonda": "Round", "lágrima": "Teardrop", "híbrida": "Hybrid", "diamante": "Diamond"}}
+FORMA_HASH = {"redonda": "redonda", "lágrima": "lagrima", "híbrida": "hibrida", "diamante": "diamante"}
+
+T = {
+ "es": dict(
+    nav=[("home#buscador", "Buscador"), ("palas", "Palas"), ("rankings", "Rankings"), ("comparar", "Comparar"), ("guias", "Guías")],
+    endorse="de Bola Pádel", bp_url="https://bolapadel.es", otro="English", inicio="Portada de PalaReview",
+    home_t="PalaReview · Encuentra la pala que va con tu juego",
+    home_d="Buscador y comparador de palas de pádel con sus datos oficiales: forma, peso, balance y materiales, explicados para que elijas bien.",
+    h1="Encuentra la pala que va con tu juego", lead="Tres preguntas y te enseñamos las palas que encajan contigo. Con sus datos oficiales, explicados para que se entiendan.",
+    preguntas=[("nivel", "Tu nivel", [("empiezo", "Empiezo"), ("intermedio", "Intermedio"), ("avanzado", "Avanzado")]),
+               ("juego", "Cómo juegas", [("defiendo", "Defiendo y construyo"), ("todo", "Un poco de todo"), ("ataco", "Ataco y remato")]),
+               ("peso", "Peso", [("ligera", "Ligera"), ("normal", "Normal"), ("igual", "Me da igual")])],
+    nota_buscador="Las ordenamos con los datos de cada pala: forma, balance, peso y precio.", tres="Las tres que mejor encajan",
+    rankings="Rankings", rankings_sub="Ordenados con los datos de cada marca.", ver_ranking="Ver ranking",
+    todas="Todas las palas", todas_sub="Cada pala con sus datos oficiales. Filtra por forma u ordénalas.", chip_todas="Todas",
+    ordenar="Ordenar", orden=[("pegada", "Más pegada"), ("control", "Más control"), ("ligera", "Más ligeras"), ("precio", "Más baratas")],
+    vacio="Todavía no hay palas de esta forma.", ver_todas="Ver todas las palas",
+    guias="Guías de compra", guias_sub="Lo que hay que saber antes de gastarte el dinero.", leer="Leer guía",
+    about_h="Quiénes somos", about=["Soy Luis González. Fundé Bola Pádel, un medio digital de pádel.", "Cuento el circuito profesional. Quién gana, quién cambia de pareja, qué se mueve.", "PalaReview nace para lo que viene después: elegir tu pala.", "Aquí tienes cada pala con sus datos oficiales, explicados para que se entiendan. Un comparador. Un buscador que te orienta según tu nivel y tu juego. Y el enlace para comprarla."],
+    como=[("Datos oficiales", "Peso, balance, forma y materiales salen de la web de cada marca y de las tiendas. Si no coinciden, lo decimos."), ("Texto nuestro", "Contamos para quién es cada pala, sin tecnicismos y sin copiar la descripción de la tienda."), ("Enlaces de afiliado", "Si compras desde aquí, la tienda nos paga una comisión. A ti no te cuesta ni un euro más.")],
+    about_t="Quiénes somos · PalaReview", about_d="PalaReview es el buscador de palas de Bola Pádel, el medio de Luis González. Cómo trabajamos y de dónde salen los datos.",
+    ver="Ver precio", ver_tienda="Ver precio en PadelPROShop", buscar_tienda="Buscar en PadelPROShop", ficha="Ver ficha de la",
+    volver_palas="← Todas las palas", de_jug="La pala de {}", precio_nota="Precio de referencia ({}). El de hoy, en la tienda.",
+    codigo="Código BOLAPADEL: 10 % de descuento", comparar_btn="Comparar",
+    aff="Enlace de afiliado: si compras, PalaReview cobra una comisión. A ti no te cuesta más.",
+    ejes=(("Control", "Potencia"), ("Ligera", "Pesada")), ejes_nota="Calculado con la forma, el balance y el peso que da la marca.",
+    entre="Entre {} y {}: {} de 100",
+    asi="Así juega", si="Para ti si…", no="Mejor otra si…", tecnica="Ficha técnica", datos="Datos: {}.", parecidas="Parecidas",
+    campos=dict(forma="Forma", peso="Peso", balance="Balance", cara="Cara", nucleo="Núcleo", marco="Marco", rugosidad="Rugosidad", tacto="Tacto", perfil="Perfil", superficie="Superficie", nivel="Nivel", estilo="Juego", jugador="Jugador"),
+    perfil_cmp="Control ↔ Potencia", precio="Precio",
+    pala_t="{}: forma, peso y balance · PalaReview",
+    palas_t="Todas las palas de pádel · PalaReview", palas_d="Todas las palas de PalaReview con sus datos oficiales: forma, peso, balance y precio. Filtra por forma y ordénalas.",
+    comparar_h="Compara palas", comparar_sub="Elige dos o tres y míralas lado a lado.", comparar_t="Comparador de palas de pádel · PalaReview",
+    comparar_d="Compara dos o tres palas de pádel lado a lado: forma, peso, balance, materiales y precio.", pala_n="Pala {}", ninguna="Ninguna",
+    volver_rankings="← Rankings", rankings_t="Rankings de palas de pádel · PalaReview", rankings_d="Rankings de palas de pádel ordenados con los datos oficiales de cada marca.",
+    volver_guias="← Guías", guias_t="Guías para elegir pala de pádel · PalaReview", guias_d="Guías cortas para elegir pala: la forma, el peso y el balance, y qué mirar en tu primera pala.",
+    upd="Última actualización: {}", trans="", toc="En esta página", legal="Legal",
+    pie=[("home#buscador", "Buscador"), ("palas", "Palas"), ("rankings", "Rankings"), ("comparar", "Comparar"), ("guias", "Guías"), ("about", "Quiénes somos")],
+    pie_legal=[("aviso", "Aviso legal"), ("priv", "Privacidad"), ("cook", "Cookies")],
+    pie_about="PalaReview es un proyecto de Bola Pádel, el medio de pádel de Luis González.", pie_bp="Noticias de pádel en bolapadel.es",
+    pie_aff="Algunos enlaces son de afiliado: si compras desde aquí, la tienda nos paga una comisión y a ti no te cuesta más. Con el código BOLAPADEL tienes un 10 % de descuento en PadelPROShop.",
+    no_t="Página no encontrada · PalaReview", no_h="Esta página no existe", no_p="Puede que la hayamos movido. Empieza por el buscador o mira todas las palas.",
+    silueta="Silueta de la {}, forma {}",
+ ),
+ "en": dict(
+    nav=[("home#buscador", "Finder"), ("palas", "Rackets"), ("rankings", "Rankings"), ("comparar", "Compare"), ("guias", "Guides")],
+    endorse="by Bola Pádel", bp_url="https://bolapadel.es/en/", otro="Español", inicio="PalaReview home",
+    home_t="PalaReview · Find the padel racket that suits your game",
+    home_d="Padel racket finder and comparison with official specs: shape, weight, balance and materials, explained so you can choose well.",
+    h1="Find the racket that suits your game", lead="Three questions and we'll show you the rackets that fit. With their official specs, explained so they make sense.",
+    preguntas=[("nivel", "Your level", [("empiezo", "Beginner"), ("intermedio", "Intermediate"), ("avanzado", "Advanced")]),
+               ("juego", "How you play", [("defiendo", "I defend and build"), ("todo", "A bit of everything"), ("ataco", "I attack and smash")]),
+               ("peso", "Weight", [("ligera", "Light"), ("normal", "Normal"), ("igual", "Don't mind")])],
+    nota_buscador="We rank them with each racket's specs: shape, balance, weight and price.", tres="The three that fit best",
+    rankings="Rankings", rankings_sub="Ranked with each brand's specs.", ver_ranking="See ranking",
+    todas="All rackets", todas_sub="Every racket with its official specs. Filter by shape or sort them.", chip_todas="All",
+    ordenar="Sort", orden=[("pegada", "Most power"), ("control", "Most control"), ("ligera", "Lightest"), ("precio", "Cheapest")],
+    vacio="No rackets of this shape yet.", ver_todas="See all rackets",
+    guias="Buying guides", guias_sub="What to know before you spend your money.", leer="Read guide",
+    about_h="About us", about=["I'm Luis González. I founded Bola Pádel, a padel news site.", "I cover the pro tour. Who wins, who switches partners, what's moving.", "PalaReview is for what comes next: choosing your racket.", "Here you'll find each racket with its official specs, explained so they make sense. A comparison tool. A finder that guides you by your level and your game. And the link to buy it."],
+    como=[("Official specs", "Weight, balance, shape and materials come from each brand's website and from shops. If they don't match, we say so."), ("Our own words", "We explain who each racket is for, without jargon and without copying the shop's description."), ("Affiliate links", "If you buy from here, the shop pays us a commission. It doesn't cost you a cent more.")],
+    about_t="About us · PalaReview", about_d="PalaReview is the racket finder from Bola Pádel, Luis González's padel news site. How we work and where the data comes from.",
+    ver="See price", ver_tienda="See price at PadelPROShop", buscar_tienda="Search at PadelPROShop", ficha="See the specs of the",
+    volver_palas="← All rackets", de_jug="{}'s racket", precio_nota="Reference price ({}). Today's price is in the shop.",
+    codigo="Code BOLAPADEL: 10% off", comparar_btn="Compare",
+    aff="Affiliate link: if you buy, PalaReview earns a commission. It costs you nothing extra.",
+    ejes=(("Control", "Power"), ("Light", "Heavy")), ejes_nota="Calculated from the shape, balance and weight the brand gives.",
+    entre="Between {} and {}: {} out of 100",
+    asi="How it plays", si="For you if…", no="Pick another if…", tecnica="Specs", datos="Data: {}.", parecidas="Similar rackets",
+    campos=dict(forma="Shape", peso="Weight", balance="Balance", cara="Face", nucleo="Core", marco="Frame", rugosidad="Texture", tacto="Feel", perfil="Profile", superficie="Hitting surface", nivel="Level", estilo="Style", jugador="Player"),
+    perfil_cmp="Control ↔ Power", precio="Price",
+    pala_t="{}: shape, weight and balance · PalaReview",
+    palas_t="All padel rackets · PalaReview", palas_d="Every racket on PalaReview with its official specs: shape, weight, balance and price. Filter by shape and sort them.",
+    comparar_h="Compare rackets", comparar_sub="Pick two or three and see them side by side.", comparar_t="Padel racket comparison · PalaReview",
+    comparar_d="Compare two or three padel rackets side by side: shape, weight, balance, materials and price.", pala_n="Racket {}", ninguna="None",
+    volver_rankings="← Rankings", rankings_t="Padel racket rankings · PalaReview", rankings_d="Padel racket rankings sorted by each brand's official specs.",
+    volver_guias="← Guides", guias_t="Guides to choosing a padel racket · PalaReview", guias_d="Short guides to choosing a racket: shape, weight and balance, and what to look for in your first racket.",
+    upd="Last updated: {}", trans="English translation. If it differs from the Spanish version, the Spanish version applies.", toc="On this page", legal="Legal",
+    pie=[("home#buscador", "Finder"), ("palas", "Rackets"), ("rankings", "Rankings"), ("comparar", "Compare"), ("guias", "Guides"), ("about", "About us")],
+    pie_legal=[("aviso", "Legal notice"), ("priv", "Privacy"), ("cook", "Cookies")],
+    pie_about="PalaReview is a Bola Pádel project, Luis González's padel news site.", pie_bp="Padel news at bolapadel.es",
+    pie_aff="Some links are affiliate links: if you buy through them, the shop pays us a commission at no extra cost to you. With the code BOLAPADEL you get 10% off at PadelPROShop.",
+    no_t="Page not found · PalaReview", no_h="This page doesn't exist", no_p="We may have moved it. Start with the finder or browse all the rackets.",
+    silueta="Outline of the {}, {} shape",
+ ),
+}
+
+RANKINGS = [
+    {"id": "potencia", "slug": {"es": "las-que-mas-pegan", "en": "most-powerful"},
+     "t": {"es": "Las que más pegan", "en": "The hardest hitters"},
+     "d": {"es": "Ordenadas por forma y balance: diamante y balance alto, arriba del todo.", "en": "Sorted by shape and balance: diamond and high balance at the top."},
+     "f": lambda a: sorted(a, key=lambda p: (-p["pow"], p["precio"]))},
+    {"id": "control", "slug": {"es": "las-mas-de-control", "en": "most-control"},
+     "t": {"es": "Las más de control", "en": "The most control"},
+     "d": {"es": "Al revés: redondas y de balance bajo, arriba del todo.", "en": "The other way round: round shapes and low balance at the top."},
+     "f": lambda a: sorted(a, key=lambda p: (p["pow"], p["avg"]))},
+    {"id": "ligeras", "slug": {"es": "las-mas-ligeras", "en": "lightest"},
+     "t": {"es": "Las más ligeras", "en": "The lightest"},
+     "d": {"es": "Ordenadas por el peso medio que da la marca.", "en": "Sorted by the average weight the brand gives."},
+     "f": lambda a: sorted(a, key=lambda p: (p["avg"], p["precio"]))},
+    {"id": "menos-300", "slug": {"es": "por-menos-de-300-euros", "en": "under-300-euros"},
+     "t": {"es": "Por menos de 300 €", "en": "Under €300"},
+     "d": {"es": "De la más barata a la más cara, con el precio de referencia.", "en": "From cheapest to most expensive, at reference price."},
+     "f": lambda a: sorted([p for p in a if p["precio"] < 300], key=lambda p: p["precio"])},
+]
+
+# ------------------------------------------------------------------ utilidades
+def tr(v, lang):
+    return v.get(lang, v.get("es")) if isinstance(v, dict) else v
+
+def ruta(lang, key, arg=None):
+    r = RUTAS[lang][key]
+    return r.format(arg) if arg is not None else r
+
+def rel(cur, target):
+    """Enlace relativo desde la carpeta 'cur' (p. ej. 'palas/x/') a 'target' (p. ej. 'comparar/')."""
+    return "../" * cur.count("/") + target or "./"
+
+def eur(n, lang):
+    s = f"{n:,.0f}" if float(n).is_integer() else f"{n:,.2f}"
+    if lang == "es":
+        s = s.replace(",", "X").replace(".", ",").replace("X", ".")
+        return s + " €"
+    return "€" + s
+
+def num(x, lang):
+    s = f"{x:g}"
+    return s.replace(".", ",") if lang == "es" else s
+
+def peso_txt(p):
+    a, b = p["peso"]
+    return f"{a} g" if a == b else f"{a}–{b} g"
+
+def compra(p, lang):
+    pre = "/en" if lang == "en" else ""
+    dest = f"{pre}/products/{p['handle']}" if p.get("handle") else f"{pre}/search?q={p['busqueda']}"
+    return (f"https://padelproshop.com/discount/BOLAPADEL?redirect={quote(dest, safe='')}"
+            f"&utm_source=palareview&utm_medium=web&utm_campaign=fichas&utm_content={p['id']}")
+
+# --------------------------------------------------------- dibujo de cada pala
+SH = {"redonda": dict(yw=140, k=78, a=80, b=92, tw=40, c=70), "lágrima": dict(yw=120, k=70, a=68, b=110, tw=36, c=62),
+      "híbrida": dict(yw=108, k=58, a=58, b=118, tw=34, c=58), "diamante": dict(yw=94, k=42, a=46, b=130, tw=32, c=52)}
+SS = {"redonda": 1, "lágrima": 2, "híbrida": 2.2, "diamante": 3}
+
+def _head(s):
+    return (f"M130 0C{130+s['k']} 0 260 {s['yw']-s['a']} 260 {s['yw']}C260 {s['yw']+s['b']} {130+s['tw']} {300-s['c']} {130+s['tw']} 300"
+            f"L{130-s['tw']} 300C{130-s['tw']} {300-s['c']} 0 {s['yw']+s['b']} 0 {s['yw']}C0 {s['yw']-s['a']} {130-s['k']} 0 130 0Z")
+
+def _outline(s):
+    return (f"M130 0C{130+s['k']} 0 260 {s['yw']-s['a']} 260 {s['yw']}C260 {s['yw']+s['b']} {130+s['tw']} {300-s['c']} {130+s['tw']} 300"
+            f"L152 332L152 446Q152 455 143 455L117 455Q108 455 108 446L108 332L{130-s['tw']} 300C{130-s['tw']} {300-s['c']} 0 {s['yw']+s['b']} 0 {s['yw']}"
+            f"C0 {s['yw']-s['a']} {130-s['k']} 0 130 0Z")
+
+HOLES = "".join(f'<circle cx="{x}" cy="{y}" r="3.6"/>' for r, y in enumerate(range(28, 248, 19)) for x in range(20 if r % 2 else 30, 242, 20))
+GRIP = "".join(f"M108 {y+8}L152 {y}" for y in range(342, 439, 11))
+_uid = [0]
+
+def dibujo(forma, bal, nombre, lang, modo=0):
+    """modo 0: tarjeta; 1: resultado; 2: ficha con la cota del balance."""
+    s = SH[forma]; _uid[0] += 1; cid = f"k{_uid[0]}"
+    sc = lambda f: f"translate(130 {s['yw']}) scale({f}) translate(-130 -{s['yw']})"
+    hd = _head(s); by = 455 - bal if bal else 0; r = 16 if modo else 22
+    ball = (f'<circle class="bp" cx="130" cy="{by}" r="{r}"/><path class="seam" d="M{130-r*.55:g} {by-r*.8:g}Q{130+r*.35:g} {by} {130-r*.55:g} {by+r*.8:g}"/>' if by else "")
+    mid = (by + 455) / 2
+    cota = (f'<g class="cota"><path class="ld" d="M{130+r+6} {by}H300"/><path d="M286 {by}H314M286 455H314M300 {by}V455"/>'
+            f'<text x="324" y="{mid+6:g}">{num(bal/10, lang)} cm</text><text class="s" x="324" y="{mid+32:g}">balance</text></g>' if modo == 2 and by else "")
+    vb = "-12 -12 444 480" if modo == 2 and by else "-12 -12 284 480"
+    label = escape(T[lang]["silueta"].format(nombre, FORMA[lang][forma].lower()))
+    return (f'<svg viewBox="{vb}" role="img" aria-label="{label}"><defs><clipPath id="{cid}"><path d="{hd}" transform="{sc(.8)}"/></clipPath></defs>'
+            f'<path class="fc" d="{_outline(s)}"/><path class="fr" d="{hd}" transform="{sc(.93)}"/><g class="ho" clip-path="url(#{cid})">{HOLES}</g>'
+            f'<path class="gr" d="{GRIP}"/><path class="ht" d="M130 264C147 282 151 302 147 324L113 324C109 302 113 282 130 264Z"/>'
+            f'<path class="ol" d="{_outline(s)}"/>{ball}{cota}</svg>')
+
+for p in PALAS:
+    p["avg"] = sum(p["peso"]) / 2
+    p["pow"] = round(((SS[p["forma"]] * .55 + p["bal_cat"] * .45) - 1) / 2 * 100)
+    p["name"] = f"{p['marca']} {p['modelo']}"
+    niv = tr(p["nivel"], "es")
+    p["exp"] = "Experto" in niv
+    p["adv"] = "Avanzado" in niv or "Experto" in niv
+    p["duro"] = tr(p.get("tacto", ""), "es") == "Duro"
+BY_ID = {p["id"]: p for p in PALAS}
+
+def puntua(p, st):
+    t = {"defiendo": 10, "todo": 50, "ataco": 92}[st["juego"]]
+    s = 100 - abs(p["pow"] - t)
+    if st["peso"] == "ligera": s -= max(0, p["avg"] - 352) * 2.2
+    if st["peso"] == "normal": s -= abs(p["avg"] - 366) * .8
+    if st["nivel"] == "empiezo":
+        s -= p["pow"] * .35
+        if p["precio"] > 300: s -= 12
+        if p["duro"]: s -= 20
+    if st["nivel"] == "intermedio" and p["exp"]: s -= 15
+    if st["nivel"] == "avanzado" and p["adv"]: s += 6
+    return s
+
+def wpos(p):
+    return max(0, min(100, (p["avg"] - 340) / 40 * 100))
+
+# --------------------------------------------------------------- piezas de HTML
+def ax(l, r, v, lang):
+    return (f'<div class="ax"><span>{l}</span><div class="trk" role="img" aria-label="{escape(T[lang]["entre"].format(l.lower(), r.lower(), round(v)))}">'
+            f'<i style="left:{v:.0f}%"></i></div><span class="r">{r}</span></div>')
+
+def tarjeta(p, lang, cur):
+    t = T[lang]; url = rel(cur, ruta(lang, "pala", p["slug"]))
+    return (f'<article class="card" data-forma="{FORMA_HASH[p["forma"]]}" data-pow="{p["pow"]}" data-avg="{p["avg"]:g}" data-precio="{p["precio"]:g}">'
+            f'<a class="cd" href="{url}"><div class="mini" data-dibujo="{p["id"]}">{dibujo(p["forma"], p["balance_mm"], p["name"], lang)}</div>'
+            f'<div><p class="br">{escape(p["marca"])}</p><h3>{escape(p["modelo"])}</h3><p class="mt">{FORMA[lang][p["forma"]]} · {peso_txt(p)} · {escape(tr(p["estilo"], lang))}</p></div></a>'
+            f'<div class="cf"><span class="pr">{eur(p["precio"], lang)}</span><a class="buy sm" href="{escape(compra(p, lang))}" target="_blank" rel="sponsored noopener">{t["ver"]}</a></div></article>')
+
+def resultado(p, lang, cur):
+    t = T[lang]; url = rel(cur, ruta(lang, "pala", p["slug"]))
+    return (f'<article class="rc"><a class="draw" href="{url}" aria-label="{t["ficha"]} {escape(p["name"])}">{dibujo(p["forma"], p["balance_mm"], p["name"], lang, 1)}</a>'
+            f'<div style="display:grid;gap:8px"><div><p class="br">{escape(p["marca"])}</p><h3><a href="{url}">{escape(p["modelo"])}</a></h3>'
+            f'<p class="mt">{FORMA[lang][p["forma"]]} · {peso_txt(p)}</p></div><p class="si">{escape(tr(p["si"], lang))}</p>'
+            f'<div class="rb"><span class="pr">{eur(p["precio"], lang)}</span><a class="buy sm" href="{escape(compra(p, lang))}" target="_blank" rel="sponsored noopener">{t["ver"]}</a></div></div></article>')
+
+def datos_js(lang, cur, extra=None):
+    t = T[lang]
+    d = {"lang": lang, "txt": {"ver": t["ver"], "ficha": t["ficha"], "ninguna": t["ninguna"]},
+         "palas": [{"id": p["id"], "name": p["name"], "marca": p["marca"], "modelo": p["modelo"], "formaTxt": FORMA[lang][p["forma"]],
+                    "pesoTxt": peso_txt(p), "avg": p["avg"], "pow": p["pow"], "precio": p["precio"], "precioTxt": eur(p["precio"], lang),
+                    "duro": p["duro"], "exp": p["exp"], "adv": p["adv"], "si": tr(p["si"], lang),
+                    "url": rel(cur, ruta(lang, "pala", p["slug"])), "buy": compra(p, lang)} for p in PALAS]}
+    if extra: extra(d)
+    return '<script type="application/json" id="pr-datos">' + json.dumps(d, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+
+LOGO = ('<picture><source srcset="{up}img/palareview-logo-oscuro.svg" media="(prefers-color-scheme: dark)">'
+        '<img src="{up}img/palareview-logo.svg" alt="PalaReview" width="{w}" height="{h}"></picture>')
+
+def pagina(lang, key, arg, cur, titulo, desc, cuerpo, nav_key=None, jsonld=None, js=False, body_class="", alt=None):
+    """alt: (key, arg) de la página equivalente en el otro idioma; por defecto, la misma clave."""
+    t = T[lang]; o = OTRO[lang]; up = rel(cur, "") if cur else ""
+    up = "../" * cur.count("/")
+    akey, aarg_o = alt if alt else (key, arg)
+    canon = DOMINIO + "/" + cur
+    alt_es = DOMINIO + "/" + (ruta("es", akey, aarg_o["es"] if isinstance(aarg_o, dict) else aarg_o) if lang == "en" else cur)
+    alt_en = DOMINIO + "/" + (ruta("en", akey, aarg_o["en"] if isinstance(aarg_o, dict) else aarg_o) if lang == "es" else cur)
+    otro_rel = rel(cur, (alt_en if lang == "es" else alt_es)[len(DOMINIO) + 1:])
+    nav = "".join(f'<a href="{rel(cur, ruta(lang, k.split("#")[0]))}{"#" + k.split("#")[1] if "#" in k else ""}"'
+                  + (' aria-current="page"' if k == nav_key else "") + f">{n}</a>" for k, n in t["nav"])
+    pie = "".join(f'<a href="{rel(cur, ruta(lang, k.split("#")[0]))}{"#" + k.split("#")[1] if "#" in k else ""}">{n}</a>' for k, n in t["pie"])
+    pie_l = "".join(f'<a href="{rel(cur, ruta(lang, k))}">{n}</a>' for k, n in t["pie_legal"])
+    robots = "" if LANZADA else '<meta name="robots" content="noindex">\n'
+    ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>\n' if jsonld else ""
+    return f"""<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{escape(titulo)}</title>
+<meta name="description" content="{escape(desc)}">
+{robots}<link rel="canonical" href="{canon}">
+<link rel="alternate" hreflang="es" href="{alt_es}">
+<link rel="alternate" hreflang="en" href="{alt_en}">
+<link rel="alternate" hreflang="x-default" href="{alt_es}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PalaReview">
+<meta property="og:locale" content="{'es_ES' if lang == 'es' else 'en_GB'}">
+<meta property="og:title" content="{escape(titulo)}">
+<meta property="og:description" content="{escape(desc)}">
+<meta property="og:url" content="{canon}">
+<link rel="icon" href="{up}favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{up}img/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="{up}img/apple-touch-icon.png">
+<link rel="preload" href="{up}fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="{up}css/fuentes.css">
+<link rel="stylesheet" href="{up}css/sitio.css">
+{ld}</head>
+<body{f' class="{body_class}"' if body_class else ''}>
+<header class="top"><div class="in">
+<a class="logo" href="{rel(cur, ruta(lang, 'home'))}" aria-label="{t['inicio']}">{LOGO.format(up=up, w=178, h=34)}</a>
+<a class="endorse" href="{t['bp_url']}">{t['endorse']}</a>
+<nav aria-label="{'Principal' if lang == 'es' else 'Main'}">{nav}</nav>
+<a class="lang" href="{otro_rel}" hreflang="{o}" lang="{o}">{t['otro']}</a>
+</div></header>
+<main>
+{cuerpo}
+</main>
+<footer class="foot band"><div class="in">
+<div><a class="logo" href="{rel(cur, ruta(lang, 'home'))}" aria-label="{t['inicio']}">{LOGO.format(up=up, w=210, h=40)}</a></div>
+<div>
+<nav aria-label="{'Pie' if lang == 'es' else 'Footer'}">{pie}</nav>
+<nav class="lg" aria-label="{t['legal']}">{pie_l}</nav>
+<p>{t['pie_about']}</p>
+<a class="bp" href="{t['bp_url']}">{t['pie_bp']}</a>
+<p>{t['pie_aff']}</p>
+<p>© {ANIO} PalaReview</p>
+</div>
+</div></footer>
+{f'<script src="{up}js/sitio.js" defer></script>' if js else ''}
+</body>
+</html>
+"""
+
+# ------------------------------------------------------------------- páginas
+def p_home(lang):
+    t = T[lang]; cur = ruta(lang, "home")
+    st = {"nivel": "intermedio", "juego": "todo", "peso": "normal"}
+    top = sorted(PALAS, key=lambda p: -puntua(p, st))[:3]
+    qs = "".join(f'<div><h2 class="q">{q}</h2><div class="seg" data-q="{k}" role="group" aria-label="{q}">'
+                 + "".join(f'<button type="button" data-v="{v}" aria-pressed="{str(st[k] == v).lower()}">{n}</button>' for v, n in ops)
+                 + "</div></div>" for k, q, ops in t["preguntas"])
+    rk = "".join(f'<article class="rkc"><h3><a href="{rel(cur, ruta(lang, "ranking", r["slug"][lang]))}">{r["t"][lang]}</a></h3><ol>'
+                 + "".join(f'<li><a href="{rel(cur, ruta(lang, "pala", p["slug"]))}">{escape(p["name"])}</a></li>' for p in r["f"](PALAS)[:3])
+                 + f'</ol><a class="more" href="{rel(cur, ruta(lang, "ranking", r["slug"][lang]))}">{t["ver_ranking"]}</a></article>' for r in RANKINGS)
+    cuerpo = f"""<div class="hero band" id="buscador"><div class="in">
+<div class="ttl"><h1>{t['h1']}</h1><p class="lead">{t['lead']}</p></div>
+<div class="qs">{qs}<p class="note">{t['nota_buscador']}</p></div>
+<div class="rs"><h2 class="q">{t['tres']}</h2><div class="res" id="res" aria-live="polite">{''.join(resultado(p, lang, cur) for p in top)}</div></div>
+</div></div>
+<div class="band" id="rankings"><div class="in">
+<h2>{t['rankings']}</h2><p class="sub">{t['rankings_sub']}</p>
+<div class="rk">{rk}</div>
+</div></div>
+{bloque_rejilla(lang, cur, "h2")}
+{bloque_guias(lang, cur)}
+{bloque_about(lang, cur, "h2")}
+{datos_js(lang, cur)}"""
+    ld = {"@context": "https://schema.org", "@type": "WebSite", "name": "PalaReview", "url": DOMINIO + "/" + cur, "inLanguage": lang,
+          "publisher": {"@type": "Organization", "name": "Bola Pádel", "url": "https://bolapadel.es"}}
+    return cur, pagina(lang, "home", None, cur, t["home_t"], t["home_d"], cuerpo, jsonld=ld, js=True)
+
+def bloque_rejilla(lang, cur, hn):
+    t = T[lang]
+    chips = f'<button type="button" data-v="todas" aria-pressed="true">{t["chip_todas"]}</button>' + "".join(
+        f'<button type="button" data-v="{FORMA_HASH[f]}" aria-pressed="false">{FORMA[lang][f]}</button>' for f in ("diamante", "lágrima", "híbrida", "redonda"))
+    ords = "".join(f'<option value="{v}">{n}</option>' for v, n in t["orden"])
+    cards = "".join(tarjeta(p, lang, cur) for p in sorted(PALAS, key=lambda p: -p["pow"]))
+    return f"""<div class="band line" id="palas"><div class="in">
+<div class="gh"><div><{hn}>{t['todas']}</{hn}><p class="sub">{t['todas_sub']}</p></div>
+<div class="ctrl"><div class="chips" id="fchips" role="group" aria-label="{t['campos']['forma']}">{chips}</div>
+<label class="sel" for="orden">{t['ordenar']}<select id="orden">{ords}</select></label></div></div>
+<div class="grid" id="grid">{cards}</div>
+<p class="empty" id="vacio" hidden>{t['vacio']}</p>
+</div></div>"""
+
+def bloque_guias(lang, cur):
+    t = T[lang]
+    cards = "".join(f'<a class="gc" href="{rel(cur, ruta(lang, "guia", g["slug"][lang]))}"><div class="shp">'
+                    + "".join(dibujo(f, g["balance"], FORMA[lang][f], lang) for f in g["formas"])
+                    + f'</div><h3>{g["titulo"][lang]}</h3><p>{g["intro"][lang]}</p><span class="more">{t["leer"]}</span></a>' for g in GUIAS)
+    return f"""<div class="band line" id="guias"><div class="in">
+<h2>{t['guias']}</h2><p class="sub">{t['guias_sub']}</p>
+<div class="gd">{cards}</div>
+</div></div>"""
+
+def bloque_about(lang, cur, hn):
+    t = T[lang]
+    return f"""<div class="band line"><div class="in ab">
+<div class="abt"><{hn}>{t['about_h']}</{hn}>{''.join(f'<p>{x}</p>' for x in t['about'])}</div>
+<div class="hw">{''.join(f'<div><h3>{h}</h3><p>{x}</p></div>' for h, x in t['como'])}</div>
+</div></div>"""
+
+def p_palas(lang):
+    t = T[lang]; cur = ruta(lang, "palas")
+    cuerpo = bloque_rejilla(lang, cur, "h1").replace('class="band line"', 'class="band"', 1)
+    return cur, pagina(lang, "palas", None, cur, t["palas_t"], t["palas_d"], cuerpo, nav_key="palas", js=True)
+
+def p_pala(p, lang):
+    t = T[lang]; c = t["campos"]; cur = ruta(lang, "pala", p["slug"])
+    filas = [("forma", FORMA[lang][p["forma"]]), ("peso", peso_txt(p)), ("balance", tr(p["balance"], lang)), ("cara", tr(p.get("cara"), lang)),
+             ("nucleo", tr(p.get("nucleo"), lang)), ("marco", tr(p.get("marco"), lang)), ("rugosidad", tr(p.get("rugosidad"), lang)),
+             ("tacto", tr(p.get("tacto"), lang)), ("perfil", p.get("perfil")), ("superficie", p.get("superficie")),
+             ("nivel", tr(p["nivel"], lang)), ("estilo", tr(p["estilo"], lang)), ("jugador", p.get("jugador"))]
+    spec = "".join(f"<div><dt>{c[k]}</dt><dd>{escape(v)}</dd></div>" for k, v in filas if v)
+    sim = sorted([x for x in PALAS if x is not p], key=lambda x: abs(x["pow"] - p["pow"]))[:3]
+    boton = t["ver_tienda"] if p.get("handle") else t["buscar_tienda"]
+    pc = f'{FORMA[lang][p["forma"]]} · {peso_txt(p)}' + ("" if p["balance_mm"] else f' · balance {escape(tr(p["balance"], lang).lower())}')
+    cuerpo = f"""<div class="band"><div class="in">
+<a class="back" href="{rel(cur, ruta(lang, 'palas'))}">{t['volver_palas']}</a>
+<div class="pg"><div class="plate">{dibujo(p['forma'], p['balance_mm'], p['name'], lang, 2)}<p class="pc">{pc}</p></div>
+<div class="info"><p class="br">{escape(p['marca'])}</p><h1>{escape(p['modelo'])}</h1>{f'<p class="who">{escape(t["de_jug"].format(p["jugador"]))}</p>' if p.get('jugador') else ''}
+<div class="tags"><span>{FORMA[lang][p['forma']]}</span><span>{escape(tr(p['estilo'], lang))}</span><span>{escape(tr(p['nivel'], lang))}</span></div>
+<div class="buyrow"><div><span class="pr big">{eur(p['precio'], lang)}</span><span class="pn">{t['precio_nota'].format(FECHA_PRECIOS[lang])}</span><span class="dc">{t['codigo']}</span></div>
+<a class="buy" href="{escape(compra(p, lang))}" target="_blank" rel="sponsored noopener">{boton}</a>
+<a class="ghost" href="{rel(cur, ruta(lang, 'comparar'))}#{p['id']}">{t['comparar_btn']}</a>
+<p class="aff">{t['aff']}</p></div>
+<div class="axes">{ax(*t['ejes'][0], p['pow'], lang)}{ax(*t['ejes'][1], wpos(p), lang)}<p class="note">{t['ejes_nota']}</p></div>
+<h2>{t['asi']}</h2>{''.join(f'<p>{escape(x)}</p>' for x in p['texto'][lang])}
+<div class="fit"><div><h3>{t['si']}</h3><p>{escape(tr(p['si'], lang))}</p></div><div><h3>{t['no']}</h3><p>{escape(tr(p['no'], lang))}</p></div></div>
+<h2>{t['tecnica']}</h2><dl class="spec">{spec}</dl><p class="src">{t['datos'].format(escape(tr(p['fuentes'], lang)))}</p></div></div>
+<h2 class="simh">{t['parecidas']}</h2><div class="grid">{''.join(tarjeta(x, lang, cur) for x in sim)}</div>
+</div></div>
+<div class="buybar"><div><b>{escape(p['modelo'])}</b><span class="pr">{eur(p['precio'], lang)}</span></div><a class="buy" href="{escape(compra(p, lang))}" target="_blank" rel="sponsored noopener">{t['ver']}</a></div>"""
+    desc = f"{FORMA[lang][p['forma']]} · {peso_txt(p)} · balance {tr(p['balance'], lang)}. {tr(p['si'], lang)}"
+    ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+        {"@type": "ListItem", "position": 1, "name": "PalaReview", "item": DOMINIO + "/" + ruta(lang, "home")},
+        {"@type": "ListItem", "position": 2, "name": t["nav"][1][1], "item": DOMINIO + "/" + ruta(lang, "palas")},
+        {"@type": "ListItem", "position": 3, "name": p["name"], "item": DOMINIO + "/" + cur}]}
+    return cur, pagina(lang, "pala", p["slug"], cur, t["pala_t"].format(p["name"]), desc, cuerpo, nav_key="palas", jsonld=ld, body_class="vp")
+
+def p_comparar(lang):
+    t = T[lang]; c = t["campos"]; cur = ruta(lang, "comparar")
+    filas = [c["forma"], c["peso"], c["balance"], t["perfil_cmp"], c["cara"], c["nucleo"], c["rugosidad"], c["tacto"], c["nivel"], c["estilo"], t["precio"], ""]
+    def extra(d):
+        d["filas"] = filas
+        for x, p in zip(d["palas"], PALAS):
+            x["celdas"] = [FORMA[lang][p["forma"]], peso_txt(p), escape(tr(p["balance"], lang)),
+                           f'<div class="trk" role="img" aria-label="{escape(T[lang]["entre"].format("control", t["ejes"][0][1].lower(), p["pow"]))}"><i style="left:{p["pow"]}%"></i></div>',
+                           escape(tr(p.get("cara"), lang) or "—"), escape(tr(p.get("nucleo"), lang) or "—"), escape(tr(p.get("rugosidad"), lang) or "—"),
+                           escape(tr(p.get("tacto"), lang) or "—"), escape(tr(p["nivel"], lang)), escape(tr(p["estilo"], lang)),
+                           f'<span class="pr">{eur(p["precio"], lang)}</span>',
+                           f'<a class="buy sm" href="{escape(compra(p, lang))}" target="_blank" rel="sponsored noopener">{t["ver"]}</a>']
+    sels = "".join(f'<label for="c{i}">{t["pala_n"].format(i+1)}<select id="c{i}"></select></label>' for i in range(3))
+    dibujos = "".join(f'<div data-dibujo="{p["id"]}">{dibujo(p["forma"], p["balance_mm"], p["name"], lang, 1)}</div>' for p in PALAS)
+    cuerpo = f"""<div class="band"><div class="in">
+<h1>{t['comparar_h']}</h1><p class="sub">{t['comparar_sub']}</p>
+<div class="csel">{sels}</div>
+<div id="cv"></div>
+<div hidden>{dibujos}</div>
+<p class="note">{t['aff']}</p>
+</div></div>
+{datos_js(lang, cur, extra)}"""
+    return cur, pagina(lang, "comparar", None, cur, t["comparar_t"], t["comparar_d"], cuerpo, nav_key="comparar", js=True)
+
+def p_rankings(lang):
+    t = T[lang]; cur = ruta(lang, "rankings")
+    rk = "".join(f'<article class="rkc"><h2 style="font-size:24px"><a href="{rel(cur, ruta(lang, "ranking", r["slug"][lang]))}" style="text-decoration:none">{r["t"][lang]}</a></h2><p class="mt">{r["d"][lang]}</p><ol>'
+                 + "".join(f'<li><a href="{rel(cur, ruta(lang, "pala", p["slug"]))}">{escape(p["name"])}</a></li>' for p in r["f"](PALAS)[:3])
+                 + f'</ol><a class="more" href="{rel(cur, ruta(lang, "ranking", r["slug"][lang]))}">{t["ver_ranking"]}</a></article>' for r in RANKINGS)
+    cuerpo = f'<div class="band"><div class="in"><h1>{t["rankings"]}</h1><p class="sub">{t["rankings_sub"]}</p><div class="rk">{rk}</div></div></div>'
+    return cur, pagina(lang, "rankings", None, cur, t["rankings_t"], t["rankings_d"], cuerpo, nav_key="rankings")
+
+def p_ranking(r, lang):
+    t = T[lang]; cur = ruta(lang, "ranking", r["slug"][lang]); lista = r["f"](PALAS)
+    items = "".join(f'<li><span class="no">{i}</span><a class="mini" href="{rel(cur, ruta(lang, "pala", p["slug"]))}" aria-label="{t["ficha"]} {escape(p["name"])}">{dibujo(p["forma"], p["balance_mm"], p["name"], lang)}</a>'
+                    f'<div><p class="br">{escape(p["marca"])}</p><h3><a href="{rel(cur, ruta(lang, "pala", p["slug"]))}">{escape(p["modelo"])}</a></h3>'
+                    f'<p class="mt">{FORMA[lang][p["forma"]]} · {peso_txt(p)} · balance {escape(tr(p["balance"], lang).lower())}</p></div>'
+                    f'<span class="pr">{eur(p["precio"], lang)}</span><a class="buy sm" href="{escape(compra(p, lang))}" target="_blank" rel="sponsored noopener">{t["ver"]}</a></li>'
+                    for i, p in enumerate(lista, 1))
+    cuerpo = f"""<div class="band"><div class="in">
+<a class="back" href="{rel(cur, ruta(lang, 'rankings'))}">{t['volver_rankings']}</a>
+<h1>{r['t'][lang]}</h1><p class="sub">{r['d'][lang]}</p>
+<ol class="rkl">{items}</ol>
+<p class="note" style="margin-top:16px">{t['aff']}</p>
+</div></div>"""
+    ld = {"@context": "https://schema.org", "@type": "ItemList", "name": r["t"][lang], "itemListElement": [
+        {"@type": "ListItem", "position": i, "url": DOMINIO + "/" + ruta(lang, "pala", p["slug"]), "name": p["name"]} for i, p in enumerate(lista, 1)]}
+    desc = r["d"][lang] + " " + ", ".join(p["name"] for p in lista[:3]) + "."
+    return cur, pagina(lang, "ranking", r["slug"][lang], cur, f'{r["t"][lang]} · PalaReview', desc, cuerpo, nav_key="rankings", jsonld=ld, alt=("ranking", r["slug"]))
+
+def p_guias(lang):
+    t = T[lang]; cur = ruta(lang, "guias")
+    cuerpo = bloque_guias(lang, cur).replace('class="band line"', 'class="band"', 1).replace(f"<h2>{t['guias']}</h2>", f"<h1>{t['guias']}</h1>", 1)
+    return cur, pagina(lang, "guias", None, cur, t["guias_t"], t["guias_d"], cuerpo, nav_key="guias")
+
+def enlace_guia(e, lang, cur):
+    tipo, v = e
+    if tipo == "forma":
+        n = {"es": {"redonda": "Ver redondas", "lágrima": "Ver lágrimas", "diamante": "Ver diamantes"},
+             "en": {"redonda": "See round rackets", "lágrima": "See teardrops", "diamante": "See diamonds"}}[lang][v]
+        return rel(cur, ruta(lang, "palas")) + "#" + FORMA_HASH[v], n
+    if tipo == "pala":
+        p = BY_ID[v]; return rel(cur, ruta(lang, "pala", p["slug"])), p["name"]
+    r = next(x for x in RANKINGS if x["id"] == v)
+    return rel(cur, ruta(lang, "ranking", r["slug"][lang])), r["t"][lang]
+
+def p_guia(g, lang):
+    t = T[lang]; cur = ruta(lang, "guia", g["slug"][lang])
+    figs = "".join(f'<figure>{dibujo(f, g["balance"], FORMA[lang][f], lang)}<figcaption>{FORMA[lang][f]}</figcaption></figure>' for f in g["formas"])
+    bloques = "".join(f"<h2>{h}</h2><p>{x}</p>" for h, x in g["bloques"][lang])
+    links = "".join(f'<a href="{u}">{escape(n)}</a>' for u, n in (enlace_guia(e, lang, cur) for e in g["enlaces"]))
+    cuerpo = f"""<div class="band"><div class="in art">
+<a class="back" href="{rel(cur, ruta(lang, 'guias'))}">{t['volver_guias']}</a>
+<h1>{g['titulo'][lang]}</h1><p class="lead2">{g['intro'][lang]}</p>
+<div class="shp">{figs}</div>{bloques}
+<div class="links">{links}</div>
+</div></div>"""
+    ld = {"@context": "https://schema.org", "@type": "Article", "headline": g["titulo"][lang], "inLanguage": lang,
+          "author": {"@type": "Person", "name": "Luis González"}, "publisher": {"@type": "Organization", "name": "Bola Pádel"}}
+    return cur, pagina(lang, "guia", g["slug"][lang], cur, f'{g["titulo"][lang]} · PalaReview', g["intro"][lang], cuerpo, nav_key="guias", jsonld=ld, alt=("guia", g["slug"]))
+
+def p_about(lang):
+    t = T[lang]; cur = ruta(lang, "about")
+    cuerpo = bloque_about(lang, cur, "h1").replace('class="band line"', 'class="band"', 1)
+    return cur, pagina(lang, "about", None, cur, t["about_t"], t["about_d"], cuerpo)
+
+def p_legal(key, lang):
+    t = T[lang]; cur = ruta(lang, key); c = legales.CONTENT[lang][key]()
+    toc = "".join(f'<a href="#{i}">{ti}</a>' for i, ti, _ in c["sections"])
+    body = c["short"] + "".join(legales.sec(i, ti, b) for i, ti, b in c["sections"])
+    trans = f'<p class="upd">{t["trans"]}</p>' if t["trans"] else ""
+    cuerpo = f"""<div class="phead band"><div class="in">
+<h1>{c['title']}</h1><p class="lead">{c['lead']}</p><p class="upd">{t['upd'].format(legales.FECHA[lang])}</p>{trans}
+</div></div>
+<div class="band"><div class="in doc">
+<nav class="toc" aria-label="{t['toc']}"><b>{t['toc']}</b>{toc}</nav>
+<div class="body">{body}</div>
+</div></div>"""
+    return cur, pagina(lang, key, None, cur, f"{c['title']} · PalaReview", c["desc"], cuerpo)
+
+def p_404():
+    t = T["es"]; te = T["en"]; cur = ""
+    cuerpo = f"""<div class="band"><div class="in art">
+<h1>{t['no_h']}</h1><p class="lead2">{t['no_p']}</p>
+<div class="links"><a href="/#buscador">{t['nav'][0][1]}</a><a href="/palas/">{t['ver_todas']}</a></div>
+<h2 lang="en">{te['no_h']}</h2><p lang="en">{te['no_p']}</p>
+<div class="links" lang="en"><a href="/en/#buscador">{te['nav'][0][1]}</a><a href="/en/rackets/">{te['ver_todas']}</a></div>
+</div></div>"""
+    html = pagina("es", "home", None, cur, t["no_t"], t["no_p"], cuerpo)
+    # GitHub Pages sirve 404.html en cualquier ruta: rutas absolutas para que los recursos carguen siempre
+    html = re.sub(r'(href|src|srcset)="(?!https?:|/|#)(?:\./)?', r'\1="/', html)
+    html = html.replace('<meta name="robots" content="noindex">\n', '').replace("<head>", '<head>\n<meta name="robots" content="noindex">', 1)
+    return "404.html", html
+
+# ------------------------------------------------------------------- construir
+def construir():
+    for n in SALIDA:
+        x = RAIZ / n
+        if x.is_dir(): shutil.rmtree(x)
+        elif x.exists(): x.unlink()
+    paginas = []
+    for lang in LANGS:
+        paginas += [p_home(lang), p_palas(lang), p_comparar(lang), p_rankings(lang), p_guias(lang), p_about(lang)]
+        paginas += [p_pala(p, lang) for p in PALAS]
+        paginas += [p_ranking(r, lang) for r in RANKINGS]
+        paginas += [p_guia(g, lang) for g in GUIAS]
+        paginas += [p_legal(k, lang) for k in ("aviso", "priv", "cook")]
+    for cur, html in paginas:
+        dest = RAIZ / cur / "index.html"
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        dest.write_text(html, encoding="utf-8")
+    nombre, html = p_404()
+    (RAIZ / nombre).write_text(html, encoding="utf-8")
+    # sitemap con las dos versiones de cada página
+    pares = {}
+    for cur, html in paginas:
+        m = re.search(r'hreflang="es" href="([^"]+)".*?hreflang="en" href="([^"]+)"', html, re.S)
+        pares[DOMINIO + "/" + cur] = m.groups()
+    urls = "".join(f'<url><loc>{loc}</loc><xhtml:link rel="alternate" hreflang="es" href="{es}"/><xhtml:link rel="alternate" hreflang="en" href="{en}"/></url>\n'
+                   for loc, (es, en) in pares.items())
+    (RAIZ / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+                                      'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + urls + "</urlset>\n", encoding="utf-8")
+    (RAIZ / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {DOMINIO}/sitemap.xml\n", encoding="utf-8")
+    (RAIZ / ".nojekyll").write_text("", encoding="utf-8")
+    print(f"{len(paginas) + 1} páginas · {len(PALAS)} palas · {'LANZADA' if LANZADA else 'noindex (sin lanzar)'}")
+    return paginas
+
+def _idx(m):
+    pre, path, h = m.group(1), m.group(2), m.group(3) or ""
+    if not pre and not path:
+        return m.group(0)          # enlaces solo con #ancla
+    return f'href="{pre}{path}index.html{h}"'
+
+def vista_previa(dest):
+    """Copia la web con enlaces a .../index.html, para verla fuera de GitHub Pages (p. ej. en un artefacto)."""
+    dest = pathlib.Path(dest)
+    if dest.exists(): shutil.rmtree(dest)
+    dest.mkdir(parents=True)
+    for n in SALIDA + ["css", "js", "fonts", "img", "favicon.svg"]:
+        x = RAIZ / n
+        if x.is_dir(): shutil.copytree(x, dest / n)
+        elif x.exists(): shutil.copy2(x, dest / n)
+    for f in dest.rglob("*.html"):
+        s = f.read_text(encoding="utf-8")
+        s = re.sub(r'href="(\./|(?:\.\./)*)((?:[a-z0-9-]+/)*)(#[a-z0-9-]*)?"', _idx, s)
+        s = re.sub(r'"url": "((?:\.\./)*(?:[a-z0-9-]+/)*)"', lambda m: f'"url": "{m.group(1)}index.html"', s)
+        f.write_text(s, encoding="utf-8")
+    print("vista previa en", dest)
+
+if __name__ == "__main__":
+    construir()
+    if "--vista-previa" in sys.argv:
+        vista_previa(sys.argv[sys.argv.index("--vista-previa") + 1])

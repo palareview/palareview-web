@@ -112,7 +112,7 @@ def es_priv():
       "<p>GitHub está en Estados Unidos y está adherida al Marco de Privacidad de Datos UE-EE. UU. Por eso la Comisión Europea considera que protege tus datos de forma adecuada.</p>"
       "<p>No vendemos ni cedemos tus datos. Solo los daríamos a una autoridad si una ley nos obligara.</p>"),
      ("tienda", "Cuando vas a la tienda",
-      "<p>Los botones «Ver precio» llevan a PadelPROShop. El enlace incluye el código BOLAPADEL y unas etiquetas que le dicen a la tienda que vienes de PalaReview. No llevan ningún dato tuyo.</p>"
+      "<p>Los botones «Comprar en PadelPROShop» llevan a PadelPROShop. El enlace incluye el código BOLAPADEL y unas etiquetas que le dicen a la tienda que vienes de PalaReview. No llevan ningún dato tuyo.</p>"
       "<p>Desde ese momento estás en la web de PadelPROShop. Qué datos recoge y cómo los usa lo decide la tienda, según su propia política de privacidad y de cookies.</p>"),
      ("derechos", "Tus derechos",
       "<p>Puedes pedirnos cuando quieras:</p>"
@@ -135,7 +135,7 @@ def es_priv():
             "Si nos escribes, usamos tu correo solo para contestarte.",
             "GitHub, que aloja la web, guarda tu dirección IP por seguridad.",
             "No vendemos ni cedemos tus datos.",
-            "Cuando pulsas «Ver precio», pasas a PadelPROShop y rige su política."]),
+            "Cuando pulsas «Comprar en PadelPROShop», pasas a PadelPROShop y rige su política."]),
         sections=s)
 
 def es_cook():
@@ -150,7 +150,7 @@ def es_cook():
       "<p>Las respuestas del buscador las eliges tú y no salen de tu navegador. La Agencia Española de Protección de Datos trata este tipo de preferencias, como elegir el idioma de una web, como técnicas: no necesitan tu permiso.</p>"
       "<p>No usamos analítica, publicidad, botones de redes sociales ni vídeos incrustados. Las fuentes de letra están en nuestro servidor, no en Google. Por eso no te sale ningún aviso de cookies.</p>"),
      ("tienda", "Cuando sales a la tienda",
-      "<p>Al pulsar «Ver precio» pasas a PadelPROShop. Esa web usa sus propias cookies, las gestiona ella y te las explica en su aviso. Allí decides tú cuáles aceptas.</p>"),
+      "<p>Al pulsar «Comprar en PadelPROShop» pasas a PadelPROShop. Esa web usa sus propias cookies, las gestiona ella y te las explica en su aviso. Allí decides tú cuáles aceptas.</p>"),
      ("borrar", "Cómo borrarlo",
       "<p>En los ajustes de privacidad de tu navegador, busca «cookies y datos de sitios» y elimina los de palareview.com. El buscador volverá a empezar de cero.</p>"),
      ("cambios", "Cambios",
@@ -244,7 +244,7 @@ def en_priv():
       "<p>GitHub is based in the United States and takes part in the EU-U.S. Data Privacy Framework. That's why the European Commission considers it protects your data adequately.</p>"
       "<p>We don't sell or share your data. We would only hand it to an authority if a law required us to.</p>"),
      ("shop", "When you go to the shop",
-      "<p>The “See price” buttons take you to PadelPROShop. The link carries the BOLAPADEL code and some tags that tell the shop you came from PalaReview. They carry no data about you.</p>"
+      "<p>The “Buy at PadelPROShop” buttons take you to PadelPROShop. The link carries the BOLAPADEL code and some tags that tell the shop you came from PalaReview. They carry no data about you.</p>"
       "<p>From then on you're on PadelPROShop's site. What data it collects and how it uses it is up to the shop, under its own privacy and cookie policy.</p>"),
      ("rights", "Your rights",
       "<p>You can ask us at any time for:</p>"
@@ -267,7 +267,7 @@ def en_priv():
             "If you email us, we only use your address to reply.",
             "GitHub, which hosts the site, logs your IP address for security.",
             "We don't sell or share your data.",
-            "When you tap “See price”, you move to PadelPROShop and its policy applies."]),
+            "When you tap “Buy at PadelPROShop”, you move to PadelPROShop and its policy applies."]),
         sections=s)
 
 def en_cook():
@@ -282,7 +282,7 @@ def en_cook():
       "<p>You choose the finder answers yourself and they never leave your browser. The Spanish Data Protection Agency treats preferences like this, such as choosing a site's language, as technical: they don't need your consent.</p>"
       "<p>We use no analytics, advertising, social media buttons or embedded videos. Fonts are on our own server, not Google's. That's why you don't see a cookie banner.</p>"),
      ("shop", "When you leave for the shop",
-      "<p>When you tap “See price” you move to PadelPROShop. That site uses its own cookies, manages them itself and explains them in its own notice. There, you choose which ones to accept.</p>"),
+      "<p>When you tap “Buy at PadelPROShop” you move to PadelPROShop. That site uses its own cookies, manages them itself and explains them in its own notice. There, you choose which ones to accept.</p>"),
      ("delete", "How to delete it",
       "<p>In your browser's privacy settings, look for “cookies and site data” and remove the data for palareview.com. The finder will start from scratch.</p>"),
      ("changes", "Changes",

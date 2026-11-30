@@ -70,8 +70,9 @@ def main():
         pvp = max(pvps) if pvps else None
         palas[h] = {"venta": venta, "pvp": pvp if pvp and pvp > venta else None, "hay": bool(con_stock)}
 
-    hoy = datetime.now(ZoneInfo("Europe/Madrid")).date().isoformat()
-    SALIDA.write_text(json.dumps({"fecha": hoy, "fuente": "padelproshop.com/products.json", "palas": palas},
+    ahora = datetime.now(ZoneInfo("Europe/Madrid"))
+    hoy = ahora.date().isoformat()
+    SALIDA.write_text(json.dumps({"fecha": hoy, "hora": ahora.strftime("%H:%M"), "fuente": "padelproshop.com/products.json", "palas": palas},
                                  ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     sin = sum(1 for p in palas.values() if not p["hay"])
     print(f"{hoy}: {len(palas)} palas con precio ({sin} sin stock). No están en la tienda: {len(faltan)}")

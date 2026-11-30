@@ -70,7 +70,7 @@ T = {
     como=[("Datos oficiales", "Peso, balance, forma y materiales salen de la web de cada marca y de las tiendas. Si no coinciden, lo decimos."), ("Texto nuestro", "Contamos para quién es cada pala, sin tecnicismos y sin copiar la descripción de la tienda."), ("Enlaces de afiliado", "Si compras desde aquí, la tienda nos paga una comisión. A ti no te cuesta ni un euro más.")],
     about_t="Quiénes somos · PalaReview", about_d="PalaReview es el buscador de palas de Bola Pádel, el medio de Luis González. Cómo trabajamos y de dónde salen los datos.",
     ver="Comprar en<br>PadelPROShop", ver_tienda="Comprar en<br>PadelPROShop", buscar_tienda="Buscar en<br>PadelPROShop", ficha="Ver ficha de la",
-    volver_palas="← Todas las palas", de_jug="La pala de {}", precio_nota="Precios del {}. Pueden cambiar: el que vale es el de la tienda.",
+    volver_palas="← Todas las palas", de_jug="La pala de {}", precio_nota="Precios comprobados en PadelPROShop el {}. Pueden cambiar: el que vale es el de la tienda.",
     con_cod="con BOLAPADEL", pvp_l="PVP", en_tienda="En PadelPROShop", con_codigo="con el código BOLAPADEL (−10 %)",
     ahorras="Te ahorras {} sobre el PVP.", agotada="Ahora mismo está agotada en la tienda.",
     codigo="Código BOLAPADEL: 10 % de descuento", comparar_btn="Comparar",
@@ -119,7 +119,7 @@ T = {
     como=[("Official specs", "Weight, balance, shape and materials come from each brand's website and from shops. If they don't match, we say so."), ("Our own words", "We explain who each racket is for, without jargon and without copying the shop's description."), ("Affiliate links", "If you buy from here, the shop pays us a commission. It doesn't cost you a cent more.")],
     about_t="About us · PalaReview", about_d="PalaReview is the racket finder from Bola Pádel, Luis González's padel news site. How we work and where the data comes from.",
     ver="Buy at<br>PadelPROShop", ver_tienda="Buy at<br>PadelPROShop", buscar_tienda="Search at<br>PadelPROShop", ficha="See the specs of the",
-    volver_palas="← All rackets", de_jug="{}'s racket", precio_nota="Prices as of {}. They may change: the shop's price is the one that counts.",
+    volver_palas="← All rackets", de_jug="{}'s racket", precio_nota="Prices checked at PadelPROShop on {}. They may change: the shop's price is the one that counts.",
     con_cod="with BOLAPADEL", pvp_l="RRP", en_tienda="At PadelPROShop", con_codigo="with code BOLAPADEL (−10%)",
     ahorras="You save {} on the RRP.", agotada="Out of stock in the shop right now.",
     codigo="Code BOLAPADEL: 10% off", comparar_btn="Compare",
@@ -261,7 +261,9 @@ def dibujo(forma, bal, nombre, lang, modo=0):
 _MESES_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 if PRECIOS.get("fecha"):
     _a, _m, _d = (int(x) for x in PRECIOS["fecha"].split("-"))
-    FECHA_PRECIOS = {"es": f"{_d}/{_m}/{_a}", "en": f"{_d} {_MESES_EN[_m - 1]} {_a}"}
+    _h = PRECIOS.get("hora")
+    FECHA_PRECIOS = {"es": f"{_d}/{_m}/{_a}" + (f" a las {_h}" if _h else ""),
+                     "en": f"{_d} {_MESES_EN[_m - 1]} {_a}" + (f" at {_h} (Madrid time)" if _h else "")}
 
 for p in PALAS:
     # precio: el de venta en PadelPROShop, el PVP si la tienda lo da y es mayor, y el final con BOLAPADEL (redondeado hacia arriba)

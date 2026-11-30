@@ -18,7 +18,6 @@ import legales  # noqa: E402
 DOMINIO = "https://palareview.com"
 LANZADA = False          # True el día del lanzamiento: quita el noindex de todas las páginas
 ANIO = 2026
-FECHA_PRECIOS = {"es": "noviembre de 2026", "en": "November 2026"}   # solo si no hay datos/precios.json
 
 _MANUALES = json.loads((RAIZ / "datos/palas.json").read_text(encoding="utf-8"))["palas"]
 _CATALOGO = json.loads((RAIZ / "datos/palas-catalogo.json").read_text(encoding="utf-8"))["palas"]
@@ -70,7 +69,9 @@ T = {
     como=[("Datos oficiales", "Peso, balance, forma y materiales salen de la web de cada marca y de las tiendas. Si no coinciden, lo decimos."), ("Texto nuestro", "Contamos para quién es cada pala, sin tecnicismos y sin copiar la descripción de la tienda."), ("Enlaces de afiliado", "Si compras desde aquí, la tienda nos paga una comisión. A ti no te cuesta ni un euro más.")],
     about_t="Quiénes somos · PalaReview", about_d="PalaReview es el buscador de palas de Bola Pádel, el medio de Luis González. Cómo trabajamos y de dónde salen los datos.",
     ver="Comprar en<br>PadelPROShop", ver_tienda="Comprar en<br>PadelPROShop", buscar_tienda="Buscar en<br>PadelPROShop", ficha="Ver ficha de la",
-    volver_palas="← Todas las palas", de_jug="La pala de {}", precio_nota="Precios comprobados en PadelPROShop el {}. Pueden cambiar: el que vale es el de la tienda.",
+    volver_palas="← Todas las palas", de_jug="La pala de {}", precio_nota="Precios de PadelPROShop<span class=\"ph\"></span>. Pueden cambiar: el que vale es el de la tienda.",
+    hora_hoy=", comprobados hoy a las {}", hora_dia=", comprobados el {} a las {}",
+    sin_precio="Mira el precio en la tienda", sin_precio_f="No hemos podido comprobar el precio en las últimas horas. Míralo en PadelPROShop.",
     con_cod="con BOLAPADEL", pvp_l="PVP", en_tienda="En PadelPROShop", con_codigo="con el código BOLAPADEL (−10 %)",
     ahorras="Te ahorras {} sobre el PVP.", agotada="Ahora mismo está agotada en la tienda.",
     codigo="Código BOLAPADEL: 10 % de descuento", comparar_btn="Comparar",
@@ -119,7 +120,9 @@ T = {
     como=[("Official specs", "Weight, balance, shape and materials come from each brand's website and from shops. If they don't match, we say so."), ("Our own words", "We explain who each racket is for, without jargon and without copying the shop's description."), ("Affiliate links", "If you buy from here, the shop pays us a commission. It doesn't cost you a cent more.")],
     about_t="About us · PalaReview", about_d="PalaReview is the racket finder from Bola Pádel, Luis González's padel news site. How we work and where the data comes from.",
     ver="Buy at<br>PadelPROShop", ver_tienda="Buy at<br>PadelPROShop", buscar_tienda="Search at<br>PadelPROShop", ficha="See the specs of the",
-    volver_palas="← All rackets", de_jug="{}'s racket", precio_nota="Prices checked at PadelPROShop on {}. They may change: the shop's price is the one that counts.",
+    volver_palas="← All rackets", de_jug="{}'s racket", precio_nota="PadelPROShop prices<span class=\"ph\"></span>. They may change: the shop's price is the one that counts.",
+    hora_hoy=", checked today at {} (Madrid time)", hora_dia=", checked on {} at {} (Madrid time)",
+    sin_precio="See the price in the shop", sin_precio_f="We couldn't check the price in the last few hours. See it at PadelPROShop.",
     con_cod="with BOLAPADEL", pvp_l="RRP", en_tienda="At PadelPROShop", con_codigo="with code BOLAPADEL (−10%)",
     ahorras="You save {} on the RRP.", agotada="Out of stock in the shop right now.",
     codigo="Code BOLAPADEL: 10% off", comparar_btn="Compare",
@@ -258,12 +261,6 @@ def dibujo(forma, bal, nombre, lang, modo=0):
             f'<path class="gr" d="{GRIP}"/><path class="ht" d="M130 264C147 282 151 302 147 324L113 324C109 302 113 282 130 264Z"/>'
             f'<path class="ol" d="{_outline(s)}"/>{ball}{cota}</svg>')
 
-_MESES_EN = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
-if PRECIOS.get("fecha"):
-    _a, _m, _d = (int(x) for x in PRECIOS["fecha"].split("-"))
-    _h = PRECIOS.get("hora")
-    FECHA_PRECIOS = {"es": f"{_d}/{_m}/{_a}" + (f" a las {_h}" if _h else ""),
-                     "en": f"{_d} {_MESES_EN[_m - 1]} {_a}" + (f" at {_h} (Madrid time)" if _h else "")}
 
 for p in PALAS:
     # precio: el de venta en PadelPROShop, el PVP si la tienda lo da y es mayor, y el final con BOLAPADEL (redondeado hacia arriba)
@@ -321,7 +318,7 @@ def ax(l, r, v, lang):
 def pz(p, lang):
     """Precio compacto: PVP tachado (si lo hay), precio final con BOLAPADEL y la etiqueta."""
     tach = f'<s>{eur(p["pvp"], lang)}</s>' if p["pvp"] else ""
-    return f'<span class="pw">{tach}<span class="pr">{eur(p["precio"], lang)}</span><small>{T[lang]["con_cod"]}</small></span>'
+    return f'<span class="pw" data-h="{escape(p.get("handle") or "")}">{tach}<span class="pr">{eur(p["precio"], lang)}</span><small>{T[lang]["con_cod"]}</small></span>'
 
 def tarjeta(p, lang, cur):
     t = T[lang]; url = rel(cur, ruta(lang, "pala", p["slug"]))
@@ -367,7 +364,7 @@ def pagina(lang, key, arg, cur, titulo, desc, cuerpo, nav_key=None, jsonld=None,
     robots = "" if LANZADA else '<meta name="robots" content="noindex">\n'
     ld = f'<script type="application/ld+json">{json.dumps(jsonld, ensure_ascii=False)}</script>\n' if jsonld else ""
     return f"""<!DOCTYPE html>
-<html lang="{lang}">
+<html lang="{lang}" data-precios="{up}datos/precios.json">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -412,6 +409,8 @@ def pagina(lang, key, arg, cur, titulo, desc, cuerpo, nav_key=None, jsonld=None,
 <p>© {ANIO} PalaReview</p>
 </div>
 </div></footer>
+<script type="application/json" id="pr-ptxt">{json.dumps({k: t[k] for k in ("con_cod", "pvp_l", "en_tienda", "con_codigo", "ahorras", "agotada", "precio_nota", "hora_hoy", "hora_dia", "sin_precio", "sin_precio_f")}, ensure_ascii=False).replace("</", "<\\/")}</script>
+<script src="{up}js/precios.js" defer></script>
 {f'<script src="{up}js/sitio.js" defer></script>' if js else ''}
 </body>
 </html>
@@ -526,9 +525,9 @@ def p_pala(p, lang):
 <div class="pg"><div class="plate">{plate}<p class="pc">{pc}</p></div>
 <div class="info"><p class="br">{escape(p['marca'])}</p><h1>{escape(p['modelo'])}</h1>{f'<p class="who">{escape(t["de_jug"].format(p["jugador"]))}</p>' if p.get('jugador') else ''}
 <div class="tags"><span>{FORMA[lang][p['forma']]}</span><span>{escape(tr(p['estilo'], lang))}</span><span>{escape(tr(p['nivel'], lang))}</span>{f"<span>{t['exclusiva']}</span>" if p.get('exclusiva') else ''}</div>
-<div class="buyrow"><div class="precios">{f'<p class="pv">{t["pvp_l"]} <s>{eur(p["pvp"], lang)}</s> · {t["en_tienda"]} {eur(p["venta"], lang)}</p>' if p['pvp'] else f'<p class="pv">{t["en_tienda"]} {eur(p["venta"], lang)}</p>'}
+<div class="buyrow"><div class="precios" data-h="{escape(p.get('handle') or '')}">{f'<p class="pv">{t["pvp_l"]} <s>{eur(p["pvp"], lang)}</s> · {t["en_tienda"]} {eur(p["venta"], lang)}</p>' if p['pvp'] else f'<p class="pv">{t["en_tienda"]} {eur(p["venta"], lang)}</p>'}
 <p class="fin"><span class="pr big">{eur(p['precio'], lang)}</span> <span class="dc">{t['con_codigo']}</span></p>
-{f'<p class="ah">{t["ahorras"].format(eur(round(p["pvp"] - p["precio"], 2), lang))}</p>' if p['pvp'] else ''}{f'<p class="ago">{t["agotada"]}</p>' if not p['hay'] else ''}<p class="pn">{t['precio_nota'].format(FECHA_PRECIOS[lang])}</p></div>
+{f'<p class="ah">{t["ahorras"].format(eur(round(p["pvp"] - p["precio"], 2), lang))}</p>' if p['pvp'] else ''}{f'<p class="ago">{t["agotada"]}</p>' if not p['hay'] else ''}<p class="pn">{t['precio_nota']}</p></div>
 <a class="buy" href="{escape(compra(p, lang))}" target="_blank" rel="sponsored noopener">{boton}</a>
 <a class="ghost" href="{rel(cur, ruta(lang, 'comparar'))}#{p['id']}">{t['comparar_btn']}</a>
 <p class="aff">{t['aff']}</p></div>

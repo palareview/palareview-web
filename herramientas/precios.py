@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pone al día los precios de las palas con los de PadelPROShop.
 
-Lo ejecuta GitHub Actions cada mañana (.github/workflows/precios.yml): lee el catálogo público
+Lo ejecuta GitHub Actions cada 15 minutos (.github/workflows/precios.yml): lee el catálogo público
 de la tienda (/products.json, unas 15 peticiones) y guarda en datos/precios.json, para cada handle:
   venta  precio al que la vende hoy la tienda (el más bajo de sus versiones con stock)
   pvp    precio tachado de la tienda (compare_at_price), si lo hay
@@ -72,10 +72,16 @@ def main():
 
     ahora = datetime.now(ZoneInfo("Europe/Madrid"))
     hoy = ahora.date().isoformat()
-    SALIDA.write_text(json.dumps({"fecha": hoy, "hora": ahora.strftime("%H:%M"), "fuente": "padelproshop.com/products.json", "palas": palas},
+    cambios = palas != antes   # si algún precio, PVP o stock ha cambiado, hay que reconstruir la web
+    import os
+    if os.environ.get("GITHUB_OUTPUT"):
+        with open(os.environ["GITHUB_OUTPUT"], "a") as f:
+            f.write(f"cambios={'true' if cambios else 'false'}\n")
+    SALIDA.write_text(json.dumps({"fecha": hoy, "hora": ahora.strftime("%H:%M"), "comprobado": ahora.isoformat(timespec="minutes"),
+                                  "fuente": "padelproshop.com/products.json", "palas": palas},
                                  ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
     sin = sum(1 for p in palas.values() if not p["hay"])
-    print(f"{hoy}: {len(palas)} palas con precio ({sin} sin stock). No están en la tienda: {len(faltan)}")
+    print(f"{hoy} {ahora:%H:%M}: {'hay cambios' if cambios else 'sin cambios'}. {len(palas)} palas con precio ({sin} sin stock). No están en la tienda: {len(faltan)}")
     for h in faltan:
         print("  no está:", h)
 

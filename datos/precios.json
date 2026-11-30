@@ -1,5 +1,5 @@
 {
- "fecha": "2026-11-29",
+ "fecha": "2026-11-30",
  "fuente": "padelproshop.com/products.json",
  "palas": {
   "pala-adidas-arrow-hit-2026": {
@@ -10,7 +10,7 @@
   "pala-adidas-arrow-hit-2026-ctrl": {
    "hay": true,
    "pvp": 399.95,
-   "venta": 189.9
+   "venta": 174.0
   },
   "pala-adidas-arrow-hit-carbon-2026": {
    "hay": true,
@@ -25,7 +25,7 @@
   "pala-adidas-arrow-hit-light-2026-a-sanchez": {
    "hay": true,
    "pvp": 299.95,
-   "venta": 212.95
+   "venta": 199.0
   },
   "pala-adidas-arrow-hit-pro-edt-2026": {
    "hay": true,
@@ -93,9 +93,9 @@
    "venta": 189.9
   },
   "pala-adidas-metalbone-ctrl-2026": {
-   "hay": true,
+   "hay": false,
    "pvp": 390.0,
-   "venta": 189.95
+   "venta": 174.9
   },
   "pala-adidas-metalbone-hrd-2026": {
    "hay": true,
@@ -250,7 +250,7 @@
   "pala-bullpadel-hack-05-fip-world-cup-espana-2026-paquito-navarro": {
    "hay": true,
    "pvp": 399.99,
-   "venta": 344.9
+   "venta": 289.0
   },
   "pala-bullpadel-hack-05-hybrid-2027": {
    "hay": true,
@@ -290,7 +290,7 @@
   "pala-bullpadel-impulse-pwr-2026": {
    "hay": true,
    "pvp": 150.0,
-   "venta": 65.0
+   "venta": 55.95
   },
   "pala-bullpadel-impulse-w-2026": {
    "hay": true,
@@ -554,8 +554,8 @@
   },
   "pala-joma-valkiria-pro-hrd-black-gray-2026": {
    "hay": true,
-   "pvp": null,
-   "venta": 150.0
+   "pvp": 150.0,
+   "venta": 69.95
   },
   "pala-joma-valkiria-pro-soft-marino-violeta-2027": {
    "hay": true,
@@ -620,7 +620,7 @@
   "pala-nox-at10-genius-12k-xtrem-by-agustin-tapia-2027": {
    "hay": true,
    "pvp": 389.95,
-   "venta": 378.9
+   "venta": 309.9
   },
   "pala-nox-at10-genius-18k-alum-by-agustin-tapia-2027": {
    "hay": true,
@@ -630,22 +630,22 @@
   "pala-nox-at10-genius-attack-12k-xtrem-by-agustin-tapia-2027": {
    "hay": true,
    "pvp": 389.95,
-   "venta": 388.9
+   "venta": 329.9
   },
   "pala-nox-at10-genius-attack-18k-by-agustin-tapia-2027": {
    "hay": true,
    "pvp": 389.95,
-   "venta": 388.9
+   "venta": 289.9
   },
   "pala-nox-at10-genuis-18k-alum-by-agustin-tapia": {
    "hay": true,
    "pvp": 390.0,
-   "venta": 199.9
+   "venta": 204.9
   },
   "pala-nox-at10-pro-cup-hard-by-agustin-tapia-2027": {
    "hay": true,
    "pvp": 199.95,
-   "venta": 198.9
+   "venta": 188.9
   },
   "pala-nox-at10-pro-cup-soft-by-agustin-tapia-2027": {
    "hay": true,
@@ -655,7 +655,7 @@
   "pala-nox-ea10-ventus-hybrid-12k-xtrem-by-edu-alonso-2027": {
    "hay": true,
    "pvp": 349.95,
-   "venta": 348.9
+   "venta": 296.9
   },
   "pala-nox-equation-hard-advanced-2026": {
    "hay": true,
@@ -690,7 +690,7 @@
   "pala-nox-ml10-ventus-control-3k-by-miguel-lamperti-2027": {
    "hay": true,
    "pvp": 349.95,
-   "venta": 348.9
+   "venta": 299.9
   },
   "pala-nox-ventus-hybrid-12k-lite-2027-marina-guinart": {
    "hay": true,
@@ -725,7 +725,7 @@
   "pala-oxdog-ultimate-p-ro-2026": {
    "hay": true,
    "pvp": 329.0,
-   "venta": 296.0
+   "venta": 263.0
   },
   "pala-oxdog-ultimate-pro-2026": {
    "hay": true,
@@ -758,7 +758,7 @@
    "venta": 220.95
   },
   "pala-siux-diablo-elite-6-2026": {
-   "hay": true,
+   "hay": false,
    "pvp": 269.95,
    "venta": 168.9
   },
@@ -810,7 +810,7 @@
   "pala-siux-fenix-pro-black-2027-leo-augsburger": {
    "hay": true,
    "pvp": 359.9,
-   "venta": 293.95
+   "venta": 269.0
   },
   "pala-siux-fenix-pro-se-fep-2026": {
    "hay": true,

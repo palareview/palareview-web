@@ -1,7 +1,7 @@
 name: Precios de las palas
 on:
   schedule:
-    - cron: "37 4 * * *"
+    - cron: "*/15 * * * *"
   workflow_dispatch:
   push:
     branches: [web]

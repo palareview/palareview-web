@@ -1,6 +1,6 @@
 """Textos legales de PalaReview (ES + EN). Los usa construir.py.
 Si cambia lo que hace la web (cookies, analítica, formularios...), cambiar estos textos y FECHA antes de publicar."""
-FECHA = {"es": "28 de noviembre de 2026", "en": "28 November 2026"}
+FECHA = {"es": "1 de diciembre de 2026", "en": "1 December 2026"}
 
 PAGES = {
     "aviso":  {"es": "aviso-legal",  "en": "legal-notice"},
@@ -55,7 +55,7 @@ def es_aviso():
       "<p>El pedido lo haces en PadelPROShop, con sus precios, sus condiciones de venta y su política de privacidad. PalaReview no interviene en el pago, el envío, la garantía ni las devoluciones. Para todo eso, habla con la tienda.</p>"),
      ("datos", "Datos de las palas y precios",
       "<p>Peso, balance, forma y materiales salen de la web de cada marca y de las tiendas. Los revisamos, pero pueden tener errores o cambiar sin aviso. Si las fuentes no coinciden, lo decimos en la ficha.</p>"
-      "<p>Los precios son orientativos. El que cuenta es el que ves en la tienda al comprar.</p>"
+      "<p>Los precios son los de PadelPROShop y los comprobamos cada 15 minutos. Si no hemos podido comprobarlos, no los enseñamos. Aun así, pueden cambiar: el que cuenta es el que ves en la tienda al comprar.</p>"
       "<p>Lo que escribimos de cada pala es una orientación. La elección es tuya.</p>"
       f"<p>¿Has visto un dato mal? Escríbenos a {h['mail']} y lo revisamos.</p>"),
      ("propiedad", "Propiedad intelectual",
@@ -187,7 +187,7 @@ def en_aviso():
       "<p>You place your order with PadelPROShop, under its prices, terms of sale and privacy policy. PalaReview has no part in payment, delivery, warranty or returns. For all of that, contact the shop.</p>"),
      ("specs", "Racket specs and prices",
       "<p>Weight, balance, shape and materials come from each brand's website and from shops. We check them, but they may contain errors or change without notice. When sources disagree, we say so on the racket page.</p>"
-      "<p>Prices are a guide. The one that counts is the price you see in the shop when you buy.</p>"
+      "<p>Prices are PadelPROShop's and we check them every 15 minutes. If we haven't been able to check them, we don't show them. Even so, they may change: the one that counts is the price you see in the shop when you buy.</p>"
       "<p>What we write about each racket is guidance. The choice is yours.</p>"
       f"<p>Spotted a wrong figure? Email us at {h['mail']} and we'll look into it.</p>"),
      ("ip", "Intellectual property",

@@ -42,7 +42,7 @@ def es_aviso():
      ("titular", "Quién está detrás",
       "<p>Estos son los datos que pide el artículo 10 de la Ley 34/2002, de servicios de la sociedad de la información y de comercio electrónico (LSSI-CE).</p>"
       + data([("Titular", "Luis González Sánchez"), ("NIF", h["nif"]), ("Domicilio", h["dom"]), ("Correo", h["mail"]), ("Web", "palareview.com")])
-      + '<p>PalaReview es un proyecto de <a href="https://bolapadel.es">Bola Pádel</a>, el medio de pádel que dirige Luis González.</p>'),
+      + '<p>PalaReview es un proyecto de <a href="https://bolapadel.es">Bola Pádel</a>.</p>'),
      ("que-es", "Qué es PalaReview",
       "<p>Un buscador y comparador de palas de pádel. Reunimos los datos oficiales de cada pala y los explicamos con palabras normales, para que elijas la que va con tu juego.</p>"
       "<p>PalaReview no vende palas ni cobra por usar la web. Para comprar, te mandamos a la tienda.</p>"
@@ -174,7 +174,7 @@ def en_aviso():
      ("owner", "Who runs PalaReview",
       "<p>This is the information required by Article 10 of Spanish Law 34/2002 on Information Society Services and Electronic Commerce (LSSI-CE).</p>"
       + data([("Owner", "Luis González Sánchez"), ("Tax ID (NIF)", h["nif"]), ("Address", h["dom"]), ("Email", h["mail"]), ("Website", "palareview.com")])
-      + '<p>PalaReview is a project of <a href="https://bolapadel.es/en/">Bola Pádel</a>, the padel news site run by Luis González.</p>'),
+      + '<p>PalaReview is a project of <a href="https://bolapadel.es/en/">Bola Pádel</a>.</p>'),
      ("what-it-is", "What PalaReview is",
       "<p>A padel racket finder and comparison site. We gather the official specs of each racket and explain them in plain words, so you can pick the one that suits your game.</p>"
       "<p>PalaReview doesn't sell rackets and using the site is free. To buy, we send you to the shop.</p>"

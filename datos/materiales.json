@@ -1,0 +1,20 @@
+{
+  "_nota": "Material de la CARA de cada pala, agrupado en carbono / mixta (carbono y fibra de vidrio) / vidrio. construir.py lo saca del campo «cara»: si el nombre dice carbono o vidrio, se agrupa solo. Aquí van los nombres comerciales que no lo dicen y las palas sueltas en las que la tienda no da la cara o la da mal. Cada línea, con su fuente. Sin fuente clara, la pala se queda sin material (no se inventa).",
+  "nombres": {
+    "Fibrix": {"m": "mixta", "fuente": "Bullpadel (fichas de Pearl y Wonder): fibra de vidrio + carbono"},
+    "Glaphite": {"m": "mixta", "fuente": "Bullpadel (ficha Ionic Power 26): fibra de vidrio + carbono"},
+    "Flex Fiber": {"m": "mixta", "fuente": "LOK en racketguide.com: «Flex Fiber - Fiberglass and Carbon Fiber»"},
+    "ASC": {"m": "carbono", "fuente": "Adidas ASC Carbon (Tennis Warehouse, Padel Market: carbono ASC)"},
+    "Amplitex 3K": {"m": "carbono", "fuente": "Siux Gea 2: carbono 3K Amplitex (racketcentral.com, padelful.com)"}
+  },
+  "palas": {
+    "adidas-arrow-hit-light-2026": {"m": "carbono", "fuente": "Padel Market: cara carbono"},
+    "joma-valkiria-flex-blue-white-2026": {"m": "mixta", "fuente": "Joma: plano 75 % fibra de vidrio + 25 % carbono (FlexSHIELD)"},
+    "lacoste-l-soft-2026": {"m": "mixta", "fuente": "PadelPROShop: cara con un 80 % de fibra de vidrio, carbono y fibra de vidrio"},
+    "lok-carb-on-hype-gen-2-2026": {"m": "carbono", "fuente": "LOK en racketguide.com: cara de carbono 6K (PadelPROShop pone «Carbono Flex Fiber»)"},
+    "lok-easy-flow-gen-2-2026": {"m": "mixta", "fuente": "LOK en racketguide.com: «Flex Fiber - Fiberglass and Carbon Fiber» (PadelPROShop pone «Carbono Flex Fiber»)"}
+  },
+  "sin_dato": {
+    "wilson-defy-ls-v1-se-2-2026": "Wilson solo dice «Comfort Flex Face» y la tienda no da la cara. Sin material hasta tener la fuente."
+  }
+}

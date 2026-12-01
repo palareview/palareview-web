@@ -46,7 +46,7 @@ if (res && D) {
   const pinta = () => {
     $$('.seg').forEach(g => $$('button', g).forEach(b => b.setAttribute('aria-pressed', String(st[g.dataset.q] === b.dataset.v))));
     const top = D.palas.map(p => ({p, s: score(p)})).sort((a, b) => b.s - a.s).slice(0, 3);
-    res.innerHTML = top.map(({p}) => `<article class="rc"><a class="draw" href="${esc(p.url)}" aria-label="${esc(D.txt.ficha)} ${esc(p.name)}">${imagen(p)}</a><div style="display:grid;gap:8px"><div><p class="br">${esc(p.marca)}</p><h3><a href="${esc(p.url)}">${esc(p.modelo)}</a></h3><p class="mt">${esc(p.formaTxt)} · ${esc(p.pesoTxt)}</p></div><p class="si">${esc(p.si)}</p><div class="rb">${precio(p)}<a class="buy sm" href="${esc(p.buy)}" target="_blank" rel="sponsored noopener">${D.txt.ver}</a></div></div></article>`).join('');
+    res.innerHTML = top.map(({p}) => `<article class="rc"><a class="draw" href="${esc(p.url)}" aria-label="${esc(D.txt.ficha)} ${esc(p.name)}">${imagen(p)}</a><div style="display:grid;gap:8px"><div><p class="br">${esc(p.marca)}</p><h3><a href="${esc(p.url)}">${esc(p.modelo)}</a></h3><p class="mt">${esc(p.formaTxt)} · ${esc(p.pesoTxt)}${p.matTxt ? ' · ' + esc(p.matTxt) : ''}</p></div><p class="si">${esc(p.si)}</p><div class="rb">${precio(p)}<a class="buy sm" href="${esc(p.buy)}" target="_blank" rel="sponsored noopener">${D.txt.ver}</a></div></div></article>`).join('');
   };
   $$('.seg').forEach(g => g.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
@@ -60,14 +60,14 @@ if (res && D) {
 /* ---------- todas las palas: filtrar y ordenar ---------- */
 const grid = $('#grid');
 if (grid && $('#fchips')) {
-  const chips = $('#fchips'), orden = $('#orden'), fmarca = $('#fmarca'), fnivel = $('#fnivel'), vacio = $('#vacio'), cuenta = $('#cuenta');
+  const chips = $('#fchips'), orden = $('#orden'), fmarca = $('#fmarca'), fnivel = $('#fnivel'), fmat = $('#fmat'), vacio = $('#vacio'), cuenta = $('#cuenta');
   const tarjetas = $$('.card', grid);
   let forma = 'todas';
   const ORD = {destacadas: (x, y) => y.dataset.prio - x.dataset.prio, pegada: (x, y) => y.dataset.pow - x.dataset.pow, control: (x, y) => x.dataset.pow - y.dataset.pow, ligera: (x, y) => x.dataset.avg - y.dataset.avg, precio: (x, y) => x.dataset.precio - y.dataset.precio};
   const aplica = () => {
     let n = 0;
     tarjetas.sort(ORD[orden.value] || ORD.destacadas).forEach(t => {
-      t.hidden = (forma !== 'todas' && t.dataset.forma !== forma) || (fmarca.value && t.dataset.marca !== fmarca.value) || (fnivel.value && t.dataset.nivel !== fnivel.value);
+      t.hidden = (forma !== 'todas' && t.dataset.forma !== forma) || (fmarca.value && t.dataset.marca !== fmarca.value) || (fnivel.value && t.dataset.nivel !== fnivel.value) || (fmat && fmat.value && t.dataset.mat !== fmat.value);
       if (!t.hidden) n++;
       grid.append(t);
     });
@@ -76,7 +76,7 @@ if (grid && $('#fchips')) {
     $$('button', chips).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === forma)));
   };
   chips.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; forma = b.dataset.v; aplica(); });
-  [orden, fmarca, fnivel].forEach(x => x.addEventListener('change', aplica));
+  [orden, fmarca, fnivel, fmat].forEach(x => x && x.addEventListener('change', aplica));
   const desdeHash = () => { const h = location.hash.slice(1); if ($(`button[data-v="${h}"]`, chips)) { forma = h; aplica(); } };
   window.addEventListener('hashchange', desdeHash);
   desdeHash();

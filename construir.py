@@ -331,16 +331,26 @@ def puntua(p, st):
     if st["peso"] == "ligera": s -= max(0, p["avg"] - 352) * 2.2
     if st["peso"] == "normal": s -= abs(p["avg"] - 366) * .8
     if st["nivel"] == "empiezo":
-        s -= p["pow"] * .35 + (20 if p["adv"] else 0) - (10 if p["ini"] else 0)
+        # quien empieza: fuera las avanzadas y las de tacto duro; de las que quedan, primero las de más valor (Luis, 1/12)
+        s -= p["pow"] * .35 + (60 if p["adv"] else 0)
         if p["precio"] > 300: s -= 12
-        if p["duro"]: s -= 20
+        if p["duro"]: s -= 40
     if st["nivel"] == "intermedio" and p["exp"]: s -= 15
     if st["nivel"] == "intermedio" and p["ini"]: s -= 8
     if st["nivel"] == "avanzado" and p["ini"]: s -= 20
     if st["nivel"] == "avanzado" and p["adv"]: s += 6
     if not p["hay"]: s -= 40
-    s += p["prio_n"] * 10   # empujón a las más caras y nuevas
+    s += p["prio_n"] * (40 if st["nivel"] == "empiezo" else 10)   # empujón a las más caras y nuevas
     return s
+
+def tres(orden):
+    """Las tres primeras, con dos como mucho de la misma marca."""
+    top, n = [], {}
+    for p in orden:
+        if n.get(p["marca"], 0) < 2:
+            top.append(p); n[p["marca"]] = n.get(p["marca"], 0) + 1
+        if len(top) == 3: break
+    return top
 
 def wpos(p):
     return max(0, min(100, (p["avg"] - 340) / 40 * 100))
@@ -461,7 +471,7 @@ def pagina(lang, key, arg, cur, titulo, desc, cuerpo, nav_key=None, jsonld=None,
 def p_home(lang):
     t = T[lang]; cur = ruta(lang, "home")
     st = {"nivel": "intermedio", "juego": "todo", "peso": "normal"}
-    top = sorted(PALAS, key=lambda p: -puntua(p, st))[:3]
+    top = tres(sorted(PALAS, key=lambda p: -puntua(p, st)))
     qs = "".join(f'<div><h2 class="q">{q}</h2><div class="seg" data-q="{k}" role="group" aria-label="{q}">'
                  + "".join(f'<button type="button" data-v="{v}" aria-pressed="{str(st[k] == v).lower()}">{n}</button>' for v, n in ops)
                  + "</div></div>" for k, q, ops in t["preguntas"])

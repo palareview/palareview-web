@@ -43,6 +43,12 @@ FORMA = {"es": {"redonda": "Redonda", "lágrima": "Lágrima", "híbrida": "Híbr
          "en": {"redonda": "Round", "lágrima": "Teardrop", "híbrida": "Hybrid", "diamante": "Diamond"}}
 FORMA_HASH = {"redonda": "redonda", "lágrima": "lagrima", "híbrida": "hibrida", "diamante": "diamante"}
 NIVEL_K = {"Iniciación": "iniciacion", "Intermedio": "intermedio", "Intermedio / avanzado": "intermedio", "Avanzado": "avanzado", "Experto": "avanzado"}
+# material de la cara (feedback de un lector, 1/12): carbono, carbono y vidrio, o fibra de vidrio
+MATERIAL = {"es": {"carbono": "Carbono", "mixta": "Carbono y vidrio", "vidrio": "Fibra de vidrio"},
+            "en": {"carbono": "Carbon", "mixta": "Carbon and glass", "vidrio": "Fibreglass"}}
+MATERIAL_LARGO = {"es": {"carbono": "carbono", "mixta": "carbono y fibra de vidrio", "vidrio": "fibra de vidrio"},
+                  "en": {"carbono": "carbon", "mixta": "carbon and fibreglass", "vidrio": "fibreglass"}}
+MATERIALES = json.loads((RAIZ / "datos/materiales.json").read_text(encoding="utf-8"))
 
 T = {
  "es": dict(
@@ -56,11 +62,11 @@ T = {
                ("peso", "Peso", [("ligera", "Ligera"), ("normal", "Normal"), ("igual", "Me da igual")])],
     nota_buscador="Las ordenamos con los datos de cada pala: forma, balance, peso y precio.", tres="Las tres que mejor encajan",
     rankings="Rankings", rankings_sub="Ordenados con los datos de cada marca.", ver_ranking="Ver ranking",
-    todas="Todas las palas", todas_sub="Cada pala con sus datos oficiales. Filtra por forma u ordénalas.", chip_todas="Todas",
+    todas="Todas las palas", todas_sub="Cada pala con sus datos oficiales. Filtra por forma, marca, nivel o material, u ordénalas.", chip_todas="Todas",
     ordenar="Ordenar", orden=[("destacadas", "Destacadas"), ("pegada", "Más pegada"), ("control", "Más control"), ("ligera", "Más ligeras"), ("precio", "Más baratas")],
     vacio="No hay palas con estos filtros.", ver_todas="Ver todas las palas", ver_n="Ver las {} palas", cuenta="{} palas",
     muestra="Palas", muestra_sub="Una muestra. En total hay {}, todas con sus datos oficiales.",
-    marca_lbl="Marca", todas_marcas="Todas", nivel_lbl="Nivel", todos_niveles="Todos",
+    marca_lbl="Marca", todas_marcas="Todas", nivel_lbl="Nivel", todos_niveles="Todos", mat_lbl="Material", todos_mat="Todos",
     niveles=[("iniciacion", "Iniciación"), ("intermedio", "Intermedio"), ("avanzado", "Avanzado")],
     top="Las {} primeras de {}.", ejes_nota_sin="Calculado con la forma y el peso: la marca no da el balance.",
     exclusiva="Exclusiva PadelPROShop",
@@ -107,11 +113,11 @@ T = {
                ("peso", "Weight", [("ligera", "Light"), ("normal", "Normal"), ("igual", "Don't mind")])],
     nota_buscador="We rank them with each racket's specs: shape, balance, weight and price.", tres="The three that fit best",
     rankings="Rankings", rankings_sub="Ranked with each brand's specs.", ver_ranking="See ranking",
-    todas="All rackets", todas_sub="Every racket with its official specs. Filter by shape or sort them.", chip_todas="All",
+    todas="All rackets", todas_sub="Every racket with its official specs. Filter by shape, brand, level or material, or sort them.", chip_todas="All",
     ordenar="Sort", orden=[("destacadas", "Featured"), ("pegada", "Most power"), ("control", "Most control"), ("ligera", "Lightest"), ("precio", "Cheapest")],
     vacio="No rackets match these filters.", ver_todas="See all rackets", ver_n="See all {} rackets", cuenta="{} rackets",
     muestra="Rackets", muestra_sub="A sample. There are {} in total, all with their official specs.",
-    marca_lbl="Brand", todas_marcas="All", nivel_lbl="Level", todos_niveles="All",
+    marca_lbl="Brand", todas_marcas="All", nivel_lbl="Level", todos_niveles="All", mat_lbl="Material", todos_mat="All",
     niveles=[("iniciacion", "Beginner"), ("intermedio", "Intermediate"), ("avanzado", "Advanced")],
     top="The top {} of {}.", ejes_nota_sin="Calculated from shape and weight: the brand doesn't give the balance.",
     exclusiva="PadelPROShop exclusive",
@@ -262,6 +268,29 @@ def dibujo(forma, bal, nombre, lang, modo=0):
             f'<path class="ol" d="{_outline(s)}"/>{ball}{cota}</svg>')
 
 
+def material(p):
+    """Material de la cara: ('carbono' | 'mixta' | 'vidrio' | None, ¿hay que explicarlo junto al nombre?).
+    Manda datos/materiales.json (palas sueltas y nombres comerciales); si no, lo que diga el nombre de la cara."""
+    if p["id"] in MATERIALES["palas"]:
+        return MATERIALES["palas"][p["id"]]["m"], True
+    if p["id"] in MATERIALES["sin_dato"]:
+        return None, False
+    cara = tr(p.get("cara") or "", "es")
+    if cara in MATERIALES["nombres"]:
+        return MATERIALES["nombres"][cara]["m"], True
+    s = cara.lower()
+    c, v = bool(re.search(r"carb", s)), bool(re.search(r"vidrio|glass", s))
+    return ("mixta" if c and v else "carbono" if c else "vidrio" if v else None), False
+
+def cara_txt(p, lang):
+    """La cara tal como la da la marca o la tienda; si es un nombre comercial, con su material al lado."""
+    cara = tr(p.get("cara"), lang)
+    if not p["mat"]:
+        return cara
+    if not cara:
+        return MATERIAL[lang][p["mat"]]
+    return f"{cara} ({MATERIAL_LARGO[lang][p['mat']]})" if p["mat_nombre"] else cara
+
 for p in PALAS:
     # precio: el de venta en PadelPROShop, el PVP si la tienda lo da y es mayor, y el final con BOLAPADEL (redondeado hacia arriba)
     _pr = PRECIOS["palas"].get(p.get("handle") or "")
@@ -281,6 +310,8 @@ for p in PALAS:
     p["adv"] = "Avanzado" in niv or "Experto" in niv
     p["duro"] = tr(p.get("tacto") or "", "es") in ("Duro", "Seco", "Firme")
     p["ini"] = niv == "Iniciación"
+    p["mat"], p["mat_nombre"] = material(p)
+
 ANIO_NUEVO = max(p["anio"] for p in PALAS)
 for p in PALAS:   # valor = PVP (o precio de venta) + 100 € si es de la colección más nueva
     p["prio"] = round((p["pvp"] or p["venta"]) + (100 if p["anio"] == ANIO_NUEVO else 0), 2)
@@ -320,25 +351,29 @@ def pz(p, lang):
     tach = f'<s>{eur(p["pvp"], lang)}</s>' if p["pvp"] else ""
     return f'<span class="pw" data-h="{escape(p.get("handle") or "")}">{tach}<span class="pr">{eur(p["precio"], lang)}</span><small>{T[lang]["con_cod"]}</small></span>'
 
+def mat_mt(p, lang):
+    """« · Carbono» para la línea de datos de tarjetas y resultados (nada si no hay fuente)."""
+    return f" · {MATERIAL[lang][p['mat']]}" if p["mat"] else ""
+
 def tarjeta(p, lang, cur):
     t = T[lang]; url = rel(cur, ruta(lang, "pala", p["slug"]))
-    return (f'<article class="card" data-forma="{FORMA_HASH[p["forma"]]}" data-marca="{escape(p["marca"])}" data-nivel="{NIVEL_K.get(tr(p["nivel"], "es"), "avanzado")}" data-pow="{p["pow"]}" data-avg="{p["avg"]:g}" data-precio="{p["precio"]:g}" data-prio="{p["prio"]:g}">'
+    return (f'<article class="card" data-forma="{FORMA_HASH[p["forma"]]}" data-marca="{escape(p["marca"])}" data-nivel="{NIVEL_K.get(tr(p["nivel"], "es"), "avanzado")}" data-mat="{p["mat"] or ""}" data-pow="{p["pow"]}" data-avg="{p["avg"]:g}" data-precio="{p["precio"]:g}" data-prio="{p["prio"]:g}">'
             f'<a class="cd" href="{url}"><div class="mini">{img_pala(p, lang, cur) or dibujo(p["forma"], p["balance_mm"], p["name"], lang)}</div>'
-            f'<div><p class="br">{escape(p["marca"])}</p><h3>{escape(p["modelo"])}</h3><p class="mt">{FORMA[lang][p["forma"]]} · {peso_txt(p)} · {escape(tr(p["estilo"], lang))}</p></div></a>'
+            f'<div><p class="br">{escape(p["marca"])}</p><h3>{escape(p["modelo"])}</h3><p class="mt">{FORMA[lang][p["forma"]]} · {peso_txt(p)} · {escape(tr(p["estilo"], lang))}{mat_mt(p, lang)}</p></div></a>'
             f'<div class="cf">{pz(p, lang)}<a class="buy sm" href="{escape(compra(p, lang))}" target="_blank" rel="sponsored noopener">{t["ver"]}</a></div></article>')
 
 def resultado(p, lang, cur):
     t = T[lang]; url = rel(cur, ruta(lang, "pala", p["slug"]))
     return (f'<article class="rc"><a class="draw" href="{url}" aria-label="{t["ficha"]} {escape(p["name"])}">{img_pala(p, lang, cur) or dibujo(p["forma"], p["balance_mm"], p["name"], lang, 1)}</a>'
             f'<div style="display:grid;gap:8px"><div><p class="br">{escape(p["marca"])}</p><h3><a href="{url}">{escape(p["modelo"])}</a></h3>'
-            f'<p class="mt">{FORMA[lang][p["forma"]]} · {peso_txt(p)}</p></div><p class="si">{escape(tr(p["si"], lang))}</p>'
+            f'<p class="mt">{FORMA[lang][p["forma"]]} · {peso_txt(p)}{mat_mt(p, lang)}</p></div><p class="si">{escape(tr(p["si"], lang))}</p>'
             f'<div class="rb">{pz(p, lang)}<a class="buy sm" href="{escape(compra(p, lang))}" target="_blank" rel="sponsored noopener">{t["ver"]}</a></div></div></article>')
 
 def datos_js(lang, cur, extra=None):
     t = T[lang]
     d = {"lang": lang, "txt": {"conCod": t["con_cod"], "ver": t["ver"], "ficha": t["ficha"], "ninguna": t["ninguna"], "silueta": t["silueta"], "formas": FORMA[lang]},
          "palas": [{"id": p["id"], "name": p["name"], "marca": p["marca"], "modelo": p["modelo"], "formaTxt": FORMA[lang][p["forma"]],
-                    "pesoTxt": peso_txt(p), "avg": p["avg"], "pow": p["pow"], "forma": p["forma"], "bal": p["balance_mm"], "precio": p["precio"], "precioTxt": eur(p["precio"], lang), "pvpTxt": eur(p["pvp"], lang) if p["pvp"] else "", "hay": p["hay"], "prioN": round(p["prio_n"], 3),
+                    "pesoTxt": peso_txt(p), "matTxt": MATERIAL[lang][p["mat"]] if p["mat"] else "", "avg": p["avg"], "pow": p["pow"], "forma": p["forma"], "bal": p["balance_mm"], "precio": p["precio"], "precioTxt": eur(p["precio"], lang), "pvpTxt": eur(p["pvp"], lang) if p["pvp"] else "", "hay": p["hay"], "prioN": round(p["prio_n"], 3),
                     "duro": p["duro"], "exp": p["exp"], "adv": p["adv"], "ini": p["ini"], "si": tr(p["si"], lang),
                     "url": rel(cur, ruta(lang, "pala", p["slug"])), "buy": compra(p, lang),
                     "foto": foto(p, cur) or "", "fotoG": foto(p, cur, True) or "", "alt": T[lang]["foto_alt"].format(p["name"])} for p in PALAS]}
@@ -452,6 +487,7 @@ def bloque_rejilla(lang, cur, hn):
         f'<button type="button" data-v="{FORMA_HASH[f]}" aria-pressed="false">{FORMA[lang][f]}</button>' for f in formas)
     marcas = "".join(f'<option value="{escape(m)}">{escape(m)}</option>' for m in sorted({p["marca"] for p in PALAS}, key=str.lower))
     niveles = "".join(f'<option value="{k}">{n}</option>' for k, n in t["niveles"])
+    mats = "".join(f'<option value="{k}">{MATERIAL[lang][k]}</option>' for k in ("carbono", "mixta", "vidrio") if any(p["mat"] == k for p in PALAS))
     ords = "".join(f'<option value="{v}">{n}</option>' for v, n in t["orden"])
     cards = "".join(tarjeta(p, lang, cur) for p in sorted(PALAS, key=PRIO))
     return f"""<div class="band" id="palas"><div class="in">
@@ -459,6 +495,7 @@ def bloque_rejilla(lang, cur, hn):
 <div class="ctrl" style="margin-bottom:20px"><div class="chips" id="fchips" role="group" aria-label="{t['campos']['forma']}">{chips}</div>
 <label class="sel" for="fmarca">{t['marca_lbl']}<select id="fmarca"><option value="">{t['todas_marcas']}</option>{marcas}</select></label>
 <label class="sel" for="fnivel">{t['nivel_lbl']}<select id="fnivel"><option value="">{t['todos_niveles']}</option>{niveles}</select></label>
+<label class="sel" for="fmat">{t['mat_lbl']}<select id="fmat"><option value="">{t['todos_mat']}</option>{mats}</select></label>
 <label class="sel" for="orden">{t['ordenar']}<select id="orden">{ords}</select></label></div>
 <div class="grid" id="grid">{cards}</div>
 <p class="empty" id="vacio" hidden>{t['vacio']}</p>
@@ -507,7 +544,7 @@ def p_palas(lang):
 
 def p_pala(p, lang):
     t = T[lang]; c = t["campos"]; cur = ruta(lang, "pala", p["slug"])
-    filas = [("forma", FORMA[lang][p["forma"]]), ("peso", peso_txt(p)), ("balance", tr(p["balance"], lang)), ("cara", tr(p.get("cara"), lang)),
+    filas = [("forma", FORMA[lang][p["forma"]]), ("peso", peso_txt(p)), ("balance", tr(p["balance"], lang)), ("cara", cara_txt(p, lang)),
              ("nucleo", tr(p.get("nucleo"), lang)), ("marco", tr(p.get("marco"), lang)), ("rugosidad", tr(p.get("rugosidad"), lang)),
              ("tacto", tr(p.get("tacto"), lang)), ("perfil", p.get("perfil")), ("superficie", p.get("superficie")),
              ("nivel", tr(p["nivel"], lang)), ("estilo", tr(p["estilo"], lang)), ("jugador", p.get("jugador")),
@@ -554,7 +591,7 @@ def p_comparar(lang):
         for x, p in zip(d["palas"], PALAS):
             x["celdas"] = [FORMA[lang][p["forma"]], peso_txt(p), escape(tr(p["balance"], lang)),
                            f'<div class="trk" role="img" aria-label="{escape(T[lang]["entre"].format("control", t["ejes"][0][1].lower(), p["pow"]))}"><i style="left:{p["pow"]}%"></i></div>',
-                           escape(tr(p.get("cara"), lang) or "—"), escape(tr(p.get("nucleo"), lang) or "—"), escape(tr(p.get("rugosidad"), lang) or "—"),
+                           escape(cara_txt(p, lang) or "—"), escape(tr(p.get("nucleo"), lang) or "—"), escape(tr(p.get("rugosidad"), lang) or "—"),
                            escape(tr(p.get("tacto"), lang) or "—"), escape(tr(p["nivel"], lang)), escape(tr(p["estilo"], lang)),
                            pz(p, lang),
                            f'<a class="buy sm" href="{escape(compra(p, lang))}" target="_blank" rel="sponsored noopener">{t["ver"]}</a>']

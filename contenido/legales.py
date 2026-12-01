@@ -100,16 +100,24 @@ def es_priv():
       "<ul><li><b>Para qué:</b> proteger la web y que funcione.</li>"
       "<li><b>Base legal:</b> el interés legítimo en mantener la web segura (artículo 6.1.f del RGPD).</li>"
       f"<li><b>Cuánto tiempo:</b> lo marca GitHub en su {gh}.</li></ul>"
+      "<h3>Cómo contamos las visitas</h3>"
+      "<p>Usamos Umami, un contador de visitas que no usa cookies ni guarda nada en tu navegador. Cuando abres una página, o pulsas «Comprar en PadelPROShop», a Umami le llega qué página es, desde qué web llegas, tu navegador, tu sistema, el tipo de dispositivo, el idioma y el tamaño de pantalla. Con tu dirección IP saca el país y la zona aproximada, y calcula un identificador que cambia cada mes. La IP no se guarda. No sabemos quién eres ni te seguimos por otras webs.</p>"
+      "<ul><li><b>Para qué:</b> saber cuánta gente usa la web, qué páginas y palas interesan y cuántos van a la tienda.</li>"
+      "<li><b>Base legal:</b> nuestro interés legítimo en saber cómo se usa la web para mejorarla (artículo 6.1.f del RGPD).</li>"
+      "<li><b>Cuánto tiempo:</b> 6 meses. Después se borra.</li>"
+      "<li><b>Si no quieres que te contemos:</b> activa «No rastrear» (Do Not Track) en tu navegador y Umami no registrará tus visitas.</li></ul>"
       "<h3>Si usas el buscador</h3>"
       f"<p>Tus respuestas (nivel, juego y peso) se guardan en tu propio navegador para que no tengas que repetirlas. No nos llegan. Lo contamos en la {link('es','cook','política de cookies')}.</p>"
       "<h3>Lo que no hacemos</h3>"
-      "<p>No hay registro, formularios, newsletter, analítica, publicidad ni botones de redes que rastreen. Las fuentes de letra se sirven desde nuestra web, sin pasar por Google.</p>"),
+      "<p>No hay registro, formularios, newsletter, publicidad ni botones de redes que rastreen. Las fuentes de letra se sirven desde nuestra web, sin pasar por Google.</p>"),
      ("terceros", "Quién más interviene",
       '<table class="tbl"><thead><tr><th scope="col">Quién</th><th scope="col">Qué hace</th></tr></thead><tbody>'
       "<tr><td>GitHub, Inc.</td><td>Aloja la web.</td></tr>"
       "<tr><td>IONOS</td><td>Da el servicio de correo de palareview.com. Recibe los correos que nos mandas.</td></tr>"
+      "<tr><td>Umami Software, Inc.</td><td>Cuenta las visitas, sin cookies.</td></tr>"
       "</tbody></table>"
       "<p>GitHub está en Estados Unidos y está adherida al Marco de Privacidad de Datos UE-EE. UU. Por eso la Comisión Europea considera que protege tus datos de forma adecuada.</p>"
+      "<p>Umami también está en Estados Unidos. Trata los datos de las visitas solo por encargo nuestro, según su acuerdo de tratamiento de datos.</p>"
       "<p>No vendemos ni cedemos tus datos. Solo los daríamos a una autoridad si una ley nos obligara.</p>"),
      ("tienda", "Cuando vas a la tienda",
       "<p>Los botones «Comprar en PadelPROShop» llevan a PadelPROShop. El enlace incluye el código BOLAPADEL y unas etiquetas que le dicen a la tienda que vienes de PalaReview. No llevan ningún dato tuyo.</p>"
@@ -125,13 +133,14 @@ def es_priv():
       '<p>Si crees que no hemos tratado bien tus datos, puedes reclamar ante la Agencia Española de Protección de Datos, en <a href="https://www.aepd.es">aepd.es</a>.</p>'),
      ("cambios", "Seguridad y cambios",
       "<p>La web va siempre por HTTPS: lo que viaja entre tu navegador y la web va cifrado.</p>"
-      "<p>Si un día añadimos newsletter, formularios o analítica, actualizaremos esta página antes y cambiaremos la fecha de arriba.</p>"),
+      "<p>Si un día añadimos newsletter o formularios, actualizaremos esta página antes y cambiaremos la fecha de arriba.</p>"),
     ]
     return dict(
         title="Política de privacidad", lead="Qué datos tuyos tratamos, que son pocos, y qué derechos tienes.",
         desc="Política de privacidad de PalaReview: qué datos tratamos, para qué y cómo ejercer tus derechos.",
         short=short("En corto", [
-            "No hay registro, formularios, newsletter ni analítica.",
+            "No hay registro, formularios ni newsletter.",
+            "Contamos las visitas con Umami, sin cookies y sin saber quién eres.",
             "Si nos escribes, usamos tu correo solo para contestarte.",
             "GitHub, que aloja la web, guarda tu dirección IP por seguridad.",
             "No vendemos ni cedemos tus datos.",
@@ -146,15 +155,16 @@ def es_cook():
       '<table class="tbl"><thead><tr><th scope="col">Qué</th><th scope="col">Para qué</th><th scope="col">Cuánto dura</th></tr></thead><tbody>'
       "<tr><td>Cookies</td><td>Ninguna. Ni nuestras ni de otros.</td><td>—</td></tr>"
       "<tr><td>Almacenamiento local del navegador</td><td>Recordar tus respuestas del buscador: nivel, juego y peso.</td><td>Hasta que lo borres</td></tr>"
+      "<tr><td>Umami (contador de visitas)</td><td>Contar visitas. No instala cookies ni guarda nada en tu navegador.</td><td>—</td></tr>"
       "</tbody></table>"
       "<p>Las respuestas del buscador las eliges tú y no salen de tu navegador. La Agencia Española de Protección de Datos trata este tipo de preferencias, como elegir el idioma de una web, como técnicas: no necesitan tu permiso.</p>"
-      "<p>No usamos analítica, publicidad, botones de redes sociales ni vídeos incrustados. Las fuentes de letra están en nuestro servidor, no en Google. Por eso no te sale ningún aviso de cookies.</p>"),
+      f"<p>Las visitas las contamos con Umami, que no usa cookies ni guarda nada en tu navegador. Te lo explicamos en la {link('es','priv','política de privacidad')}. No usamos publicidad, botones de redes sociales ni vídeos incrustados. Las fuentes de letra están en nuestro servidor, no en Google. Por eso no te sale ningún aviso de cookies.</p>"),
      ("tienda", "Cuando sales a la tienda",
       "<p>Al pulsar «Comprar en PadelPROShop» pasas a PadelPROShop. Esa web usa sus propias cookies, las gestiona ella y te las explica en su aviso. Allí decides tú cuáles aceptas.</p>"),
      ("borrar", "Cómo borrarlo",
       "<p>En los ajustes de privacidad de tu navegador, busca «cookies y datos de sitios» y elimina los de palareview.com. El buscador volverá a empezar de cero.</p>"),
      ("cambios", "Cambios",
-      "<p>Si algún día usamos cookies que no sean imprescindibles, por ejemplo para medir visitas, lo contaremos aquí y te pediremos permiso antes de instalar ninguna.</p>"
+      "<p>Si algún día usamos cookies que no sean imprescindibles, lo contaremos aquí y te pediremos permiso antes de instalar ninguna.</p>"
       f"<p>Más sobre tus datos en la {link('es','priv','política de privacidad')}.</p>"),
     ]
     return dict(
@@ -162,6 +172,7 @@ def es_cook():
         desc="Política de cookies de PalaReview: no usamos cookies y por eso no hay aviso de cookies.",
         short=short("En corto", [
             "No instalamos cookies. Ni nuestras ni de otros.",
+            "Contamos las visitas con Umami, que tampoco usa cookies.",
             "Por eso no te sale ningún aviso de cookies.",
             "El buscador guarda tus respuestas en tu navegador. No salen de ahí.",
             "En PadelPROShop rigen sus propias cookies."]),
@@ -232,16 +243,24 @@ def en_priv():
       "<ul><li><b>Why:</b> to protect the site and keep it running.</li>"
       "<li><b>Legal basis:</b> the legitimate interest in keeping the site secure (Article 6(1)(f) GDPR).</li>"
       f"<li><b>How long:</b> set by GitHub in its {gh}.</li></ul>"
+      "<h3>How we count visits</h3>"
+      "<p>We use Umami, a visit counter that sets no cookies and stores nothing in your browser. When you open a page, or tap “Buy at PadelPROShop”, Umami receives which page it is, which site you came from, your browser, your operating system, the device type, the language and the screen size. From your IP address it works out your country and rough area, and calculates an identifier that changes every month. The IP address is not stored. We don't know who you are and we don't follow you across other sites.</p>"
+      "<ul><li><b>Why:</b> to know how many people use the site, which pages and rackets they look at and how many go to the shop.</li>"
+      "<li><b>Legal basis:</b> our legitimate interest in knowing how the site is used so we can improve it (Article 6(1)(f) GDPR).</li>"
+      "<li><b>How long:</b> 6 months. Then it's deleted.</li>"
+      "<li><b>If you don't want to be counted:</b> turn on “Do Not Track” in your browser and Umami won't record your visits.</li></ul>"
       "<h3>If you use the finder</h3>"
       f"<p>Your answers (level, playing style and weight) are saved in your own browser so you don't have to repeat them. They never reach us. More in the {link('en','cook','cookie policy')}.</p>"
       "<h3>What we don't do</h3>"
-      "<p>No sign-up, forms, newsletter, analytics, advertising or tracking social buttons. Fonts are served from our own site, not from Google.</p>"),
+      "<p>No sign-up, forms, newsletter, advertising or tracking social buttons. Fonts are served from our own site, not from Google.</p>"),
      ("others", "Who else is involved",
       '<table class="tbl"><thead><tr><th scope="col">Who</th><th scope="col">What they do</th></tr></thead><tbody>'
       "<tr><td>GitHub, Inc.</td><td>Hosts the site.</td></tr>"
       "<tr><td>IONOS</td><td>Provides the palareview.com email service. Receives the emails you send us.</td></tr>"
+      "<tr><td>Umami Software, Inc.</td><td>Counts visits, without cookies.</td></tr>"
       "</tbody></table>"
       "<p>GitHub is based in the United States and takes part in the EU-U.S. Data Privacy Framework. That's why the European Commission considers it protects your data adequately.</p>"
+      "<p>Umami is also based in the United States. It handles visit data only on our behalf, under its data processing agreement.</p>"
       "<p>We don't sell or share your data. We would only hand it to an authority if a law required us to.</p>"),
      ("shop", "When you go to the shop",
       "<p>The “Buy at PadelPROShop” buttons take you to PadelPROShop. The link carries the BOLAPADEL code and some tags that tell the shop you came from PalaReview. They carry no data about you.</p>"
@@ -257,13 +276,14 @@ def en_priv():
       '<p>If you think we haven\'t handled your data properly, you can complain to the Spanish Data Protection Agency (AEPD) at <a href="https://www.aepd.es">aepd.es</a>.</p>'),
      ("changes", "Security and changes",
       "<p>The site always runs over HTTPS: what travels between your browser and the site is encrypted.</p>"
-      "<p>If we ever add a newsletter, forms or analytics, we'll update this page first and change the date at the top.</p>"),
+      "<p>If we ever add a newsletter or forms, we'll update this page first and change the date at the top.</p>"),
     ]
     return dict(
         title="Privacy policy", lead="What data of yours we handle (not much) and what your rights are.",
         desc="PalaReview privacy policy: what data we handle, why, and how to exercise your rights.",
         short=short("In short", [
-            "No sign-up, forms, newsletter or analytics.",
+            "No sign-up, forms or newsletter.",
+            "We count visits with Umami, without cookies and without knowing who you are.",
             "If you email us, we only use your address to reply.",
             "GitHub, which hosts the site, logs your IP address for security.",
             "We don't sell or share your data.",
@@ -278,15 +298,16 @@ def en_cook():
       '<table class="tbl"><thead><tr><th scope="col">What</th><th scope="col">Why</th><th scope="col">How long</th></tr></thead><tbody>'
       "<tr><td>Cookies</td><td>None. Neither ours nor anyone else's.</td><td>—</td></tr>"
       "<tr><td>Browser local storage</td><td>Remembering your finder answers: level, playing style and weight.</td><td>Until you delete it</td></tr>"
+      "<tr><td>Umami (visit counter)</td><td>Counting visits. Sets no cookies and stores nothing in your browser.</td><td>—</td></tr>"
       "</tbody></table>"
       "<p>You choose the finder answers yourself and they never leave your browser. The Spanish Data Protection Agency treats preferences like this, such as choosing a site's language, as technical: they don't need your consent.</p>"
-      "<p>We use no analytics, advertising, social media buttons or embedded videos. Fonts are on our own server, not Google's. That's why you don't see a cookie banner.</p>"),
+      f"<p>We count visits with Umami, which sets no cookies and stores nothing in your browser. More in the {link('en','priv','privacy policy')}. We use no advertising, social media buttons or embedded videos. Fonts are on our own server, not Google's. That's why you don't see a cookie banner.</p>"),
      ("shop", "When you leave for the shop",
       "<p>When you tap “Buy at PadelPROShop” you move to PadelPROShop. That site uses its own cookies, manages them itself and explains them in its own notice. There, you choose which ones to accept.</p>"),
      ("delete", "How to delete it",
       "<p>In your browser's privacy settings, look for “cookies and site data” and remove the data for palareview.com. The finder will start from scratch.</p>"),
      ("changes", "Changes",
-      "<p>If we ever use cookies that aren't essential, for example to count visits, we'll explain it here and ask your permission before setting any.</p>"
+      "<p>If we ever use cookies that aren't essential, we'll explain it here and ask your permission before setting any.</p>"
       f"<p>More about your data in the {link('en','priv','privacy policy')}.</p>"),
     ]
     return dict(
@@ -294,6 +315,7 @@ def en_cook():
         desc="PalaReview cookie policy: we use no cookies, so there is no cookie banner.",
         short=short("In short", [
             "We set no cookies. Neither ours nor anyone else's.",
+            "We count visits with Umami, which doesn't use cookies either.",
             "That's why there's no cookie banner.",
             "The finder keeps your answers in your browser. They stay there.",
             "PadelPROShop has its own cookies."]),

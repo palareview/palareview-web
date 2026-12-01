@@ -63,6 +63,7 @@ T = {
     nota_buscador="Las ordenamos con los datos de cada pala: forma, balance, peso y precio.", tres="Las tres que mejor encajan",
     rankings="Rankings", rankings_sub="Ordenados con los datos de cada marca.", ver_ranking="Ver ranking",
     todas="Todas las palas", todas_sub="Cada pala con sus datos oficiales. Filtra por forma, marca, nivel o material, u ordénalas.", chip_todas="Todas",
+    rk_orden=[("ranking", "Ranking"), ("baratas", "Más baratas"), ("caras", "Más caras")],
     ordenar="Ordenar", orden=[("destacadas", "Destacadas"), ("pegada", "Más pegada"), ("control", "Más control"), ("ligera", "Más ligeras"), ("precio", "Más baratas")],
     vacio="No hay palas con estos filtros.", ver_todas="Ver todas las palas", ver_n="Ver las {} palas", cuenta="{} palas",
     muestra="Palas", muestra_sub="Una muestra. En total hay {}, todas con sus datos oficiales.",
@@ -114,6 +115,7 @@ T = {
     nota_buscador="We rank them with each racket's specs: shape, balance, weight and price.", tres="The three that fit best",
     rankings="Rankings", rankings_sub="Ranked with each brand's specs.", ver_ranking="See ranking",
     todas="All rackets", todas_sub="Every racket with its official specs. Filter by shape, brand, level or material, or sort them.", chip_todas="All",
+    rk_orden=[("ranking", "Ranking"), ("baratas", "Cheapest"), ("caras", "Most expensive")],
     ordenar="Sort", orden=[("destacadas", "Featured"), ("pegada", "Most power"), ("control", "Most control"), ("ligera", "Lightest"), ("precio", "Cheapest")],
     vacio="No rackets match these filters.", ver_todas="See all rackets", ver_n="See all {} rackets", cuenta="{} rackets",
     muestra="Rackets", muestra_sub="A sample. There are {} in total, all with their official specs.",
@@ -615,7 +617,7 @@ def p_rankings(lang):
 
 def p_ranking(r, lang):
     t = T[lang]; cur = ruta(lang, "ranking", r["slug"][lang]); total = r["f"](PALAS); lista = total[:TOP]
-    items = "".join(f'<li><span class="no">{i}</span><a class="mini" href="{rel(cur, ruta(lang, "pala", p["slug"]))}" aria-label="{t["ficha"]} {escape(p["name"])}">{img_pala(p, lang, cur) or dibujo(p["forma"], p["balance_mm"], p["name"], lang)}</a>'
+    items = "".join(f'<li data-pos="{i}" data-precio="{p["precio"]:g}"><span class="no">{i}</span><a class="mini" href="{rel(cur, ruta(lang, "pala", p["slug"]))}" aria-label="{t["ficha"]} {escape(p["name"])}">{img_pala(p, lang, cur) or dibujo(p["forma"], p["balance_mm"], p["name"], lang)}</a>'
                     f'<div><p class="br">{escape(p["marca"])}</p><h3><a href="{rel(cur, ruta(lang, "pala", p["slug"]))}">{escape(p["modelo"])}</a></h3>'
                     f'<p class="mt">{FORMA[lang][p["forma"]]} · {peso_txt(p)} · balance {escape(tr(p["balance"], lang).lower())}</p></div>'
                     f'{pz(p, lang)}<a class="buy sm" href="{escape(compra(p, lang))}" target="_blank" rel="sponsored noopener">{t["ver"]}</a></li>'
@@ -623,13 +625,14 @@ def p_ranking(r, lang):
     cuerpo = f"""<div class="band"><div class="in">
 <a class="back" href="{rel(cur, ruta(lang, 'rankings'))}">{t['volver_rankings']}</a>
 <h1>{r['t'][lang]}</h1><p class="sub">{r['d'][lang]}{' ' + t['top'].format(TOP, len(total)) if len(total) > TOP else ''}</p>
+<div class="ctrl" style="margin-top:18px"><label class="sel" for="rorden" hidden>{t['ordenar']}<select id="rorden">{''.join(f'<option value="{v}">{n}</option>' for v, n in t['rk_orden'])}</select></label></div>
 <ol class="rkl">{items}</ol>
 <p class="note" style="margin-top:16px">{t['aff']}</p>
 </div></div>"""
     ld = {"@context": "https://schema.org", "@type": "ItemList", "name": r["t"][lang], "itemListElement": [
         {"@type": "ListItem", "position": i, "url": DOMINIO + "/" + ruta(lang, "pala", p["slug"]), "name": p["name"]} for i, p in enumerate(lista, 1)]}
     desc = r["d"][lang] + " " + ", ".join(p["name"] for p in lista[:3]) + "."
-    return cur, pagina(lang, "ranking", r["slug"][lang], cur, f'{r["t"][lang]} · PalaReview', desc, cuerpo, nav_key="rankings", jsonld=ld, alt=("ranking", r["slug"]))
+    return cur, pagina(lang, "ranking", r["slug"][lang], cur, f'{r["t"][lang]} · PalaReview', desc, cuerpo, nav_key="rankings", jsonld=ld, alt=("ranking", r["slug"]), js=True)
 
 def p_guias(lang):
     t = T[lang]; cur = ruta(lang, "guias")

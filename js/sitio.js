@@ -103,4 +103,21 @@ if (cv && D) {
   };
   pinta();
 }
+
+/* ---------- rankings: ordenar por precio, con el precio del momento ---------- */
+const rkl = $('.rkl'), rorden = $('#rorden');
+if (rkl && rorden) {
+  const filas = $$('li', rkl), caja = rorden.closest('label');
+  // el desplegable solo aparece si los precios están comprobados (precios.js)
+  const listo = () => { caja.hidden = document.documentElement.dataset.preciosOk !== '1'; };
+  listo();
+  document.addEventListener('precios', listo);
+  const agotada = li => li.dataset.hay === '0' ? 1 : 0;   // las agotadas, al final
+  const ORD = {
+    ranking: (a, b) => a.dataset.pos - b.dataset.pos,
+    baratas: (a, b) => agotada(a) - agotada(b) || a.dataset.precio - b.dataset.precio || a.dataset.pos - b.dataset.pos,
+    caras: (a, b) => agotada(a) - agotada(b) || b.dataset.precio - a.dataset.precio || a.dataset.pos - b.dataset.pos,
+  };
+  rorden.addEventListener('change', () => filas.sort(ORD[rorden.value] || ORD.ranking).forEach(li => rkl.append(li)));
+}
 }

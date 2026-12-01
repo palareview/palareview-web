@@ -2,7 +2,7 @@ name: Fotos de las palas
 on:
   workflow_dispatch:
   push:
-    branches: [web]
+    branches: [main]
     paths:
       - "datos/palas.json"
       - "datos/palas-catalogo.json"

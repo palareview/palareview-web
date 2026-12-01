@@ -39,9 +39,9 @@ RUTAS = {
 }
 SALIDA = ["index.html", "404.html", "sitemap.xml", "robots.txt", "palas", "comparar", "rankings", "guias", "quienes-somos", "aviso-legal", "privacidad", "cookies", "en"]
 
-FORMA = {"es": {"redonda": "Redonda", "lágrima": "Lágrima", "híbrida": "Híbrida", "diamante": "Diamante", "geométrica": "Geométrica"},
-         "en": {"redonda": "Round", "lágrima": "Teardrop", "híbrida": "Hybrid", "diamante": "Diamond", "geométrica": "Geometric"}}
-FORMA_HASH = {"redonda": "redonda", "lágrima": "lagrima", "híbrida": "hibrida", "diamante": "diamante", "geométrica": "geometrica"}
+FORMA = {"es": {"redonda": "Redonda", "lágrima": "Lágrima", "híbrida": "Híbrida", "diamante": "Diamante"},
+         "en": {"redonda": "Round", "lágrima": "Teardrop", "híbrida": "Hybrid", "diamante": "Diamond"}}
+FORMA_HASH = {"redonda": "redonda", "lágrima": "lagrima", "híbrida": "hibrida", "diamante": "diamante"}
 NIVEL_K = {"Iniciación": "iniciacion", "Intermedio": "intermedio", "Intermedio / avanzado": "intermedio", "Avanzado": "avanzado", "Experto": "avanzado"}
 
 T = {
@@ -447,7 +447,7 @@ def p_home(lang):
 def bloque_rejilla(lang, cur, hn):
     """Todas las palas, con filtros (página /palas/)."""
     t = T[lang]
-    formas = [f for f in ("diamante", "geométrica", "lágrima", "híbrida", "redonda") if any(p["forma"] == f for p in PALAS)]
+    formas = [f for f in ("diamante", "lágrima", "híbrida", "redonda") if any(p["forma"] == f for p in PALAS)]
     chips = f'<button type="button" data-v="todas" aria-pressed="true">{t["chip_todas"]}</button>' + "".join(
         f'<button type="button" data-v="{FORMA_HASH[f]}" aria-pressed="false">{FORMA[lang][f]}</button>' for f in formas)
     marcas = "".join(f'<option value="{escape(m)}">{escape(m)}</option>' for m in sorted({p["marca"] for p in PALAS}, key=str.lower))

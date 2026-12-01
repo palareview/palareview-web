@@ -4171,7 +4171,7 @@
    "slug": "bullpadel-neuron-02-edge-2027",
    "marca": "Bullpadel",
    "modelo": "Neuron 02 Edge 2027",
-   "forma": "geométrica",
+   "forma": "diamante",
    "peso": [
     365,
     375
@@ -4217,12 +4217,12 @@
    "auto": true,
    "texto": {
     "es": [
-     "Forma geométrica: una cabeza de líneas rectas, distinta al diamante de siempre.",
+     "Forma de diamante. La zona buena está en la parte alta: está hecha para atacar.",
      "Pesa entre 365 y 375 g, con balance alto. El peso arriba ayuda en el remate. Peso de competición.",
      "Cara de X-TEND CARBON 3K, núcleo Hard EVA y superficie 3D Grain. Goma dura: más control cuando le pegas fuerte."
     ],
     "en": [
-     "Geometric shape: a head with straight lines, different from the classic diamond.",
+     "Diamond shape. The sweet spot sits high: it's built to attack.",
      "It weighs 365 to 375 g, with a high balance. Weight up top helps on the smash. Competition weight.",
      "X-TEND CARBON 3K face, Hard EVA core and 3D Grain surface. Hard rubber: more control when you hit hard."
     ]
@@ -4241,7 +4241,7 @@
    "slug": "bullpadel-neuron-02-comfort-2027",
    "marca": "Bullpadel",
    "modelo": "Neuron 02 Comfort 2027",
-   "forma": "geométrica",
+   "forma": "diamante",
    "peso": [
     360,
     370
@@ -4287,12 +4287,12 @@
    "auto": true,
    "texto": {
     "es": [
-     "Forma geométrica: una cabeza de líneas rectas, distinta al diamante de siempre.",
+     "Diamante. Más pegada arriba y menos margen cuando la bola te pilla baja.",
      "Pesa entre 360 y 370 g, con balance alto. El peso arriba ayuda en el remate.",
      "Cara de Fibrix, núcleo MultiEVA y superficie 3D Grain."
     ],
     "en": [
-     "Geometric shape: a head with straight lines, different from the classic diamond.",
+     "Diamond. More punch up top and less margin when the ball catches you low.",
      "It weighs 360 to 370 g, with a high balance. Weight up top helps on the smash.",
      "Fibrix face, MultiEVA core and 3D Grain surface."
     ]
@@ -4737,7 +4737,7 @@
    "slug": "bullpadel-vertex-05-geo-2027",
    "marca": "Bullpadel",
    "modelo": "Vertex 05 GEO 2027",
-   "forma": "geométrica",
+   "forma": "diamante",
    "peso": [
     365,
     375
@@ -4783,12 +4783,12 @@
    "auto": true,
    "texto": {
     "es": [
-     "Forma geométrica: una cabeza de líneas rectas, distinta al diamante de siempre.",
+     "Diamante. Más pegada arriba y menos margen cuando la bola te pilla baja.",
      "Pesa entre 365 y 375 g. La tienda no publica el balance. Peso de competición.",
      "Cara de X-TREND CARBON 3K, núcleo MultiEVA y superficie Top Spin."
     ],
     "en": [
-     "Geometric shape: a head with straight lines, different from the classic diamond.",
+     "Diamond. More punch up top and less margin when the ball catches you low.",
      "It weighs 365 to 375 g. The shop doesn't publish the balance. Competition weight.",
      "X-TREND CARBON 3K face, MultiEVA core and Top Spin surface."
     ]
@@ -5236,7 +5236,7 @@
    "slug": "bullpadel-xplo-02-2027",
    "marca": "Bullpadel",
    "modelo": "Xplo 02 2027",
-   "forma": "geométrica",
+   "forma": "diamante",
    "peso": [
     365,
     375
@@ -5282,12 +5282,12 @@
    "auto": true,
    "texto": {
     "es": [
-     "Forma geométrica: una cabeza de líneas rectas, distinta al diamante de siempre.",
+     "Diamante. Más pegada arriba y menos margen cuando la bola te pilla baja.",
      "Pesa entre 365 y 375 g, con balance alto. El peso arriba ayuda en el remate. Peso de competición.",
      "Cara de X-TEND CARBON 3K, núcleo MultiEVA y superficie 3D Grain."
     ],
     "en": [
-     "Geometric shape: a head with straight lines, different from the classic diamond.",
+     "Diamond. More punch up top and less margin when the ball catches you low.",
      "It weighs 365 to 375 g, with a high balance. Weight up top helps on the smash. Competition weight.",
      "X-TEND CARBON 3K face, MultiEVA core and 3D Grain surface."
     ]
@@ -5306,7 +5306,7 @@
    "slug": "bullpadel-xplo-02-comfort-2027",
    "marca": "Bullpadel",
    "modelo": "Xplo 02 Comfort 2027",
-   "forma": "geométrica",
+   "forma": "diamante",
    "peso": [
     365,
     375
@@ -5356,12 +5356,12 @@
    "auto": true,
    "texto": {
     "es": [
-     "Forma geométrica: una cabeza de líneas rectas, distinta al diamante de siempre.",
+     "Diamante. Más pegada arriba y menos margen cuando la bola te pilla baja.",
      "Pesa entre 365 y 375 g, con balance alto (unos 26,5 cm). El peso arriba ayuda en el remate. Peso de competición.",
      "Cara de Fibrix, núcleo MultiEVA y superficie 3D Grain. La tienda habla de tacto intermedio."
     ],
     "en": [
-     "Geometric shape: a head with straight lines, different from the classic diamond.",
+     "Diamond. More punch up top and less margin when the ball catches you low.",
      "It weighs 365 to 375 g, with a high balance (about 26.5 cm). Weight up top helps on the smash. Competition weight.",
      "Fibrix face, MultiEVA core and 3D Grain surface. The shop describes the feel as intermediate."
     ]

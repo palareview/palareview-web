@@ -41,7 +41,7 @@ JUGADORES = {"Ale Galán": "Ale Galán", "Agustín Tapia": "Agustín Tapia", "Ag
              "Marta Ortega": "Marta Ortega"}
 MARCA = {"Star Vie": "StarVie", "Vibor-a": "Vibor-A", "Nox": "Nox", "LOK": "LOK"}
 PREFIJO = re.compile(r"^(adidas|babolat|bullpadel|drop shot|head|joma|lacoste|lok|nox|oxdog|siux|starvie|vibor-a|wilson)\s+", re.I)
-FORMA = {"D": "diamante", "R": "redonda", "L": "lágrima", "G": "geométrica"}
+FORMA = {"D": "diamante", "R": "redonda", "L": "lágrima", "G": "diamante"}   # geométrica (Bullpadel) va con diamante (Luis, 1/12)
 NIVEL = {"A": ("Avanzado", "Advanced"), "I": ("Intermedio", "Intermediate"), "N": ("Iniciación", "Beginner")}
 ESTILO = {"diamante": ("Potencia", "Power"), "geométrica": ("Potencia", "Power"), "lágrima": ("Polivalente", "All-round"), "redonda": ("Control", "Control")}
 BAL = {"alto": ("Alto", "High", 3), "elevado": ("Alto", "High", 3), "medio-alto": ("Medio-alto", "Medium-high", 2.5), "medio": ("Medio", "Medium", 2),

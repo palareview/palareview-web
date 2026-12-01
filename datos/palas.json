@@ -1,0 +1,502 @@
+{
+  "_nota": "Datos oficiales de marcas y tiendas, sin inventar. 'handle' = lo que va tras /products/ en PadelPROShop (comprobado el 29/11/2026). Sin handle, el botón lleva al buscador de PadelPROShop. Estas fichas mandan sobre datos/palas-catalogo.json. 'precio' = PVP de referencia en euros. Textos propios, nada copiado.",
+  "palas": [
+    {
+      "id": "vertex-05",
+      "slug": "bullpadel-vertex-05-2027",
+      "marca": "Bullpadel",
+      "modelo": "Vertex 05 2027",
+      "jugador": "Juan Tello",
+      "forma": "diamante",
+      "peso": [
+        365,
+        375
+      ],
+      "balance_mm": 255,
+      "balance": {
+        "es": "≈ 25,5 cm · medio-alto",
+        "en": "≈ 25.5 cm · medium-high"
+      },
+      "bal_cat": 2.5,
+      "cara": "X-Tend Carbon 12K",
+      "nucleo": "MultiEVA",
+      "rugosidad": "Top Spin",
+      "tacto": {
+        "es": "Medio",
+        "en": "Medium"
+      },
+      "superficie": "530 cm²",
+      "nivel": {
+        "es": "Avanzado",
+        "en": "Advanced"
+      },
+      "estilo": {
+        "es": "Polivalente",
+        "en": "All-round"
+      },
+      "precio": 349.9,
+      "handle": "pala-bullpadel-vertex-05-2027",
+      "fuentes": {
+        "es": "Bullpadel, PadelPROShop y Padel Market",
+        "en": "Bullpadel, PadelPROShop and Padel Market"
+      },
+      "texto": {
+        "es": [
+          "Es de diamante, pero Bullpadel no la vende como una pala solo de pegada: la recomienda para juego polivalente.",
+          "Balance medio-alto. Arriba ayuda. Abajo, toca mover más peso.",
+          "Peso de pala de competición: entre 365 y 375 g."
+        ],
+        "en": [
+          "It's a diamond, but Bullpadel doesn't sell it as a pure power racket: it recommends it for all-round play.",
+          "Medium-high balance. It helps you up at the net. Down low, there's more weight to move.",
+          "Competition weight: between 365 and 375 g."
+        ]
+      },
+      "si": {
+        "es": "Llevas tiempo jugando y quieres atacar sin descuidar la defensa.",
+        "en": "You've been playing a while and want to attack without neglecting defence."
+      },
+      "no": {
+        "es": "Estás empezando o vienes de una redonda ligera.",
+        "en": "You're just starting out or coming from a light round racket."
+      }
+    },
+    {
+      "id": "vertex-05-hybrid",
+      "slug": "bullpadel-vertex-05-hybrid-2027",
+      "marca": "Bullpadel",
+      "modelo": "Vertex 05 Hybrid 2027",
+      "jugador": "",
+      "forma": "híbrida",
+      "peso": [
+        365,
+        375
+      ],
+      "balance_mm": 250,
+      "balance": {
+        "es": "≈ 25 cm · medio",
+        "en": "≈ 25 cm · medium"
+      },
+      "bal_cat": 2,
+      "cara": "X-Tend Carbon 12K",
+      "nucleo": {
+        "es": "MultiEVA de varias densidades",
+        "en": "Multi-density MultiEVA"
+      },
+      "rugosidad": "Top Spin",
+      "tacto": {
+        "es": "Medio",
+        "en": "Medium"
+      },
+      "perfil": "38 mm",
+      "superficie": "529 cm²",
+      "nivel": {
+        "es": "Avanzado",
+        "en": "Advanced"
+      },
+      "estilo": {
+        "es": "Control",
+        "en": "Control"
+      },
+      "precio": 349.95,
+      "handle": "pala-bullpadel-vertex-05-hybrid-2027",
+      "fuentes": {
+        "es": "Padel Market y PadelPROShop",
+        "en": "Padel Market and PadelPROShop"
+      },
+      "texto": {
+        "es": [
+          "La misma familia que la Vertex 05, con otra cabeza: forma híbrida y el balance un poco más bajo.",
+          "Bullpadel la enfoca a defender, controlar y mover rápido la pala.",
+          "Para quien construye el punto desde atrás y espera su bola."
+        ],
+        "en": [
+          "Same family as the Vertex 05, with a different head: hybrid shape and a slightly lower balance.",
+          "Bullpadel aims it at defending, controlling and moving the racket quickly.",
+          "For players who build the point from the back and wait for their ball."
+        ]
+      },
+      "si": {
+        "es": "Te gusta mandar desde el fondo y no necesitas rematar por tres.",
+        "en": "You like to run the point from the back and don't need to smash it out of the court."
+      },
+      "no": {
+        "es": "Buscas una pala que pegue sola por arriba.",
+        "en": "You want a racket that does the hitting for you overhead."
+      }
+    },
+    {
+      "id": "vertex-05-w",
+      "slug": "bullpadel-vertex-05-w-2027",
+      "marca": "Bullpadel",
+      "modelo": "Vertex 05 W 2027",
+      "jugador": "Delfi Brea",
+      "forma": "diamante",
+      "peso": [
+        350,
+        360
+      ],
+      "balance_mm": 254,
+      "balance": {
+        "es": "≈ 25,4 cm · medio-alto",
+        "en": "≈ 25.4 cm · medium-high"
+      },
+      "bal_cat": 2.5,
+      "cara": "Fibrix",
+      "nucleo": "MultiEVA",
+      "rugosidad": "Top Spin",
+      "tacto": {
+        "es": "Intermedio",
+        "en": "Intermediate"
+      },
+      "perfil": "38 mm",
+      "superficie": "530 cm²",
+      "nivel": {
+        "es": "Avanzado",
+        "en": "Advanced"
+      },
+      "estilo": {
+        "es": "Polivalente",
+        "en": "All-round"
+      },
+      "precio": 294.95,
+      "handle": "pala-bullpadel-vertex-05-w-2027",
+      "fuentes": {
+        "es": "Bullpadel, Padel Market y PadelPROShop",
+        "en": "Bullpadel, Padel Market and PadelPROShop"
+      },
+      "texto": {
+        "es": [
+          "La Vertex en versión ligera: entre 350 y 360 g, unos 15 g menos que la de Tello.",
+          "La cara es de Fibrix, que Bullpadel usa para dar un tacto más cómodo.",
+          "Sigue siendo diamante. Pero se deja mover."
+        ],
+        "en": [
+          "The Vertex in a lighter build: 350 to 360 g, about 15 g less than Tello's.",
+          "The face is Fibrix, which Bullpadel uses for a more comfortable feel.",
+          "Still a diamond. But it's easy to move."
+        ]
+      },
+      "si": {
+        "es": "Quieres una diamante polivalente sin cargar el brazo.",
+        "en": "You want an all-round diamond that's easy on the arm."
+      },
+      "no": {
+        "es": "Te gustan las palas pesadas que empujan solas.",
+        "en": "You like heavy rackets that drive the ball on their own."
+      }
+    },
+    {
+      "id": "coello-pro",
+      "slug": "head-coello-pro-2026",
+      "marca": "Head",
+      "modelo": "Coello Pro 2026",
+      "jugador": "Arturo Coello",
+      "forma": "diamante",
+      "peso": [
+        370,
+        370
+      ],
+      "balance_mm": 272,
+      "balance": {
+        "es": "27,2 cm · alto",
+        "en": "27.2 cm · high"
+      },
+      "bal_cat": 3,
+      "cara": {
+        "es": "Carbon Hybrid (carbono y fibra de vidrio)",
+        "en": "Carbon Hybrid (carbon and fibreglass)"
+      },
+      "nucleo": "Power Foam",
+      "rugosidad": {
+        "es": "Rugoso 3D",
+        "en": "3D rough"
+      },
+      "tacto": {
+        "es": "Duro",
+        "en": "Hard"
+      },
+      "nivel": {
+        "es": "Experto",
+        "en": "Expert"
+      },
+      "estilo": {
+        "es": "Potencia",
+        "en": "Power"
+      },
+      "precio": 349.95,
+      "handle": "pala-head-coello-pro-2026",
+      "fuentes": {
+        "es": "Head y PadelPROShop",
+        "en": "Head and PadelPROShop"
+      },
+      "texto": {
+        "es": [
+          "La más pesada de la gama Coello, 370 g, y la de balance más alto de esta lista.",
+          "Head la hace para jugadores de competición que buscan potencia pura.",
+          "Si llegas tarde a una bola baja, lo notas. Si llegas bien arriba, también."
+        ],
+        "en": [
+          "The heaviest in the Coello range, 370 g, and the highest balance on this list.",
+          "Head builds it for competition players after pure power.",
+          "If you're late to a low ball, you'll feel it. If you get there in time up top, you'll feel that too."
+        ]
+      },
+      "si": {
+        "es": "Juegas mucho, tienes técnica y quieres cerrar los puntos por arriba.",
+        "en": "You play a lot, have the technique and want to finish points overhead."
+      },
+      "no": {
+        "es": "Defiendes mucho desde el fondo o buscas un tacto blando.",
+        "en": "You defend a lot from the back or want a soft feel."
+      }
+    },
+    {
+      "id": "at10-genius",
+      "slug": "nox-at10-genius-18k-alum-2026",
+      "marca": "Nox",
+      "modelo": "AT10 Genius 18K Alum 2026",
+      "jugador": "Agustín Tapia",
+      "forma": "lágrima",
+      "peso": [
+        360,
+        375
+      ],
+      "balance_mm": 0,
+      "balance": {
+        "es": "Ajustable con contrapesos de 2 y 4 g",
+        "en": "Adjustable with 2 g and 4 g weights"
+      },
+      "bal_cat": 2,
+      "cara": {
+        "es": "Carbono 18K aluminizado",
+        "en": "Aluminised 18K carbon"
+      },
+      "nucleo": {
+        "es": "MLD Black EVA (multicapa)",
+        "en": "MLD Black EVA (multilayer)"
+      },
+      "rugosidad": "Dual Spin",
+      "nivel": {
+        "es": "Avanzado",
+        "en": "Advanced"
+      },
+      "estilo": {
+        "es": "Polivalente",
+        "en": "All-round"
+      },
+      "precio": 389.99,
+      "handle": "pala-nox-at10-genuis-18k-alum-by-agustin-tapia",
+      "fuentes": {
+        "es": "Nox y PadelPROShop",
+        "en": "Nox and PadelPROShop"
+      },
+      "texto": {
+        "es": [
+          "La pala de Tapia. Lágrima: el punto medio entre la redonda y el diamante.",
+          "Lo distinto es el Weight Balance: contrapesos que se cambian para mover el balance.",
+          "Un día, más control. Otro, más pegada. La misma pala."
+        ],
+        "en": [
+          "Tapia's racket. Teardrop: halfway between round and diamond.",
+          "What sets it apart is Weight Balance: swappable weights that shift the balance.",
+          "One day, more control. Another, more punch. Same racket."
+        ]
+      },
+      "si": {
+        "es": "Juegas de todo y te gusta ajustar el material a tu juego.",
+        "en": "You play a bit of everything and like to tune your gear to your game."
+      },
+      "no": {
+        "es": "Buscas algo sencillo o barato para empezar.",
+        "en": "You want something simple or cheap to start with."
+      }
+    },
+    {
+      "id": "metalbone-35",
+      "slug": "adidas-metalbone-3-5-2026",
+      "marca": "Adidas",
+      "modelo": "Metalbone 3.5 2026",
+      "jugador": "Ale Galán",
+      "forma": "diamante",
+      "peso": [
+        345,
+        360
+      ],
+      "balance_mm": 0,
+      "balance": {
+        "es": "Alto · ajustable hasta 11,2 g",
+        "en": "High · adjustable up to 11.2 g"
+      },
+      "bal_cat": 3,
+      "cara": {
+        "es": "Carbono aluminizado 16K",
+        "en": "16K aluminised carbon"
+      },
+      "nucleo": "EVA Soft Performance",
+      "rugosidad": "Spin Blade",
+      "nivel": {
+        "es": "Avanzado",
+        "en": "Advanced"
+      },
+      "estilo": {
+        "es": "Potencia",
+        "en": "Power"
+      },
+      "precio": 389.9,
+      "handle": "pala-adidas-metalbone-2026",
+      "fuentes": {
+        "es": "PadelPROShop y Padel Reference",
+        "en": "PadelPROShop and Padel Reference"
+      },
+      "texto": {
+        "es": [
+          "Diamante de balance alto. Está hecha para pegar.",
+          "Pesa menos de lo que parece: entre 345 y 360 g.",
+          "Y los pesos se quitan y se ponen: hasta 11,2 g para ajustar el balance."
+        ],
+        "en": [
+          "A high-balance diamond. It's built to hit.",
+          "It weighs less than it looks: 345 to 360 g.",
+          "And the weights come on and off: up to 11.2 g to adjust the balance."
+        ]
+      },
+      "si": {
+        "es": "Atacas mucho y quieres potencia sin una pala de 375 g.",
+        "en": "You attack a lot and want power without a 375 g racket."
+      },
+      "no": {
+        "es": "Tu juego es aguantar y defender.",
+        "en": "Your game is about hanging in and defending."
+      }
+    },
+    {
+      "id": "counter-veron",
+      "slug": "babolat-counter-veron-2026",
+      "marca": "Babolat",
+      "modelo": "Counter Veron 2026",
+      "jugador": "",
+      "forma": "redonda",
+      "peso": [
+        355,
+        375
+      ],
+      "balance_mm": 0,
+      "balance": {
+        "es": "Medio-bajo (las tiendas no coinciden)",
+        "en": "Medium-low (shops disagree)"
+      },
+      "bal_cat": 1.5,
+      "cara": "Carbon Flex",
+      "nucleo": "Black EVA",
+      "rugosidad": {
+        "es": "Rugosa",
+        "en": "Rough"
+      },
+      "perfil": "38 mm",
+      "nivel": {
+        "es": "Intermedio / avanzado",
+        "en": "Intermediate / advanced"
+      },
+      "estilo": {
+        "es": "Control",
+        "en": "Control"
+      },
+      "precio": 240.0,
+      "handle": "pala-babolat-counter-veron-2026",
+      "fuentes": {
+        "es": "Total Padel, Padel Market y PadelPROShop",
+        "en": "Total Padel, Padel Market and PadelPROShop"
+      },
+      "texto": {
+        "es": [
+          "Redonda y de control. Pensada para el contraataque: aguantar, esperar y acelerar cuando toca.",
+          "Punto dulce amplio y bajo, que perdona los golpes descentrados.",
+          "Pesa 365 g, con 10 g arriba o abajo."
+        ],
+        "en": [
+          "Round and built for control. Made for counter-attacking: hang in, wait, and speed up when it's time.",
+          "A wide, low sweet spot that forgives off-centre hits.",
+          "It weighs 365 g, give or take 10 g."
+        ]
+      },
+      "si": {
+        "es": "Defiendes bien y ganas los puntos con paciencia.",
+        "en": "You defend well and win points with patience."
+      },
+      "no": {
+        "es": "Quieres rematar fuerte sin esfuerzo.",
+        "en": "You want to smash hard without effort."
+      }
+    },
+    {
+      "id": "ml10-light",
+      "slug": "nox-ml10-pro-cup-silver-2027",
+      "marca": "Nox",
+      "modelo": "ML10 Pro Cup Silver (Light) 2027",
+      "jugador": "Miguel Lamperti",
+      "forma": "redonda",
+      "peso": [
+        350,
+        365
+      ],
+      "balance_mm": 0,
+      "balance": {
+        "es": "No publicado",
+        "en": "Not published"
+      },
+      "bal_cat": 1.5,
+      "cara": {
+        "es": "Fibra de vidrio",
+        "en": "Fibreglass"
+      },
+      "nucleo": "HR3",
+      "marco": {
+        "es": "Carbono",
+        "en": "Carbon"
+      },
+      "rugosidad": {
+        "es": "Lisa",
+        "en": "Smooth"
+      },
+      "tacto": {
+        "es": "Suave",
+        "en": "Soft"
+      },
+      "nivel": {
+        "es": "Avanzado",
+        "en": "Advanced"
+      },
+      "estilo": {
+        "es": "Control",
+        "en": "Control"
+      },
+      "precio": 149.95,
+      "handle": "pala-nox-ml10-pro-cup-silver-by-miguel-lamperti-2027",
+      "fuentes": {
+        "es": "Padel Market y PadelPROShop",
+        "en": "Padel Market and PadelPROShop"
+      },
+      "texto": {
+        "es": [
+          "La ML10 Pro Cup de siempre en versión ligera: entre 350 y 365 g. En PadelPROShop se llama Pro Cup Silver.",
+          "Redonda, punto dulce amplio, tacto suave y sin rugosidad.",
+          "Control y comodidad por menos de 150 €."
+        ],
+        "en": [
+          "The classic ML10 Pro Cup in a light build: 350 to 365 g. PadelPROShop sells it as the Pro Cup Silver.",
+          "Round, wide sweet spot, soft feel and a smooth face.",
+          "Control and comfort for under €150."
+        ]
+      },
+      "si": {
+        "es": "Quieres una pala cómoda y fácil de mover.",
+        "en": "You want a comfortable racket that's easy to move."
+      },
+      "no": {
+        "es": "Buscas efecto con rugoso o pegada por arriba.",
+        "en": "You want spin from a rough face or power overhead."
+      }
+    }
+  ]
+}

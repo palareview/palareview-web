@@ -1,0 +1,34 @@
+name: Fotos de las palas
+on:
+  workflow_dispatch:
+  push:
+    branches: [web]
+    paths:
+      - "datos/palas.json"
+      - "datos/palas-catalogo.json"
+      - "herramientas/bajar_fotos.py"
+      - ".github/workflows/fotos.yml"
+permissions:
+  contents: write
+concurrency:
+  group: fotos-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  fotos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - run: python3 herramientas/bajar_fotos.py
+      - name: Subir las fotos nuevas
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add img/palas
+          if git diff --cached --quiet; then echo "Sin fotos nuevas"; exit 0; fi
+          git commit -m "Fotos de las palas desde PadelPROShop"
+          git push

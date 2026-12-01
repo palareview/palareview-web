@@ -28,6 +28,8 @@ if (url && txtEl) {
       const p = datos && datos.palas[el.dataset.h];
       if (!p) return;
       const pvp = p.pvp && p.pvp > p.venta ? p.pvp : null;
+      const fila = el.closest('[data-precio]');   // tarjeta de /palas/ o fila de un ranking: para ordenar por precio
+      if (fila) { fila.dataset.precio = final(p.venta); fila.dataset.hay = p.hay ? '1' : '0'; }
       el.innerHTML = `${pvp ? `<s>${eur(pvp)}</s>` : ''}<span class="pr">${eur(final(p.venta))}</span><small>${esc(T.con_cod)}</small>`;
     });
     root.querySelectorAll('.precios[data-h]').forEach(el => {
@@ -55,6 +57,9 @@ if (url && txtEl) {
     .catch(() => { viejo = true; })   // si no se puede leer el archivo, no se enseña ningún precio sin comprobar
     .finally(() => {
       pinta();
+      // para ordenar por precio solo con precios comprobados (rankings)
+      H.dataset.preciosOk = viejo ? '0' : '1';
+      document.dispatchEvent(new CustomEvent('precios'));
       // el buscador y el comparador pintan tarjetas después: se ponen al día al aparecer
       new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) pinta(n.parentNode || n); })))
         .observe(document.body, {childList: true, subtree: true});

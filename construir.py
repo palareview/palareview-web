@@ -24,6 +24,8 @@ _CATALOGO = json.loads((RAIZ / "datos/palas-catalogo.json").read_text(encoding="
 _h = {p.get("handle") for p in _MANUALES}
 _PRF = RAIZ / "datos/precios.json"   # lo rehace cada día herramientas/precios.py (GitHub Actions)
 PRECIOS = json.loads(_PRF.read_text(encoding="utf-8")) if _PRF.exists() else {"fecha": None, "palas": {}}
+# contador de visitas (Luis, 1/12): Umami, sin cookies. Solo cuenta en palareview.com y respeta «No rastrear».
+UMAMI_ID = "7a0e7b7c-2429-4d78-9398-c76fee5f1a69"
 DESCUENTO = 10   # % del código BOLAPADEL sobre el precio de venta (también en palas rebajadas)
 PALAS = _MANUALES + [p for p in _CATALOGO if p.get("handle") not in _h]   # las fichas hechas a mano mandan
 DESTACADAS = 12   # palas en la portada
@@ -449,6 +451,8 @@ def pagina(lang, key, arg, cur, titulo, desc, cuerpo, nav_key=None, jsonld=None,
 <script type="application/json" id="pr-ptxt">{json.dumps({k: t[k] for k in ("con_cod", "pvp_l", "en_tienda", "con_codigo", "ahorras", "agotada", "precio_nota", "hora_hoy", "hora_dia", "sin_precio", "sin_precio_f")}, ensure_ascii=False).replace("</", "<\\/")}</script>
 <script src="{up}js/precios.js" defer></script>
 {f'<script src="{up}js/sitio.js" defer></script>' if js else ''}
+<script src="{up}js/visitas.js" defer></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="{UMAMI_ID}" data-domains="palareview.com" data-do-not-track="true"></script>
 </body>
 </html>
 """

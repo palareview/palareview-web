@@ -16,7 +16,7 @@ sys.path.insert(0, str(RAIZ / "contenido"))
 import legales  # noqa: E402
 
 DOMINIO = "https://palareview.com"
-LANZADA = False          # True el día del lanzamiento: quita el noindex de todas las páginas
+LANZADA = True           # True el día del lanzamiento: quita el noindex de todas las páginas
 ANIO = 2026
 
 _MANUALES = json.loads((RAIZ / "datos/palas.json").read_text(encoding="utf-8"))["palas"]

@@ -1,8 +1,8 @@
 {
- "comprobado": "2026-12-01T18:36+01:00",
+ "comprobado": "2026-12-01T21:01+01:00",
  "fecha": "2026-12-01",
  "fuente": "padelproshop.com/products.json",
- "hora": "18:36",
+ "hora": "21:01",
  "palas": {
   "pala-adidas-arrow-hit-2026": {
    "hay": true,
@@ -110,7 +110,7 @@
    "venta": 269.9
   },
   "pala-adidas-metalbone-superlight-2026": {
-   "hay": true,
+   "hay": false,
    "pvp": 149.95,
    "venta": 88.9
   },

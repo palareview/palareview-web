@@ -35,11 +35,11 @@ OTRO = {"es": "en", "en": "es"}
 
 RUTAS = {
     "es": {"home": "", "palas": "palas/", "pala": "palas/{}/", "comparar": "comparar/", "rankings": "rankings/", "ranking": "rankings/{}/",
-           "guias": "guias/", "guia": "guias/{}/", "about": "quienes-somos/", "aviso": "aviso-legal/", "priv": "privacidad/", "cook": "cookies/"},
+           "guias": "guias/", "guia": "guias/{}/", "about": "quien-soy/", "aviso": "aviso-legal/", "priv": "privacidad/", "cook": "cookies/"},
     "en": {"home": "en/", "palas": "en/rackets/", "pala": "en/rackets/{}/", "comparar": "en/compare/", "rankings": "en/rankings/", "ranking": "en/rankings/{}/",
            "guias": "en/guides/", "guia": "en/guides/{}/", "about": "en/about/", "aviso": "en/legal-notice/", "priv": "en/privacy-policy/", "cook": "en/cookie-policy/"},
 }
-SALIDA = ["index.html", "404.html", "sitemap.xml", "robots.txt", "palas", "comparar", "rankings", "guias", "quienes-somos", "aviso-legal", "privacidad", "cookies", "en"]
+SALIDA = ["index.html", "404.html", "sitemap.xml", "robots.txt", "palas", "comparar", "rankings", "guias", "quien-soy", "quienes-somos", "aviso-legal", "privacidad", "cookies", "en"]
 
 FORMA = {"es": {"redonda": "Redonda", "lágrima": "Lágrima", "híbrida": "Híbrida", "diamante": "Diamante"},
          "en": {"redonda": "Round", "lágrima": "Teardrop", "híbrida": "Hybrid", "diamante": "Diamond"}}
@@ -58,11 +58,11 @@ T = {
     endorse="de Bola Pádel", bp_url="https://bolapadel.es", otro="English", inicio="Portada de PalaReview",
     home_t="PalaReview · Encuentra la pala que va con tu juego",
     home_d="Buscador y comparador de palas de pádel con sus datos oficiales: forma, peso, balance y materiales, explicados para que elijas bien.",
-    h1="Encuentra la pala que va con tu juego", lead="Tres preguntas y te enseñamos las palas que encajan contigo. Con sus datos oficiales, explicados para que se entiendan.",
+    h1="Encuentra la pala que va con tu juego", lead="Tres preguntas y te enseño las palas que encajan contigo. Con sus datos oficiales, explicados para que se entiendan.",
     preguntas=[("nivel", "Tu nivel", [("empiezo", "Empiezo"), ("intermedio", "Intermedio"), ("avanzado", "Avanzado")]),
                ("juego", "Cómo juegas", [("defiendo", "Defiendo y construyo"), ("todo", "Un poco de todo"), ("ataco", "Ataco y remato")]),
                ("peso", "Peso", [("ligera", "Ligera"), ("normal", "Normal"), ("igual", "Me da igual")])],
-    nota_buscador="Las ordenamos con los datos de cada pala: forma, balance, peso y precio.", tres="Las tres que mejor encajan",
+    nota_buscador="Las ordeno con los datos de cada pala: forma, balance, peso y precio.", tres="Las tres que mejor encajan",
     rankings="Rankings", rankings_sub="Ordenados con los datos de cada marca.", ver_ranking="Ver ranking",
     todas="Todas las palas", todas_sub="Cada pala con sus datos oficiales. Filtra por forma, marca, nivel o material, u ordénalas.", chip_todas="Todas",
     rk_orden=[("ranking", "Ranking"), ("baratas", "Más baratas"), ("caras", "Más caras")],
@@ -74,13 +74,13 @@ T = {
     top="Las {} primeras de {}.", ejes_nota_sin="Calculado con la forma y el peso: la marca no da el balance.",
     exclusiva="Exclusiva PadelPROShop",
     guias="Guías de compra", guias_sub="Lo que hay que saber antes de gastarte el dinero.", leer="Leer guía",
-    about_h="Quiénes somos", about=["Soy Luis González. Fundé Bola Pádel, un medio digital de pádel.", "Cuento el circuito profesional. Quién gana, quién cambia de pareja, qué se mueve.", "PalaReview nace para lo que viene después: elegir tu pala.", "Aquí tienes cada pala con sus datos oficiales, explicados para que se entiendan. Un comparador. Un buscador que te orienta según tu nivel y tu juego. Y el enlace para comprarla."],
-    como=[("Datos oficiales", "Peso, balance, forma y materiales salen de la web de cada marca y de las tiendas. Si no coinciden, lo decimos."), ("Texto nuestro", "Contamos para quién es cada pala, sin tecnicismos y sin copiar la descripción de la tienda."), ("Enlaces de afiliado", "Si compras desde aquí, la tienda nos paga una comisión. A ti no te cuesta ni un euro más.")],
-    about_t="Quiénes somos · PalaReview", about_d="PalaReview es un proyecto de Bola Pádel. Cómo trabajamos y de dónde salen los datos de cada pala.",
+    about_h="Quién soy", about=["Soy Luis González. Fundé Bola Pádel, un medio digital de pádel.", "Cuento el circuito profesional. Quién gana, quién cambia de pareja, qué se mueve.", "PalaReview nace para lo que viene después: elegir tu pala.", "Aquí tienes cada pala con sus datos oficiales, explicados para que se entiendan. Un comparador. Un buscador que te orienta según tu nivel y tu juego. Y el enlace para comprarla."],
+    como=[("Datos oficiales", "Peso, balance, forma y materiales salen de la web de cada marca y de las tiendas. Si no coinciden, lo digo."), ("Texto mío", "Cuento para quién es cada pala, sin tecnicismos y sin copiar la descripción de la tienda."), ("Enlaces de afiliado", "Si compras desde aquí, la tienda me paga una comisión. A ti no te cuesta ni un euro más.")],
+    about_t="Quién soy · PalaReview", about_d="PalaReview es un proyecto de Bola Pádel. Cómo trabajo y de dónde salen los datos de cada pala.",
     ver="Comprar en<br>PadelPROShop", ver_tienda="Comprar en<br>PadelPROShop", buscar_tienda="Buscar en<br>PadelPROShop", ficha="Ver ficha de la",
     volver_palas="← Todas las palas", de_jug="La pala de {}", precio_nota="Precios de PadelPROShop, comprobados cada 15 minutos<span class=\"ph\"></span>. Pueden cambiar: el que vale es el de la tienda.",
     hora_hoy=" (la última vez, hoy a las {})", hora_dia=" (la última vez, el {} a las {})",
-    sin_precio="Mira el precio en la tienda", sin_precio_f="No hemos podido comprobar el precio en las últimas horas. Míralo en PadelPROShop.",
+    sin_precio="Mira el precio en la tienda", sin_precio_f="No he podido comprobar el precio en las últimas horas. Míralo en PadelPROShop.",
     con_cod="con BOLAPADEL", pvp_l="PVP", en_tienda="En PadelPROShop", con_codigo="con el código BOLAPADEL (−10 %)",
     ahorras="Te ahorras {} sobre el PVP.", agotada="Ahora mismo está agotada en la tienda.",
     codigo="Código BOLAPADEL: 10 % de descuento", comparar_btn="Comparar",
@@ -97,11 +97,11 @@ T = {
     volver_rankings="← Rankings", rankings_t="Rankings de palas de pádel · PalaReview", rankings_d="Rankings de palas de pádel ordenados con los datos oficiales de cada marca.",
     volver_guias="← Guías", guias_t="Guías para elegir pala de pádel · PalaReview", guias_d="Guías cortas para elegir pala: la forma, el peso y el balance, y qué mirar en tu primera pala.",
     upd="Última actualización: {}", trans="", toc="En esta página", legal="Legal",
-    pie=[("home#buscador", "Buscador"), ("palas", "Palas"), ("rankings", "Rankings"), ("comparar", "Comparar"), ("guias", "Guías"), ("about", "Quiénes somos")],
+    pie=[("home#buscador", "Buscador"), ("palas", "Palas"), ("rankings", "Rankings"), ("comparar", "Comparar"), ("guias", "Guías"), ("about", "Quién soy")],
     pie_legal=[("aviso", "Aviso legal"), ("priv", "Privacidad"), ("cook", "Cookies")],
     pie_about="PalaReview es un proyecto de Bola Pádel.", pie_bp="Noticias de pádel en bolapadel.es",
-    pie_aff="Algunos enlaces son de afiliado: si compras desde aquí, la tienda nos paga una comisión y a ti no te cuesta más. Con el código BOLAPADEL tienes un 10 % de descuento en PadelPROShop.",
-    no_t="Página no encontrada · PalaReview", no_h="Esta página no existe", no_p="Puede que la hayamos movido. Empieza por el buscador o mira todas las palas.",
+    pie_aff="Algunos enlaces son de afiliado: si compras desde aquí, la tienda me paga una comisión y a ti no te cuesta más. Con el código BOLAPADEL tienes un 10 % de descuento en PadelPROShop.",
+    no_t="Página no encontrada · PalaReview", no_h="Esta página no existe", no_p="Puede que la haya movido. Empieza por el buscador o mira todas las palas.",
     silueta="Silueta de la {}, forma {}",
     foto_alt="Pala {}", perfil="Forma y balance",
  ),
@@ -110,11 +110,11 @@ T = {
     endorse="by Bola Pádel", bp_url="https://bolapadel.es/en/", otro="Español", inicio="PalaReview home",
     home_t="PalaReview · Find the padel racket that suits your game",
     home_d="Padel racket finder and comparison with official specs: shape, weight, balance and materials, explained so you can choose well.",
-    h1="Find the racket that suits your game", lead="Three questions and we'll show you the rackets that fit. With their official specs, explained so they make sense.",
+    h1="Find the racket that suits your game", lead="Three questions and I'll show you the rackets that fit. With their official specs, explained so they make sense.",
     preguntas=[("nivel", "Your level", [("empiezo", "Beginner"), ("intermedio", "Intermediate"), ("avanzado", "Advanced")]),
                ("juego", "How you play", [("defiendo", "I defend and build"), ("todo", "A bit of everything"), ("ataco", "I attack and smash")]),
                ("peso", "Weight", [("ligera", "Light"), ("normal", "Normal"), ("igual", "Don't mind")])],
-    nota_buscador="We rank them with each racket's specs: shape, balance, weight and price.", tres="The three that fit best",
+    nota_buscador="I rank them with each racket's specs: shape, balance, weight and price.", tres="The three that fit best",
     rankings="Rankings", rankings_sub="Ranked with each brand's specs.", ver_ranking="See ranking",
     todas="All rackets", todas_sub="Every racket with its official specs. Filter by shape, brand, level or material, or sort them.", chip_todas="All",
     rk_orden=[("ranking", "Ranking"), ("baratas", "Cheapest"), ("caras", "Most expensive")],
@@ -126,13 +126,13 @@ T = {
     top="The top {} of {}.", ejes_nota_sin="Calculated from shape and weight: the brand doesn't give the balance.",
     exclusiva="PadelPROShop exclusive",
     guias="Buying guides", guias_sub="What to know before you spend your money.", leer="Read guide",
-    about_h="About us", about=["I'm Luis González. I founded Bola Pádel, a padel news site.", "I cover the pro tour. Who wins, who switches partners, what's moving.", "PalaReview is for what comes next: choosing your racket.", "Here you'll find each racket with its official specs, explained so they make sense. A comparison tool. A finder that guides you by your level and your game. And the link to buy it."],
-    como=[("Official specs", "Weight, balance, shape and materials come from each brand's website and from shops. If they don't match, we say so."), ("Our own words", "We explain who each racket is for, without jargon and without copying the shop's description."), ("Affiliate links", "If you buy from here, the shop pays us a commission. It doesn't cost you a cent more.")],
-    about_t="About us · PalaReview", about_d="PalaReview is a Bola Pádel project. How we work and where the data for each racket comes from.",
+    about_h="About me", about=["I'm Luis González. I founded Bola Pádel, a padel news site.", "I cover the pro tour. Who wins, who switches partners, what's moving.", "PalaReview is for what comes next: choosing your racket.", "Here you'll find each racket with its official specs, explained so they make sense. A comparison tool. A finder that guides you by your level and your game. And the link to buy it."],
+    como=[("Official specs", "Weight, balance, shape and materials come from each brand's website and from shops. If they don't match, I say so."), ("My own words", "I explain who each racket is for, without jargon and without copying the shop's description."), ("Affiliate links", "If you buy from here, the shop pays me a commission. It doesn't cost you a cent more.")],
+    about_t="About me · PalaReview", about_d="PalaReview is a Bola Pádel project. How I work and where the data for each racket comes from.",
     ver="Buy at<br>PadelPROShop", ver_tienda="Buy at<br>PadelPROShop", buscar_tienda="Search at<br>PadelPROShop", ficha="See the specs of the",
     volver_palas="← All rackets", de_jug="{}'s racket", precio_nota="PadelPROShop prices, checked every 15 minutes<span class=\"ph\"></span>. They may change: the shop's price is the one that counts.",
     hora_hoy=" (last check today at {}, Madrid time)", hora_dia=" (last check on {} at {}, Madrid time)",
-    sin_precio="See the price in the shop", sin_precio_f="We couldn't check the price in the last few hours. See it at PadelPROShop.",
+    sin_precio="See the price in the shop", sin_precio_f="I couldn't check the price in the last few hours. See it at PadelPROShop.",
     con_cod="with BOLAPADEL", pvp_l="RRP", en_tienda="At PadelPROShop", con_codigo="with code BOLAPADEL (−10%)",
     ahorras="You save {} on the RRP.", agotada="Out of stock in the shop right now.",
     codigo="Code BOLAPADEL: 10% off", comparar_btn="Compare",
@@ -149,11 +149,11 @@ T = {
     volver_rankings="← Rankings", rankings_t="Padel racket rankings · PalaReview", rankings_d="Padel racket rankings sorted by each brand's official specs.",
     volver_guias="← Guides", guias_t="Guides to choosing a padel racket · PalaReview", guias_d="Short guides to choosing a racket: shape, weight and balance, and what to look for in your first racket.",
     upd="Last updated: {}", trans="English translation. If it differs from the Spanish version, the Spanish version applies.", toc="On this page", legal="Legal",
-    pie=[("home#buscador", "Finder"), ("palas", "Rackets"), ("rankings", "Rankings"), ("comparar", "Compare"), ("guias", "Guides"), ("about", "About us")],
+    pie=[("home#buscador", "Finder"), ("palas", "Rackets"), ("rankings", "Rankings"), ("comparar", "Compare"), ("guias", "Guides"), ("about", "About me")],
     pie_legal=[("aviso", "Legal notice"), ("priv", "Privacy"), ("cook", "Cookies")],
     pie_about="PalaReview is a Bola Pádel project.", pie_bp="Padel news at bolapadel.es",
-    pie_aff="Some links are affiliate links: if you buy through them, the shop pays us a commission at no extra cost to you. With the code BOLAPADEL you get 10% off at PadelPROShop.",
-    no_t="Page not found · PalaReview", no_h="This page doesn't exist", no_p="We may have moved it. Start with the finder or browse all the rackets.",
+    pie_aff="Some links are affiliate links: if you buy through them, the shop pays me a commission at no extra cost to you. With the code BOLAPADEL you get 10% off at PadelPROShop.",
+    no_t="Page not found · PalaReview", no_h="This page doesn't exist", no_p="I may have moved it. Start with the finder or browse all the rackets.",
     silueta="Outline of the {}, {} shape",
     foto_alt="{} padel racket", perfil="Shape and balance",
  ),
@@ -721,6 +721,14 @@ def construir():
         dest.write_text(html, encoding="utf-8")
     nombre, html = p_404()
     (RAIZ / nombre).write_text(html, encoding="utf-8")
+    # «Quiénes somos» pasó a «Quién soy» (Luis, 1/12: trabaja solo): la dirección vieja lleva a la nueva
+    nueva = DOMINIO + "/" + ruta("es", "about")
+    (RAIZ / "quienes-somos").mkdir(exist_ok=True)
+    (RAIZ / "quienes-somos" / "index.html").write_text(
+        f'<!DOCTYPE html>\n<html lang="es"><head><meta charset="utf-8"><title>Quién soy · PalaReview</title>'
+        f'<meta name="robots" content="noindex"><link rel="canonical" href="{nueva}">'
+        f'<meta http-equiv="refresh" content="0; url={nueva}"></head>'
+        f'<body><p><a href="{nueva}">Quién soy</a></p></body></html>\n', encoding="utf-8")
     # sitemap con las dos versiones de cada página
     pares = {}
     for cur, html in paginas:

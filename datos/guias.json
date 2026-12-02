@@ -28,11 +28,11 @@
       },
       "despues": {
         "es": [
-          ["Los precios", "Son los de PadelPROShop con mi código BOLAPADEL, que te descuenta un 10 %. Los compruebo cada 15 minutos. Estos días cambian a menudo: si una pala pasa a otro tramo, la guía se pone al día sola."],
+          ["Los precios", "Son los de PadelPROShop con mi código BOLAPADEL, que te descuenta un 10 %. Los compruebo a menudo y, si una pala pasa a otro tramo, la guía se pone al día sola."],
           ["Antes de Reyes", "Mira en la tienda los plazos de envío y cómo van los cambios, por si prefiere otra. No lo dejes para el último día."]
         ],
         "en": [
-          ["Prices", "They're PadelPROShop's prices with my code BOLAPADEL, which takes 10% off. I check them every 15 minutes. They change often these days: if a racket moves into another price range, this guide updates itself."],
+          ["Prices", "They're PadelPROShop's prices with my code BOLAPADEL, which takes 10% off. I check them regularly, and if a racket moves into another price range, this guide updates itself."],
           ["Before the big day", "Check the shop's delivery times and how exchanges work, in case they'd prefer another one. Don't leave it until the last day."]
         ]
       },

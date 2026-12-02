@@ -1,7 +1,8 @@
 """PDF «Qué pala regalar» de PalaReview: portada, una página por nivel y cierre. 4:5 (1080 × 1350),
 para descargar desde la guía, mandar por WhatsApp y subir como carrusel (PNG por página).
 Sin precios (cambian cada día; Luis, 2/12): cada pala enlaza a su ficha de palareview.com, con el precio de hoy.
-Las palas son las de la guía de regalos (construir.regalos), con los precios del momento en que se genera.
+En cada nivel, las 4 de más valor con stock (Luis: «dar prioridad a las más caras»), sin repetir marca en una página
+ni pala entre páginas. Valor y stock son los del momento en que se genera.
 Necesita Playwright y Chrome (no va en GitHub Actions).
 Uso: python3 herramientas/pdf_regalos.py [carpeta para los PNG]  →  descargas/que-pala-regalar.pdf"""
 import pathlib, sys
@@ -13,10 +14,15 @@ sys.path.insert(0, str(WEB))
 import construir as c
 
 def _datos():
-    g = next(x for x in c.GUIAS if x["id"] == "regalar")
-    palas = {k: [] for k in c.PARA}
-    for tm, fila in c.regalos(g):
-        for k, p in fila:
+    palas, usadas = {k: [] for k in c.PARA}, set()
+    for k in c.PARA:
+        marcas = set()
+        for p in sorted((p for p in c.PALAS if p["hay"] and c._para_ok(p, k)), key=c.PRIO):
+            if len(palas[k]) == 4:
+                break
+            if p["id"] in usadas or p["marca"] in marcas:
+                continue
+            usadas.add(p["id"]); marcas.add(p["marca"])
             palas[k].append({"marca": p["marca"], "modelo": p["modelo"], "slug": p["slug"], "handle": p["handle"],
                              "forma": c.FORMA["es"][p["forma"]], "peso": c.peso_txt(p), "estilo": c.tr(p["estilo"], "es"),
                              "mat": c.MATERIAL["es"][p["mat"]] if p["mat"] else ""})
@@ -65,16 +71,22 @@ h1,h2,.mod,.code{font-family:'Barlow Condensed',sans-serif;font-weight:700;line-
 .pill{display:inline-block;background:var(--ball);color:var(--ballink);border:2.5px solid var(--ballink);border-radius:999px;padding:4px 18px;font-weight:700;letter-spacing:.02em}
 .web{color:var(--blue)}
 
-/* portada */
+/* portada: los tres Reyes Magos son tres palas con corona */
 .cov .marca{display:flex;align-items:center;gap:18px}
-.cov .marca img{height:58px}
+.cov .marca img{height:52px}
 .cov .marca span{font-size:24px;font-weight:600;color:var(--mut);border-left:2px solid var(--line);padding-left:18px}
-.cov h1{font-size:184px;margin-top:64px}
-.cov .sub{font-size:44px;font-weight:600;margin-top:22px;line-height:1.15}
-.cov .fecha{font-size:30px;color:var(--mut);margin-top:12px}
-.siluetas{display:flex;justify-content:center;align-items:flex-end;gap:40px;margin-top:auto;color:var(--blue);height:430px}
-.siluetas svg{height:100%;width:auto}
-.cov .pie{margin-top:44px;justify-content:space-between;border-top:2px solid var(--line);padding-top:26px}
+.cov .que{font-size:28px;font-weight:700;color:var(--blue);margin-top:52px}
+.cov h1{font-size:124px;margin-top:14px;line-height:1;white-space:nowrap}
+.cov .sub{font-size:38px;font-weight:600;margin-top:28px;line-height:1.2;max-width:900px}
+.cov .cod{display:flex;align-items:center;gap:18px;margin-top:26px;font-size:32px;font-weight:600}
+.cov .cod .pill{font-size:34px;padding:6px 24px}
+.reyes{display:flex;justify-content:center;align-items:flex-end;gap:64px;margin-top:auto;color:var(--blue)}
+.rey{display:flex;flex-direction:column;align-items:center}
+.rey .corona{width:128px;height:auto;margin-bottom:-14px;position:relative;z-index:1}
+.rey:nth-child(1) .corona{transform:rotate(-9deg) translateX(-6px)}
+.rey:nth-child(3) .corona{transform:rotate(9deg) translateX(6px)}
+.rey .pala svg{height:370px;width:auto;display:block}
+.cov .pie{margin-top:36px;justify-content:space-between;border-top:2px solid var(--line);padding-top:24px}
 
 /* páginas de nivel */
 .niv h2{font-size:112px;margin-top:40px;white-space:nowrap}
@@ -115,15 +127,25 @@ def tarjeta(p):
             f'<p class="br">{escape(p["marca"])}</p><p class="mod">{escape(p["modelo"])}</p><p class="dat">{datos}</p>'
             f'<span class="ver">Ver ficha y precio →</span></a>')
 
+# corona de Rey Mago: tres puntas rematadas con una bola de pádel
+CORONA = ('<svg class="corona" viewBox="-4 -4 128 88" aria-hidden="true">'
+          '<path d="M8 62 L14 20 L38 44 L60 8 L82 44 L106 20 L112 62 Z" fill="var(--ball)" stroke="var(--ballink)" stroke-width="5" stroke-linejoin="round"/>'
+          '<rect x="6" y="58" width="108" height="20" rx="5" fill="var(--ball)" stroke="var(--ballink)" stroke-width="5"/>'
+          '<circle cx="34" cy="68" r="4.5" fill="var(--blue)"/><circle cx="60" cy="68" r="4.5" fill="var(--blue)"/><circle cx="86" cy="68" r="4.5" fill="var(--blue)"/>'
+          '<circle cx="14" cy="16" r="7" fill="#fff" stroke="var(--ballink)" stroke-width="4"/>'
+          '<circle cx="60" cy="6" r="7" fill="#fff" stroke="var(--ballink)" stroke-width="4"/>'
+          '<circle cx="106" cy="16" r="7" fill="#fff" stroke="var(--ballink)" stroke-width="4"/></svg>')
+
 def portada():
-    sil = "".join(D["dibujos"][f] for f in ("redonda", "lágrima", "diamante"))
+    reyes = "".join(f'<div class="rey">{CORONA}<div class="pala">{D["dibujos"][f]}</div></div>' for f in ("redonda", "lágrima", "diamante"))
     return f"""<section class="pg cov">
-<div class="marca">{logo(58)}<span>de Bola Pádel</span></div>
-<h1>Qué pala<br>regalar</h1>
-<p class="sub">Las mejores para cada nivel.</p>
-<p class="fecha">Navidad y Reyes 2026</p>
-<div class="siluetas">{sil}</div>
-<div class="pie"><span>3 niveles · 12 palas</span><a class="web" href="{escape(GUIA)}">palareview.com</a></div>
+<div class="marca">{logo(52)}<span>de Bola Pádel</span></div>
+<p class="que">Qué pala regalar · Reyes 2027</p>
+<h1>Este año, los Reyes<br>traen pala</h1>
+<p class="sub">El regalo que se usa cada semana. Te enseño las mejores para cada nivel.</p>
+<p class="cod"><span class="pill">BOLAPADEL</span> 10 % menos en PadelPROShop</p>
+<div class="reyes">{reyes}</div>
+<div class="pie"><span>Pídela con tiempo: el 6 de enero llega rápido.</span><a class="web" href="{escape(GUIA)}">palareview.com</a></div>
 </section>"""
 
 def nivel(k, titulo, sub):
@@ -132,7 +154,6 @@ def nivel(k, titulo, sub):
 {top()}
 <h2>{titulo}</h2>
 <p class="sub">{sub}</p>
-<p class="ord">De más a menos presupuesto.</p>
 <div class="rej">{cards}</div>
 {PIE}
 </section>"""
@@ -141,7 +162,7 @@ def cierre():
     return f"""<section class="pg fin">
 {top()}
 <h2>El precio,<br>el de hoy</h2>
-<p>Los precios cambian cada día. Por eso no los pongo aquí. En palareview.com tienes el de hoy de cada pala.</p>
+<p>Los precios cambian. Por eso no los pongo aquí. En palareview.com tienes el de hoy de cada pala.</p>
 <span class="pill code">BOLAPADEL</span>
 <p class="menos">Con mi código pagas un 10 % menos en PadelPROShop.</p>
 <a class="btn" href="{escape(GUIA)}">palareview.com/guias/que-pala-regalar →</a>

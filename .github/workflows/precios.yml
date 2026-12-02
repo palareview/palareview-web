@@ -1,3 +1,4 @@
+# Comprueba los precios cada 15 minutos
 name: Precios de las palas
 on:
   schedule:

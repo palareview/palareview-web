@@ -1,8 +1,8 @@
 {
- "comprobado": "2026-12-01T23:47+01:00",
- "fecha": "2026-12-01",
+ "comprobado": "2026-12-02T02:31+01:00",
+ "fecha": "2026-12-02",
  "fuente": "padelproshop.com/products.json",
- "hora": "23:47",
+ "hora": "02:31",
  "palas": {
   "pala-adidas-arrow-hit-2026": {
    "hay": true,
@@ -640,7 +640,7 @@
    "venta": 289.9
   },
   "pala-nox-at10-genuis-18k-alum-by-agustin-tapia": {
-   "hay": true,
+   "hay": false,
    "pvp": 390.0,
    "venta": 199.9
   },

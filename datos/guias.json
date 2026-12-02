@@ -36,7 +36,8 @@
           ["Before the big day", "Check the shop's delivery times and how exchanges work, in case they'd prefer another one. Don't leave it until the last day."]
         ]
       },
-      "enlaces": [["buscador", ""], ["guia", "primera-pala"], ["ranking", "control"]]
+      "enlaces": [["buscador", ""], ["guia", "primera-pala"], ["ranking", "control"]],
+      "pdf": {"es": {"archivo": "descargas/que-pala-regalar.pdf", "t": "Descárgala en PDF para mandarla por WhatsApp"}}
     },
     {
       "id": "forma",

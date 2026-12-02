@@ -706,9 +706,11 @@ def p_guia(g, lang):
     despues = "".join(f"<h2>{h}</h2><p>{enlaza(x, lang, cur)}</p>" for h, x in g.get("despues", {}).get(lang, []))
     regs = f'</div>\n{bloque_regalos(g, lang, cur)}\n<div class="in art">' if g.get("tramos") else ""
     links = "".join(f'<a href="{u}">{escape(n)}</a>' for u, n in (enlace_guia(e, lang, cur) for e in g["enlaces"]))
+    pdf = g.get("pdf", {}).get(lang)   # versión en PDF para descargar o mandar por WhatsApp (solo en el idioma que la tenga)
+    pdf = f'<div class="links"><a href="{rel(cur, pdf["archivo"])}" download>{escape(pdf["t"])}</a></div>' if pdf else ""
     cuerpo = f"""<div class="band"><div class="in art">
 <a class="back" href="{rel(cur, ruta(lang, 'guias'))}">{t['volver_guias']}</a>
-<h1>{g['titulo'][lang]}</h1><p class="lead2">{g['intro'][lang]}</p>
+<h1>{g['titulo'][lang]}</h1><p class="lead2">{g['intro'][lang]}</p>{pdf}
 <div class="shp">{figs}</div>{bloques}{regs}{despues}
 <div class="links">{links}</div>
 </div></div>"""

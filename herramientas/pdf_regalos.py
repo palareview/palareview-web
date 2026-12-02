@@ -1,0 +1,188 @@
+"""PDF «Qué pala regalar» de PalaReview: portada, una página por nivel y cierre. 4:5 (1080 × 1350),
+para descargar desde la guía, mandar por WhatsApp y subir como carrusel (PNG por página).
+Sin precios (cambian cada día; Luis, 2/12): cada pala enlaza a su ficha de palareview.com, con el precio de hoy.
+Las palas son las de la guía de regalos (construir.regalos), con los precios del momento en que se genera.
+Necesita Playwright y Chrome (no va en GitHub Actions).
+Uso: python3 herramientas/pdf_regalos.py [carpeta para los PNG]  →  descargas/que-pala-regalar.pdf"""
+import pathlib, sys
+from html import escape
+from playwright.sync_api import sync_playwright
+
+WEB = pathlib.Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(WEB))
+import construir as c
+
+def _datos():
+    g = next(x for x in c.GUIAS if x["id"] == "regalar")
+    palas = {k: [] for k in c.PARA}
+    for tm, fila in c.regalos(g):
+        for k, p in fila:
+            palas[k].append({"marca": p["marca"], "modelo": p["modelo"], "slug": p["slug"], "handle": p["handle"],
+                             "forma": c.FORMA["es"][p["forma"]], "peso": c.peso_txt(p), "estilo": c.tr(p["estilo"], "es"),
+                             "mat": c.MATERIAL["es"][p["mat"]] if p["mat"] else ""})
+    dib = {f: c.dibujo(f, b, c.FORMA["es"][f], "es") for f, b in (("redonda", 235), ("lágrima", 255), ("diamante", 280))}
+    return {"palas": palas, "dibujos": dib, "holes": c.HOLES}
+
+D = _datos()
+UTM = "utm_source=pdf&utm_medium=regalos&utm_campaign=navidad-2026"
+GUIA = f"https://palareview.com/guias/que-pala-regalar/?{UTM}"
+
+NIVELES = [
+    ("empieza", "Si empieza", "Cómodas y que perdonan. Ni diamantes ni tacto duro."),
+    ("regular", "Si juega con regularidad", "Juega cada semana y quiere dar un paso más."),
+    ("avanzado", "Si tiene nivel avanzado", "Ya juega bien y nota cada detalle."),
+]
+
+def fuente(fam, peso, archivo):
+    return (f"@font-face{{font-family:'{fam}';font-weight:{peso};font-style:normal;"
+            f"src:url('file://{WEB}/fonts/{archivo}') format('woff2')}}")
+
+CSS = "\n".join([
+    fuente("Barlow", 400, "barlow-latin-400-normal.woff2"),
+    fuente("Barlow", 600, "barlow-latin-600-normal.woff2"),
+    fuente("Barlow", 700, "barlow-latin-700-normal.woff2"),
+    fuente("Barlow Condensed", 700, "barlow-condensed-latin-700-normal.woff2"),
+]) + """
+/* PalaReview · PDF de regalos
+   VOICE   cercana y directa, en primera persona
+   IDEA    la hoja de un catálogo de tienda: una página, un tipo de jugador
+   PICTURE la foto de cada pala sobre blanco; en la portada, tres siluetas con la bola en el punto de balance
+   COLOUR  blanco, tinta #0c1626, azul pista #1d4fd6; amarillo bola #e3f04a solo para el código
+   TYPE    Barlow Condensed 700 en títulos, Barlow en texto */
+@page{size:1080px 1350px;margin:0}
+:root{--ink:#0c1626;--mut:#4b5568;--line:#dde3ee;--blue:#1d4fd6;--ball:#e3f04a;--ballink:#17220a;--bg:#fff}
+*{box-sizing:border-box;margin:0;min-width:0}
+html,body{background:#fff}
+body{font:400 26px/1.4 Barlow,sans-serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+a{color:inherit;text-decoration:none}
+.pg{width:1080px;height:1350px;padding:64px 72px;display:flex;flex-direction:column;overflow:hidden;page-break-after:always;break-after:page;position:relative}
+.pg:last-child{page-break-after:auto;break-after:auto}
+h1,h2,.mod,.code{font-family:'Barlow Condensed',sans-serif;font-weight:700;line-height:1;letter-spacing:-.01em}
+.top{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.top img{height:40px;width:auto;display:block}
+.top span{font-size:22px;font-weight:600;color:var(--mut)}
+.pie{margin-top:auto;display:flex;align-items:center;gap:14px;font-size:24px;font-weight:600;flex-wrap:wrap}
+.pill{display:inline-block;background:var(--ball);color:var(--ballink);border:2.5px solid var(--ballink);border-radius:999px;padding:4px 18px;font-weight:700;letter-spacing:.02em}
+.web{color:var(--blue)}
+
+/* portada */
+.cov .marca{display:flex;align-items:center;gap:18px}
+.cov .marca img{height:58px}
+.cov .marca span{font-size:24px;font-weight:600;color:var(--mut);border-left:2px solid var(--line);padding-left:18px}
+.cov h1{font-size:184px;margin-top:64px}
+.cov .sub{font-size:44px;font-weight:600;margin-top:22px;line-height:1.15}
+.cov .fecha{font-size:30px;color:var(--mut);margin-top:12px}
+.siluetas{display:flex;justify-content:center;align-items:flex-end;gap:40px;margin-top:auto;color:var(--blue);height:430px}
+.siluetas svg{height:100%;width:auto}
+.cov .pie{margin-top:44px;justify-content:space-between;border-top:2px solid var(--line);padding-top:26px}
+
+/* páginas de nivel */
+.niv h2{font-size:112px;margin-top:40px;white-space:nowrap}
+.niv .sub{font-size:34px;margin-top:16px;font-weight:600}
+.niv .ord{font-size:24px;color:var(--mut);margin-top:6px}
+.rej{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;margin-top:34px}
+.card{border:2px solid var(--line);border-radius:26px;padding:20px 24px 22px;display:flex;flex-direction:column;height:404px}
+.card>*{flex:none}
+.card img{width:196px;height:196px;object-fit:contain;align-self:center;display:block;margin-top:-6px}
+.br{font-size:22px;font-weight:600;color:var(--mut);margin-top:4px}
+.mod{font-size:38px;line-height:1.15;margin-top:0;white-space:nowrap;overflow:hidden}
+.dat{font-size:20px;color:var(--mut);margin-top:6px;line-height:1.35;white-space:nowrap}
+.card .ver{margin-top:auto;font-size:21px;font-weight:700;color:var(--blue)}
+.niv .pie{padding-top:24px}
+
+/* cierre */
+.fin h2{font-size:120px;margin-top:64px}
+.fin p{font-size:36px;margin-top:26px;max-width:880px;line-height:1.35}
+.fin .code{font-size:118px;margin-top:44px;align-self:flex-start;padding:14px 46px;letter-spacing:.02em;border-width:4px}
+.fin .menos{font-size:32px;font-weight:600;margin-top:18px}
+.fin .btn{align-self:flex-start;margin-top:48px;border:3px solid var(--ink);border-radius:999px;padding:16px 32px;font-size:30px;font-weight:700}
+.fin .tip{font-size:28px;color:var(--mut);margin-top:40px;max-width:880px}
+.fin .legal{margin-top:auto;font-size:20px;color:var(--mut);border-top:2px solid var(--line);padding-top:22px;line-height:1.45}
+"""
+
+def logo(h=40):
+    return f'<img src="file://{WEB}/img/palareview-logo.svg" alt="PalaReview" style="height:{h}px">'
+
+def top():
+    return f'<div class="top">{logo()}<span>Qué pala regalar</span></div>'
+
+PIE = '<div class="pie">Precio de hoy con mi código <span class="pill">BOLAPADEL</span> en <span class="web">palareview.com</span></div>'
+
+def tarjeta(p):
+    datos = " · ".join((p["forma"], p["peso"])) + "<br>" + escape(" · ".join(x for x in (p["estilo"], p["mat"]) if x))
+    url = f'https://palareview.com/palas/{p["slug"]}/?{UTM}'
+    return (f'<a class="card" href="{escape(url)}"><img src="file://{WEB}/img/palas/{p["handle"]}.webp" alt="">'
+            f'<p class="br">{escape(p["marca"])}</p><p class="mod">{escape(p["modelo"])}</p><p class="dat">{datos}</p>'
+            f'<span class="ver">Ver ficha y precio →</span></a>')
+
+def portada():
+    sil = "".join(D["dibujos"][f] for f in ("redonda", "lágrima", "diamante"))
+    return f"""<section class="pg cov">
+<div class="marca">{logo(58)}<span>de Bola Pádel</span></div>
+<h1>Qué pala<br>regalar</h1>
+<p class="sub">Las mejores para cada nivel.</p>
+<p class="fecha">Navidad y Reyes 2026</p>
+<div class="siluetas">{sil}</div>
+<div class="pie"><span>3 niveles · 12 palas</span><a class="web" href="{escape(GUIA)}">palareview.com</a></div>
+</section>"""
+
+def nivel(k, titulo, sub):
+    cards = "".join(tarjeta(p) for p in D["palas"][k])
+    return f"""<section class="pg niv">
+{top()}
+<h2>{titulo}</h2>
+<p class="sub">{sub}</p>
+<p class="ord">De más a menos presupuesto.</p>
+<div class="rej">{cards}</div>
+{PIE}
+</section>"""
+
+def cierre():
+    return f"""<section class="pg fin">
+{top()}
+<h2>El precio,<br>el de hoy</h2>
+<p>Los precios cambian cada día. Por eso no los pongo aquí. En palareview.com tienes el de hoy de cada pala.</p>
+<span class="pill code">BOLAPADEL</span>
+<p class="menos">Con mi código pagas un 10 % menos en PadelPROShop.</p>
+<a class="btn" href="{escape(GUIA)}">palareview.com/guias/que-pala-regalar →</a>
+<p class="tip">Antes de Reyes, mira los plazos de envío. No lo dejes para el último día.</p>
+<p class="legal">Algunos enlaces son de afiliado: si compras desde ellos, cobro una comisión y a ti no te cuesta más.<br>PalaReview es un proyecto de Bola Pádel.</p>
+</section>"""
+
+def html():
+    hoyos = f'<svg width="0" height="0" style="position:absolute"><defs><g id="agujeros">{D["holes"]}</g></defs></svg>'
+    svgcss = """svg .fc{fill:currentColor;fill-opacity:.1}svg .fr{fill:none;stroke:currentColor;stroke-opacity:.45;stroke-width:2}
+svg .ho{fill:currentColor;fill-opacity:.42}svg .ht{fill:#fff;stroke:currentColor;stroke-width:4}
+svg .ol{fill:none;stroke:currentColor;stroke-width:7;stroke-linejoin:round}svg .gr{fill:none;stroke:currentColor;stroke-opacity:.55;stroke-width:2.5}
+svg .bp{fill:var(--ball);stroke:var(--ballink);stroke-width:2.5}svg .seam{fill:none;stroke:var(--ballink);stroke-width:2}"""
+    paginas = [portada()] + [nivel(*n) for n in NIVELES] + [cierre()]
+    return f"""<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>Qué pala regalar · PalaReview</title>
+<style>{CSS}{svgcss}</style></head><body>{hoyos}{''.join(paginas)}</body></html>"""
+
+if __name__ == "__main__":
+    import tempfile
+    tmp = pathlib.Path(tempfile.mkdtemp())
+    png = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else None
+    if png: png.mkdir(parents=True, exist_ok=True)
+    (tmp / "regalos.html").write_text(html(), encoding="utf-8")
+    with sync_playwright() as pw:
+        b = pw.chromium.launch(executable_path="/usr/bin/google-chrome")
+        pg = b.new_page(viewport={"width": 1080, "height": 1350})
+        pg.goto(f"file://{tmp}/regalos.html", wait_until="networkidle")
+        pg.evaluate("document.fonts.ready")
+        pg.wait_for_timeout(500)
+        # los títulos de nivel, todos del mismo tamaño y en una línea: el del más largo que cabe
+        # nombres de pala largos: en una línea, un poco más pequeños
+        print("nombres:", pg.evaluate("""[...document.querySelectorAll('.mod')].filter(m=>{let px=38;while(m.scrollWidth>m.clientWidth&&px>26){px--;m.style.fontSize=px+'px'}return px<38}).map(m=>m.textContent+' '+m.style.fontSize).join(', ')"""))
+        print("título:", pg.evaluate("""(()=>{const hs=[...document.querySelectorAll('.niv h2')];const k=Math.min(1,...hs.map(h=>h.parentElement.clientWidth-144>=h.scrollWidth?1:(h.parentElement.clientWidth-144)/h.scrollWidth));const px=Math.floor(112*k);hs.forEach(h=>h.style.fontSize=px+'px');return px})()"""))
+        # comprobar que nada se sale de su página
+        print(pg.evaluate("""[...document.querySelectorAll('.pg')].map((s,i)=>{const r=s.getBoundingClientRect();
+            const fuera=[...s.querySelectorAll('*')].filter(e=>{const q=e.getBoundingClientRect();return q.bottom>r.bottom+1||q.right>r.right+1}).length;
+            return `p${i+1}:${fuera}`}).join(' ')"""))
+        (WEB / "descargas").mkdir(exist_ok=True)
+        pg.pdf(path=str(WEB / "descargas/que-pala-regalar.pdf"), width="1080px", height="1350px", print_background=True, prefer_css_page_size=True)
+        for i, s in enumerate(pg.query_selector_all(".pg"), 1):
+            if png: s.screenshot(path=str(png / f"regalos-{i}.png"))
+        b.close()
+    print("listo")

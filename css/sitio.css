@@ -264,3 +264,15 @@ body.vp .buybar{display:flex}body.vp{padding-bottom:76px}
 table{font-size:13px}th,td{padding:6px 4px}
 .data div{grid-template-columns:minmax(0,1fr);gap:2px}.doc{font-size:16px}
 }
+
+/* guía de regalos: un tramo de precio por bloque, una pala por nivel */
+.rgl{margin-top:8px}
+.rgl h2{margin-top:34px;margin-bottom:14px}
+.rgl .grid{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.rgl .note{margin-top:18px}
+.rg{display:flex;flex-direction:column;gap:8px}
+.rg .card{flex:1}
+.para{font-weight:700;font-size:15px;color:var(--draw)}
+/* con 4 guías: 2 × 2 o una fila de 4, sin una suelta */
+@media(min-width:901px){.gd:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:1100px){.gd:has(>:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}}

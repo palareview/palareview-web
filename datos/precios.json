@@ -1,8 +1,8 @@
 {
- "comprobado": "2026-12-02T07:32+01:00",
+ "comprobado": "2026-12-02T09:35+01:00",
  "fecha": "2026-12-02",
  "fuente": "padelproshop.com/products.json",
- "hora": "07:32",
+ "hora": "09:35",
  "palas": {
   "pala-adidas-arrow-hit-2026": {
    "hay": true,
@@ -92,7 +92,7 @@
   "pala-adidas-metalbone-2026": {
    "hay": true,
    "pvp": 389.95,
-   "venta": 189.9
+   "venta": 179.9
   },
   "pala-adidas-metalbone-ctrl-2026": {
    "hay": false,
@@ -640,9 +640,9 @@
    "venta": 289.9
   },
   "pala-nox-at10-genuis-18k-alum-by-agustin-tapia": {
-   "hay": false,
+   "hay": true,
    "pvp": 390.0,
-   "venta": 199.9
+   "venta": 204.0
   },
   "pala-nox-at10-pro-cup-hard-by-agustin-tapia-2027": {
    "hay": true,

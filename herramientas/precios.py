@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Pone al día los precios de las palas con los de PadelPROShop.
 
-Lo ejecuta GitHub Actions cada 15 minutos (.github/workflows/precios.yml): lee el catálogo público
+Lo ejecuta GitHub Actions cada día a las 9:00 y a las 17:00 (.github/workflows/precios.yml): lee el catálogo público
 de la tienda (/products.json, unas 15 peticiones) y guarda en datos/precios.json, para cada handle:
   venta  precio al que la vende hoy la tienda (el más bajo de sus versiones con stock)
   pvp    precio tachado de la tienda (compare_at_price), si lo hay

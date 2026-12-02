@@ -36,16 +36,18 @@ if (res && D) {
     let s = 100 - Math.abs(p.pow - T[st.juego]);
     if (st.peso === 'ligera') s -= Math.max(0, p.avg - 352) * 2.2;
     if (st.peso === 'normal') s -= Math.abs(p.avg - 366) * .8;
-    if (st.nivel === 'empiezo') { s -= p.pow * .35 + (p.adv ? 20 : 0) - (p.ini ? 10 : 0); if (p.precio > 300) s -= 12; if (p.duro) s -= 20; }
+    // quien empieza: fuera las avanzadas y las de tacto duro; de las que quedan, primero las de más valor (como puntua() en construir.py)
+    if (st.nivel === 'empiezo') { s -= p.pow * .35 + (p.adv ? 60 : 0); if (p.precio > 300) s -= 12; if (p.duro) s -= 40; }
     if (st.nivel === 'intermedio' && p.exp) s -= 15;
     if (st.nivel === 'intermedio' && p.ini) s -= 8;
     if (st.nivel === 'avanzado' && p.ini) s -= 20;
-    if (st.nivel === 'avanzado' && p.adv) s += 6; if (!p.hay) s -= 40; s += (p.prioN || 0) * 10;
+    if (st.nivel === 'avanzado' && p.adv) s += 6; if (!p.hay) s -= 40; s += (p.prioN || 0) * (st.nivel === 'empiezo' ? 40 : 10);
     return s;
   };
   const pinta = () => {
     $$('.seg').forEach(g => $$('button', g).forEach(b => b.setAttribute('aria-pressed', String(st[g.dataset.q] === b.dataset.v))));
-    const top = D.palas.map(p => ({p, s: score(p)})).sort((a, b) => b.s - a.s).slice(0, 3);
+    const top = [], n = {};   // las tres primeras, con dos como mucho de la misma marca
+    D.palas.map(p => ({p, s: score(p)})).sort((a, b) => b.s - a.s).forEach(x => { if (top.length < 3 && (n[x.p.marca] || 0) < 2) { top.push(x); n[x.p.marca] = (n[x.p.marca] || 0) + 1; } });
     res.innerHTML = top.map(({p}) => `<article class="rc"><a class="draw" href="${esc(p.url)}" aria-label="${esc(D.txt.ficha)} ${esc(p.name)}">${imagen(p)}</a><div style="display:grid;gap:8px"><div><p class="br">${esc(p.marca)}</p><h3><a href="${esc(p.url)}">${esc(p.modelo)}</a></h3><p class="mt">${esc(p.formaTxt)} · ${esc(p.pesoTxt)}${p.matTxt ? ' · ' + esc(p.matTxt) : ''}</p></div><p class="si">${esc(p.si)}</p><div class="rb">${precio(p)}<a class="buy sm" href="${esc(p.buy)}" target="_blank" rel="sponsored noopener">${D.txt.ver}</a></div></div></article>`).join('');
   };
   $$('.seg').forEach(g => g.addEventListener('click', e => {

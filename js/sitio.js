@@ -30,8 +30,8 @@ const dibujo = p => {
 const res = $('#res');
 if (res && D) {
   const T = {defiendo: 10, todo: 50, ataco: 92};
-  let st = {nivel: 'intermedio', juego: 'todo', peso: 'normal'};
-  try { const s = JSON.parse(localStorage.getItem('pr-buscador') || 'null'); if (s && T[s.juego] !== undefined) st = s; } catch (e) {}
+  let st = {nivel: 'intermedio', juego: 'todo', peso: 'normal', mat: 'igual'};
+  try { const s = JSON.parse(localStorage.getItem('pr-buscador') || 'null'); if (s && T[s.juego] !== undefined) st = Object.assign(st, s); } catch (e) {}
   const score = p => {
     let s = 100 - Math.abs(p.pow - T[st.juego]);
     if (st.peso === 'ligera') s -= Math.max(0, p.avg - 352) * 2.2;
@@ -47,7 +47,7 @@ if (res && D) {
   const pinta = () => {
     $$('.seg').forEach(g => $$('button', g).forEach(b => b.setAttribute('aria-pressed', String(st[g.dataset.q] === b.dataset.v))));
     const top = [], n = {};   // las tres primeras, con dos como mucho de la misma marca
-    D.palas.map(p => ({p, s: score(p)})).sort((a, b) => b.s - a.s).forEach(x => { if (top.length < 3 && (n[x.p.marca] || 0) < 2) { top.push(x); n[x.p.marca] = (n[x.p.marca] || 0) + 1; } });
+    D.palas.filter(p => st.mat === 'igual' || p.mat === st.mat).map(p => ({p, s: score(p)})).sort((a, b) => b.s - a.s).forEach(x => { if (top.length < 3 && (n[x.p.marca] || 0) < 2) { top.push(x); n[x.p.marca] = (n[x.p.marca] || 0) + 1; } });
     res.innerHTML = top.map(({p}) => `<article class="rc"><a class="draw" href="${esc(p.url)}" aria-label="${esc(D.txt.ficha)} ${esc(p.name)}">${imagen(p)}</a><div style="display:grid;gap:8px"><div><p class="br">${esc(p.marca)}</p><h3><a href="${esc(p.url)}">${esc(p.modelo)}</a></h3><p class="mt">${esc(p.formaTxt)} · ${esc(p.pesoTxt)}${p.matTxt ? ' · ' + esc(p.matTxt) : ''}</p></div><p class="si">${esc(p.si)}</p><div class="rb">${precio(p)}<a class="buy sm" href="${esc(p.buy)}" target="_blank" rel="sponsored noopener">${D.txt.ver}</a></div></div></article>`).join('');
   };
   $$('.seg').forEach(g => g.addEventListener('click', e => {

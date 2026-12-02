@@ -58,11 +58,12 @@ T = {
     endorse="de Bola Pádel", bp_url="https://bolapadel.es", otro="English", inicio="Portada de PalaReview",
     home_t="PalaReview · Encuentra la pala que va con tu juego",
     home_d="Buscador y comparador de palas de pádel con sus datos oficiales: forma, peso, balance y materiales, explicados para que elijas bien.",
-    h1="Encuentra la pala que va con tu juego", lead="Tres preguntas y te enseño las palas que encajan contigo. Con sus datos oficiales, explicados para que se entiendan.",
+    h1="Encuentra la pala que va con tu juego", lead="Cuatro preguntas y te enseño las palas que encajan contigo. Con sus datos oficiales, explicados para que se entiendan.",
     preguntas=[("nivel", "Tu nivel", [("empiezo", "Empiezo"), ("intermedio", "Intermedio"), ("avanzado", "Avanzado")]),
                ("juego", "Cómo juegas", [("defiendo", "Defiendo y construyo"), ("todo", "Un poco de todo"), ("ataco", "Ataco y remato")]),
-               ("peso", "Peso", [("ligera", "Ligera"), ("normal", "Normal"), ("igual", "Me da igual")])],
-    nota_buscador="Las ordeno con los datos de cada pala: forma, balance, peso y precio.", tres="Las tres que mejor encajan",
+               ("peso", "Peso", [("ligera", "Ligera"), ("normal", "Normal"), ("igual", "Me da igual")]),
+               ("mat", "Material", [("carbono", "Carbono"), ("mixta", "Carbono y vidrio"), ("vidrio", "Fibra de vidrio"), ("igual", "Me da igual")])],
+    nota_buscador="Las ordeno con los datos de cada pala: forma, balance, peso, material y precio.", tres="Las tres que mejor encajan",
     rankings="Rankings", rankings_sub="Ordenados con los datos de cada marca.", ver_ranking="Ver ranking",
     todas="Todas las palas", todas_sub="Cada pala con sus datos oficiales. Filtra por forma, marca, nivel o material, u ordénalas.", chip_todas="Todas",
     rk_orden=[("ranking", "Ranking"), ("baratas", "Más baratas"), ("caras", "Más caras")],
@@ -110,11 +111,12 @@ T = {
     endorse="by Bola Pádel", bp_url="https://bolapadel.es/en/", otro="Español", inicio="PalaReview home",
     home_t="PalaReview · Find the padel racket that suits your game",
     home_d="Padel racket finder and comparison with official specs: shape, weight, balance and materials, explained so you can choose well.",
-    h1="Find the racket that suits your game", lead="Three questions and I'll show you the rackets that fit. With their official specs, explained so they make sense.",
+    h1="Find the racket that suits your game", lead="Four questions and I'll show you the rackets that fit. With their official specs, explained so they make sense.",
     preguntas=[("nivel", "Your level", [("empiezo", "Beginner"), ("intermedio", "Intermediate"), ("avanzado", "Advanced")]),
                ("juego", "How you play", [("defiendo", "I defend and build"), ("todo", "A bit of everything"), ("ataco", "I attack and smash")]),
-               ("peso", "Weight", [("ligera", "Light"), ("normal", "Normal"), ("igual", "Don't mind")])],
-    nota_buscador="I rank them with each racket's specs: shape, balance, weight and price.", tres="The three that fit best",
+               ("peso", "Weight", [("ligera", "Light"), ("normal", "Normal"), ("igual", "Don't mind")]),
+               ("mat", "Material", [("carbono", "Carbon"), ("mixta", "Carbon and glass"), ("vidrio", "Fibreglass"), ("igual", "Don't mind")])],
+    nota_buscador="I rank them with each racket's specs: shape, balance, weight, material and price.", tres="The three that fit best",
     rankings="Rankings", rankings_sub="Ranked with each brand's specs.", ver_ranking="See ranking",
     todas="All rackets", todas_sub="Every racket with its official specs. Filter by shape, brand, level or material, or sort them.", chip_todas="All",
     rk_orden=[("ranking", "Ranking"), ("baratas", "Cheapest"), ("caras", "Most expensive")],
@@ -328,6 +330,7 @@ BY_ID = {p["id"]: p for p in PALAS}
 def puntua(p, st):
     t = {"defiendo": 10, "todo": 50, "ataco": 92}[st["juego"]]
     s = 100 - abs(p["pow"] - t)
+    if st.get("mat", "igual") != "igual" and p["mat"] != st["mat"]: s -= 1000   # material elegido: las demás, fuera (Luis, 2/12)
     if st["peso"] == "ligera": s -= max(0, p["avg"] - 352) * 2.2
     if st["peso"] == "normal": s -= abs(p["avg"] - 366) * .8
     if st["nivel"] == "empiezo":
@@ -387,7 +390,7 @@ def datos_js(lang, cur, extra=None):
     t = T[lang]
     d = {"lang": lang, "txt": {"conCod": t["con_cod"], "ver": t["ver"], "ficha": t["ficha"], "ninguna": t["ninguna"], "silueta": t["silueta"], "formas": FORMA[lang]},
          "palas": [{"id": p["id"], "name": p["name"], "marca": p["marca"], "modelo": p["modelo"], "formaTxt": FORMA[lang][p["forma"]],
-                    "pesoTxt": peso_txt(p), "matTxt": MATERIAL[lang][p["mat"]] if p["mat"] else "", "avg": p["avg"], "pow": p["pow"], "forma": p["forma"], "bal": p["balance_mm"], "precio": p["precio"], "precioTxt": eur(p["precio"], lang), "pvpTxt": eur(p["pvp"], lang) if p["pvp"] else "", "hay": p["hay"], "prioN": round(p["prio_n"], 3),
+                    "pesoTxt": peso_txt(p), "mat": p["mat"] or "", "matTxt": MATERIAL[lang][p["mat"]] if p["mat"] else "", "avg": p["avg"], "pow": p["pow"], "forma": p["forma"], "bal": p["balance_mm"], "precio": p["precio"], "precioTxt": eur(p["precio"], lang), "pvpTxt": eur(p["pvp"], lang) if p["pvp"] else "", "hay": p["hay"], "prioN": round(p["prio_n"], 3),
                     "duro": p["duro"], "exp": p["exp"], "adv": p["adv"], "ini": p["ini"], "si": tr(p["si"], lang),
                     "url": rel(cur, ruta(lang, "pala", p["slug"])), "buy": compra(p, lang),
                     "foto": foto(p, cur) or "", "fotoG": foto(p, cur, True) or "", "alt": T[lang]["foto_alt"].format(p["name"])} for p in PALAS]}
@@ -470,7 +473,7 @@ def pagina(lang, key, arg, cur, titulo, desc, cuerpo, nav_key=None, jsonld=None,
 # ------------------------------------------------------------------- páginas
 def p_home(lang):
     t = T[lang]; cur = ruta(lang, "home")
-    st = {"nivel": "intermedio", "juego": "todo", "peso": "normal"}
+    st = {"nivel": "intermedio", "juego": "todo", "peso": "normal", "mat": "igual"}
     top = tres(sorted(PALAS, key=lambda p: -puntua(p, st)))
     qs = "".join(f'<div><h2 class="q">{q}</h2><div class="seg" data-q="{k}" role="group" aria-label="{q}">'
                  + "".join(f'<button type="button" data-v="{v}" aria-pressed="{str(st[k] == v).lower()}">{n}</button>' for v, n in ops)

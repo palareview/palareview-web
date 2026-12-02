@@ -1,7 +1,7 @@
 /* PalaReview: precios al día.
-   GitHub Actions comprueba los precios de PadelPROShop cada 15 minutos y los deja en datos/precios.json.
+   GitHub Actions comprueba los precios de PadelPROShop cada día a las 9:00 y a las 17:00 (Luis, 2/12) y los deja en datos/precios.json.
    Este script los lee al abrir la página y pone al día cada precio (marcado con data-h = handle de la tienda).
-   Si los precios tienen más de 3 horas (la comprobación ha fallado), no se enseñan: se manda a mirar la tienda.
+   Si los precios tienen más de 18 horas (de 17:00 a 9:00 van 16; si falta una comprobación), no se enseñan: se manda a mirar la tienda.
    Mismo dominio: no sale nada hacia terceros. */
 {
 const H = document.documentElement;
@@ -10,7 +10,7 @@ const lang = H.lang;
 const txtEl = document.getElementById('pr-ptxt');
 if (url && txtEl) {
   const T = JSON.parse(txtEl.textContent);
-  const MAX = 3 * 3600 * 1000;
+  const MAX = 18 * 3600 * 1000;
   const DESC = 10;   // % del código BOLAPADEL sobre el precio de venta
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const eur = n => {

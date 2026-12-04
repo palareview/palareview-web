@@ -1,0 +1,133 @@
+{
+"pala-adidas-metalbone-2026": {
+"tabla": [
+[
+"Color",
+"Negro"
+],
+[
+"Colección",
+"2026"
+],
+[
+"Peso",
+"345-360g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Diamante (Potencia)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbono Aluminizado 16K"
+],
+[
+"Goma",
+"Eva Soft Performance"
+],
+[
+"Superficie",
+"Rugosa 3D"
+]
+],
+"plano": "Detalles del producto\nColor\nNegro\nColección\n2026\nPeso\n345-360g\nNivel de juego\nAvanzado\nForma\nDiamante (Potencia)\nMarco\nFibra de carbono\nMaterial cara\nCarbono Aluminizado 16K\nGoma\nEva Soft Performance\nSuperficie\nRugosa 3D\n¿Eres B2B?\nContacta con nosotros en este enlace .\n.swym-consent-popup {\nposition: fixed;\ntop: 0;\nleft: 0;\nwidth: 100%;\nheight: 100%;\nz-index: 999999;\ndisplay: flex;\nalign-items: center;\njustify-content: center;\nopacity: 0;\nvisibility: hidden;\ntransition: opacity 0.2s ease, visibility 0.2s ease;\n}\n.swym-consent-popup[aria-hidden=\"false\"] {\nopacity: 1;\nvisibility: visible;\n}\n.swym-consent-popup-overlay {\nposition: absolute;\ntop: 0;\nleft: 0;\nwidth: 100%;\nheight: 100%;\nbackground: rgba(0, 0, 0, 0.5);\ncursor: pointer;\n}\n.swym-consent-popup-content {\nposition: relative;\nbackground: #fff;\npadding: 32px;\nborder-radius: 12px;\nmax-width: 440px;\nwidth: 90%;\nbox-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);\nz-index: 1;\ntext-align: left;\n}\n.swym-consent-popup[aria-hidden=\"false\"] .swym-consent-popup-content {\nanimation: swymPopupSlideIn 0.25s ease;\n}\n@keyframes swymPopupSlideIn {\nfrom {\nopacity: 0;\ntransform: translateY(-20px) scale(0.95);\n}\nto {\nopacity: 1;\ntransform: translateY(0) scale(1);\n}\n}\n.swym-consent-popup-close {\nposition: absolute;\ntop: 12px;\nright: 12px;\nbackground: none;\nborder: none;\ncursor: pointer;\npadding: 4px;\ncolor: #666;\ntransition: color 0.15s ease;\n}\n.swym-consent-popup-close:hover {\ncolor: #000;\n}\n.swym-consent-popup-title {\nmargin: 0 0 12px 0;\nfont-size: 20px;\nfont-weight: 600;\ncolor: #111;\ntext-align: center;\n}\n.swym-consent-popup-message {\nmargin: 0 0 24px 0;\nfont-size: 14px;\nline-height: 1.6;\ncolor: #555;\ntext-align: left;\n}\n.swym-consent-popup-actions {\ndisplay: flex;\ngap: 12px;\njustify-content: center;\n}\n.swym-consent-btn {\nflex: 1;\npadding: 12px 24px;\nfont-size: 14px;\nfont-weight: 500;\nborder-radius: 6px;\ncursor: pointer;\ntransition: all 0.15s ease;\nmin-width: 100px;\nmin-height: 44px;\nbackground: #fff;\ncolor: #111;\nborder: 1px solid #ccc;\nposition: relative;\ntext-align: center;\n}\n.swym-consent-btn:hover {\nbackground: #f5f5f5;\nborder-color: #999;\n}\n.swym-consent-popup-disclaimer {\nmargin: 16px 0 0 0;\nfont-size: 12px;\nline-height: 1.5;\ncolor: #888;\nfont-style: italic;\ntext-align: left;\n}\n.swym-consent-btn[data-swym-consent-accept] {\nfont-weight: 600;\n}\n.swym-consent-btn .swym-consent-spinner {\ndisplay: none;\nwidth: 16px;\nheight: 16px;\nborder: 2px solid #111;\nborder-top-color: transparent;\nborder-radius: 50%;\nanimation: swymConsentSpin 0.7s linear infinite;\n}\n.swym-consent-btn.swym-loading {\npointer-events: none;\n}\n.swym-consent-btn.swym-loading .swym-consent-btn-text {\nvisibility: hidden;\n}\n.swym-consent-btn.swym-loading .swym-consent-spinner {\ndisplay: block;\nposition: absolute;\ntop: 50%;\nleft: 50%;\ntransform: translate(-50%, -50%);\n}\n@keyframes swymConsentSpin {\nto { transform: translate(-50%, -50%) rotate(360deg); }\n}\n.swym-consent-popup-note {\ndisplay: none;\n}\n@media (max-width: 480px) {\n.swym-consent-popup-content {\npadding: 24px 20px;\nmargin: 16px;\n}\n.swym-consent-popup-actions {\nflex-direction: column;\n}\n.swym-consent-btn {\nwidth: 100%;\n}\n}\n.swym-ghost-toast {\nposition: fixed;\nbottom: 20px;\nleft: 50%;\ntransform: translateX(-50%) translateY(100px);\nbackground: #111;\ncolor: #fff;\npadding: 14px 20px;\nborder-radius: 8px;\ndisplay: flex;\nalign-items: center;\ngap: 12px;\nz-index: 999999;\nbox-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);\nopacity: 0;\ntransition: opacity 0.3s ease, transform 0.3s ease;\nmax-width: 90%;\n}\n.swym-ghost-toast-visible {\nopacity: 1;\ntransform: translateX(-50%) translateY(0);\n}\n.swym-ghost-toast-message {\nfont-size: 14px;\n}\n.swym-ghost-toast-cta {\ncolor: #fff;\ntext-decoration: underline;\nfont-weight: 600;\nfont-size: 14px;\nwhite-space: nowrap;\n}\n.swym-ghost-toast-close {\nbackground: none;\nborder: none;\ncolor: #999;\nfont-size: 18px;\ncursor: pointer;\npadding: 0 0 0 4px;\nline-height: 1;\n}\n.swym-ghost-toast-close:hover {\ncolor: #fff;\n}\n.swym-consent-confirm-alert {\nposition: fixed;\ntop: 0"
+},
+"pala-adidas-metalbone-hrd-3-4-ale-galan": {
+"tabla": [
+[
+"Color",
+"Negro"
+],
+[
+"Colección",
+"2025"
+],
+[
+"Género",
+"Hombre"
+],
+[
+"Peso",
+"360-380g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Diamante (Potencia)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbon Aluminized 16K"
+],
+[
+"Goma",
+"High Memory"
+],
+[
+"Superficie",
+"Rugosa"
+]
+],
+"plano": "Detalles del producto\nColor\nNegro\nColección\n2025\nGénero\nHombre\nPeso\n360-380g\nNivel de juego\nAvanzado\nForma\nDiamante (Potencia)\nMarco\nFibra de carbono\nMaterial cara\nCarbon Aluminized 16K\nGoma\nHigh Memory\nSuperficie\nRugosa\n¿Eres B2B?\nContacta con nosotros en este enlace .\n.swym-consent-popup {\nposition: fixed;\ntop: 0;\nleft: 0;\nwidth: 100%;\nheight: 100%;\nz-index: 999999;\ndisplay: flex;\nalign-items: center;\njustify-content: center;\nopacity: 0;\nvisibility: hidden;\ntransition: opacity 0.2s ease, visibility 0.2s ease;\n}\n.swym-consent-popup[aria-hidden=\"false\"] {\nopacity: 1;\nvisibility: visible;\n}\n.swym-consent-popup-overlay {\nposition: absolute;\ntop: 0;\nleft: 0;\nwidth: 100%;\nheight: 100%;\nbackground: rgba(0, 0, 0, 0.5);\ncursor: pointer;\n}\n.swym-consent-popup-content {\nposition: relative;\nbackground: #fff;\npadding: 32px;\nborder-radius: 12px;\nmax-width: 440px;\nwidth: 90%;\nbox-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);\nz-index: 1;\ntext-align: left;\n}\n.swym-consent-popup[aria-hidden=\"false\"] .swym-consent-popup-content {\nanimation: swymPopupSlideIn 0.25s ease;\n}\n@keyframes swymPopupSlideIn {\nfrom {\nopacity: 0;\ntransform: translateY(-20px) scale(0.95);\n}\nto {\nopacity: 1;\ntransform: translateY(0) scale(1);\n}\n}\n.swym-consent-popup-close {\nposition: absolute;\ntop: 12px;\nright: 12px;\nbackground: none;\nborder: none;\ncursor: pointer;\npadding: 4px;\ncolor: #666;\ntransition: color 0.15s ease;\n}\n.swym-consent-popup-close:hover {\ncolor: #000;\n}\n.swym-consent-popup-title {\nmargin: 0 0 12px 0;\nfont-size: 20px;\nfont-weight: 600;\ncolor: #111;\ntext-align: center;\n}\n.swym-consent-popup-message {\nmargin: 0 0 24px 0;\nfont-size: 14px;\nline-height: 1.6;\ncolor: #555;\ntext-align: left;\n}\n.swym-consent-popup-actions {\ndisplay: flex;\ngap: 12px;\njustify-content: center;\n}\n.swym-consent-btn {\nflex: 1;\npadding: 12px 24px;\nfont-size: 14px;\nfont-weight: 500;\nborder-radius: 6px;\ncursor: pointer;\ntransition: all 0.15s ease;\nmin-width: 100px;\nmin-height: 44px;\nbackground: #fff;\ncolor: #111;\nborder: 1px solid #ccc;\nposition: relative;\ntext-align: center;\n}\n.swym-consent-btn:hover {\nbackground: #f5f5f5;\nborder-color: #999;\n}\n.swym-consent-popup-disclaimer {\nmargin: 16px 0 0 0;\nfont-size: 12px;\nline-height: 1.5;\ncolor: #888;\nfont-style: italic;\ntext-align: left;\n}\n.swym-consent-btn[data-swym-consent-accept] {\nfont-weight: 600;\n}\n.swym-consent-btn .swym-consent-spinner {\ndisplay: none;\nwidth: 16px;\nheight: 16px;\nborder: 2px solid #111;\nborder-top-color: transparent;\nborder-radius: 50%;\nanimation: swymConsentSpin 0.7s linear infinite;\n}\n.swym-consent-btn.swym-loading {\npointer-events: none;\n}\n.swym-consent-btn.swym-loading .swym-consent-btn-text {\nvisibility: hidden;\n}\n.swym-consent-btn.swym-loading .swym-consent-spinner {\ndisplay: block;\nposition: absolute;\ntop: 50%;\nleft: 50%;\ntransform: translate(-50%, -50%);\n}\n@keyframes swymConsentSpin {\nto { transform: translate(-50%, -50%) rotate(360deg); }\n}\n.swym-consent-popup-note {\ndisplay: none;\n}\n@media (max-width: 480px) {\n.swym-consent-popup-content {\npadding: 24px 20px;\nmargin: 16px;\n}\n.swym-consent-popup-actions {\nflex-direction: column;\n}\n.swym-consent-btn {\nwidth: 100%;\n}\n}\n.swym-ghost-toast {\nposition: fixed;\nbottom: 20px;\nleft: 50%;\ntransform: translateX(-50%) translateY(100px);\nbackground: #111;\ncolor: #fff;\npadding: 14px 20px;\nborder-radius: 8px;\ndisplay: flex;\nalign-items: center;\ngap: 12px;\nz-index: 999999;\nbox-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);\nopacity: 0;\ntransition: opacity 0.3s ease, transform 0.3s ease;\nmax-width: 90%;\n}\n.swym-ghost-toast-visible {\nopacity: 1;\ntransform: translateX(-50%) translateY(0);\n}\n.swym-ghost-toast-message {\nfont-size: 14px;\n}\n.swym-ghost-toast-cta {\ncolor: #fff;\ntext-decoration: underline;\nfont-weight: 600;\nfont-size: 14px;\nwhite-space: nowrap;\n}\n.swym-ghost-toast-close {\nbackground: none;\nborder: none;\ncolor: #999;\nfont-size: 18px;\ncursor: pointer;\npadding: 0 0 0 4px;\nline-height: 1;\n}\n.swym-ghost-toast-close:hover {\ncolor: #fff;\n}\n.swym-consent-confirm-alert {\nposition: fixed;\ntop: 0"
+},
+"pala-nox-at10-genius-18k-agustin-tapia-2024": {
+"tabla": [
+[
+"Color",
+"Gris"
+],
+[
+"Colección",
+"2024"
+],
+[
+"Género",
+"Hombre, Mujer"
+],
+[
+"Peso",
+"365-375g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Redonda (Control)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbon Alum 18K"
+],
+[
+"Goma",
+"MLD Black Eva"
+],
+[
+"Superficie",
+"Rugosa"
+]
+],
+"plano": "Detalles del producto\nColor\nGris\nColección\n2024\nGénero\nHombre, Mujer\nPeso\n365-375g\nNivel de juego\nAvanzado\nForma\nRedonda (Control)\nMarco\nFibra de carbono\nMaterial cara\nCarbon Alum 18K\nGoma\nMLD Black Eva\nSuperficie\nRugosa\n¿Eres B2B?\nContacta con nosotros en este enlace .\n.swym-consent-popup {\nposition: fixed;\ntop: 0;\nleft: 0;\nwidth: 100%;\nheight: 100%;\nz-index: 999999;\ndisplay: flex;\nalign-items: center;\njustify-content: center;\nopacity: 0;\nvisibility: hidden;\ntransition: opacity 0.2s ease, visibility 0.2s ease;\n}\n.swym-consent-popup[aria-hidden=\"false\"] {\nopacity: 1;\nvisibility: visible;\n}\n.swym-consent-popup-overlay {\nposition: absolute;\ntop: 0;\nleft: 0;\nwidth: 100%;\nheight: 100%;\nbackground: rgba(0, 0, 0, 0.5);\ncursor: pointer;\n}\n.swym-consent-popup-content {\nposition: relative;\nbackground: #fff;\npadding: 32px;\nborder-radius: 12px;\nmax-width: 440px;\nwidth: 90%;\nbox-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);\nz-index: 1;\ntext-align: left;\n}\n.swym-consent-popup[aria-hidden=\"false\"] .swym-consent-popup-content {\nanimation: swymPopupSlideIn 0.25s ease;\n}\n@keyframes swymPopupSlideIn {\nfrom {\nopacity: 0;\ntransform: translateY(-20px) scale(0.95);\n}\nto {\nopacity: 1;\ntransform: translateY(0) scale(1);\n}\n}\n.swym-consent-popup-close {\nposition: absolute;\ntop: 12px;\nright: 12px;\nbackground: none;\nborder: none;\ncursor: pointer;\npadding: 4px;\ncolor: #666;\ntransition: color 0.15s ease;\n}\n.swym-consent-popup-close:hover {\ncolor: #000;\n}\n.swym-consent-popup-title {\nmargin: 0 0 12px 0;\nfont-size: 20px;\nfont-weight: 600;\ncolor: #111;\ntext-align: center;\n}\n.swym-consent-popup-message {\nmargin: 0 0 24px 0;\nfont-size: 14px;\nline-height: 1.6;\ncolor: #555;\ntext-align: left;\n}\n.swym-consent-popup-actions {\ndisplay: flex;\ngap: 12px;\njustify-content: center;\n}\n.swym-consent-btn {\nflex: 1;\npadding: 12px 24px;\nfont-size: 14px;\nfont-weight: 500;\nborder-radius: 6px;\ncursor: pointer;\ntransition: all 0.15s ease;\nmin-width: 100px;\nmin-height: 44px;\nbackground: #fff;\ncolor: #111;\nborder: 1px solid #ccc;\nposition: relative;\ntext-align: center;\n}\n.swym-consent-btn:hover {\nbackground: #f5f5f5;\nborder-color: #999;\n}\n.swym-consent-popup-disclaimer {\nmargin: 16px 0 0 0;\nfont-size: 12px;\nline-height: 1.5;\ncolor: #888;\nfont-style: italic;\ntext-align: left;\n}\n.swym-consent-btn[data-swym-consent-accept] {\nfont-weight: 600;\n}\n.swym-consent-btn .swym-consent-spinner {\ndisplay: none;\nwidth: 16px;\nheight: 16px;\nborder: 2px solid #111;\nborder-top-color: transparent;\nborder-radius: 50%;\nanimation: swymConsentSpin 0.7s linear infinite;\n}\n.swym-consent-btn.swym-loading {\npointer-events: none;\n}\n.swym-consent-btn.swym-loading .swym-consent-btn-text {\nvisibility: hidden;\n}\n.swym-consent-btn.swym-loading .swym-consent-spinner {\ndisplay: block;\nposition: absolute;\ntop: 50%;\nleft: 50%;\ntransform: translate(-50%, -50%);\n}\n@keyframes swymConsentSpin {\nto { transform: translate(-50%, -50%) rotate(360deg); }\n}\n.swym-consent-popup-note {\ndisplay: none;\n}\n@media (max-width: 480px) {\n.swym-consent-popup-content {\npadding: 24px 20px;\nmargin: 16px;\n}\n.swym-consent-popup-actions {\nflex-direction: column;\n}\n.swym-consent-btn {\nwidth: 100%;\n}\n}\n.swym-ghost-toast {\nposition: fixed;\nbottom: 20px;\nleft: 50%;\ntransform: translateX(-50%) translateY(100px);\nbackground: #111;\ncolor: #fff;\npadding: 14px 20px;\nborder-radius: 8px;\ndisplay: flex;\nalign-items: center;\ngap: 12px;\nz-index: 999999;\nbox-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);\nopacity: 0;\ntransition: opacity 0.3s ease, transform 0.3s ease;\nmax-width: 90%;\n}\n.swym-ghost-toast-visible {\nopacity: 1;\ntransform: translateX(-50%) translateY(0);\n}\n.swym-ghost-toast-message {\nfont-size: 14px;\n}\n.swym-ghost-toast-cta {\ncolor: #fff;\ntext-decoration: underline;\nfont-weight: 600;\nfont-size: 14px;\nwhite-space: nowrap;\n}\n.swym-ghost-toast-close {\nbackground: none;\nborder: none;\ncolor: #999;\nfont-size: 18px;\ncursor: pointer;\npadding: 0 0 0 4px;\nline-height: 1;\n}\n.swym-ghost-toast-close:hover {\ncolor: #fff;\n}\n.swym-consent-confirm-alert {\nposition: fixed;\ntop: 0"
+}
+}

@@ -28,6 +28,15 @@ PRECIOS = json.loads(_PRF.read_text(encoding="utf-8")) if _PRF.exists() else {"f
 UMAMI_ID = "7a0e7b7c-2429-4d78-9398-c76fee5f1a69"
 DESCUENTO = 10   # % del código BOLAPADEL sobre el precio de venta (también en palas rebajadas)
 PALAS = _MANUALES + [p for p in _CATALOGO if p.get("handle") not in _h]   # las fichas hechas a mano mandan
+# textos escritos a mano para palas del catálogo (Luis, 4/12: las descripciones de plantilla se repetían).
+# Mandan sobre texto, si y no del catálogo; los datos técnicos siguen saliendo del catálogo.
+TEXTOS = json.loads((RAIZ / "datos/textos.json").read_text(encoding="utf-8"))["palas"]
+for _p in PALAS:
+    if _p["id"] in TEXTOS:
+        _p.update(TEXTOS[_p["id"]]); _p["texto_propio"] = True
+    elif _p.get("auto"):
+        # sin plantilla (Luis, 4/12: «No puede llevar plantilla!!!»): hasta que tenga su texto propio, la pala enseña solo sus datos
+        _p["texto"] = {"es": [], "en": []}; _p["si"] = _p["no"] = ""
 DESTACADAS = 12   # palas en la portada
 GUIAS = json.loads((RAIZ / "datos/guias.json").read_text(encoding="utf-8"))["guias"]
 LANGS = ("es", "en")
@@ -383,7 +392,7 @@ def resultado(p, lang, cur):
     t = T[lang]; url = rel(cur, ruta(lang, "pala", p["slug"]))
     return (f'<article class="rc"><a class="draw" href="{url}" aria-label="{t["ficha"]} {escape(p["name"])}">{img_pala(p, lang, cur) or dibujo(p["forma"], p["balance_mm"], p["name"], lang, 1)}</a>'
             f'<div style="display:grid;gap:8px"><div><p class="br">{escape(p["marca"])}</p><h3><a href="{url}">{escape(p["modelo"])}</a></h3>'
-            f'<p class="mt">{FORMA[lang][p["forma"]]} · {peso_txt(p)}{mat_mt(p, lang)}</p></div><p class="si">{escape(tr(p["si"], lang))}</p>'
+            f'<p class="mt">{FORMA[lang][p["forma"]]} · {peso_txt(p)}{mat_mt(p, lang)}</p></div>{f'<p class="si">{escape(tr(p["si"], lang))}</p>' if p["si"] else ""}'
             f'<div class="rb">{pz(p, lang)}<a class="buy sm" href="{escape(compra(p, lang))}" target="_blank" rel="sponsored noopener">{t["ver"]}</a></div></div></article>')
 
 def datos_js(lang, cur, extra=None):
@@ -574,8 +583,9 @@ def p_pala(p, lang):
     boton = t["ver_tienda"] if p.get("handle") else t["buscar_tienda"]
     pc = f'{FORMA[lang][p["forma"]]} · {peso_txt(p)}' + ("" if p["balance_mm"] else f' · balance {escape(tr(p["balance"], lang).lower())}')
     ft = img_pala(p, lang, cur, True, "foto")
-    plate = (f'{ft}<figure class="perfil">{dibujo(p["forma"], p["balance_mm"], p["name"], lang, 2)}<figcaption>{t["perfil"]}</figcaption></figure>'
-             if ft else dibujo(p["forma"], p["balance_mm"], p["name"], lang, 2))
+    # ficha más corta (Luis, 4/12): sin dibujo de forma y balance si hay foto; la forma y el balance ya van en la ficha técnica
+    plate = ft or dibujo(p["forma"], p["balance_mm"], p["name"], lang, 2)
+    axes = f'<div class="axes">{ax(*t["ejes"][0], p["pow"], lang)}{ax(*t["ejes"][1], wpos(p), lang)}<p class="note">{t["ejes_nota_sin"] if p.get("bal_estimado") else t["ejes_nota"]}</p></div>'
     cuerpo = f"""<div class="band"><div class="in">
 <a class="back" href="{rel(cur, ruta(lang, 'palas'))}">{t['volver_palas']}</a>
 <div class="pg"><div class="plate">{plate}<p class="pc">{pc}</p></div>
@@ -587,14 +597,14 @@ def p_pala(p, lang):
 <a class="buy" href="{escape(compra(p, lang))}" target="_blank" rel="sponsored noopener">{boton}</a>
 <a class="ghost" href="{rel(cur, ruta(lang, 'comparar'))}#{p['id']}">{t['comparar_btn']}</a>
 <p class="aff">{t['aff']}</p></div>
-<div class="axes">{ax(*t['ejes'][0], p['pow'], lang)}{ax(*t['ejes'][1], wpos(p), lang)}<p class="note">{t['ejes_nota_sin'] if p.get('bal_estimado') else t['ejes_nota']}</p></div>
-<h2>{t['asi']}</h2>{''.join(f'<p>{escape(x)}</p>' for x in p['texto'][lang])}
-<div class="fit"><div><h3>{t['si']}</h3><p>{escape(tr(p['si'], lang))}</p></div><div><h3>{t['no']}</h3><p>{escape(tr(p['no'], lang))}</p></div></div>
+{axes}
+{f"<h2>{t['asi']}</h2>" + ''.join(f'<p>{escape(x)}</p>' for x in p['texto'][lang]) if p['texto'][lang] else ''}
+{f'<div class="fit"><div><h3>{t["si"]}</h3><p>{escape(tr(p["si"], lang))}</p></div><div><h3>{t["no"]}</h3><p>{escape(tr(p["no"], lang))}</p></div></div>' if p['si'] else ''}
 <h2>{t['tecnica']}</h2><dl class="spec">{spec}</dl><p class="src">{t['datos'].format(escape(tr(p['fuentes'], lang)))}</p></div></div>
 <h2 class="simh">{t['parecidas']}</h2><div class="grid">{''.join(tarjeta(x, lang, cur) for x in sim)}</div>
 </div></div>
 <div class="buybar"><div><b>{escape(p['modelo'])}</b>{pz(p, lang)}</div><a class="buy" href="{escape(compra(p, lang))}" target="_blank" rel="sponsored noopener">{t['ver']}</a></div>"""
-    desc = f"{FORMA[lang][p['forma']]} · {peso_txt(p)} · balance {tr(p['balance'], lang)}. {tr(p['si'], lang)}"
+    desc = f"{FORMA[lang][p['forma']]} · {peso_txt(p)} · balance {tr(p['balance'], lang)}." + (f" {tr(p['si'], lang)}" if p['si'] else "")
     ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "PalaReview", "item": DOMINIO + "/" + ruta(lang, "home")},
         {"@type": "ListItem", "position": 2, "name": t["nav"][1][1], "item": DOMINIO + "/" + ruta(lang, "palas")},

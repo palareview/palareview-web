@@ -34,13 +34,11 @@ if (res && D) {
   const TANDA = 12;
   const mas = $('#mas'), cuenta = $('#rcuenta');
   const bmarca = $('#bmarca');
-  let st = {nivel: 'intermedio', juego: 'todo', peso: 'normal', mat: 'igual', marca: ''};
+  let st = {nivel: 'intermedio', juego: 'todo', marca: ''};
   let orden = [], vistas = TANDA, aviso = '';
-  try { const s = JSON.parse(localStorage.getItem('pr-buscador') || 'null'); if (s && T[s.juego] !== undefined) st = Object.assign(st, s); } catch (e) {}
+  try { const s = JSON.parse(localStorage.getItem('pr-buscador') || 'null'); if (s && T[s.juego] !== undefined) st = {nivel: s.nivel || st.nivel, juego: s.juego, marca: s.marca || ''}; } catch (e) {}   // sin peso ni material (Luis, 4/12)
   const score = p => {
     let s = 100 - Math.abs(p.pow - T[st.juego]);
-    if (st.peso === 'ligera') s -= Math.max(0, p.avg - 352) * 2.2;
-    if (st.peso === 'normal') s -= Math.abs(p.avg - 366) * .8;
     // quien empieza: de las que quedan, primero las de más valor (como puntua() en construir.py)
     if (st.nivel === 'empiezo') { s -= p.pow * .35 + (p.adv ? 60 : 0); if (p.precio > 300) s -= 12; if (p.duro) s -= 40; }
     if (st.nivel === 'intermedio' && p.exp) s -= 15;
@@ -49,39 +47,51 @@ if (res && D) {
     if (st.nivel === 'avanzado' && p.adv) s += 6; if (!p.hay) s -= 40; s += (p.prioN || 0) * (st.nivel === 'empiezo' ? 40 : 10);
     return s;
   };
-  // como encaja() en construir.py: el material y la marca elegidos; quien empieza, sin avanzadas ni tacto duro; quien es avanzado, sin las de iniciación
-  const encaja = (p, q) => (q.mat === 'igual' || p.mat === q.mat) && (!q.marca || p.marca === q.marca) && (q.nivelLibre || (!(q.nivel === 'empiezo' && (p.adv || p.duro)) && !(q.nivel === 'avanzado' && p.ini)));
-  // como lista() en construir.py: en las tres primeras, dos como mucho de la misma marca; en cada tanda de 12, tres como mucho
+  // como encaja() en construir.py: la marca elegida; quien empieza, sin avanzadas ni tacto duro; quien es avanzado, sin las de iniciación
+  const encaja = (p, q) => (!q.marca || p.marca === q.marca) && (q.nivelLibre || (!(q.nivel === 'empiezo' && (p.adv || p.duro)) && !(q.nivel === 'avanzado' && p.ini)));
+  // como lista() en construir.py. En cada tanda de 12, los puestos 1, 5 y 9 son para palas de jugador con stock
+  // (Luis, 4/12: «esas palas deben estar visibles»): las de más valor y, a igual valor, la que más encaja; un jugador por tanda y, sin marca elegida, una marca.
+  // El resto, por encaje: en las tres primeras, dos como mucho de la misma marca; en cada tanda, tres como mucho.
+  const ESTRELLAS = [0, 4, 8];
   const ordena = (q = st) => {
-    let resto = D.palas.filter(p => encaja(p, q)).map(p => ({p, s: score(p)})).sort((a, b) => b.s - a.s).map(x => x.p);
+    const pun = new Map(D.palas.map(p => [p.id, score(p)]));
+    let resto = D.palas.filter(p => encaja(p, q)).sort((a, b) => pun.get(b.id) - pun.get(a.id));
+    const cand = resto.filter(p => p.jug && p.hay).sort((a, b) => (b.prio - a.prio) || (pun.get(b.id) - pun.get(a.id)));
     const out = [];
     while (resto.length) {
-      const lote = [], n = {}, sobra = [];
-      resto.forEach(p => {
+      const quedan = new Set(resto.map(p => p.id)), est = [], jug = new Set(), mar = new Set();
+      for (const p of cand) {
+        if (est.length === ESTRELLAS.length) break;
+        if (!quedan.has(p.id) || jug.has(p.jug) || (!q.marca && mar.has(p.marca))) continue;
+        est.push(p); jug.add(p.jug); mar.add(p.marca);
+      }
+      const ids = new Set(est.map(p => p.id));
+      const fits = resto.filter(p => !ids.has(p.id)), lote = [], n = {};
+      est.forEach(p => { n[p.marca] = (n[p.marca] || 0) + 1; });   // las de jugador cuentan para el límite de marca desde el principio
+      while (lote.length < TANDA && (fits.length || est.length)) {
+        if (est.length && (ESTRELLAS.includes(lote.length) || !fits.length)) { lote.push(est.shift()); continue; }
         const lim = !out.length && lote.length < 3 ? 2 : 3;
-        if (lote.length < TANDA && (n[p.marca] || 0) < lim) { lote.push(p); n[p.marca] = (n[p.marca] || 0) + 1; } else sobra.push(p);
-      });
-      while (lote.length < TANDA && sobra.length) lote.push(sobra.shift());
-      out.push(...lote); resto = sobra;
+        const k = fits.findIndex(x => (n[x.marca] || 0) < lim);
+        const p = fits.splice(k < 0 ? 0 : k, 1)[0];
+        lote.push(p); n[p.marca] = (n[p.marca] || 0) + 1;
+      }
+      out.push(...lote); resto = fits.concat(est);
     }
     return out;
   };
   // como busca() en construir.py: sin pantallas vacías (Luis, 4/12: «Elijo Babolat y no aparece ninguna»).
-  // Si no encaja ninguna: primero, sin el material; si aún nada, tampoco las exclusiones de nivel. La marca elegida se respeta.
+  // Si no encaja ninguna (una marca sin palas para tu nivel), sin las exclusiones de nivel. La marca elegida se respeta.
   const busca = () => {
-    let l = ordena(st); if (l.length) return [l, ''];
-    const q = Object.assign({}, st, {mat: 'igual'});
-    l = ordena(q); if (l.length) return [l, 'mat'];
-    return [ordena(Object.assign(q, {nivelLibre: true})), 'nivel'];
+    const l = ordena(st); if (l.length) return [l, ''];
+    return [ordena(Object.assign({}, st, {nivelLibre: true})), 'nivel'];
   };
-  const matTxt = () => { const b = $(`.seg[data-q="mat"] button[data-v="${st.mat}"]`); return b ? b.textContent.trim().toLowerCase() : ''; };
-  const tarjeta = p => `<article class="rc"><a class="draw" href="${esc(p.url)}" aria-label="${esc(D.txt.ficha)} ${esc(p.name)}">${imagen(p)}</a><div style="display:grid;gap:8px"><div><p class="br">${esc(p.marca)}</p><h3><a href="${esc(p.url)}">${esc(p.modelo)}</a></h3><p class="mt">${esc(p.formaTxt)} · ${esc(p.pesoTxt)}${p.matTxt ? ' · ' + esc(p.matTxt) : ''}</p></div><p class="si">${esc(p.si)}</p><div class="rb">${precioH(p)}<a class="buy sm" href="${esc(p.buy)}" target="_blank" rel="sponsored noopener">${D.txt.ver}</a></div></div></article>`;
+  const tarjeta = p => `<article class="rc"><a class="draw" href="${esc(p.url)}" aria-label="${esc(D.txt.ficha)} ${esc(p.name)}">${imagen(p)}</a><div style="display:grid;gap:8px"><div><p class="br">${esc(p.marca)}</p><h3><a href="${esc(p.url)}">${esc(p.modelo)}</a></h3>${p.jug ? `<p class="jg">${esc(D.txt.deJug.replace('{}', p.jug))}</p>` : ''}<p class="mt">${esc(p.formaTxt)} · ${esc(p.pesoTxt)}${p.matTxt ? ' · ' + esc(p.matTxt) : ''}</p></div>${p.si ? `<p class="si">${esc(p.si)}</p>` : ''}<div class="rb">${precioH(p)}<a class="buy sm" href="${esc(p.buy)}" target="_blank" rel="sponsored noopener">${D.txt.ver}</a></div></div></article>`;
   const pie = () => {
     if (mas) mas.hidden = vistas >= orden.length;
     if (!cuenta) return;
     const d = cuenta.dataset;
-    const plantilla = aviso === 'mat' ? (st.marca ? d.avisoMat : d.avisoMatSin) : aviso === 'nivel' ? (st.mat !== 'igual' ? d.avisoNivelMat : d.avisoNivel) : '';
-    cuenta.textContent = plantilla ? plantilla.replace(/\{marca\}/g, st.marca).replace(/\{mat\}/g, matTxt())
+    const plantilla = aviso === 'nivel' ? d.avisoNivel : '';
+    cuenta.textContent = plantilla ? plantilla.replace(/\{marca\}/g, st.marca)
       : orden.length > 1 ? d.plantilla.replace('{}', orden.length) : orden.length ? d.uno : d.cero;
   };
   const pinta = () => {

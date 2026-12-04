@@ -31,7 +31,7 @@ const precioH = p => `<span class="pw" data-h="${esc(p.h || '')}">${p.pvpTxt ? `
 const res = $('#res');
 if (res && D) {
   const T = {defiendo: 10, todo: 50, ataco: 92};
-  const TANDA = 12;
+  const TANDA = 24;
   const mas = $('#mas'), cuenta = $('#rcuenta');
   const bmarca = $('#bmarca'), bjug = $('#bjug');
   let st = {nivel: 'intermedio', juego: 'todo', marca: '', jug: ''};
@@ -44,7 +44,7 @@ if (res && D) {
     if (st.nivel === 'intermedio' && p.exp) s -= 15;
     if (st.nivel === 'intermedio' && p.ini) s -= 8;
     if (st.nivel === 'avanzado' && p.ini) s -= 20;
-    if (st.nivel === 'avanzado' && p.adv) s += 6; if (!p.hay) s -= 40; s += (p.prioN || 0) * (st.nivel === 'empiezo' ? 40 : 10);
+    if (st.nivel === 'avanzado' && p.adv) s += 6; if (!p.hay) s -= 40; s += (p.prioN || 0) * (st.nivel === 'empiezo' ? 40 : 30);
     return s;
   };
   // como encaja() en construir.py: la marca elegida; quien empieza, sin avanzadas ni tacto duro; quien es avanzado, sin las de iniciación
@@ -52,7 +52,7 @@ if (res && D) {
   // como lista() en construir.py. En cada tanda de 12, los puestos 1, 5 y 9 son para palas de jugador con stock
   // (Luis, 4/12: «esas palas deben estar visibles»): las de más valor y, a igual valor, la que más encaja; un jugador por tanda y, sin marca elegida, una marca.
   // El resto, por encaje: en las tres primeras, dos como mucho de la misma marca; en cada tanda, tres como mucho.
-  const ESTRELLAS = [0, 4, 8];
+  const ESTRELLAS = [0, 4, 8, 12, 16, 20];
   const ordena = (q = st) => {
     const pun = new Map(D.palas.map(p => [p.id, score(p)]));
     let resto = D.palas.filter(p => encaja(p, q)).sort((a, b) => pun.get(b.id) - pun.get(a.id));
@@ -70,7 +70,7 @@ if (res && D) {
       est.forEach(p => { n[p.marca] = (n[p.marca] || 0) + 1; });   // las de jugador cuentan para el límite de marca desde el principio
       while (lote.length < TANDA && (fits.length || est.length)) {
         if (est.length && (ESTRELLAS.includes(lote.length) || !fits.length)) { lote.push(est.shift()); continue; }
-        const lim = !out.length && lote.length < 3 ? 2 : 3;
+        const lim = !out.length && lote.length < 3 ? 2 : 6;
         const k = fits.findIndex(x => (n[x.marca] || 0) < lim);
         const p = fits.splice(k < 0 ? 0 : k, 1)[0];
         lote.push(p); n[p.marca] = (n[p.marca] || 0) + 1;

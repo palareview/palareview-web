@@ -393,10 +393,10 @@ def puntua(p, st):
     if st["nivel"] == "avanzado" and p["ini"]: s -= 20
     if st["nivel"] == "avanzado" and p["adv"]: s += 6
     if not p["hay"]: s -= 40
-    s += p["prio_n"] * (40 if st["nivel"] == "empiezo" else 10)   # empujón a las más caras y nuevas
+    s += p["prio_n"] * (40 if st["nivel"] == "empiezo" else 30)   # empujón a las más caras y nuevas
     return s
 
-POR_TANDA = 12   # palas que enseña el buscador cada vez (Luis, 4/12: «Solo aparecen tres… Deberían aparecer más»)
+POR_TANDA = 24   # Luis, 4/12: «En la portada aparecen 12 palas. Pon el doble, las más valiosas». palas que enseña el buscador cada vez (Luis, 4/12: «Solo aparecen tres… Deberían aparecer más»)
 
 def encaja(p, st):
     """Palas que entran en la lista del buscador: la marca elegida; quien empieza, sin avanzadas ni tacto duro; quien es avanzado, sin las de iniciación.
@@ -408,7 +408,7 @@ def encaja(p, st):
     if st["nivel"] == "avanzado" and p["ini"]: return False
     return True
 
-ESTRELLAS = (0, 4, 8)   # puestos 1, 5 y 9 de cada tanda: palas de jugador (Luis, 4/12: «esas palas deben estar visibles»)
+ESTRELLAS = (0, 4, 8, 12, 16, 20)   # puestos 1, 5, 9, 13, 17 y 21 de cada tanda: palas de jugador (Luis, 4/12: «esas palas deben estar visibles»)
 
 def lista(st):
     """Todas las palas que encajan, de más a menos, en tandas de 12.
@@ -434,7 +434,7 @@ def lista(st):
         while len(lote) < POR_TANDA and (fits or est):
             if est and (len(lote) in ESTRELLAS or not fits):
                 lote.append(est.pop(0)); continue
-            lim = 2 if not out and len(lote) < 3 else 3
+            lim = 2 if not out and len(lote) < 3 else 6
             k = next((i for i, q in enumerate(fits) if n.get(q["marca"], 0) < lim), 0)
             p = fits.pop(k)
             lote.append(p); n[p["marca"]] = n.get(p["marca"], 0) + 1
@@ -579,7 +579,7 @@ def pagina(lang, key, arg, cur, titulo, desc, cuerpo, nav_key=None, jsonld=None,
 # ------------------------------------------------------------------- páginas
 def p_home(lang):
     # portada sencilla (Luis, 4/12: «Solo aparecen tres. Bajas y se ven siempre las mismas. Deberían aparecer más»):
-    # dos preguntas (nivel y cómo juegas; Luis, 4/12: sin peso ni material) y la marca arriba (Luis, 4/12: «Podríamos añadir como filtro la marca?»), debajo todas las palas que encajan (de 12 en 12) y los rankings y las guías como enlaces
+    # dos preguntas (nivel y cómo juegas; Luis, 4/12: sin peso ni material) y la marca arriba (Luis, 4/12: «Podríamos añadir como filtro la marca?»), debajo todas las palas que encajan (de 24 en 24) y los rankings y las guías como enlaces
     t = T[lang]; cur = ruta(lang, "home")
     st = {"nivel": "intermedio", "juego": "todo", "marca": ""}
     todas, _ = busca(st)

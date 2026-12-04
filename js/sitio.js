@@ -12,7 +12,6 @@ const GEO_HEAD = 'M130 0L205 12L252 70L256 135L198 250L162 300L98 300L62 250L4 1
 const GEO_OUT = 'M130 0L205 12L252 70L256 135L198 250L162 300L152 332L152 446Q152 455 143 455L117 455Q108 455 108 446L108 332L98 300L62 250L4 135L8 70L55 12Z';
 let GRIP = ''; for (let y = 342; y <= 438; y += 11) GRIP += `M108 ${y + 8}L152 ${y}`;
 let uid = 0;
-const precio = p => `<span class="pw">${p.pvpTxt ? `<s>${esc(p.pvpTxt)}</s>` : ''}<span class="pr">${esc(p.precioTxt)}</span><small>${esc(D.txt.conCod)}</small></span>`;
 const imagen = (p, g) => (g ? p.fotoG : p.foto) ? `<img src="${esc(g ? p.fotoG : p.foto)}" alt="${esc(p.alt)}" loading="lazy" decoding="async">` : dibujo(p);
 const dibujo = p => {
   const geo = p.forma === 'geométrica', s = SH[p.forma] || SH['lágrima'];
@@ -26,17 +25,23 @@ const dibujo = p => {
   return `<svg viewBox="-12 -12 284 480" role="img" aria-label="${esc(label)}"><defs><clipPath id="${id}"><path d="${head}" transform="${sc(.8)}"/></clipPath></defs><path class="fc" d="${out}"/><path class="fr" d="${head}" transform="${sc(.93)}"/><g class="ho" clip-path="url(#${id})"><use href="#agujeros"/></g><path class="gr" d="${GRIP}"/><path class="ht" d="M130 264C147 282 151 302 147 324L113 324C109 302 113 282 130 264Z"/><path class="ol" d="${out}"/>${ball}</svg>`;
 };
 
-/* ---------- buscador (portada) ---------- */
+/* ---------- buscador (portada) ----------
+   Todas las palas que encajan, de 12 en 12 (Luis, 4/12: «Deberían aparecer más»). Mismo orden que lista() en construir.py. */
+const precioH = p => `<span class="pw" data-h="${esc(p.h || '')}">${p.pvpTxt ? `<s>${esc(p.pvpTxt)}</s>` : ''}<span class="pr">${esc(p.precioTxt)}</span><small>${esc(D.txt.conCod)}</small></span>`;
 const res = $('#res');
 if (res && D) {
   const T = {defiendo: 10, todo: 50, ataco: 92};
-  let st = {nivel: 'intermedio', juego: 'todo', peso: 'normal', mat: 'igual'};
+  const TANDA = 12;
+  const mas = $('#mas'), cuenta = $('#rcuenta');
+  const bmarca = $('#bmarca');
+  let st = {nivel: 'intermedio', juego: 'todo', peso: 'normal', mat: 'igual', marca: ''};
+  let orden = [], vistas = TANDA;
   try { const s = JSON.parse(localStorage.getItem('pr-buscador') || 'null'); if (s && T[s.juego] !== undefined) st = Object.assign(st, s); } catch (e) {}
   const score = p => {
     let s = 100 - Math.abs(p.pow - T[st.juego]);
     if (st.peso === 'ligera') s -= Math.max(0, p.avg - 352) * 2.2;
     if (st.peso === 'normal') s -= Math.abs(p.avg - 366) * .8;
-    // quien empieza: fuera las avanzadas y las de tacto duro; de las que quedan, primero las de más valor (como puntua() en construir.py)
+    // quien empieza: de las que quedan, primero las de más valor (como puntua() en construir.py)
     if (st.nivel === 'empiezo') { s -= p.pow * .35 + (p.adv ? 60 : 0); if (p.precio > 300) s -= 12; if (p.duro) s -= 40; }
     if (st.nivel === 'intermedio' && p.exp) s -= 15;
     if (st.nivel === 'intermedio' && p.ini) s -= 8;
@@ -44,19 +49,55 @@ if (res && D) {
     if (st.nivel === 'avanzado' && p.adv) s += 6; if (!p.hay) s -= 40; s += (p.prioN || 0) * (st.nivel === 'empiezo' ? 40 : 10);
     return s;
   };
+  // como encaja() en construir.py: el material y la marca elegidos; quien empieza, sin avanzadas ni tacto duro; quien es avanzado, sin las de iniciación
+  const encaja = p => (st.mat === 'igual' || p.mat === st.mat) && (!st.marca || p.marca === st.marca) && !(st.nivel === 'empiezo' && (p.adv || p.duro)) && !(st.nivel === 'avanzado' && p.ini);
+  // como lista() en construir.py: en las tres primeras, dos como mucho de la misma marca; en cada tanda de 12, tres como mucho
+  const ordena = () => {
+    let resto = D.palas.filter(encaja).map(p => ({p, s: score(p)})).sort((a, b) => b.s - a.s).map(x => x.p);
+    const out = [];
+    while (resto.length) {
+      const lote = [], n = {}, sobra = [];
+      resto.forEach(p => {
+        const lim = !out.length && lote.length < 3 ? 2 : 3;
+        if (lote.length < TANDA && (n[p.marca] || 0) < lim) { lote.push(p); n[p.marca] = (n[p.marca] || 0) + 1; } else sobra.push(p);
+      });
+      while (lote.length < TANDA && sobra.length) lote.push(sobra.shift());
+      out.push(...lote); resto = sobra;
+    }
+    return out;
+  };
+  const tarjeta = p => `<article class="rc"><a class="draw" href="${esc(p.url)}" aria-label="${esc(D.txt.ficha)} ${esc(p.name)}">${imagen(p)}</a><div style="display:grid;gap:8px"><div><p class="br">${esc(p.marca)}</p><h3><a href="${esc(p.url)}">${esc(p.modelo)}</a></h3><p class="mt">${esc(p.formaTxt)} · ${esc(p.pesoTxt)}${p.matTxt ? ' · ' + esc(p.matTxt) : ''}</p></div><p class="si">${esc(p.si)}</p><div class="rb">${precioH(p)}<a class="buy sm" href="${esc(p.buy)}" target="_blank" rel="sponsored noopener">${D.txt.ver}</a></div></div></article>`;
+  const pie = () => {
+    if (mas) mas.hidden = vistas >= orden.length;
+    if (cuenta) cuenta.textContent = orden.length > 1 ? cuenta.dataset.plantilla.replace('{}', orden.length) : orden.length ? cuenta.dataset.uno : cuenta.dataset.cero;
+  };
   const pinta = () => {
     $$('.seg').forEach(g => $$('button', g).forEach(b => b.setAttribute('aria-pressed', String(st[g.dataset.q] === b.dataset.v))));
-    const top = [], n = {};   // las tres primeras, con dos como mucho de la misma marca
-    D.palas.filter(p => st.mat === 'igual' || p.mat === st.mat).map(p => ({p, s: score(p)})).sort((a, b) => b.s - a.s).forEach(x => { if (top.length < 3 && (n[x.p.marca] || 0) < 2) { top.push(x); n[x.p.marca] = (n[x.p.marca] || 0) + 1; } });
-    res.innerHTML = top.map(({p}) => `<article class="rc"><a class="draw" href="${esc(p.url)}" aria-label="${esc(D.txt.ficha)} ${esc(p.name)}">${imagen(p)}</a><div style="display:grid;gap:8px"><div><p class="br">${esc(p.marca)}</p><h3><a href="${esc(p.url)}">${esc(p.modelo)}</a></h3><p class="mt">${esc(p.formaTxt)} · ${esc(p.pesoTxt)}${p.matTxt ? ' · ' + esc(p.matTxt) : ''}</p></div><p class="si">${esc(p.si)}</p><div class="rb">${precio(p)}<a class="buy sm" href="${esc(p.buy)}" target="_blank" rel="sponsored noopener">${D.txt.ver}</a></div></div></article>`).join('');
+    if (bmarca) { if (st.marca && ![...bmarca.options].some(o => o.value === st.marca)) st.marca = ''; bmarca.value = st.marca; }
+    orden = ordena(); vistas = TANDA;
+    res.innerHTML = orden.slice(0, vistas).map(tarjeta).join('');
+    pie();
   };
+  if (mas) mas.addEventListener('click', () => {
+    const desde = vistas; vistas += TANDA;
+    res.insertAdjacentHTML('beforeend', orden.slice(desde, vistas).map(tarjeta).join(''));
+    pie();
+    const primera = res.children[desde]; if (primera) { const a = primera.querySelector('h3 a'); if (a) a.focus({preventScroll: true}); }
+  });
   $$('.seg').forEach(g => g.addEventListener('click', e => {
     const b = e.target.closest('button'); if (!b) return;
     st[g.dataset.q] = b.dataset.v;
     try { localStorage.setItem('pr-buscador', JSON.stringify(st)); } catch (err) {}
     pinta();
   }));
-  try { if (localStorage.getItem('pr-buscador')) pinta(); } catch (e) {}   // si no hay respuestas guardadas, se queda lo que ya trae la página
+  if (bmarca) bmarca.addEventListener('change', () => {
+    st.marca = bmarca.value;
+    try { localStorage.setItem('pr-buscador', JSON.stringify(st)); } catch (err) {}
+    pinta();
+  });
+  // la página trae las 12 primeras de las respuestas por defecto; con respuestas guardadas, se repinta. «Ver más» necesita el orden siempre.
+  let guardadas = false; try { guardadas = !!localStorage.getItem('pr-buscador'); } catch (e) {}
+  if (guardadas) pinta(); else { orden = ordena(); pie(); }
 }
 
 /* ---------- todas las palas: filtrar y ordenar ---------- */

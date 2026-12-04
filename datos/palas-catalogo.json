@@ -1,5 +1,5 @@
 {
- "_nota": "Generado con herramientas/palas_desde_catalogo.py desde padelproshop-2026-12-04.txt. No editar a mano: para retocar una pala, pásala a datos/palas.json.",
+ "_nota": "Generado con herramientas/palas_desde_catalogo.py desde padelproshop-2026-12-04b.txt. No editar a mano: para retocar una pala, pásala a datos/palas.json.",
  "palas": [
   {
    "id": "adidas-arrow-hit-attk-2026",
@@ -286,7 +286,7 @@
    "slug": "adidas-arrow-hit-light-2026",
    "marca": "Adidas",
    "modelo": "Arrow Hit Light 2026",
-   "jugador": "A. Sanchez",
+   "jugador": "Ari Sánchez",
    "forma": "diamante",
    "peso": [
     345,
@@ -6167,6 +6167,7 @@
    "slug": "head-coello-motion-2026",
    "marca": "Head",
    "modelo": "Coello Motion 2026",
+   "jugador": "Arturo Coello",
    "forma": "diamante",
    "peso": [
     360,
@@ -6237,6 +6238,7 @@
    "slug": "head-coello-team-2026",
    "marca": "Head",
    "modelo": "Coello Team 2026",
+   "jugador": "Arturo Coello",
    "forma": "diamante",
    "peso": [
     360,
@@ -17495,6 +17497,6099 @@
    "no": {
     "es": "Buscas la máxima pegada o el máximo control, sin términos medios.",
     "en": "You want maximum power or maximum control, nothing in between."
+   }
+  },
+  {
+   "id": "adidas-adipower-legend-2025-10-aniversario",
+   "slug": "adidas-adipower-legend-2025-10-aniversario",
+   "marca": "Adidas",
+   "modelo": "Adipower Legend 2025 10º Aniversario",
+   "jugador": "Seba Nerone",
+   "forma": "lágrima",
+   "peso": [
+    360,
+    370
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbono 3k",
+    "en": "Carbon 3k"
+   },
+   "nucleo": {
+    "es": "EVA Soft Performance",
+    "en": "EVA Soft Performance"
+   },
+   "rugosidad": {
+    "es": "Spin Blade Decal",
+    "en": "Spin Blade Decal"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Polivalente",
+    "en": "All-round"
+   },
+   "coleccion": "2025",
+   "precio": 299.0,
+   "handle": "pala-adidas-adipower-legend-2025",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Lágrima: a medio camino entre la redonda y el diamante.",
+     "Pesa entre 360 y 370 g. La tienda no publica el balance.",
+     "Cara de carbono 3k, núcleo EVA Soft Performance y superficie Spin Blade Decal. Goma blanda: más salida de bola en los golpes suaves."
+    ],
+    "en": [
+     "Teardrop: halfway between round and diamond.",
+     "It weighs 360 to 370 g. The shop doesn't publish the balance.",
+     "Carbon 3k face, EVA Soft Performance core and Spin Blade Decal surface. Soft rubber: more ball exit on gentle shots."
+    ]
+   },
+   "si": {
+    "es": "Tienes un juego completo y no quieres renunciar ni al control ni a la pegada.",
+    "en": "You have an all-round game and won't give up control or power."
+   },
+   "no": {
+    "es": "Quieres una pala muy especialista: solo control o solo pegada.",
+    "en": "You want a specialist racket: pure control or pure power."
+   }
+  },
+  {
+   "id": "adidas-adipower-multiweight-ctrl-pro-edt",
+   "slug": "adidas-adipower-multiweight-ctrl-pro-edt",
+   "marca": "Adidas",
+   "modelo": "Adipower Multiweight CTRL Pro EDT",
+   "jugador": "Álex Ruiz",
+   "forma": "redonda",
+   "peso": [
+    365,
+    380
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 1.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbon 18k",
+    "en": "Carbon 18k"
+   },
+   "nucleo": {
+    "es": "EVA High Memory",
+    "en": "EVA High Memory"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Control",
+    "en": "Control"
+   },
+   "coleccion": "2024",
+   "precio": 450.0,
+   "handle": "pala-adidas-adipower-multiweight-ctrl-pro-edt-alex-ruiz-224",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Forma redonda. Control antes que pegada.",
+     "Pesa entre 365 y 380 g. La tienda no publica el balance. Peso de competición.",
+     "Cara de Carbon 18k, núcleo EVA High Memory y superficie rugosa."
+    ],
+    "en": [
+     "Round shape. Control before power.",
+     "It weighs 365 to 380 g. The shop doesn't publish the balance. Competition weight.",
+     "Carbon 18k face, EVA High Memory core and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Eres más de colocar que de rematar.",
+    "en": "You'd rather place the ball than smash it."
+   },
+   "no": {
+    "es": "Buscas pegada fácil por arriba. También si buscas algo ligero.",
+    "en": "You want easy power overhead. Also if you want something light."
+   }
+  },
+  {
+   "id": "adidas-cross-it-3-4-2025",
+   "slug": "adidas-cross-it-3-4-2025",
+   "marca": "Adidas",
+   "modelo": "Cross IT 3.4 2025",
+   "forma": "diamante",
+   "peso": [
+    360,
+    375
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbono 15K",
+    "en": "15K carbon"
+   },
+   "nucleo": {
+    "es": "High Memory",
+    "en": "High Memory"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Potencia",
+    "en": "Power"
+   },
+   "coleccion": "2025",
+   "precio": 350.0,
+   "handle": "pala-adidas-cross-it-3-4",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Diamante. Más pegada arriba y menos margen cuando la bola te pilla baja.",
+     "Pesa entre 360 y 375 g. La tienda no publica el balance.",
+     "Cara de carbono 15K, núcleo High Memory y superficie rugosa."
+    ],
+    "en": [
+     "Diamond. More punch up top and less margin when the ball catches you low.",
+     "It weighs 360 to 375 g. The shop doesn't publish the balance.",
+     "15K carbon face, High Memory core and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Tienes técnica, atacas mucho y quieres cerrar los puntos por arriba.",
+    "en": "You have the technique, attack a lot and want to finish points overhead."
+   },
+   "no": {
+    "es": "Tu juego es aguantar desde atrás y esperar el error.",
+    "en": "Your game is hanging in from the back and waiting for the error."
+   }
+  },
+  {
+   "id": "adidas-cross-it-light-3-4-2025",
+   "slug": "adidas-cross-it-light-3-4-2025",
+   "marca": "Adidas",
+   "modelo": "Cross IT LIGHT 3.4 2025",
+   "jugador": "Marta Ortega",
+   "forma": "redonda",
+   "peso": [
+    345,
+    360
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 1.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbon Aluminized 24K",
+    "en": "Carbon Aluminized 24K"
+   },
+   "nucleo": {
+    "es": "EVA Soft",
+    "en": "EVA Soft"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Control",
+    "en": "Control"
+   },
+   "coleccion": "2025",
+   "precio": 300.0,
+   "handle": "pala-adidas-cross-it-light-3-4",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Redonda: punto dulce grande y centrado. Es la forma que más perdona.",
+     "Pesa entre 345 y 360 g. La tienda no publica el balance.",
+     "Cara de Carbon Aluminized 24K, núcleo EVA Soft y superficie rugosa. Goma blanda: más salida de bola en los golpes suaves."
+    ],
+    "en": [
+     "Round: a big, central sweet spot. It's the most forgiving shape.",
+     "It weighs 345 to 360 g. The shop doesn't publish the balance.",
+     "Carbon Aluminized 24K face, EVA Soft core and rough surface. Soft rubber: more ball exit on gentle shots."
+    ]
+   },
+   "si": {
+    "es": "Construyes el punto desde atrás y quieres precisión.",
+    "en": "You build the point from the back and want precision."
+   },
+   "no": {
+    "es": "Quieres rematar fuerte sin esfuerzo.",
+    "en": "You want to smash hard without effort."
+   }
+  },
+  {
+   "id": "adidas-cross-it-light-3-3",
+   "slug": "adidas-cross-it-light-3-3",
+   "marca": "Adidas",
+   "modelo": "Cross IT LIGHT 3.3",
+   "jugador": "Marta Ortega",
+   "forma": "redonda",
+   "peso": [
+    345,
+    360
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 1.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbon Aluminized 24k",
+    "en": "Carbon Aluminized 24k"
+   },
+   "nucleo": {
+    "es": "EVA High Memory",
+    "en": "EVA High Memory"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Control",
+    "en": "Control"
+   },
+   "coleccion": "2024",
+   "precio": 300.0,
+   "handle": "pala-adidas-cross-it-light-224",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Redonda: punto dulce grande y centrado. Es la forma que más perdona.",
+     "Pesa entre 345 y 360 g. La tienda no publica el balance.",
+     "Cara de Carbon Aluminized 24k, núcleo EVA High Memory y superficie rugosa."
+    ],
+    "en": [
+     "Round: a big, central sweet spot. It's the most forgiving shape.",
+     "It weighs 345 to 360 g. The shop doesn't publish the balance.",
+     "Carbon Aluminized 24k face, EVA High Memory core and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Construyes el punto desde atrás y quieres precisión.",
+    "en": "You build the point from the back and want precision."
+   },
+   "no": {
+    "es": "Buscas pegada fácil por arriba.",
+    "en": "You want easy power overhead."
+   }
+  },
+  {
+   "id": "adidas-granite-2-0-pro-carbon",
+   "slug": "adidas-granite-2-0-pro-carbon",
+   "marca": "Adidas",
+   "modelo": "Granite 2.0 Pro Carbon",
+   "forma": "redonda",
+   "peso": [
+    360,
+    375
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 1.5,
+   "bal_estimado": true,
+   "cara": {
+    "es": "Carbono 3K",
+    "en": "3K carbon"
+   },
+   "nucleo": {
+    "es": "EVA Soft Performance",
+    "en": "EVA Soft Performance"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Intermedio",
+    "en": "Intermediate"
+   },
+   "estilo": {
+    "es": "Control",
+    "en": "Control"
+   },
+   "coleccion": "2024",
+   "exclusiva": true,
+   "precio": 250.0,
+   "handle": "pala-adidas-granite-2-copia",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Redonda. Perdona más cuando no le das justo en el centro.",
+     "Pesa entre 360 y 375 g. La tienda no publica el balance.",
+     "Cara de carbono 3K, núcleo EVA Soft Performance y superficie rugosa. Goma blanda: más salida de bola en los golpes suaves."
+    ],
+    "en": [
+     "Round. It forgives more when you don't hit dead centre.",
+     "It weighs 360 to 375 g. The shop doesn't publish the balance.",
+     "3K carbon face, EVA Soft Performance core and rough surface. Soft rubber: more ball exit on gentle shots."
+    ]
+   },
+   "si": {
+    "es": "Juegas con regularidad y quieres control y comodidad.",
+    "en": "You play regularly and want control and comfort."
+   },
+   "no": {
+    "es": "Compites a alto nivel y buscas una pala más exigente.",
+    "en": "You compete at a high level and want a more demanding racket."
+   }
+  },
+  {
+   "id": "adidas-metalbone-3-3",
+   "slug": "adidas-metalbone-3-3",
+   "marca": "Adidas",
+   "modelo": "Metalbone 3.3",
+   "jugador": "Ale Galán",
+   "forma": "diamante",
+   "peso": [
+    350,
+    360
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbon Aluminized 2 T0 1",
+    "en": "Carbon Aluminized 2 T0 1"
+   },
+   "nucleo": {
+    "es": "Goma EVA High Memory",
+    "en": "Goma EVA High Memory"
+   },
+   "rugosidad": {
+    "es": "Spin Blade Decal",
+    "en": "Spin Blade Decal"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Potencia",
+    "en": "Power"
+   },
+   "coleccion": "2024",
+   "precio": 379.9,
+   "handle": "metalbone-3-3",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Diamante. Más pegada arriba y menos margen cuando la bola te pilla baja.",
+     "Pesa entre 350 y 360 g. La tienda no publica el balance.",
+     "Cara de Carbon Aluminized 2 T0 1, núcleo de goma EVA High Memory y superficie Spin Blade Decal."
+    ],
+    "en": [
+     "Diamond. More punch up top and less margin when the ball catches you low.",
+     "It weighs 350 to 360 g. The shop doesn't publish the balance.",
+     "Carbon Aluminized 2 T0 1 face, goma EVA High Memory core and Spin Blade Decal surface."
+    ]
+   },
+   "si": {
+    "es": "Tienes técnica, atacas mucho y quieres cerrar los puntos por arriba.",
+    "en": "You have the technique, attack a lot and want to finish points overhead."
+   },
+   "no": {
+    "es": "Tu juego es aguantar desde atrás y esperar el error.",
+    "en": "Your game is hanging in from the back and waiting for the error."
+   }
+  },
+  {
+   "id": "adidas-metalbone-3-3-hrd-plus",
+   "slug": "adidas-metalbone-3-3-hrd-plus",
+   "marca": "Adidas",
+   "modelo": "Metalbone 3.3 HRD+",
+   "jugador": "Ale Galán",
+   "forma": "diamante",
+   "peso": [
+    355,
+    360
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbon Aluminized 2 T0 1",
+    "en": "Carbon Aluminized 2 T0 1"
+   },
+   "nucleo": {
+    "es": "Goma EVA Hifh Memory",
+    "en": "Goma EVA Hifh Memory"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Potencia",
+    "en": "Power"
+   },
+   "coleccion": "2024",
+   "precio": 389.9,
+   "handle": "pala-adidas-metalbone-hrd-224",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Forma de diamante. La zona buena está en la parte alta: está hecha para atacar.",
+     "Pesa entre 355 y 360 g. La tienda no publica el balance.",
+     "Cara de Carbon Aluminized 2 T0 1, núcleo de goma EVA Hifh Memory y superficie rugosa."
+    ],
+    "en": [
+     "Diamond shape. The sweet spot sits high: it's built to attack.",
+     "It weighs 355 to 360 g. The shop doesn't publish the balance.",
+     "Carbon Aluminized 2 T0 1 face, goma EVA Hifh Memory core and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Subes a la red a definir y quieres que la pala empuje.",
+    "en": "You go to the net to finish and want the racket to drive the ball."
+   },
+   "no": {
+    "es": "Estás empezando o tu juego es defender desde el fondo.",
+    "en": "You're starting out or your game is defending from the back."
+   }
+  },
+  {
+   "id": "adidas-metalbone-3-5-argentina-2026",
+   "slug": "adidas-metalbone-3-5-argentina-2026",
+   "marca": "Adidas",
+   "modelo": "Metalbone 3.5 Argentina 2026",
+   "forma": "diamante",
+   "peso": [
+    345,
+    360
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "carbono aluminizado 16k",
+    "en": "carbono aluminizado 16k"
+   },
+   "nucleo": {
+    "es": "EVA Soft Performance",
+    "en": "EVA Soft Performance"
+   },
+   "rugosidad": {
+    "es": "Spin Blade Decal",
+    "en": "Spin Blade Decal"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Potencia",
+    "en": "Power"
+   },
+   "coleccion": "2026",
+   "exclusiva": true,
+   "precio": 329.0,
+   "handle": "pala-adidas-metalbone-3-5-argentina-2026",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Diamante. Más pegada arriba y menos margen cuando la bola te pilla baja.",
+     "Pesa entre 345 y 360 g. La tienda no publica el balance.",
+     "Cara de carbono aluminizado 16k, núcleo EVA Soft Performance y superficie Spin Blade Decal. Goma blanda: más salida de bola en los golpes suaves."
+    ],
+    "en": [
+     "Diamond. More punch up top and less margin when the ball catches you low.",
+     "It weighs 345 to 360 g. The shop doesn't publish the balance.",
+     "Carbono aluminizado 16k face, EVA Soft Performance core and Spin Blade Decal surface. Soft rubber: more ball exit on gentle shots."
+    ]
+   },
+   "si": {
+    "es": "Tienes técnica, atacas mucho y quieres cerrar los puntos por arriba.",
+    "en": "You have the technique, attack a lot and want to finish points overhead."
+   },
+   "no": {
+    "es": "Tu juego es aguantar desde atrás y esperar el error.",
+    "en": "Your game is hanging in from the back and waiting for the error."
+   }
+  },
+  {
+   "id": "adidas-metalbone-ctrl-3-3",
+   "slug": "adidas-metalbone-ctrl-3-3",
+   "marca": "Adidas",
+   "modelo": "Metalbone CTRL 3.3",
+   "forma": "redonda",
+   "peso": [
+    345,
+    375
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 1.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbon Aluminized 2 T0 1",
+    "en": "Carbon Aluminized 2 T0 1"
+   },
+   "nucleo": {
+    "es": "Goma EVA Soft Performance",
+    "en": "Goma EVA Soft Performance"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Control",
+    "en": "Control"
+   },
+   "coleccion": "2024",
+   "precio": 380.0,
+   "handle": "pala-adidas-metalbone-ctrl-3-3-224",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Forma redonda. Control antes que pegada.",
+     "Pesa entre 345 y 375 g. La tienda no publica el balance.",
+     "Cara de Carbon Aluminized 2 T0 1, núcleo de goma EVA Soft Performance y superficie rugosa. Goma blanda: más salida de bola en los golpes suaves."
+    ],
+    "en": [
+     "Round shape. Control before power.",
+     "It weighs 345 to 375 g. The shop doesn't publish the balance.",
+     "Carbon Aluminized 2 T0 1 face, goma EVA Soft Performance core and rough surface. Soft rubber: more ball exit on gentle shots."
+    ]
+   },
+   "si": {
+    "es": "Eres más de colocar que de rematar.",
+    "en": "You'd rather place the ball than smash it."
+   },
+   "no": {
+    "es": "Quieres rematar fuerte sin esfuerzo.",
+    "en": "You want to smash hard without effort."
+   }
+  },
+  {
+   "id": "adidas-metalbone-ctrl-3-4-2025",
+   "slug": "adidas-metalbone-ctrl-3-4-2025",
+   "marca": "Adidas",
+   "modelo": "Metalbone CTRL 3.4 2025",
+   "forma": "redonda",
+   "peso": [
+    360,
+    380
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 1.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbon Aluminized 16k",
+    "en": "Carbon Aluminized 16k"
+   },
+   "nucleo": {
+    "es": "Soft Performance",
+    "en": "Soft Performance"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Intermedio",
+    "en": "Intermediate"
+   },
+   "estilo": {
+    "es": "Control",
+    "en": "Control"
+   },
+   "coleccion": "2025",
+   "precio": 389.95,
+   "handle": "pala-adidas-metalbone-ctrl-3-4",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Forma redonda. Control antes que pegada.",
+     "Pesa entre 360 y 380 g. La tienda no publica el balance. Peso de competición.",
+     "Cara de Carbon Aluminized 16k, núcleo Soft Performance y superficie rugosa. Goma blanda: más salida de bola en los golpes suaves."
+    ],
+    "en": [
+     "Round shape. Control before power.",
+     "It weighs 360 to 380 g. The shop doesn't publish the balance. Competition weight.",
+     "Carbon Aluminized 16k face, Soft Performance core and rough surface. Soft rubber: more ball exit on gentle shots."
+    ]
+   },
+   "si": {
+    "es": "Juegas con regularidad y quieres control y comodidad.",
+    "en": "You play regularly and want control and comfort."
+   },
+   "no": {
+    "es": "Compites a alto nivel y buscas una pala más exigente. También si buscas algo ligero.",
+    "en": "You compete at a high level and want a more demanding racket. Also if you want something light."
+   }
+  },
+  {
+   "id": "adidas-metalbone-carbon-3-3",
+   "slug": "adidas-metalbone-carbon-3-3",
+   "marca": "Adidas",
+   "modelo": "Metalbone Carbon 3.3",
+   "forma": "redonda",
+   "peso": [
+    345,
+    375
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 1.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbono 6k",
+    "en": "Carbon 6k"
+   },
+   "nucleo": {
+    "es": "Soft Performance EVA",
+    "en": "Soft Performance EVA"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Intermedio",
+    "en": "Intermediate"
+   },
+   "estilo": {
+    "es": "Control",
+    "en": "Control"
+   },
+   "coleccion": "2024",
+   "precio": 260.0,
+   "handle": "pala-adidas-metalbone-carbon-3-3-224",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Redonda: punto dulce grande y centrado. Es la forma que más perdona.",
+     "Pesa entre 345 y 375 g. La tienda no publica el balance.",
+     "Cara de carbono 6k, núcleo Soft Performance EVA y superficie rugosa. Goma blanda: más salida de bola en los golpes suaves."
+    ],
+    "en": [
+     "Round: a big, central sweet spot. It's the most forgiving shape.",
+     "It weighs 345 to 375 g. The shop doesn't publish the balance.",
+     "Carbon 6k face, Soft Performance EVA core and rough surface. Soft rubber: more ball exit on gentle shots."
+    ]
+   },
+   "si": {
+    "es": "Ya tienes golpes y prefieres colocar a pegar.",
+    "en": "You've got your strokes and prefer placing to hitting."
+   },
+   "no": {
+    "es": "Estás empezando de cero o compites a alto nivel.",
+    "en": "You're a complete beginner or compete at a high level."
+   }
+  },
+  {
+   "id": "adidas-metalbone-carbon-apa-asociacion-de-padel-argentino-2026",
+   "slug": "adidas-metalbone-carbon-apa-asociacion-de-padel-argentino-2026",
+   "marca": "Adidas",
+   "modelo": "Metalbone Carbon APA Asociación de Pádel Argentino 2026",
+   "forma": "diamante",
+   "peso": [
+    360,
+    375
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Fibra de carbono 6k",
+    "en": "6k carbon fibre"
+   },
+   "nucleo": {
+    "es": "EVA Soft Performance",
+    "en": "EVA Soft Performance"
+   },
+   "rugosidad": {
+    "es": "Spin Blade Decal",
+    "en": "Spin Blade Decal"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Potencia",
+    "en": "Power"
+   },
+   "coleccion": "2026",
+   "precio": 220.0,
+   "handle": "pala-adidas-metalbone-carbon-apa-asociacion-de-padel-argentino-2026",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Diamante: el peso y el punto dulce se van hacia arriba, donde se remata.",
+     "Pesa entre 360 y 375 g. La tienda no publica el balance.",
+     "Cara de fibra de carbono 6k, núcleo EVA Soft Performance y superficie Spin Blade Decal. Goma blanda: más salida de bola en los golpes suaves."
+    ],
+    "en": [
+     "Diamond: weight and sweet spot move up the head, where you smash.",
+     "It weighs 360 to 375 g. The shop doesn't publish the balance.",
+     "6k carbon fibre face, EVA Soft Performance core and Spin Blade Decal surface. Soft rubber: more ball exit on gentle shots."
+    ]
+   },
+   "si": {
+    "es": "Juegas a buen nivel y te gusta terminar el punto con el remate.",
+    "en": "You play at a good level and like to finish the point with a smash."
+   },
+   "no": {
+    "es": "Buscas una pala que perdone los golpes descentrados.",
+    "en": "You want a racket that forgives off-centre hits."
+   }
+  },
+  {
+   "id": "adidas-metalbone-pro-edt-2026",
+   "slug": "adidas-metalbone-pro-edt-2026",
+   "marca": "Adidas",
+   "modelo": "Metalbone Pro EDT 2026",
+   "forma": "diamante",
+   "peso": [
+    345,
+    360
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbon Aluminized 16k",
+    "en": "Carbon Aluminized 16k"
+   },
+   "nucleo": {
+    "es": "EVA Soft Performance",
+    "en": "EVA Soft Performance"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Potencia",
+    "en": "Power"
+   },
+   "coleccion": "2026",
+   "precio": 425.0,
+   "handle": "pala-adidas-metalbone-pro-edt-2026",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Diamante. Más pegada arriba y menos margen cuando la bola te pilla baja.",
+     "Pesa entre 345 y 360 g. La tienda no publica el balance.",
+     "Cara de Carbon Aluminized 16k, núcleo EVA Soft Performance y superficie rugosa. Goma blanda: más salida de bola en los golpes suaves."
+    ],
+    "en": [
+     "Diamond. More punch up top and less margin when the ball catches you low.",
+     "It weighs 345 to 360 g. The shop doesn't publish the balance.",
+     "Carbon Aluminized 16k face, EVA Soft Performance core and rough surface. Soft rubber: more ball exit on gentle shots."
+    ]
+   },
+   "si": {
+    "es": "Tienes técnica, atacas mucho y quieres cerrar los puntos por arriba.",
+    "en": "You have the technique, attack a lot and want to finish points overhead."
+   },
+   "no": {
+    "es": "Tu juego es aguantar desde atrás y esperar el error.",
+    "en": "Your game is hanging in from the back and waiting for the error."
+   }
+  },
+  {
+   "id": "adidas-metalbone-3-4-2025",
+   "slug": "adidas-metalbone-3-4-2025",
+   "marca": "Adidas",
+   "modelo": "Metalbone 3.4 2025",
+   "jugador": "Ale Galán",
+   "forma": "diamante",
+   "peso": [
+    360,
+    380
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbon Aluminized 16k",
+    "en": "Carbon Aluminized 16k"
+   },
+   "nucleo": {
+    "es": "Soft Performance",
+    "en": "Soft Performance"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Potencia",
+    "en": "Power"
+   },
+   "coleccion": "2025",
+   "precio": 389.95,
+   "handle": "pala-adidas-metalbone-3-4-ale-galan",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Diamante. Más pegada arriba y menos margen cuando la bola te pilla baja.",
+     "Pesa entre 360 y 380 g. La tienda no publica el balance. Peso de competición.",
+     "Cara de Carbon Aluminized 16k, núcleo Soft Performance y superficie rugosa. Goma blanda: más salida de bola en los golpes suaves."
+    ],
+    "en": [
+     "Diamond. More punch up top and less margin when the ball catches you low.",
+     "It weighs 360 to 380 g. The shop doesn't publish the balance. Competition weight.",
+     "Carbon Aluminized 16k face, Soft Performance core and rough surface. Soft rubber: more ball exit on gentle shots."
+    ]
+   },
+   "si": {
+    "es": "Tienes técnica, atacas mucho y quieres cerrar los puntos por arriba.",
+    "en": "You have the technique, attack a lot and want to finish points overhead."
+   },
+   "no": {
+    "es": "Tu juego es aguantar desde atrás y esperar el error. También si buscas algo ligero.",
+    "en": "Your game is hanging in from the back and waiting for the error. Also if you want something light."
+   }
+  },
+  {
+   "id": "adidas-metalbone-hrd-plus-3-4-2025",
+   "slug": "adidas-metalbone-hrd-plus-3-4-2025",
+   "marca": "Adidas",
+   "modelo": "Metalbone HRD+ 3.4 2025",
+   "jugador": "Ale Galán",
+   "forma": "diamante",
+   "peso": [
+    360,
+    380
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbon Aluminized 16K",
+    "en": "Carbon Aluminized 16K"
+   },
+   "nucleo": {
+    "es": "High Memory",
+    "en": "High Memory"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Potencia",
+    "en": "Power"
+   },
+   "coleccion": "2025",
+   "precio": 389.95,
+   "handle": "pala-adidas-metalbone-hrd-3-4-ale-galan",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Forma de diamante. La zona buena está en la parte alta: está hecha para atacar.",
+     "Pesa entre 360 y 380 g. La tienda no publica el balance. Peso de competición.",
+     "Cara de Carbon Aluminized 16K, núcleo High Memory y superficie rugosa."
+    ],
+    "en": [
+     "Diamond shape. The sweet spot sits high: it's built to attack.",
+     "It weighs 360 to 380 g. The shop doesn't publish the balance. Competition weight.",
+     "Carbon Aluminized 16K face, High Memory core and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Subes a la red a definir y quieres que la pala empuje.",
+    "en": "You go to the net to finish and want the racket to drive the ball."
+   },
+   "no": {
+    "es": "Estás empezando o tu juego es defender desde el fondo. También si buscas algo ligero.",
+    "en": "You're starting out or your game is defending from the back. Also if you want something light."
+   }
+  },
+  {
+   "id": "babolat-dyna-energy",
+   "slug": "babolat-dyna-energy",
+   "marca": "Babolat",
+   "modelo": "Dyna Energy",
+   "forma": "lágrima",
+   "peso": [
+    330,
+    340
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbon Flex",
+    "en": "Carbon Flex"
+   },
+   "nucleo": {
+    "es": "EVA",
+    "en": "EVA"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Intermedio",
+    "en": "Intermediate"
+   },
+   "estilo": {
+    "es": "Polivalente",
+    "en": "All-round"
+   },
+   "precio": 240.0,
+   "handle": "pala-babolat-dyna-energy",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Lágrima. Para el que hace un poco de todo.",
+     "Pesa entre 330 y 340 g. La tienda no publica el balance. Es ligera.",
+     "Cara de Carbon Flex, núcleo EVA y superficie rugosa."
+    ],
+    "en": [
+     "Teardrop. For players who do a bit of everything.",
+     "It weighs 330 to 340 g. The shop doesn't publish the balance. It's light.",
+     "Carbon Flex face, EVA core and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Ya tienes golpes y quieres una pala que valga para todo. Sin cargar el brazo.",
+    "en": "You've got your strokes and want a racket for everything. Without tiring your arm."
+   },
+   "no": {
+    "es": "Estás empezando de cero o compites a alto nivel.",
+    "en": "You're a complete beginner or compete at a high level."
+   }
+  },
+  {
+   "id": "babolat-stima-energy",
+   "slug": "babolat-stima-energy",
+   "marca": "Babolat",
+   "modelo": "Stima Energy",
+   "forma": "redonda",
+   "peso": [
+    335,
+    345
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 1.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbono",
+    "en": "Carbon"
+   },
+   "nucleo": {
+    "es": "EVA",
+    "en": "EVA"
+   },
+   "rugosidad": {
+    "es": "Rugosa 3D",
+    "en": "3D rough"
+   },
+   "nivel": {
+    "es": "Iniciación",
+    "en": "Beginner"
+   },
+   "estilo": {
+    "es": "Control",
+    "en": "Control"
+   },
+   "precio": 240.0,
+   "handle": "pala-babolat-stima-energy-223",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Redonda: punto dulce grande y centrado. Es la forma que más perdona.",
+     "Pesa entre 335 y 345 g. La tienda no publica el balance. Es ligera.",
+     "Cara de carbono, núcleo EVA y superficie rugosa 3D."
+    ],
+    "en": [
+     "Round: a big, central sweet spot. It's the most forgiving shape.",
+     "It weighs 335 to 345 g. The shop doesn't publish the balance. It's light.",
+     "Carbon face, EVA core and 3D rough surface."
+    ]
+   },
+   "si": {
+    "es": "Estás empezando y quieres una pala fácil, que perdone. Sin cargar el brazo.",
+    "en": "You're starting out and want an easy, forgiving racket. Without tiring your arm."
+   },
+   "no": {
+    "es": "Ya juegas a buen nivel y quieres más prestaciones.",
+    "en": "You already play at a good level and want more performance."
+   }
+  },
+  {
+   "id": "babolat-technical-viper-2025",
+   "slug": "babolat-technical-viper-2025",
+   "marca": "Babolat",
+   "modelo": "Technical Viper 2025",
+   "forma": "diamante",
+   "peso": [
+    365,
+    365
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbono 12K",
+    "en": "12K carbon"
+   },
+   "nucleo": {
+    "es": "X EVA",
+    "en": "X EVA"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Potencia",
+    "en": "Power"
+   },
+   "coleccion": "2025",
+   "precio": 320.0,
+   "handle": "pala-babolat-te-chnical-viper",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Diamante: el peso y el punto dulce se van hacia arriba, donde se remata.",
+     "Pesa 365 g. La tienda no publica el balance.",
+     "Cara de carbono 12K, núcleo X EVA y superficie rugosa."
+    ],
+    "en": [
+     "Diamond: weight and sweet spot move up the head, where you smash.",
+     "It weighs 365 g. The shop doesn't publish the balance.",
+     "12K carbon face, X EVA core and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Juegas a buen nivel y te gusta terminar el punto con el remate.",
+    "en": "You play at a good level and like to finish the point with a smash."
+   },
+   "no": {
+    "es": "Buscas una pala que perdone los golpes descentrados.",
+    "en": "You want a racket that forgives off-centre hits."
+   }
+  },
+  {
+   "id": "bullpadel-icon-cloud-2025",
+   "slug": "bullpadel-icon-cloud-2025",
+   "marca": "Bullpadel",
+   "modelo": "Icon Cloud 2025",
+   "jugador": "Juan Martín Díaz",
+   "forma": "diamante",
+   "peso": [
+    370,
+    370
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de vidrio",
+    "en": "Fibreglass"
+   },
+   "cara": {
+    "es": "Elastic Fiber",
+    "en": "Elastic Fiber"
+   },
+   "nucleo": {
+    "es": "Cloud EVA",
+    "en": "Cloud EVA"
+   },
+   "rugosidad": {
+    "es": "Lisa",
+    "en": "Smooth"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Potencia",
+    "en": "Power"
+   },
+   "coleccion": "2025",
+   "precio": 278.0,
+   "handle": "pala-bullpadel-icon-cloud-juan-diaz",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Diamante: el peso y el punto dulce se van hacia arriba, donde se remata.",
+     "Pesa 370 g. La tienda no publica el balance. Peso de competición.",
+     "Cara de Elastic Fiber, núcleo Cloud EVA y superficie lisa."
+    ],
+    "en": [
+     "Diamond: weight and sweet spot move up the head, where you smash.",
+     "It weighs 370 g. The shop doesn't publish the balance. Competition weight.",
+     "Elastic Fiber face, Cloud EVA core and smooth surface."
+    ]
+   },
+   "si": {
+    "es": "Juegas a buen nivel y te gusta terminar el punto con el remate.",
+    "en": "You play at a good level and like to finish the point with a smash."
+   },
+   "no": {
+    "es": "Buscas una pala que perdone los golpes descentrados. También si buscas algo ligero.",
+    "en": "You want a racket that forgives off-centre hits. Also if you want something light."
+   }
+  },
+  {
+   "id": "bullpadel-vertex-03-ctr",
+   "slug": "bullpadel-vertex-03-ctr",
+   "marca": "Bullpadel",
+   "modelo": "VERTEX 03 CTR",
+   "forma": "redonda",
+   "peso": [
+    365,
+    375
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 1.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "XT-Carbon 12K",
+    "en": "XT-Carbon 12K"
+   },
+   "nucleo": {
+    "es": "MultiEVA",
+    "en": "MultiEVA"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Control",
+    "en": "Control"
+   },
+   "exclusiva": true,
+   "precio": 349.95,
+   "handle": "pala-bullpadel-vertex-3-ctr-223",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Redonda: punto dulce grande y centrado. Es la forma que más perdona.",
+     "Pesa entre 365 y 375 g. La tienda no publica el balance. Peso de competición.",
+     "Cara de XT-Carbon 12K, núcleo MultiEVA y superficie rugosa."
+    ],
+    "en": [
+     "Round: a big, central sweet spot. It's the most forgiving shape.",
+     "It weighs 365 to 375 g. The shop doesn't publish the balance. Competition weight.",
+     "XT-Carbon 12K face, MultiEVA core and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Construyes el punto desde atrás y quieres precisión.",
+    "en": "You build the point from the back and want precision."
+   },
+   "no": {
+    "es": "Quieres rematar fuerte sin esfuerzo. También si buscas algo ligero.",
+    "en": "You want to smash hard without effort. Also if you want something light."
+   }
+  },
+  {
+   "id": "drop-shot-axion-attack-1-0-ltd-2025",
+   "slug": "drop-shot-axion-attack-1-0-ltd-2025",
+   "marca": "Drop Shot",
+   "modelo": "Axion Attack 1.0 LTD 2025",
+   "jugador": "Jon Sanz",
+   "forma": "lágrima",
+   "peso": [
+    360,
+    370
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbon 24K Twill",
+    "en": "Carbon 24K Twill"
+   },
+   "nucleo": {
+    "es": "EVA Pro High Density",
+    "en": "EVA Pro High Density"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Polivalente",
+    "en": "All-round"
+   },
+   "coleccion": "2025",
+   "exclusiva": true,
+   "precio": 349.9,
+   "handle": "pala-drop-shot-axion-attack-1-ltd-jon-sanz",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Lágrima: a medio camino entre la redonda y el diamante.",
+     "Pesa entre 360 y 370 g. La tienda no publica el balance.",
+     "Cara de Carbon 24K Twill, núcleo EVA Pro High Density y superficie rugosa."
+    ],
+    "en": [
+     "Teardrop: halfway between round and diamond.",
+     "It weighs 360 to 370 g. The shop doesn't publish the balance.",
+     "Carbon 24K Twill face, EVA Pro High Density core and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Tienes un juego completo y no quieres renunciar ni al control ni a la pegada.",
+    "en": "You have an all-round game and won't give up control or power."
+   },
+   "no": {
+    "es": "Buscas la máxima pegada o el máximo control, sin términos medios.",
+    "en": "You want maximum power or maximum control, nothing in between."
+   }
+  },
+  {
+   "id": "drop-shot-axion-comfort-2025",
+   "slug": "drop-shot-axion-comfort-2025",
+   "marca": "Drop Shot",
+   "modelo": "Axion Comfort 2025",
+   "forma": "redonda",
+   "peso": [
+    360,
+    370
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 1.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbon 3K",
+    "en": "Carbon 3K"
+   },
+   "nucleo": {
+    "es": "Soft EVA",
+    "en": "Soft EVA"
+   },
+   "rugosidad": {
+    "es": "Lisa",
+    "en": "Smooth"
+   },
+   "nivel": {
+    "es": "Intermedio",
+    "en": "Intermediate"
+   },
+   "estilo": {
+    "es": "Control",
+    "en": "Control"
+   },
+   "coleccion": "2025",
+   "precio": 230.0,
+   "handle": "pala-drop-shot-axion-comfort",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Redonda. Perdona más cuando no le das justo en el centro.",
+     "Pesa entre 360 y 370 g. La tienda no publica el balance.",
+     "Cara de Carbon 3K, núcleo Soft EVA y superficie lisa. Goma blanda: más salida de bola en los golpes suaves."
+    ],
+    "en": [
+     "Round. It forgives more when you don't hit dead centre.",
+     "It weighs 360 to 370 g. The shop doesn't publish the balance.",
+     "Carbon 3K face, Soft EVA core and smooth surface. Soft rubber: more ball exit on gentle shots."
+    ]
+   },
+   "si": {
+    "es": "Juegas con regularidad y quieres control y comodidad.",
+    "en": "You play regularly and want control and comfort."
+   },
+   "no": {
+    "es": "Compites a alto nivel y buscas una pala más exigente.",
+    "en": "You compete at a high level and want a more demanding racket."
+   }
+  },
+  {
+   "id": "drop-shot-axion-control-1-0-2025",
+   "slug": "drop-shot-axion-control-1-0-2025",
+   "marca": "Drop Shot",
+   "modelo": "Axion Control 1.0 2025",
+   "forma": "redonda",
+   "peso": [
+    360,
+    370
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 1.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbon 12K Textreme",
+    "en": "Carbon 12K Textreme"
+   },
+   "nucleo": {
+    "es": "EVA Soft Low Density",
+    "en": "EVA Soft Low Density"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Intermedio",
+    "en": "Intermediate"
+   },
+   "estilo": {
+    "es": "Control",
+    "en": "Control"
+   },
+   "coleccion": "2025",
+   "precio": 250.0,
+   "handle": "pala-drop-shot-axion-control",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Redonda: punto dulce grande y centrado. Es la forma que más perdona.",
+     "Pesa entre 360 y 370 g. La tienda no publica el balance.",
+     "Cara de Carbon 12K Textreme, núcleo EVA Soft Low Density y superficie rugosa. Goma blanda: más salida de bola en los golpes suaves."
+    ],
+    "en": [
+     "Round: a big, central sweet spot. It's the most forgiving shape.",
+     "It weighs 360 to 370 g. The shop doesn't publish the balance.",
+     "Carbon 12K Textreme face, EVA Soft Low Density core and rough surface. Soft rubber: more ball exit on gentle shots."
+    ]
+   },
+   "si": {
+    "es": "Ya tienes golpes y prefieres colocar a pegar.",
+    "en": "You've got your strokes and prefer placing to hitting."
+   },
+   "no": {
+    "es": "Estás empezando de cero o compites a alto nivel.",
+    "en": "You're a complete beginner or compete at a high level."
+   }
+  },
+  {
+   "id": "drop-shot-canyon-pro-control-2025",
+   "slug": "drop-shot-canyon-pro-control-2025",
+   "marca": "Drop Shot",
+   "modelo": "Canyon Pro Control 2025",
+   "forma": "redonda",
+   "peso": [
+    362,
+    370
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 1.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbono 12K",
+    "en": "12K carbon"
+   },
+   "nucleo": {
+    "es": "EVA Pro High",
+    "en": "EVA Pro High"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Intermedio",
+    "en": "Intermediate"
+   },
+   "estilo": {
+    "es": "Control",
+    "en": "Control"
+   },
+   "coleccion": "2025",
+   "precio": 240.0,
+   "handle": "pala-drop-shot-canyon-pro-control",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Redonda: punto dulce grande y centrado. Es la forma que más perdona.",
+     "Pesa entre 362 y 370 g. La tienda no publica el balance.",
+     "Cara de carbono 12K, núcleo EVA Pro High y superficie rugosa."
+    ],
+    "en": [
+     "Round: a big, central sweet spot. It's the most forgiving shape.",
+     "It weighs 362 to 370 g. The shop doesn't publish the balance.",
+     "12K carbon face, EVA Pro High core and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Juegas con regularidad y quieres control y comodidad.",
+    "en": "You play regularly and want control and comfort."
+   },
+   "no": {
+    "es": "Compites a alto nivel y buscas una pala más exigente.",
+    "en": "You compete at a high level and want a more demanding racket."
+   }
+  },
+  {
+   "id": "drop-shot-conqueror-control-2025",
+   "slug": "drop-shot-conqueror-control-2025",
+   "marca": "Drop Shot",
+   "modelo": "Conqueror Control 2025",
+   "forma": "redonda",
+   "peso": [
+    360,
+    370
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 1.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbono 12K Textreme",
+    "en": "12K carbon Textreme"
+   },
+   "nucleo": {
+    "es": "EVA Pro",
+    "en": "EVA Pro"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Intermedio",
+    "en": "Intermediate"
+   },
+   "estilo": {
+    "es": "Control",
+    "en": "Control"
+   },
+   "coleccion": "2025",
+   "precio": 240.0,
+   "handle": "pala-drop-shot-conqueror-control",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Forma redonda. Control antes que pegada.",
+     "Pesa entre 360 y 370 g. La tienda no publica el balance.",
+     "Cara de carbono 12K Textreme, núcleo EVA Pro y superficie rugosa."
+    ],
+    "en": [
+     "Round shape. Control before power.",
+     "It weighs 360 to 370 g. The shop doesn't publish the balance.",
+     "12K carbon Textreme face, EVA Pro core and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Juegas con regularidad y quieres control y comodidad.",
+    "en": "You play regularly and want control and comfort."
+   },
+   "no": {
+    "es": "Compites a alto nivel y buscas una pala más exigente.",
+    "en": "You compete at a high level and want a more demanding racket."
+   }
+  },
+  {
+   "id": "drop-shot-explorer-pro-comfort-1-0-2025",
+   "slug": "drop-shot-explorer-pro-comfort-1-0-2025",
+   "marca": "Drop Shot",
+   "modelo": "Explorer Pro Comfort 1.0 2025",
+   "forma": "redonda",
+   "peso": [
+    360,
+    370
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 1.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbon 3K",
+    "en": "Carbon 3K"
+   },
+   "nucleo": {
+    "es": "EVA Soft Low density",
+    "en": "EVA Soft Low density"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Intermedio",
+    "en": "Intermediate"
+   },
+   "estilo": {
+    "es": "Control",
+    "en": "Control"
+   },
+   "coleccion": "2025",
+   "precio": 220.0,
+   "handle": "pala-drop-shot-explorer-pro-225-1",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Redonda. Perdona más cuando no le das justo en el centro.",
+     "Pesa entre 360 y 370 g. La tienda no publica el balance.",
+     "Cara de Carbon 3K, núcleo EVA Soft Low density y superficie rugosa. Goma blanda: más salida de bola en los golpes suaves."
+    ],
+    "en": [
+     "Round. It forgives more when you don't hit dead centre.",
+     "It weighs 360 to 370 g. The shop doesn't publish the balance.",
+     "Carbon 3K face, EVA Soft Low density core and rough surface. Soft rubber: more ball exit on gentle shots."
+    ]
+   },
+   "si": {
+    "es": "Juegas con regularidad y quieres control y comodidad.",
+    "en": "You play regularly and want control and comfort."
+   },
+   "no": {
+    "es": "Compites a alto nivel y buscas una pala más exigente.",
+    "en": "You compete at a high level and want a more demanding racket."
+   }
+  },
+  {
+   "id": "drop-shot-explorer-pro-control-1-0-2025",
+   "slug": "drop-shot-explorer-pro-control-1-0-2025",
+   "marca": "Drop Shot",
+   "modelo": "Explorer Pro Control 1.0 2025",
+   "forma": "redonda",
+   "peso": [
+    360,
+    370
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 1.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbon 12K Textreme",
+    "en": "Carbon 12K Textreme"
+   },
+   "nucleo": {
+    "es": "EVA Soft Low Density",
+    "en": "EVA Soft Low Density"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Intermedio",
+    "en": "Intermediate"
+   },
+   "estilo": {
+    "es": "Control",
+    "en": "Control"
+   },
+   "coleccion": "2025",
+   "precio": 240.0,
+   "handle": "pala-drop-shot-explorer-pro",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Redonda. Perdona más cuando no le das justo en el centro.",
+     "Pesa entre 360 y 370 g. La tienda no publica el balance.",
+     "Cara de Carbon 12K Textreme, núcleo EVA Soft Low Density y superficie rugosa. Goma blanda: más salida de bola en los golpes suaves."
+    ],
+    "en": [
+     "Round. It forgives more when you don't hit dead centre.",
+     "It weighs 360 to 370 g. The shop doesn't publish the balance.",
+     "Carbon 12K Textreme face, EVA Soft Low Density core and rough surface. Soft rubber: more ball exit on gentle shots."
+    ]
+   },
+   "si": {
+    "es": "Ya tienes golpes y prefieres colocar a pegar.",
+    "en": "You've got your strokes and prefer placing to hitting."
+   },
+   "no": {
+    "es": "Estás empezando de cero o compites a alto nivel.",
+    "en": "You're a complete beginner or compete at a high level."
+   }
+  },
+  {
+   "id": "drop-shot-yukon-pro-1-0",
+   "slug": "drop-shot-yukon-pro-1-0",
+   "marca": "Drop Shot",
+   "modelo": "Yukon Pro 1.0",
+   "forma": "lágrima",
+   "peso": [
+    350,
+    375
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Cubicarbon",
+    "en": "Cubicarbon"
+   },
+   "nucleo": {
+    "es": "EVA Soft",
+    "en": "EVA Soft"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Intermedio",
+    "en": "Intermediate"
+   },
+   "estilo": {
+    "es": "Polivalente",
+    "en": "All-round"
+   },
+   "precio": 250.0,
+   "handle": "pala-drop-shot-yukon-pro-1",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Lágrima. Para el que hace un poco de todo.",
+     "Pesa entre 350 y 375 g. La tienda no publica el balance.",
+     "Cara de Cubicarbon, núcleo EVA Soft y superficie rugosa. Goma blanda: más salida de bola en los golpes suaves."
+    ],
+    "en": [
+     "Teardrop. For players who do a bit of everything.",
+     "It weighs 350 to 375 g. The shop doesn't publish the balance.",
+     "Cubicarbon face, EVA Soft core and rough surface. Soft rubber: more ball exit on gentle shots."
+    ]
+   },
+   "si": {
+    "es": "Ya tienes golpes y quieres una pala que valga para todo.",
+    "en": "You've got your strokes and want a racket for everything."
+   },
+   "no": {
+    "es": "Estás empezando de cero o compites a alto nivel.",
+    "en": "You're a complete beginner or compete at a high level."
+   }
+  },
+  {
+   "id": "head-evo-chrome",
+   "slug": "head-evo-chrome",
+   "marca": "Head",
+   "modelo": "Evo Chrome",
+   "forma": "lágrima",
+   "peso": [
+    350,
+    350
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de vidrio",
+    "en": "Fibreglass"
+   },
+   "cara": {
+    "es": "Fibra de vidrio",
+    "en": "Fibreglass"
+   },
+   "nucleo": {
+    "es": "Soft Foam",
+    "en": "Soft Foam"
+   },
+   "rugosidad": {
+    "es": "Lisa",
+    "en": "Smooth"
+   },
+   "nivel": {
+    "es": "Iniciación",
+    "en": "Beginner"
+   },
+   "estilo": {
+    "es": "Polivalente",
+    "en": "All-round"
+   },
+   "coleccion": "2026",
+   "versiones": {
+    "es": "Negra y blanca",
+    "en": "Black and white"
+   },
+   "exclusiva": true,
+   "precio": 90.0,
+   "handle": "pala-head-evo-chrome-black-exclusiva-padelproshop",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Lágrima: a medio camino entre la redonda y el diamante.",
+     "Pesa 350 g. La tienda no publica el balance. Es ligera.",
+     "Cara de fibra de vidrio, núcleo Soft Foam y superficie lisa. La fibra de vidrio la hace más flexible y cómoda.",
+     "Hay varias versiones de diseño con las mismas especificaciones."
+    ],
+    "en": [
+     "Teardrop: halfway between round and diamond.",
+     "It weighs 350 g. The shop doesn't publish the balance. It's light.",
+     "Fibreglass face, Soft Foam core and smooth surface. Fibreglass makes it more flexible and comfortable.",
+     "It comes in several designs with the same specs."
+    ]
+   },
+   "si": {
+    "es": "Estás empezando y quieres una pala fácil de llevar. Sin cargar el brazo.",
+    "en": "You're starting out and want an easy racket. Without tiring your arm."
+   },
+   "no": {
+    "es": "Ya juegas a buen nivel y quieres más prestaciones.",
+    "en": "You already play at a good level and want more performance."
+   }
+  },
+  {
+   "id": "head-extreme-chrome-black",
+   "slug": "head-extreme-chrome-black",
+   "marca": "Head",
+   "modelo": "Extreme Chrome Black",
+   "forma": "diamante",
+   "peso": [
+    360,
+    360
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de vidrio",
+    "en": "Fibreglass"
+   },
+   "cara": {
+    "es": "Fibra de vidrio",
+    "en": "Fibreglass"
+   },
+   "nucleo": {
+    "es": "Power Foam",
+    "en": "Power Foam"
+   },
+   "rugosidad": {
+    "es": "Lisa",
+    "en": "Smooth"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Potencia",
+    "en": "Power"
+   },
+   "coleccion": "2026",
+   "exclusiva": true,
+   "precio": 240.0,
+   "handle": "pala-head-extreme-chrome-exclusiva-padelproshop",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Diamante. Más pegada arriba y menos margen cuando la bola te pilla baja.",
+     "Pesa 360 g. La tienda no publica el balance.",
+     "Cara de fibra de vidrio, núcleo Power Foam y superficie lisa. La fibra de vidrio la hace más flexible y cómoda."
+    ],
+    "en": [
+     "Diamond. More punch up top and less margin when the ball catches you low.",
+     "It weighs 360 g. The shop doesn't publish the balance.",
+     "Fibreglass face, Power Foam core and smooth surface. Fibreglass makes it more flexible and comfortable."
+    ]
+   },
+   "si": {
+    "es": "Tienes técnica, atacas mucho y quieres cerrar los puntos por arriba.",
+    "en": "You have the technique, attack a lot and want to finish points overhead."
+   },
+   "no": {
+    "es": "Tu juego es aguantar desde atrás y esperar el error.",
+    "en": "Your game is hanging in from the back and waiting for the error."
+   }
+  },
+  {
+   "id": "head-coello-motion-2025",
+   "slug": "head-coello-motion-2025",
+   "marca": "Head",
+   "modelo": "Coello Motion 2025",
+   "jugador": "Arturo Coello",
+   "forma": "diamante",
+   "peso": [
+    360,
+    360
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Composición híbrida",
+    "en": "Hybrid composite"
+   },
+   "cara": {
+    "es": "Carbon Hybrid HS",
+    "en": "Carbon Hybrid HS"
+   },
+   "nucleo": {
+    "es": "Power Foam",
+    "en": "Power Foam"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Potencia",
+    "en": "Power"
+   },
+   "coleccion": "2025",
+   "precio": 350.0,
+   "handle": "pala-head-coello-motion",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Diamante. Más pegada arriba y menos margen cuando la bola te pilla baja.",
+     "Pesa 360 g. La tienda no publica el balance.",
+     "Cara de Carbon Hybrid HS, núcleo Power Foam y superficie rugosa."
+    ],
+    "en": [
+     "Diamond. More punch up top and less margin when the ball catches you low.",
+     "It weighs 360 g. The shop doesn't publish the balance.",
+     "Carbon Hybrid HS face, Power Foam core and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Tienes técnica, atacas mucho y quieres cerrar los puntos por arriba.",
+    "en": "You have the technique, attack a lot and want to finish points overhead."
+   },
+   "no": {
+    "es": "Tu juego es aguantar desde atrás y esperar el error.",
+    "en": "Your game is hanging in from the back and waiting for the error."
+   }
+  },
+  {
+   "id": "head-coello-pro-2025",
+   "slug": "head-coello-pro-2025",
+   "marca": "Head",
+   "modelo": "Coello Pro 2025",
+   "jugador": "Arturo Coello",
+   "forma": "diamante",
+   "peso": [
+    375,
+    375
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbono",
+    "en": "Carbon"
+   },
+   "nucleo": {
+    "es": "Power Foam",
+    "en": "Power Foam"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Potencia",
+    "en": "Power"
+   },
+   "coleccion": "2025",
+   "precio": 350.0,
+   "handle": "pala-head-coello-pro",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Diamante. Más pegada arriba y menos margen cuando la bola te pilla baja.",
+     "Pesa 375 g. La tienda no publica el balance. Peso de competición.",
+     "Cara de carbono, núcleo Power Foam y superficie rugosa."
+    ],
+    "en": [
+     "Diamond. More punch up top and less margin when the ball catches you low.",
+     "It weighs 375 g. The shop doesn't publish the balance. Competition weight.",
+     "Carbon face, Power Foam core and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Tienes técnica, atacas mucho y quieres cerrar los puntos por arriba.",
+    "en": "You have the technique, attack a lot and want to finish points overhead."
+   },
+   "no": {
+    "es": "Tu juego es aguantar desde atrás y esperar el error. También si buscas algo ligero.",
+    "en": "Your game is hanging in from the back and waiting for the error. Also if you want something light."
+   }
+  },
+  {
+   "id": "head-extreme-motion-2023",
+   "slug": "head-extreme-motion-2023",
+   "marca": "Head",
+   "modelo": "Extreme Motion 2023",
+   "forma": "diamante",
+   "peso": [
+    360,
+    360
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Hybrid Woven (carbono y fibra de vidrio)",
+    "en": "Hybrid Woven (carbono y fibra de vidrio)"
+   },
+   "nucleo": {
+    "es": "Power Foam",
+    "en": "Power Foam"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Potencia",
+    "en": "Power"
+   },
+   "precio": 223.95,
+   "handle": "pala-head-extreme-motion-2023",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Diamante. Más pegada arriba y menos margen cuando la bola te pilla baja.",
+     "Pesa 360 g. La tienda no publica el balance.",
+     "Cara de Hybrid Woven (carbono y fibra de vidrio), núcleo Power Foam y superficie rugosa. La fibra de vidrio la hace más flexible y cómoda."
+    ],
+    "en": [
+     "Diamond. More punch up top and less margin when the ball catches you low.",
+     "It weighs 360 g. The shop doesn't publish the balance.",
+     "Hybrid Woven (carbono y fibra de vidrio) face, Power Foam core and rough surface. Fibreglass makes it more flexible and comfortable."
+    ]
+   },
+   "si": {
+    "es": "Tienes técnica, atacas mucho y quieres cerrar los puntos por arriba.",
+    "en": "You have the technique, attack a lot and want to finish points overhead."
+   },
+   "no": {
+    "es": "Tu juego es aguantar desde atrás y esperar el error.",
+    "en": "Your game is hanging in from the back and waiting for the error."
+   }
+  },
+  {
+   "id": "head-extreme-one-2025",
+   "slug": "head-extreme-one-2025",
+   "marca": "Head",
+   "modelo": "Extreme One 2025",
+   "forma": "diamante",
+   "peso": [
+    350,
+    350
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2.5,
+   "bal_estimado": true,
+   "cara": {
+    "es": "Carbono 12K",
+    "en": "12K carbon"
+   },
+   "nucleo": {
+    "es": "Power Foam",
+    "en": "Power Foam"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Potencia",
+    "en": "Power"
+   },
+   "coleccion": "2025",
+   "precio": 280.0,
+   "handle": "pala-head-extreme-one-25",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Diamante. Más pegada arriba y menos margen cuando la bola te pilla baja.",
+     "Pesa 350 g. La tienda no publica el balance. Es ligera.",
+     "Cara de carbono 12K, núcleo Power Foam y superficie rugosa."
+    ],
+    "en": [
+     "Diamond. More punch up top and less margin when the ball catches you low.",
+     "It weighs 350 g. The shop doesn't publish the balance. It's light.",
+     "12K carbon face, Power Foam core and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Tienes técnica, atacas mucho y quieres cerrar los puntos por arriba. Sin cargar el brazo.",
+    "en": "You have the technique, attack a lot and want to finish points overhead. Without tiring your arm."
+   },
+   "no": {
+    "es": "Tu juego es aguantar desde atrás y esperar el error.",
+    "en": "Your game is hanging in from the back and waiting for the error."
+   }
+  },
+  {
+   "id": "head-extreme-one-x-2025",
+   "slug": "head-extreme-one-x-2025",
+   "marca": "Head",
+   "modelo": "Extreme One X 2025",
+   "forma": "diamante",
+   "peso": [
+    370,
+    370
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2.5,
+   "bal_estimado": true,
+   "cara": {
+    "es": "Carbono 12K",
+    "en": "12K carbon"
+   },
+   "nucleo": {
+    "es": "Foam",
+    "en": "Foam"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Potencia",
+    "en": "Power"
+   },
+   "coleccion": "2025",
+   "precio": 300.0,
+   "handle": "pala-head-extreme",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Forma de diamante. La zona buena está en la parte alta: está hecha para atacar.",
+     "Pesa 370 g. La tienda no publica el balance. Peso de competición.",
+     "Cara de carbono 12K, núcleo Foam y superficie rugosa."
+    ],
+    "en": [
+     "Diamond shape. The sweet spot sits high: it's built to attack.",
+     "It weighs 370 g. The shop doesn't publish the balance. Competition weight.",
+     "12K carbon face, Foam core and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Subes a la red a definir y quieres que la pala empuje.",
+    "en": "You go to the net to finish and want the racket to drive the ball."
+   },
+   "no": {
+    "es": "Estás empezando o tu juego es defender desde el fondo. También si buscas algo ligero.",
+    "en": "You're starting out or your game is defending from the back. Also if you want something light."
+   }
+  },
+  {
+   "id": "head-extreme-pro",
+   "slug": "head-extreme-pro",
+   "marca": "Head",
+   "modelo": "Extreme Pro",
+   "forma": "diamante",
+   "peso": [
+    370,
+    370
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbono 12K",
+    "en": "12K carbon"
+   },
+   "nucleo": {
+    "es": "PowerFoam",
+    "en": "PowerFoam"
+   },
+   "rugosidad": {
+    "es": "Lisa",
+    "en": "Smooth"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Potencia",
+    "en": "Power"
+   },
+   "precio": 280.0,
+   "handle": "pala-head-extreme-pro-224",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Diamante. Más pegada arriba y menos margen cuando la bola te pilla baja.",
+     "Pesa 370 g. La tienda no publica el balance. Peso de competición.",
+     "Cara de carbono 12K, núcleo PowerFoam y superficie lisa."
+    ],
+    "en": [
+     "Diamond. More punch up top and less margin when the ball catches you low.",
+     "It weighs 370 g. The shop doesn't publish the balance. Competition weight.",
+     "12K carbon face, PowerFoam core and smooth surface."
+    ]
+   },
+   "si": {
+    "es": "Tienes técnica, atacas mucho y quieres cerrar los puntos por arriba.",
+    "en": "You have the technique, attack a lot and want to finish points overhead."
+   },
+   "no": {
+    "es": "Tu juego es aguantar desde atrás y esperar el error. También si buscas algo ligero.",
+    "en": "Your game is hanging in from the back and waiting for the error. Also if you want something light."
+   }
+  },
+  {
+   "id": "head-extreme-pro-2025",
+   "slug": "head-extreme-pro-2025",
+   "marca": "Head",
+   "modelo": "Extreme Pro 2025",
+   "forma": "diamante",
+   "peso": [
+    370,
+    370
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Composición híbrida",
+    "en": "Hybrid composite"
+   },
+   "cara": {
+    "es": "Hybrid Woven",
+    "en": "Hybrid Woven"
+   },
+   "nucleo": {
+    "es": "Power Foam",
+    "en": "Power Foam"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Potencia",
+    "en": "Power"
+   },
+   "coleccion": "2026",
+   "precio": 280.0,
+   "handle": "pala-head-extreme-pro-226",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Diamante: el peso y el punto dulce se van hacia arriba, donde se remata.",
+     "Pesa 370 g. La tienda no publica el balance. Peso de competición.",
+     "Cara de Hybrid Woven, núcleo Power Foam y superficie rugosa."
+    ],
+    "en": [
+     "Diamond: weight and sweet spot move up the head, where you smash.",
+     "It weighs 370 g. The shop doesn't publish the balance. Competition weight.",
+     "Hybrid Woven face, Power Foam core and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Juegas a buen nivel y te gusta terminar el punto con el remate.",
+    "en": "You play at a good level and like to finish the point with a smash."
+   },
+   "no": {
+    "es": "Buscas una pala que perdone los golpes descentrados. También si buscas algo ligero.",
+    "en": "You want a racket that forgives off-centre hits. Also if you want something light."
+   }
+  },
+  {
+   "id": "head-extreme-team-2025",
+   "slug": "head-extreme-team-2025",
+   "marca": "Head",
+   "modelo": "Extreme Team 2025",
+   "forma": "diamante",
+   "peso": [
+    360,
+    360
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de vidrio",
+    "en": "Fibreglass"
+   },
+   "cara": {
+    "es": "Fibra de vidrio",
+    "en": "Fibreglass"
+   },
+   "nucleo": {
+    "es": "Power Foam",
+    "en": "Power Foam"
+   },
+   "rugosidad": {
+    "es": "Lisa",
+    "en": "Smooth"
+   },
+   "nivel": {
+    "es": "Intermedio",
+    "en": "Intermediate"
+   },
+   "estilo": {
+    "es": "Potencia",
+    "en": "Power"
+   },
+   "coleccion": "2026",
+   "precio": 200.0,
+   "handle": "pala-head-extreme-team-226",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Diamante: el peso y el punto dulce se van hacia arriba, donde se remata.",
+     "Pesa 360 g. La tienda no publica el balance.",
+     "Cara de fibra de vidrio, núcleo Power Foam y superficie lisa. La fibra de vidrio la hace más flexible y cómoda."
+    ],
+    "en": [
+     "Diamond: weight and sweet spot move up the head, where you smash.",
+     "It weighs 360 g. The shop doesn't publish the balance.",
+     "Fibreglass face, Power Foam core and smooth surface. Fibreglass makes it more flexible and comfortable."
+    ]
+   },
+   "si": {
+    "es": "Juegas con regularidad y quieres más pegada por arriba.",
+    "en": "You play regularly and want more punch up top."
+   },
+   "no": {
+    "es": "Compites a alto nivel y buscas una pala más exigente.",
+    "en": "You compete at a high level and want a more demanding racket."
+   }
+  },
+  {
+   "id": "head-gravity-pro-2025",
+   "slug": "head-gravity-pro-2025",
+   "marca": "Head",
+   "modelo": "Gravity Pro 2025",
+   "forma": "redonda",
+   "peso": [
+    365,
+    380
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 1.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Composición híbrida",
+    "en": "Hybrid composite"
+   },
+   "cara": {
+    "es": "Superficie híbrida",
+    "en": "Superficie híbrida"
+   },
+   "nucleo": {
+    "es": "Foam",
+    "en": "Foam"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Control",
+    "en": "Control"
+   },
+   "coleccion": "2025",
+   "precio": 240.0,
+   "handle": "pala-head-gravity-pro-2025",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Redonda: punto dulce grande y centrado. Es la forma que más perdona.",
+     "Pesa entre 365 y 380 g. La tienda no publica el balance. Peso de competición.",
+     "Cara de Superficie híbrida, núcleo Foam y superficie rugosa."
+    ],
+    "en": [
+     "Round: a big, central sweet spot. It's the most forgiving shape.",
+     "It weighs 365 to 380 g. The shop doesn't publish the balance. Competition weight.",
+     "Superficie híbrida face, Foam core and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Construyes el punto desde atrás y quieres precisión.",
+    "en": "You build the point from the back and want precision."
+   },
+   "no": {
+    "es": "Buscas pegada fácil por arriba. También si buscas algo ligero.",
+    "en": "You want easy power overhead. Also if you want something light."
+   }
+  },
+  {
+   "id": "head-radical-pro",
+   "slug": "head-radical-pro",
+   "marca": "Head",
+   "modelo": "Radical Pro",
+   "forma": "lágrima",
+   "peso": [
+    370,
+    370
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbono 3K",
+    "en": "3K carbon"
+   },
+   "nucleo": {
+    "es": "Foam",
+    "en": "Foam"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Polivalente",
+    "en": "All-round"
+   },
+   "coleccion": "2024",
+   "precio": 280.0,
+   "handle": "pala-head-radical-pro-224",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Forma de lágrima. Algo de pegada arriba sin perder el control.",
+     "Pesa 370 g. La tienda no publica el balance. Peso de competición.",
+     "Cara de carbono 3K y núcleo Foam."
+    ],
+    "en": [
+     "Teardrop shape. Some punch up top without losing control.",
+     "It weighs 370 g. The shop doesn't publish the balance. Competition weight.",
+     "3K carbon face and Foam core."
+    ]
+   },
+   "si": {
+    "es": "Pasas de defender a atacar en el mismo punto y quieres una pala para las dos cosas.",
+    "en": "You switch from defence to attack in the same point and want a racket for both."
+   },
+   "no": {
+    "es": "Quieres una pala muy especialista: solo control o solo pegada. También si buscas algo ligero.",
+    "en": "You want a specialist racket: pure control or pure power. Also if you want something light."
+   }
+  },
+  {
+   "id": "head-speed-one-2025",
+   "slug": "head-speed-one-2025",
+   "marca": "Head",
+   "modelo": "Speed One 2025",
+   "forma": "lágrima",
+   "peso": [
+    345,
+    345
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbono",
+    "en": "Carbon"
+   },
+   "nucleo": {
+    "es": "Power Foam",
+    "en": "Power Foam"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Polivalente",
+    "en": "All-round"
+   },
+   "coleccion": "2025",
+   "precio": 280.0,
+   "handle": "pala-head-speed-one",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Lágrima. Para el que hace un poco de todo.",
+     "Pesa 345 g. La tienda no publica el balance. Es ligera.",
+     "Cara de carbono, núcleo Power Foam y superficie rugosa."
+    ],
+    "en": [
+     "Teardrop. For players who do a bit of everything.",
+     "It weighs 345 g. The shop doesn't publish the balance. It's light.",
+     "Carbon face, Power Foam core and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Juegas a buen nivel y quieres una pala que responda en ataque y en defensa. Sin cargar el brazo.",
+    "en": "You play at a good level and want a racket that works in attack and defence. Without tiring your arm."
+   },
+   "no": {
+    "es": "Quieres una pala muy especialista: solo control o solo pegada.",
+    "en": "You want a specialist racket: pure control or pure power."
+   }
+  },
+  {
+   "id": "head-speed-one-x-2025",
+   "slug": "head-speed-one-x-2025",
+   "marca": "Head",
+   "modelo": "Speed One X 2025",
+   "forma": "lágrima",
+   "peso": [
+    365,
+    365
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbono 2D",
+    "en": "Carbon 2D"
+   },
+   "nucleo": {
+    "es": "Power Foam",
+    "en": "Power Foam"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Polivalente",
+    "en": "All-round"
+   },
+   "coleccion": "2025",
+   "precio": 300.0,
+   "handle": "pala-head-speed-one-x",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Lágrima: a medio camino entre la redonda y el diamante.",
+     "Pesa 365 g. La tienda no publica el balance.",
+     "Cara de carbono 2D, núcleo Power Foam y superficie rugosa."
+    ],
+    "en": [
+     "Teardrop: halfway between round and diamond.",
+     "It weighs 365 g. The shop doesn't publish the balance.",
+     "Carbon 2D face, Power Foam core and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Tienes un juego completo y no quieres renunciar ni al control ni a la pegada.",
+    "en": "You have an all-round game and won't give up control or power."
+   },
+   "no": {
+    "es": "Quieres una pala muy especialista: solo control o solo pegada.",
+    "en": "You want a specialist racket: pure control or pure power."
+   }
+  },
+  {
+   "id": "head-speed-pro-2025",
+   "slug": "head-speed-pro-2025",
+   "marca": "Head",
+   "modelo": "Speed Pro 2025",
+   "forma": "lágrima",
+   "peso": [
+    370,
+    370
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Composición híbrida",
+    "en": "Hybrid composite"
+   },
+   "cara": {
+    "es": "Fibra de carbono + Fibra de vidrio",
+    "en": "+ carbon fibre Fibreglass"
+   },
+   "nucleo": {
+    "es": "Power Foam",
+    "en": "Power Foam"
+   },
+   "rugosidad": {
+    "es": "Lisa",
+    "en": "Smooth"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Polivalente",
+    "en": "All-round"
+   },
+   "coleccion": "2025",
+   "precio": 280.0,
+   "handle": "pala-head-speed-pro",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Lágrima. Para el que hace un poco de todo.",
+     "Pesa 370 g. La tienda no publica el balance. Peso de competición.",
+     "Cara de fibra de carbono + Fibra de vidrio, núcleo Power Foam y superficie lisa. La fibra de vidrio la hace más flexible y cómoda."
+    ],
+    "en": [
+     "Teardrop. For players who do a bit of everything.",
+     "It weighs 370 g. The shop doesn't publish the balance. Competition weight.",
+     "+ carbon fibre Fibreglass face, Power Foam core and smooth surface. Fibreglass makes it more flexible and comfortable."
+    ]
+   },
+   "si": {
+    "es": "Juegas a buen nivel y quieres una pala que responda en ataque y en defensa.",
+    "en": "You play at a good level and want a racket that works in attack and defence."
+   },
+   "no": {
+    "es": "Quieres una pala muy especialista: solo control o solo pegada. También si buscas algo ligero.",
+    "en": "You want a specialist racket: pure control or pure power. Also if you want something light."
+   }
+  },
+  {
+   "id": "head-speed-pro-x-2025",
+   "slug": "head-speed-pro-x-2025",
+   "marca": "Head",
+   "modelo": "Speed Pro X 2025",
+   "forma": "lágrima",
+   "peso": [
+    360,
+    370
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbono 12K",
+    "en": "12K carbon"
+   },
+   "nucleo": {
+    "es": "Foam",
+    "en": "Foam"
+   },
+   "rugosidad": {
+    "es": "Lisa",
+    "en": "Smooth"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Polivalente",
+    "en": "All-round"
+   },
+   "coleccion": "2025",
+   "precio": 300.0,
+   "handle": "pala-head-speed-pro-x",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Lágrima: a medio camino entre la redonda y el diamante.",
+     "Pesa entre 360 y 370 g. La tienda no publica el balance.",
+     "Cara de carbono 12K, núcleo Foam y superficie lisa."
+    ],
+    "en": [
+     "Teardrop: halfway between round and diamond.",
+     "It weighs 360 to 370 g. The shop doesn't publish the balance.",
+     "12K carbon face, Foam core and smooth surface."
+    ]
+   },
+   "si": {
+    "es": "Tienes un juego completo y no quieres renunciar ni al control ni a la pegada.",
+    "en": "You have an all-round game and won't give up control or power."
+   },
+   "no": {
+    "es": "Quieres una pala muy especialista: solo control o solo pegada.",
+    "en": "You want a specialist racket: pure control or pure power."
+   }
+  },
+  {
+   "id": "joma-valkiria-pro-hrd-black-light-gray",
+   "slug": "joma-valkiria-pro-hrd-black-light-gray",
+   "marca": "Joma",
+   "modelo": "Valkiria Pro HRD Black/Light Gray",
+   "forma": "redonda",
+   "peso": [
+    350,
+    360
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 1.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbono 12K",
+    "en": "12K carbon"
+   },
+   "nucleo": {
+    "es": "Black EVA HRD",
+    "en": "Black EVA HRD"
+   },
+   "rugosidad": {
+    "es": "Rugosa 3D",
+    "en": "3D rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Control",
+    "en": "Control"
+   },
+   "coleccion": "2027",
+   "precio": 149.95,
+   "handle": "pala-joma-valkiria-pro-hrd-black-light-gray",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Redonda: punto dulce grande y centrado. Es la forma que más perdona.",
+     "Pesa entre 350 y 360 g. La tienda no publica el balance.",
+     "Cara de carbono 12K, núcleo Black EVA HRD y superficie rugosa 3D."
+    ],
+    "en": [
+     "Round: a big, central sweet spot. It's the most forgiving shape.",
+     "It weighs 350 to 360 g. The shop doesn't publish the balance.",
+     "12K carbon face, Black EVA HRD core and 3D rough surface."
+    ]
+   },
+   "si": {
+    "es": "Construyes el punto desde atrás y quieres precisión.",
+    "en": "You build the point from the back and want precision."
+   },
+   "no": {
+    "es": "Quieres rematar fuerte sin esfuerzo.",
+    "en": "You want to smash hard without effort."
+   }
+  },
+  {
+   "id": "lok-carb-on-hype-fdb-2025",
+   "slug": "lok-carb-on-hype-fdb-2025",
+   "marca": "LOK",
+   "modelo": "Carb-on Hype FDB 2025",
+   "forma": "diamante",
+   "peso": [
+    360,
+    375
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbono",
+    "en": "Carbon"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Potencia",
+    "en": "Power"
+   },
+   "coleccion": "2025",
+   "precio": 250.0,
+   "handle": "pala-lok-carb-on-hype-fdb",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Diamante. Más pegada arriba y menos margen cuando la bola te pilla baja.",
+     "Pesa entre 360 y 375 g. La tienda no publica el balance.",
+     "Cara de carbono y superficie rugosa."
+    ],
+    "en": [
+     "Diamond. More punch up top and less margin when the ball catches you low.",
+     "It weighs 360 to 375 g. The shop doesn't publish the balance.",
+     "Carbon face and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Tienes técnica, atacas mucho y quieres cerrar los puntos por arriba.",
+    "en": "You have the technique, attack a lot and want to finish points overhead."
+   },
+   "no": {
+    "es": "Tu juego es aguantar desde atrás y esperar el error.",
+    "en": "Your game is hanging in from the back and waiting for the error."
+   }
+  },
+  {
+   "id": "nox-at10-genius-attack-12k-xtrem-2026",
+   "slug": "nox-at10-genius-attack-12k-xtrem-2026",
+   "marca": "Nox",
+   "modelo": "AT10 Genius Attack 12K Xtrem 2026",
+   "jugador": "Agustín Tapia",
+   "forma": "diamante",
+   "peso": [
+    360,
+    375
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbon Fiber 12K Alum Xtrem",
+    "en": "Carbon Fiber 12K Alum Xtrem"
+   },
+   "nucleo": {
+    "es": "HR3 BLACK EVA",
+    "en": "HR3 BLACK EVA"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Potencia",
+    "en": "Power"
+   },
+   "coleccion": "2026",
+   "precio": 359.95,
+   "handle": "pala-nox-at10-genius-attack-12k-alum-xtrem-by-agustin-tapia-2026",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Diamante: el peso y el punto dulce se van hacia arriba, donde se remata.",
+     "Pesa entre 360 y 375 g. La tienda no publica el balance.",
+     "Cara de Carbon Fiber 12K Alum Xtrem, núcleo HR3 BLACK EVA y superficie rugosa."
+    ],
+    "en": [
+     "Diamond: weight and sweet spot move up the head, where you smash.",
+     "It weighs 360 to 375 g. The shop doesn't publish the balance.",
+     "Carbon Fiber 12K Alum Xtrem face, HR3 BLACK EVA core and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Juegas a buen nivel y te gusta terminar el punto con el remate.",
+    "en": "You play at a good level and like to finish the point with a smash."
+   },
+   "no": {
+    "es": "Buscas una pala que perdone los golpes descentrados.",
+    "en": "You want a racket that forgives off-centre hits."
+   }
+  },
+  {
+   "id": "nox-at10-genius-attack-18k-2026",
+   "slug": "nox-at10-genius-attack-18k-2026",
+   "marca": "Nox",
+   "modelo": "AT10 Genius Attack 18K 2026",
+   "jugador": "Agustín Tapia",
+   "forma": "diamante",
+   "peso": [
+    360,
+    375
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbon Fiber 18K Alum",
+    "en": "Carbon Fiber 18K Alum"
+   },
+   "nucleo": {
+    "es": "MLD Black EVA",
+    "en": "MLD Black EVA"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Potencia",
+    "en": "Power"
+   },
+   "coleccion": "2026",
+   "precio": 359.95,
+   "handle": "pala-nox-at10-genius-attack-18k-alum-by-agustin-tapia",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Diamante: el peso y el punto dulce se van hacia arriba, donde se remata.",
+     "Pesa entre 360 y 375 g. La tienda no publica el balance.",
+     "Cara de Carbon Fiber 18K Alum, núcleo MLD Black EVA y superficie rugosa."
+    ],
+    "en": [
+     "Diamond: weight and sweet spot move up the head, where you smash.",
+     "It weighs 360 to 375 g. The shop doesn't publish the balance.",
+     "Carbon Fiber 18K Alum face, MLD Black EVA core and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Juegas a buen nivel y te gusta terminar el punto con el remate.",
+    "en": "You play at a good level and like to finish the point with a smash."
+   },
+   "no": {
+    "es": "Buscas una pala que perdone los golpes descentrados.",
+    "en": "You want a racket that forgives off-centre hits."
+   }
+  },
+  {
+   "id": "nox-ea10-ventus-attack-12k-xtrem-2026",
+   "slug": "nox-ea10-ventus-attack-12k-xtrem-2026",
+   "marca": "Nox",
+   "modelo": "EA10 Ventus Attack 12K Xtrem 2026",
+   "jugador": "Edu Alonso",
+   "forma": "diamante",
+   "peso": [
+    360,
+    375
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbon Fiber 12K Xtrem",
+    "en": "Carbon Fiber 12K Xtrem"
+   },
+   "nucleo": {
+    "es": "MLD Black EVA",
+    "en": "MLD Black EVA"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Potencia",
+    "en": "Power"
+   },
+   "coleccion": "2026",
+   "precio": 339.95,
+   "handle": "pala-nox-ea10-ventus-hybrid-12k-xtrem-by-edu-alonso-2026-azul",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Diamante: el peso y el punto dulce se van hacia arriba, donde se remata.",
+     "Pesa entre 360 y 375 g. La tienda no publica el balance.",
+     "Cara de Carbon Fiber 12K Xtrem, núcleo MLD Black EVA y superficie rugosa."
+    ],
+    "en": [
+     "Diamond: weight and sweet spot move up the head, where you smash.",
+     "It weighs 360 to 375 g. The shop doesn't publish the balance.",
+     "Carbon Fiber 12K Xtrem face, MLD Black EVA core and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Juegas a buen nivel y te gusta terminar el punto con el remate.",
+    "en": "You play at a good level and like to finish the point with a smash."
+   },
+   "no": {
+    "es": "Buscas una pala que perdone los golpes descentrados.",
+    "en": "You want a racket that forgives off-centre hits."
+   }
+  },
+  {
+   "id": "nox-ea10-ventus-hybrid-12k-xtrem-2026",
+   "slug": "nox-ea10-ventus-hybrid-12k-xtrem-2026",
+   "marca": "Nox",
+   "modelo": "EA10 Ventus Hybrid 12K Xtrem 2026",
+   "jugador": "Edu Alonso",
+   "forma": "lágrima",
+   "peso": [
+    360,
+    375
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbon Fiber 12K Xtrem",
+    "en": "Carbon Fiber 12K Xtrem"
+   },
+   "nucleo": {
+    "es": "MLD Black EVA",
+    "en": "MLD Black EVA"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Polivalente",
+    "en": "All-round"
+   },
+   "coleccion": "2026",
+   "precio": 339.95,
+   "handle": "pala-nox-ea10-ventus-hybrid-12k-xtrem-by-edu-alonso-2026",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Lágrima: a medio camino entre la redonda y el diamante.",
+     "Pesa entre 360 y 375 g. La tienda no publica el balance.",
+     "Cara de Carbon Fiber 12K Xtrem, núcleo MLD Black EVA y superficie rugosa."
+    ],
+    "en": [
+     "Teardrop: halfway between round and diamond.",
+     "It weighs 360 to 375 g. The shop doesn't publish the balance.",
+     "Carbon Fiber 12K Xtrem face, MLD Black EVA core and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Tienes un juego completo y no quieres renunciar ni al control ni a la pegada.",
+    "en": "You have an all-round game and won't give up control or power."
+   },
+   "no": {
+    "es": "Buscas la máxima pegada o el máximo control, sin términos medios.",
+    "en": "You want maximum power or maximum control, nothing in between."
+   }
+  },
+  {
+   "id": "nox-ml10-ventus-control-3k-2026",
+   "slug": "nox-ml10-ventus-control-3k-2026",
+   "marca": "Nox",
+   "modelo": "ML10 Ventus Control 3K 2026",
+   "jugador": "Miguel Lamperti",
+   "forma": "redonda",
+   "peso": [
+    360,
+    375
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 1.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbon Fiber 3K",
+    "en": "Carbon Fiber 3K"
+   },
+   "nucleo": {
+    "es": "HR3 Color EVA",
+    "en": "HR3 Color EVA"
+   },
+   "rugosidad": {
+    "es": "Dual Spin",
+    "en": "Dual Spin"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Control",
+    "en": "Control"
+   },
+   "coleccion": "2026",
+   "precio": 339.95,
+   "handle": "pala-nox-ml10-ventus-control-3k-by-miguel-lamperti-2026",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Redonda: punto dulce grande y centrado. Es la forma que más perdona.",
+     "Pesa entre 360 y 375 g. La tienda no publica el balance.",
+     "Cara de Carbon Fiber 3K, núcleo HR3 Color EVA y superficie Dual Spin."
+    ],
+    "en": [
+     "Round: a big, central sweet spot. It's the most forgiving shape.",
+     "It weighs 360 to 375 g. The shop doesn't publish the balance.",
+     "Carbon Fiber 3K face, HR3 Color EVA core and Dual Spin surface."
+    ]
+   },
+   "si": {
+    "es": "Construyes el punto desde atrás y quieres precisión.",
+    "en": "You build the point from the back and want precision."
+   },
+   "no": {
+    "es": "Quieres rematar fuerte sin esfuerzo.",
+    "en": "You want to smash hard without effort."
+   }
+  },
+  {
+   "id": "nox-vk10-ventus-control-12k-2026",
+   "slug": "nox-vk10-ventus-control-12k-2026",
+   "marca": "Nox",
+   "modelo": "VK10 Ventus Control 12K 2026",
+   "jugador": "Aranzazu Osoro",
+   "forma": "redonda",
+   "peso": [
+    360,
+    375
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 1.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbon Fiber 12K",
+    "en": "Carbon Fiber 12K"
+   },
+   "nucleo": {
+    "es": "MLD Black EVA",
+    "en": "MLD Black EVA"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Control",
+    "en": "Control"
+   },
+   "coleccion": "2026",
+   "precio": 299.95,
+   "handle": "pala-nox-vk10-ventus-control-12k-by-aranzazu-osoro-2026",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Forma redonda. Control antes que pegada.",
+     "Pesa entre 360 y 375 g. La tienda no publica el balance.",
+     "Cara de Carbon Fiber 12K, núcleo MLD Black EVA y superficie rugosa."
+    ],
+    "en": [
+     "Round shape. Control before power.",
+     "It weighs 360 to 375 g. The shop doesn't publish the balance.",
+     "Carbon Fiber 12K face, MLD Black EVA core and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Eres más de colocar que de rematar.",
+    "en": "You'd rather place the ball than smash it."
+   },
+   "no": {
+    "es": "Quieres rematar fuerte sin esfuerzo.",
+    "en": "You want to smash hard without effort."
+   }
+  },
+  {
+   "id": "nox-at10-genius-12k-xtrem-lite-2026",
+   "slug": "nox-at10-genius-12k-xtrem-lite-2026",
+   "marca": "Nox",
+   "modelo": "AT10 Genius 12K Xtrem Lite 2026",
+   "jugador": "Agustín Tapia",
+   "forma": "lágrima",
+   "peso": [
+    355,
+    365
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbono 12K Alum Xtrem",
+    "en": "12K carbon Alum Xtrem"
+   },
+   "nucleo": {
+    "es": "HR3 WHITE EVA",
+    "en": "HR3 WHITE EVA"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Polivalente",
+    "en": "All-round"
+   },
+   "coleccion": "2026",
+   "precio": 339.95,
+   "handle": "pala-nox-at10-genius-12k-alum-xtrem-lite-by-agustin-tapia-2026",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Forma de lágrima. Algo de pegada arriba sin perder el control.",
+     "Pesa entre 355 y 365 g. La tienda no publica el balance.",
+     "Cara de carbono 12K Alum Xtrem, núcleo HR3 WHITE EVA y superficie rugosa."
+    ],
+    "en": [
+     "Teardrop shape. Some punch up top without losing control.",
+     "It weighs 355 to 365 g. The shop doesn't publish the balance.",
+     "12K carbon Alum Xtrem face, HR3 WHITE EVA core and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Pasas de defender a atacar en el mismo punto y quieres una pala para las dos cosas.",
+    "en": "You switch from defence to attack in the same point and want a racket for both."
+   },
+   "no": {
+    "es": "Buscas la máxima pegada o el máximo control, sin términos medios.",
+    "en": "You want maximum power or maximum control, nothing in between."
+   }
+  },
+  {
+   "id": "nox-at10-genius-18k-2024",
+   "slug": "nox-at10-genius-18k-2024",
+   "marca": "Nox",
+   "modelo": "AT10 Genius 18K 2024",
+   "jugador": "Agustín Tapia",
+   "forma": "redonda",
+   "peso": [
+    365,
+    375
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 1.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbon Alum 18K",
+    "en": "Carbon Alum 18K"
+   },
+   "nucleo": {
+    "es": "MLD Black EVA",
+    "en": "MLD Black EVA"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Control",
+    "en": "Control"
+   },
+   "coleccion": "2024",
+   "precio": 324.95,
+   "handle": "pala-nox-at10-genius-18k-agustin-tapia-2024",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Redonda. Perdona más cuando no le das justo en el centro.",
+     "Pesa entre 365 y 375 g. La tienda no publica el balance. Peso de competición.",
+     "Cara de Carbon Alum 18K, núcleo MLD Black EVA y superficie rugosa."
+    ],
+    "en": [
+     "Round. It forgives more when you don't hit dead centre.",
+     "It weighs 365 to 375 g. The shop doesn't publish the balance. Competition weight.",
+     "Carbon Alum 18K face, MLD Black EVA core and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Juegas a buen nivel y ganas los puntos con control y paciencia.",
+    "en": "You play at a good level and win points with control and patience."
+   },
+   "no": {
+    "es": "Buscas pegada fácil por arriba. También si buscas algo ligero.",
+    "en": "You want easy power overhead. Also if you want something light."
+   }
+  },
+  {
+   "id": "nox-at10-genius-18k-limited-edition",
+   "slug": "nox-at10-genius-18k-limited-edition",
+   "marca": "Nox",
+   "modelo": "AT10 Genius 18K Limited Edition",
+   "jugador": "Agustín Tapia",
+   "forma": "lágrima",
+   "peso": [
+    360,
+    380
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2,
+   "bal_estimado": true,
+   "cara": {
+    "es": "Carbono 18K",
+    "en": "18K carbon"
+   },
+   "nucleo": {
+    "es": "HR3",
+    "en": "HR3"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Polivalente",
+    "en": "All-round"
+   },
+   "exclusiva": true,
+   "precio": 329.0,
+   "handle": "pala-nox-at1-genius-18k-limited-edition-agustin-tapia",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Lágrima. Para el que hace un poco de todo.",
+     "Pesa entre 360 y 380 g. La tienda no publica el balance. Peso de competición.",
+     "Cara de carbono 18K, núcleo HR3 y superficie rugosa."
+    ],
+    "en": [
+     "Teardrop. For players who do a bit of everything.",
+     "It weighs 360 to 380 g. The shop doesn't publish the balance. Competition weight.",
+     "18K carbon face, HR3 core and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Juegas a buen nivel y quieres una pala que responda en ataque y en defensa.",
+    "en": "You play at a good level and want a racket that works in attack and defence."
+   },
+   "no": {
+    "es": "Buscas la máxima pegada o el máximo control, sin términos medios. También si buscas algo ligero.",
+    "en": "You want maximum power or maximum control, nothing in between. Also if you want something light."
+   }
+  },
+  {
+   "id": "nox-at10-genius-18k-negro-oro",
+   "slug": "nox-at10-genius-18k-negro-oro",
+   "marca": "Nox",
+   "modelo": "AT10 Genius 18k Negro/Oro",
+   "forma": "lágrima",
+   "peso": [
+    360,
+    375
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbon Fiber 18K",
+    "en": "Carbon Fiber 18K"
+   },
+   "nucleo": {
+    "es": "HR3",
+    "en": "HR3"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Polivalente",
+    "en": "All-round"
+   },
+   "coleccion": "2026",
+   "exclusiva": true,
+   "precio": 359.0,
+   "handle": "pala-nox-at10-genius-18k-negro-oro",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Lágrima. Para el que hace un poco de todo.",
+     "Pesa entre 360 y 375 g. La tienda no publica el balance.",
+     "Cara de Carbon Fiber 18K, núcleo HR3 y superficie rugosa."
+    ],
+    "en": [
+     "Teardrop. For players who do a bit of everything.",
+     "It weighs 360 to 375 g. The shop doesn't publish the balance.",
+     "Carbon Fiber 18K face, HR3 core and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Juegas a buen nivel y quieres una pala que responda en ataque y en defensa.",
+    "en": "You play at a good level and want a racket that works in attack and defence."
+   },
+   "no": {
+    "es": "Buscas la máxima pegada o el máximo control, sin términos medios.",
+    "en": "You want maximum power or maximum control, nothing in between."
+   }
+  },
+  {
+   "id": "nox-at10-genius-attack-18k-limited-edition",
+   "slug": "nox-at10-genius-attack-18k-limited-edition",
+   "marca": "Nox",
+   "modelo": "AT10 Genius Attack 18K Limited Edition",
+   "forma": "diamante",
+   "peso": [
+    360,
+    375
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbono 18K",
+    "en": "18K carbon"
+   },
+   "nucleo": {
+    "es": "Medium EVA",
+    "en": "Medium EVA"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Potencia",
+    "en": "Power"
+   },
+   "exclusiva": true,
+   "precio": 350.0,
+   "handle": "pala-nox-at-genius-attack-18k-limited-edition",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Diamante. Más pegada arriba y menos margen cuando la bola te pilla baja.",
+     "Pesa entre 360 y 375 g. La tienda no publica el balance.",
+     "Cara de carbono 18K, núcleo medium EVA y superficie rugosa."
+    ],
+    "en": [
+     "Diamond. More punch up top and less margin when the ball catches you low.",
+     "It weighs 360 to 375 g. The shop doesn't publish the balance.",
+     "18K carbon face, medium EVA core and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Tienes técnica, atacas mucho y quieres cerrar los puntos por arriba.",
+    "en": "You have the technique, attack a lot and want to finish points overhead."
+   },
+   "no": {
+    "es": "Tu juego es aguantar desde atrás y esperar el error.",
+    "en": "Your game is hanging in from the back and waiting for the error."
+   }
+  },
+  {
+   "id": "nox-equation-advanced-series",
+   "slug": "nox-equation-advanced-series",
+   "marca": "Nox",
+   "modelo": "Equation Advanced Series",
+   "forma": "redonda",
+   "peso": [
+    360,
+    375
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 1.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de vidrio",
+    "en": "Fibreglass"
+   },
+   "cara": {
+    "es": "3K Fiber Glas",
+    "en": "3K Fiber Glas"
+   },
+   "nucleo": {
+    "es": "HR3",
+    "en": "HR3"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Intermedio",
+    "en": "Intermediate"
+   },
+   "estilo": {
+    "es": "Control",
+    "en": "Control"
+   },
+   "coleccion": "2026",
+   "exclusiva": true,
+   "precio": 199.0,
+   "handle": "pala-nox-advenced-series-exclusiva-padelproshop",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Redonda. Perdona más cuando no le das justo en el centro.",
+     "Pesa entre 360 y 375 g. La tienda no publica el balance.",
+     "Cara de 3K Fiber Glas, núcleo HR3 y superficie rugosa."
+    ],
+    "en": [
+     "Round. It forgives more when you don't hit dead centre.",
+     "It weighs 360 to 375 g. The shop doesn't publish the balance.",
+     "3K Fiber Glas face, HR3 core and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Ya tienes golpes y prefieres colocar a pegar.",
+    "en": "You've got your strokes and prefer placing to hitting."
+   },
+   "no": {
+    "es": "Estás empezando de cero o compites a alto nivel.",
+    "en": "You're a complete beginner or compete at a high level."
+   }
+  },
+  {
+   "id": "nox-ventus-hybrid-12k-lite-2026",
+   "slug": "nox-ventus-hybrid-12k-lite-2026",
+   "marca": "Nox",
+   "modelo": "Ventus Hybrid 12K Lite 2026",
+   "forma": "redonda",
+   "peso": [
+    355,
+    365
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 1.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbon Fiber 12K",
+    "en": "Carbon Fiber 12K"
+   },
+   "nucleo": {
+    "es": "MLD Black EVA",
+    "en": "MLD Black EVA"
+   },
+   "nivel": {
+    "es": "Intermedio",
+    "en": "Intermediate"
+   },
+   "estilo": {
+    "es": "Control",
+    "en": "Control"
+   },
+   "coleccion": "2026",
+   "precio": 299.95,
+   "handle": "pala-nox-ventus-hybrid-12k-lite-2026",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Redonda. Perdona más cuando no le das justo en el centro.",
+     "Pesa entre 355 y 365 g. La tienda no publica el balance.",
+     "Cara de Carbon Fiber 12K y núcleo MLD Black EVA."
+    ],
+    "en": [
+     "Round. It forgives more when you don't hit dead centre.",
+     "It weighs 355 to 365 g. The shop doesn't publish the balance.",
+     "Carbon Fiber 12K face and MLD Black EVA core."
+    ]
+   },
+   "si": {
+    "es": "Juegas con regularidad y quieres control y comodidad.",
+    "en": "You play regularly and want control and comfort."
+   },
+   "no": {
+    "es": "Compites a alto nivel y buscas una pala más exigente.",
+    "en": "You compete at a high level and want a more demanding racket."
+   }
+  },
+  {
+   "id": "nox-x-zero-negro-oro",
+   "slug": "nox-x-zero-negro-oro",
+   "marca": "Nox",
+   "modelo": "X-Zero Negro/Oro",
+   "forma": "redonda",
+   "peso": [
+    350,
+    360
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 1.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de vidrio",
+    "en": "Fibreglass"
+   },
+   "cara": {
+    "es": "Fibra de vidrio",
+    "en": "Fibreglass"
+   },
+   "nucleo": {
+    "es": "HR3 SOFT EVA",
+    "en": "HR3 SOFT EVA"
+   },
+   "rugosidad": {
+    "es": "Lisa",
+    "en": "Smooth"
+   },
+   "nivel": {
+    "es": "Iniciación",
+    "en": "Beginner"
+   },
+   "estilo": {
+    "es": "Control",
+    "en": "Control"
+   },
+   "coleccion": "2026",
+   "exclusiva": true,
+   "precio": 129.0,
+   "handle": "pala-nox-x-zero-negro-oro",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Redonda: punto dulce grande y centrado. Es la forma que más perdona.",
+     "Pesa entre 350 y 360 g. La tienda no publica el balance.",
+     "Cara de fibra de vidrio, núcleo HR3 SOFT EVA y superficie lisa. La fibra de vidrio la hace más flexible y cómoda."
+    ],
+    "en": [
+     "Round: a big, central sweet spot. It's the most forgiving shape.",
+     "It weighs 350 to 360 g. The shop doesn't publish the balance.",
+     "Fibreglass face, HR3 SOFT EVA core and smooth surface. Fibreglass makes it more flexible and comfortable."
+    ]
+   },
+   "si": {
+    "es": "Estás empezando y quieres una pala fácil, que perdone.",
+    "en": "You're starting out and want an easy, forgiving racket."
+   },
+   "no": {
+    "es": "Ya juegas a buen nivel y quieres más prestaciones.",
+    "en": "You already play at a good level and want more performance."
+   }
+  },
+  {
+   "id": "oxdog-hyper-woman-air-2-0",
+   "slug": "oxdog-hyper-woman-air-2-0",
+   "marca": "Oxdog",
+   "modelo": "Hyper Woman AIR 2.0",
+   "forma": "lágrima",
+   "peso": [
+    345,
+    345
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "HES Carbon 18K Aluminizado",
+    "en": "HES Carbon 18K Aluminizado"
+   },
+   "nucleo": {
+    "es": "Medio",
+    "en": "Medio"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Intermedio",
+    "en": "Intermediate"
+   },
+   "estilo": {
+    "es": "Polivalente",
+    "en": "All-round"
+   },
+   "coleccion": "2026",
+   "precio": 239.0,
+   "handle": "pala-oxdog-hyper-woman-air-2-0",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Lágrima: a medio camino entre la redonda y el diamante.",
+     "Pesa 345 g. La tienda no publica el balance. Es ligera.",
+     "Cara de HES Carbon 18K Aluminizado, núcleo Medio y superficie rugosa."
+    ],
+    "en": [
+     "Teardrop: halfway between round and diamond.",
+     "It weighs 345 g. The shop doesn't publish the balance. It's light.",
+     "HES Carbon 18K Aluminizado face, Medio core and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Juegas con regularidad y haces un poco de todo. Sin cargar el brazo.",
+    "en": "You play regularly and do a bit of everything. Without tiring your arm."
+   },
+   "no": {
+    "es": "Compites a alto nivel y buscas una pala más exigente.",
+    "en": "You compete at a high level and want a more demanding racket."
+   }
+  },
+  {
+   "id": "oxdog-pure-woman-air",
+   "slug": "oxdog-pure-woman-air",
+   "marca": "Oxdog",
+   "modelo": "Pure Woman Air",
+   "forma": "diamante",
+   "peso": [
+    340,
+    340
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "HES Carbon 18K Aluminizado",
+    "en": "HES Carbon 18K Aluminizado"
+   },
+   "nucleo": {
+    "es": "Goma media",
+    "en": "Medium rubber"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Intermedio",
+    "en": "Intermediate"
+   },
+   "estilo": {
+    "es": "Potencia",
+    "en": "Power"
+   },
+   "coleccion": "2026",
+   "precio": 229.0,
+   "handle": "pala-oxdog-pure-woman-air",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Diamante. Más pegada arriba y menos margen cuando la bola te pilla baja.",
+     "Pesa 340 g. La tienda no publica el balance. Es ligera.",
+     "Cara de HES Carbon 18K Aluminizado, núcleo de goma media y superficie rugosa."
+    ],
+    "en": [
+     "Diamond. More punch up top and less margin when the ball catches you low.",
+     "It weighs 340 g. The shop doesn't publish the balance. It's light.",
+     "HES Carbon 18K Aluminizado face, medium rubber core and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Ya tienes golpes y quieres empezar a atacar más. Sin cargar el brazo.",
+    "en": "You've got your strokes and want to start attacking more. Without tiring your arm."
+   },
+   "no": {
+    "es": "Estás empezando de cero o compites a alto nivel.",
+    "en": "You're a complete beginner or compete at a high level."
+   }
+  },
+  {
+   "id": "oxdog-sense-pro-classic-series",
+   "slug": "oxdog-sense-pro-classic-series",
+   "marca": "Oxdog",
+   "modelo": "Sense pro Classic Series",
+   "forma": "redonda",
+   "peso": [
+    365,
+    365
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 1.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "HES Carbon",
+    "en": "HES Carbon"
+   },
+   "nucleo": {
+    "es": "EVA Medium+",
+    "en": "EVA Medium+"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Intermedio",
+    "en": "Intermediate"
+   },
+   "estilo": {
+    "es": "Control",
+    "en": "Control"
+   },
+   "coleccion": "2025",
+   "precio": 279.0,
+   "handle": "pala-oxdog-classic-series",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Forma redonda. Control antes que pegada.",
+     "Pesa 365 g. La tienda no publica el balance.",
+     "Cara de HES Carbon, núcleo EVA Medium+ y superficie rugosa."
+    ],
+    "en": [
+     "Round shape. Control before power.",
+     "It weighs 365 g. The shop doesn't publish the balance.",
+     "HES Carbon face, EVA Medium+ core and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Ya tienes golpes y prefieres colocar a pegar.",
+    "en": "You've got your strokes and prefer placing to hitting."
+   },
+   "no": {
+    "es": "Estás empezando de cero o compites a alto nivel.",
+    "en": "You're a complete beginner or compete at a high level."
+   }
+  },
+  {
+   "id": "oxdog-ultimate-court",
+   "slug": "oxdog-ultimate-court",
+   "marca": "Oxdog",
+   "modelo": "Ultimate Court",
+   "forma": "diamante",
+   "peso": [
+    365,
+    365
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Composición híbrida",
+    "en": "Hybrid composite"
+   },
+   "nucleo": {
+    "es": "Medium EVA",
+    "en": "Medium EVA"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Intermedio",
+    "en": "Intermediate"
+   },
+   "estilo": {
+    "es": "Potencia",
+    "en": "Power"
+   },
+   "coleccion": "2024",
+   "precio": 129.9,
+   "handle": "pala-oxdog-ultimate-court-224",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Diamante. Más pegada arriba y menos margen cuando la bola te pilla baja.",
+     "Pesa 365 g. La tienda no publica el balance.",
+     "Núcleo medium EVA y superficie rugosa."
+    ],
+    "en": [
+     "Diamond. More punch up top and less margin when the ball catches you low.",
+     "It weighs 365 g. The shop doesn't publish the balance.",
+     "Medium EVA core and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Juegas con regularidad y quieres más pegada por arriba.",
+    "en": "You play regularly and want more punch up top."
+   },
+   "no": {
+    "es": "Compites a alto nivel y buscas una pala más exigente.",
+    "en": "You compete at a high level and want a more demanding racket."
+   }
+  },
+  {
+   "id": "oxdog-ultimate-pro-2025",
+   "slug": "oxdog-ultimate-pro-2025",
+   "marca": "Oxdog",
+   "modelo": "Ultimate Pro 2025",
+   "forma": "diamante",
+   "peso": [
+    365,
+    365
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "HES Carbon",
+    "en": "HES Carbon"
+   },
+   "nucleo": {
+    "es": "EVA Medium+",
+    "en": "EVA Medium+"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Potencia",
+    "en": "Power"
+   },
+   "coleccion": "2025",
+   "precio": 319.9,
+   "handle": "pala-oxdog-ultimate-pro",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Diamante. Más pegada arriba y menos margen cuando la bola te pilla baja.",
+     "Pesa 365 g. La tienda no publica el balance.",
+     "Cara de HES Carbon y núcleo EVA Medium+."
+    ],
+    "en": [
+     "Diamond. More punch up top and less margin when the ball catches you low.",
+     "It weighs 365 g. The shop doesn't publish the balance.",
+     "HES Carbon face and EVA Medium+ core."
+    ]
+   },
+   "si": {
+    "es": "Tienes técnica, atacas mucho y quieres cerrar los puntos por arriba.",
+    "en": "You have the technique, attack a lot and want to finish points overhead."
+   },
+   "no": {
+    "es": "Tu juego es aguantar desde atrás y esperar el error.",
+    "en": "Your game is hanging in from the back and waiting for the error."
+   }
+  },
+  {
+   "id": "oxdog-ultimate-pro-smash-2025",
+   "slug": "oxdog-ultimate-pro-smash-2025",
+   "marca": "Oxdog",
+   "modelo": "Ultimate Pro Smash 2025",
+   "forma": "diamante",
+   "peso": [
+    365,
+    365
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "HES Carbon",
+    "en": "HES Carbon"
+   },
+   "nucleo": {
+    "es": "Power+",
+    "en": "Power+"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Potencia",
+    "en": "Power"
+   },
+   "coleccion": "2025",
+   "precio": 319.0,
+   "handle": "pala-oxdog-ultimate-pro-smash",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Diamante. Más pegada arriba y menos margen cuando la bola te pilla baja.",
+     "Pesa 365 g. La tienda no publica el balance.",
+     "Cara de HES Carbon, núcleo Power+ y superficie rugosa."
+    ],
+    "en": [
+     "Diamond. More punch up top and less margin when the ball catches you low.",
+     "It weighs 365 g. The shop doesn't publish the balance.",
+     "HES Carbon face, Power+ core and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Tienes técnica, atacas mucho y quieres cerrar los puntos por arriba.",
+    "en": "You have the technique, attack a lot and want to finish points overhead."
+   },
+   "no": {
+    "es": "Tu juego es aguantar desde atrás y esperar el error.",
+    "en": "Your game is hanging in from the back and waiting for the error."
+   }
+  },
+  {
+   "id": "oxdog-ultimate-woman-air",
+   "slug": "oxdog-ultimate-woman-air",
+   "marca": "Oxdog",
+   "modelo": "Ultimate Woman AIR",
+   "forma": "diamante",
+   "peso": [
+    350,
+    350
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2.5,
+   "bal_estimado": true,
+   "cara": {
+    "es": "HES Carbon 18K Aluminizado",
+    "en": "HES Carbon 18K Aluminizado"
+   },
+   "nucleo": {
+    "es": "Goma media",
+    "en": "Medium rubber"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Intermedio",
+    "en": "Intermediate"
+   },
+   "estilo": {
+    "es": "Potencia",
+    "en": "Power"
+   },
+   "coleccion": "2026",
+   "precio": 249.0,
+   "handle": "pala-oxdog-ultimate-woman-air",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Forma de diamante. La zona buena está en la parte alta: está hecha para atacar.",
+     "Pesa 350 g. La tienda no publica el balance. Es ligera.",
+     "Cara de HES Carbon 18K Aluminizado, núcleo de goma media y superficie rugosa."
+    ],
+    "en": [
+     "Diamond shape. The sweet spot sits high: it's built to attack.",
+     "It weighs 350 g. The shop doesn't publish the balance. It's light.",
+     "HES Carbon 18K Aluminizado face, medium rubber core and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Ya tienes golpes y quieres empezar a atacar más. Sin cargar el brazo.",
+    "en": "You've got your strokes and want to start attacking more. Without tiring your arm."
+   },
+   "no": {
+    "es": "Estás empezando de cero o compites a alto nivel.",
+    "en": "You're a complete beginner or compete at a high level."
+   }
+  },
+  {
+   "id": "set-platinum-wolf-control-2025",
+   "slug": "set-platinum-wolf-control-2025",
+   "marca": "Set",
+   "modelo": "Platinum Wolf Control 2025",
+   "jugador": "Sanyo Gutiérrez",
+   "forma": "diamante",
+   "peso": [
+    360,
+    370
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carboo 3K",
+    "en": "Carboo 3K"
+   },
+   "nucleo": {
+    "es": "Soft EVA",
+    "en": "Soft EVA"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Potencia",
+    "en": "Power"
+   },
+   "coleccion": "2025",
+   "precio": 315.0,
+   "handle": "pala-set-platinum-wolf-control-sanyo-gutierrez",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Diamante. Más pegada arriba y menos margen cuando la bola te pilla baja.",
+     "Pesa entre 360 y 370 g. La tienda no publica el balance.",
+     "Cara de Carboo 3K, núcleo Soft EVA y superficie rugosa. Goma blanda: más salida de bola en los golpes suaves."
+    ],
+    "en": [
+     "Diamond. More punch up top and less margin when the ball catches you low.",
+     "It weighs 360 to 370 g. The shop doesn't publish the balance.",
+     "Carboo 3K face, Soft EVA core and rough surface. Soft rubber: more ball exit on gentle shots."
+    ]
+   },
+   "si": {
+    "es": "Tienes técnica, atacas mucho y quieres cerrar los puntos por arriba.",
+    "en": "You have the technique, attack a lot and want to finish points overhead."
+   },
+   "no": {
+    "es": "Tu juego es aguantar desde atrás y esperar el error.",
+    "en": "Your game is hanging in from the back and waiting for the error."
+   }
+  },
+  {
+   "id": "siux-electra-pro-it-26",
+   "slug": "siux-electra-pro-it-26",
+   "marca": "Siux",
+   "modelo": "Electra Pro IT 26",
+   "forma": "lágrima",
+   "peso": [
+    355,
+    375
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbono 12K",
+    "en": "12K carbon"
+   },
+   "nucleo": {
+    "es": "EVA",
+    "en": "EVA"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Polivalente",
+    "en": "All-round"
+   },
+   "coleccion": "2026",
+   "precio": 350.0,
+   "handle": "pala-siux-electra-pro-it-26",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Lágrima. Para el que hace un poco de todo.",
+     "Pesa entre 355 y 375 g. La tienda no publica el balance.",
+     "Cara de carbono 12K, núcleo EVA y superficie rugosa."
+    ],
+    "en": [
+     "Teardrop. For players who do a bit of everything.",
+     "It weighs 355 to 375 g. The shop doesn't publish the balance.",
+     "12K carbon face, EVA core and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Juegas a buen nivel y quieres una pala que responda en ataque y en defensa.",
+    "en": "You play at a good level and want a racket that works in attack and defence."
+   },
+   "no": {
+    "es": "Buscas la máxima pegada o el máximo control, sin términos medios.",
+    "en": "You want maximum power or maximum control, nothing in between."
+   }
+  },
+  {
+   "id": "siux-electra-pro-rulo-2-0",
+   "slug": "siux-electra-pro-rulo-2-0",
+   "marca": "Siux",
+   "modelo": "Electra Pro Rulo 2.0",
+   "forma": "lágrima",
+   "peso": [
+    355,
+    375
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbono 12K",
+    "en": "12K carbon"
+   },
+   "nucleo": {
+    "es": "EVA",
+    "en": "EVA"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Polivalente",
+    "en": "All-round"
+   },
+   "coleccion": "2026",
+   "exclusiva": true,
+   "precio": 350.0,
+   "handle": "pala-siux-electra-pro-rulo-2-0",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Lágrima. Para el que hace un poco de todo.",
+     "Pesa entre 355 y 375 g. La tienda no publica el balance.",
+     "Cara de carbono 12K, núcleo EVA y superficie rugosa."
+    ],
+    "en": [
+     "Teardrop. For players who do a bit of everything.",
+     "It weighs 355 to 375 g. The shop doesn't publish the balance.",
+     "12K carbon face, EVA core and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Juegas a buen nivel y quieres una pala que responda en ataque y en defensa.",
+    "en": "You play at a good level and want a racket that works in attack and defence."
+   },
+   "no": {
+    "es": "Buscas la máxima pegada o el máximo control, sin términos medios.",
+    "en": "You want maximum power or maximum control, nothing in between."
+   }
+  },
+  {
+   "id": "siux-electra-pro-st4-2025",
+   "slug": "siux-electra-pro-st4-2025",
+   "marca": "Siux",
+   "modelo": "Electra Pro ST4 2025",
+   "jugador": "Franco Stupaczuk",
+   "forma": "lágrima",
+   "peso": [
+    355,
+    375
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbono 15K",
+    "en": "15K carbon"
+   },
+   "nucleo": {
+    "es": "Black EVA",
+    "en": "Black EVA"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Polivalente",
+    "en": "All-round"
+   },
+   "coleccion": "2025",
+   "precio": 325.0,
+   "handle": "pala-siux-electra-pro-st4-2025-f-stupaczuk",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Forma de lágrima. Algo de pegada arriba sin perder el control.",
+     "Pesa entre 355 y 375 g. La tienda no publica el balance.",
+     "Cara de carbono 15K, núcleo Black EVA y superficie rugosa."
+    ],
+    "en": [
+     "Teardrop shape. Some punch up top without losing control.",
+     "It weighs 355 to 375 g. The shop doesn't publish the balance.",
+     "15K carbon face, Black EVA core and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Pasas de defender a atacar en el mismo punto y quieres una pala para las dos cosas.",
+    "en": "You switch from defence to attack in the same point and want a racket for both."
+   },
+   "no": {
+    "es": "Quieres una pala muy especialista: solo control o solo pegada.",
+    "en": "You want a specialist racket: pure control or pure power."
+   }
+  },
+  {
+   "id": "siux-electra-st2-pro-evo",
+   "slug": "siux-electra-st2-pro-evo",
+   "marca": "Siux",
+   "modelo": "Electra ST2 PRO EVO",
+   "forma": "lágrima",
+   "peso": [
+    355,
+    375
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbono 12K",
+    "en": "12K carbon"
+   },
+   "nucleo": {
+    "es": "EVA",
+    "en": "EVA"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Polivalente",
+    "en": "All-round"
+   },
+   "coleccion": "2027",
+   "exclusiva": true,
+   "precio": 325.0,
+   "handle": "pala-siux-electra-st2-pro-evo-exclusiva-padelproshop",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Lágrima. Para el que hace un poco de todo.",
+     "Pesa entre 355 y 375 g. La tienda no publica el balance.",
+     "Cara de carbono 12K, núcleo EVA y superficie rugosa."
+    ],
+    "en": [
+     "Teardrop. For players who do a bit of everything.",
+     "It weighs 355 to 375 g. The shop doesn't publish the balance.",
+     "12K carbon face, EVA core and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Juegas a buen nivel y quieres una pala que responda en ataque y en defensa.",
+    "en": "You play at a good level and want a racket that works in attack and defence."
+   },
+   "no": {
+    "es": "Quieres una pala muy especialista: solo control o solo pegada.",
+    "en": "You want a specialist racket: pure control or pure power."
+   }
+  },
+  {
+   "id": "siux-electra-st3-stupa",
+   "slug": "siux-electra-st3-stupa",
+   "marca": "Siux",
+   "modelo": "Electra ST3 Stupa",
+   "jugador": "Franco Stupaczuk",
+   "forma": "lágrima",
+   "peso": [
+    355,
+    375
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbono 15K",
+    "en": "15K carbon"
+   },
+   "nucleo": {
+    "es": "EVA Hard",
+    "en": "EVA Hard"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Polivalente",
+    "en": "All-round"
+   },
+   "coleccion": "2024",
+   "precio": 279.95,
+   "handle": "pala-siux-electra-st3-stupa-pro",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Lágrima: a medio camino entre la redonda y el diamante.",
+     "Pesa entre 355 y 375 g. La tienda no publica el balance.",
+     "Cara de carbono 15K, núcleo EVA Hard y superficie rugosa. Goma dura: más control cuando le pegas fuerte."
+    ],
+    "en": [
+     "Teardrop: halfway between round and diamond.",
+     "It weighs 355 to 375 g. The shop doesn't publish the balance.",
+     "15K carbon face, EVA Hard core and rough surface. Hard rubber: more control when you hit hard."
+    ]
+   },
+   "si": {
+    "es": "Tienes un juego completo y no quieres renunciar ni al control ni a la pegada.",
+    "en": "You have an all-round game and won't give up control or power."
+   },
+   "no": {
+    "es": "Buscas la máxima pegada o el máximo control, sin términos medios.",
+    "en": "You want maximum power or maximum control, nothing in between."
+   }
+  },
+  {
+   "id": "siux-electra-st4-rulo",
+   "slug": "siux-electra-st4-rulo",
+   "marca": "Siux",
+   "modelo": "Electra ST4 Rulo",
+   "forma": "lágrima",
+   "peso": [
+    360,
+    370
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbono 15K",
+    "en": "15K carbon"
+   },
+   "nucleo": {
+    "es": "EVA Hard",
+    "en": "EVA Hard"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Polivalente",
+    "en": "All-round"
+   },
+   "coleccion": "2025",
+   "exclusiva": true,
+   "precio": 350.0,
+   "handle": "pala-siux-electra-st4-rulo",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Lágrima: a medio camino entre la redonda y el diamante.",
+     "Pesa entre 360 y 370 g. La tienda no publica el balance.",
+     "Cara de carbono 15K, núcleo EVA Hard y superficie rugosa. Goma dura: más control cuando le pegas fuerte."
+    ],
+    "en": [
+     "Teardrop: halfway between round and diamond.",
+     "It weighs 360 to 370 g. The shop doesn't publish the balance.",
+     "15K carbon face, EVA Hard core and rough surface. Hard rubber: more control when you hit hard."
+    ]
+   },
+   "si": {
+    "es": "Tienes un juego completo y no quieres renunciar ni al control ni a la pegada.",
+    "en": "You have an all-round game and won't give up control or power."
+   },
+   "no": {
+    "es": "Buscas la máxima pegada o el máximo control, sin términos medios.",
+    "en": "You want maximum power or maximum control, nothing in between."
+   }
+  },
+  {
+   "id": "siux-fenix-pro-5-2025",
+   "slug": "siux-fenix-pro-5-2025",
+   "marca": "Siux",
+   "modelo": "Fenix Pro 5 2025",
+   "jugador": "Alex Chozas",
+   "forma": "diamante",
+   "peso": [
+    360,
+    370
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbono 24K",
+    "en": "24K carbon"
+   },
+   "nucleo": {
+    "es": "Black EVA",
+    "en": "Black EVA"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Potencia",
+    "en": "Power"
+   },
+   "coleccion": "2025",
+   "precio": 325.0,
+   "handle": "pala-siux-fenix-pro-5",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Forma de diamante. La zona buena está en la parte alta: está hecha para atacar.",
+     "Pesa entre 360 y 370 g. La tienda no publica el balance.",
+     "Cara de carbono 24K, núcleo Black EVA y superficie rugosa."
+    ],
+    "en": [
+     "Diamond shape. The sweet spot sits high: it's built to attack.",
+     "It weighs 360 to 370 g. The shop doesn't publish the balance.",
+     "24K carbon face, Black EVA core and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Subes a la red a definir y quieres que la pala empuje.",
+    "en": "You go to the net to finish and want the racket to drive the ball."
+   },
+   "no": {
+    "es": "Estás empezando o tu juego es defender desde el fondo.",
+    "en": "You're starting out or your game is defending from the back."
+   }
+  },
+  {
+   "id": "siux-fenix-pro-5-black-2025",
+   "slug": "siux-fenix-pro-5-black-2025",
+   "marca": "Siux",
+   "modelo": "Fenix Pro 5 Black 2025",
+   "jugador": "Leo Augsburger",
+   "forma": "diamante",
+   "peso": [
+    365,
+    375
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbono 24K",
+    "en": "24K carbon"
+   },
+   "nucleo": {
+    "es": "Black EVA",
+    "en": "Black EVA"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Potencia",
+    "en": "Power"
+   },
+   "coleccion": "2025",
+   "precio": 325.0,
+   "handle": "pala-siux-fenix-pro-5-black",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Diamante: el peso y el punto dulce se van hacia arriba, donde se remata.",
+     "Pesa entre 365 y 375 g. La tienda no publica el balance. Peso de competición.",
+     "Cara de carbono 24K, núcleo Black EVA y superficie rugosa."
+    ],
+    "en": [
+     "Diamond: weight and sweet spot move up the head, where you smash.",
+     "It weighs 365 to 375 g. The shop doesn't publish the balance. Competition weight.",
+     "24K carbon face, Black EVA core and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Juegas a buen nivel y te gusta terminar el punto con el remate.",
+    "en": "You play at a good level and like to finish the point with a smash."
+   },
+   "no": {
+    "es": "Buscas una pala que perdone los golpes descentrados. También si buscas algo ligero.",
+    "en": "You want a racket that forgives off-centre hits. Also if you want something light."
+   }
+  },
+  {
+   "id": "siux-fenix-pro-mad-special-edition",
+   "slug": "siux-fenix-pro-mad-special-edition",
+   "marca": "Siux",
+   "modelo": "Fenix Pro Mad Special Edition",
+   "forma": "diamante",
+   "peso": [
+    355,
+    375
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbono 12K Honeycomb",
+    "en": "12K carbon Honeycomb"
+   },
+   "nucleo": {
+    "es": "EVA Hard",
+    "en": "EVA Hard"
+   },
+   "rugosidad": {
+    "es": "Rugosa 3D",
+    "en": "3D rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Potencia",
+    "en": "Power"
+   },
+   "precio": 349.95,
+   "handle": "pala-siux-fenix-pro-mad-special-edition",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Diamante. Más pegada arriba y menos margen cuando la bola te pilla baja.",
+     "Pesa entre 355 y 375 g. La tienda no publica el balance.",
+     "Cara de carbono 12K Honeycomb, núcleo EVA Hard y superficie rugosa 3D. Goma dura: más control cuando le pegas fuerte."
+    ],
+    "en": [
+     "Diamond. More punch up top and less margin when the ball catches you low.",
+     "It weighs 355 to 375 g. The shop doesn't publish the balance.",
+     "12K carbon Honeycomb face, EVA Hard core and 3D rough surface. Hard rubber: more control when you hit hard."
+    ]
+   },
+   "si": {
+    "es": "Tienes técnica, atacas mucho y quieres cerrar los puntos por arriba.",
+    "en": "You have the technique, attack a lot and want to finish points overhead."
+   },
+   "no": {
+    "es": "Tu juego es aguantar desde atrás y esperar el error.",
+    "en": "Your game is hanging in from the back and waiting for the error."
+   }
+  },
+  {
+   "id": "siux-gea-2025",
+   "slug": "siux-gea-2025",
+   "marca": "Siux",
+   "modelo": "Gea 2025",
+   "forma": "redonda",
+   "peso": [
+    355,
+    370
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 1.5,
+   "bal_estimado": true,
+   "cara": {
+    "es": "3K AMPLITEX",
+    "en": "3K AMPLITEX"
+   },
+   "nucleo": {
+    "es": "MidTouch",
+    "en": "MidTouch"
+   },
+   "rugosidad": {
+    "es": "Lisa",
+    "en": "Smooth"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Control",
+    "en": "Control"
+   },
+   "coleccion": "2025",
+   "precio": 194.0,
+   "handle": "pala-siux-gea",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Forma redonda. Control antes que pegada.",
+     "Pesa entre 355 y 370 g. La tienda no publica el balance.",
+     "Cara de 3K AMPLITEX, núcleo MidTouch y superficie lisa."
+    ],
+    "en": [
+     "Round shape. Control before power.",
+     "It weighs 355 to 370 g. The shop doesn't publish the balance.",
+     "3K AMPLITEX face, MidTouch core and smooth surface."
+    ]
+   },
+   "si": {
+    "es": "Eres más de colocar que de rematar.",
+    "en": "You'd rather place the ball than smash it."
+   },
+   "no": {
+    "es": "Quieres rematar fuerte sin esfuerzo.",
+    "en": "You want to smash hard without effort."
+   }
+  },
+  {
+   "id": "siux-spyder-lite-ctrl-3",
+   "slug": "siux-spyder-lite-ctrl-3",
+   "marca": "Siux",
+   "modelo": "Spyder Lite Ctrl 3",
+   "forma": "redonda",
+   "peso": [
+    355,
+    375
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 1.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbono 12K",
+    "en": "12K carbon"
+   },
+   "nucleo": {
+    "es": "EVA Hard",
+    "en": "EVA Hard"
+   },
+   "rugosidad": {
+    "es": "Lisa",
+    "en": "Smooth"
+   },
+   "nivel": {
+    "es": "Intermedio",
+    "en": "Intermediate"
+   },
+   "estilo": {
+    "es": "Control",
+    "en": "Control"
+   },
+   "coleccion": "2024",
+   "precio": 229.0,
+   "handle": "pala-siux-spyder-lite-4",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Redonda: punto dulce grande y centrado. Es la forma que más perdona.",
+     "Pesa entre 355 y 375 g. La tienda no publica el balance.",
+     "Cara de carbono 12K, núcleo EVA Hard y superficie lisa. Goma dura: más control cuando le pegas fuerte."
+    ],
+    "en": [
+     "Round: a big, central sweet spot. It's the most forgiving shape.",
+     "It weighs 355 to 375 g. The shop doesn't publish the balance.",
+     "12K carbon face, EVA Hard core and smooth surface. Hard rubber: more control when you hit hard."
+    ]
+   },
+   "si": {
+    "es": "Juegas con regularidad y quieres control y comodidad.",
+    "en": "You play regularly and want control and comfort."
+   },
+   "no": {
+    "es": "Compites a alto nivel y buscas una pala más exigente.",
+    "en": "You compete at a high level and want a more demanding racket."
+   }
+  },
+  {
+   "id": "siux-trilogy-go-5-2025",
+   "slug": "siux-trilogy-go-5-2025",
+   "marca": "Siux",
+   "modelo": "Trilogy Go 5 2025",
+   "forma": "redonda",
+   "peso": [
+    360,
+    375
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 1.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbono 3k Alumesh",
+    "en": "Carbon 3k Alumesh"
+   },
+   "nucleo": {
+    "es": "EVA",
+    "en": "EVA"
+   },
+   "rugosidad": {
+    "es": "Lisa",
+    "en": "Smooth"
+   },
+   "nivel": {
+    "es": "Intermedio",
+    "en": "Intermediate"
+   },
+   "estilo": {
+    "es": "Control",
+    "en": "Control"
+   },
+   "coleccion": "2025",
+   "precio": 140.0,
+   "handle": "pala-siux-trilogy-go-5",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Forma redonda. Control antes que pegada.",
+     "Pesa entre 360 y 375 g. La tienda no publica el balance.",
+     "Cara de carbono 3k Alumesh, núcleo EVA y superficie lisa."
+    ],
+    "en": [
+     "Round shape. Control before power.",
+     "It weighs 360 to 375 g. The shop doesn't publish the balance.",
+     "Carbon 3k Alumesh face, EVA core and smooth surface."
+    ]
+   },
+   "si": {
+    "es": "Ya tienes golpes y prefieres colocar a pegar.",
+    "en": "You've got your strokes and prefer placing to hitting."
+   },
+   "no": {
+    "es": "Estás empezando de cero o compites a alto nivel.",
+    "en": "You're a complete beginner or compete at a high level."
+   }
+  },
+  {
+   "id": "siux-ultra-pro",
+   "slug": "siux-ultra-pro",
+   "marca": "Siux",
+   "modelo": "Ultra Pro",
+   "forma": "lágrima",
+   "peso": [
+    355,
+    375
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbono 12K",
+    "en": "12K carbon"
+   },
+   "nucleo": {
+    "es": "EVA",
+    "en": "EVA"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Polivalente",
+    "en": "All-round"
+   },
+   "coleccion": "2024",
+   "precio": 350.0,
+   "handle": "pala-siux-ultra-pro",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Forma de lágrima. Algo de pegada arriba sin perder el control.",
+     "Pesa entre 355 y 375 g. La tienda no publica el balance.",
+     "Cara de carbono 12K, núcleo EVA y superficie rugosa."
+    ],
+    "en": [
+     "Teardrop shape. Some punch up top without losing control.",
+     "It weighs 355 to 375 g. The shop doesn't publish the balance.",
+     "12K carbon face, EVA core and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Pasas de defender a atacar en el mismo punto y quieres una pala para las dos cosas.",
+    "en": "You switch from defence to attack in the same point and want a racket for both."
+   },
+   "no": {
+    "es": "Quieres una pala muy especialista: solo control o solo pegada.",
+    "en": "You want a specialist racket: pure control or pure power."
+   }
+  },
+  {
+   "id": "starvie-exodus-2025",
+   "slug": "starvie-exodus-2025",
+   "marca": "StarVie",
+   "modelo": "Exodus 2025",
+   "jugador": "Bea González",
+   "forma": "redonda",
+   "peso": [
+    350,
+    385
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 1.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbono 15K",
+    "en": "15K carbon"
+   },
+   "nucleo": {
+    "es": "EVA Ultra Speed Soft",
+    "en": "EVA Ultra Speed Soft"
+   },
+   "rugosidad": {
+    "es": "Lisa",
+    "en": "Smooth"
+   },
+   "nivel": {
+    "es": "Intermedio",
+    "en": "Intermediate"
+   },
+   "estilo": {
+    "es": "Control",
+    "en": "Control"
+   },
+   "coleccion": "2025",
+   "versiones": {
+    "es": "Black y Gold",
+    "en": "Black and Gold"
+   },
+   "precio": 219.99,
+   "handle": "pala-starvie-exodus-black",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Forma redonda. Control antes que pegada.",
+     "Pesa entre 350 y 385 g. La tienda no publica el balance.",
+     "Cara de carbono 15K, núcleo EVA Ultra Speed Soft y superficie lisa. Goma blanda: más salida de bola en los golpes suaves.",
+     "Hay varias versiones de diseño con las mismas especificaciones."
+    ],
+    "en": [
+     "Round shape. Control before power.",
+     "It weighs 350 to 385 g. The shop doesn't publish the balance.",
+     "15K carbon face, EVA Ultra Speed Soft core and smooth surface. Soft rubber: more ball exit on gentle shots.",
+     "It comes in several designs with the same specs."
+    ]
+   },
+   "si": {
+    "es": "Juegas con regularidad y quieres control y comodidad.",
+    "en": "You play regularly and want control and comfort."
+   },
+   "no": {
+    "es": "Compites a alto nivel y buscas una pala más exigente.",
+    "en": "You compete at a high level and want a more demanding racket."
+   }
+  },
+  {
+   "id": "wilson-bela-pro-v3",
+   "slug": "wilson-bela-pro-v3",
+   "marca": "Wilson",
+   "modelo": "Bela Pro V3",
+   "jugador": "Fernando Belasteguín",
+   "forma": "diamante",
+   "peso": [
+    360,
+    375
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbono 24K",
+    "en": "24K carbon"
+   },
+   "nucleo": {
+    "es": "Foam",
+    "en": "Foam"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Potencia",
+    "en": "Power"
+   },
+   "coleccion": "2026",
+   "precio": 310.0,
+   "handle": "pala-wilson-bela-pro-v3",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Forma de diamante. La zona buena está en la parte alta: está hecha para atacar.",
+     "Pesa entre 360 y 375 g. La tienda no publica el balance.",
+     "Cara de carbono 24K, núcleo Foam y superficie rugosa."
+    ],
+    "en": [
+     "Diamond shape. The sweet spot sits high: it's built to attack.",
+     "It weighs 360 to 375 g. The shop doesn't publish the balance.",
+     "24K carbon face, Foam core and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Subes a la red a definir y quieres que la pala empuje.",
+    "en": "You go to the net to finish and want the racket to drive the ball."
+   },
+   "no": {
+    "es": "Estás empezando o tu juego es defender desde el fondo.",
+    "en": "You're starting out or your game is defending from the back."
+   }
+  },
+  {
+   "id": "wilson-bela-v3",
+   "slug": "wilson-bela-v3",
+   "marca": "Wilson",
+   "modelo": "Bela V3",
+   "jugador": "Fernando Belasteguín",
+   "forma": "diamante",
+   "peso": [
+    365,
+    375
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbono",
+    "en": "Carbon"
+   },
+   "nucleo": {
+    "es": "Foam",
+    "en": "Foam"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Potencia",
+    "en": "Power"
+   },
+   "coleccion": "2026",
+   "precio": 259.95,
+   "handle": "pala-wilson-be-la-v3",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Diamante: el peso y el punto dulce se van hacia arriba, donde se remata.",
+     "Pesa entre 365 y 375 g. La tienda no publica el balance. Peso de competición.",
+     "Cara de carbono, núcleo Foam y superficie rugosa."
+    ],
+    "en": [
+     "Diamond: weight and sweet spot move up the head, where you smash.",
+     "It weighs 365 to 375 g. The shop doesn't publish the balance. Competition weight.",
+     "Carbon face, Foam core and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Juegas a buen nivel y te gusta terminar el punto con el remate.",
+    "en": "You play at a good level and like to finish the point with a smash."
+   },
+   "no": {
+    "es": "Buscas una pala que perdone los golpes descentrados. También si buscas algo ligero.",
+    "en": "You want a racket that forgives off-centre hits. Also if you want something light."
+   }
+  },
+  {
+   "id": "wilson-defy-pro-v1-2025",
+   "slug": "wilson-defy-pro-v1-2025",
+   "marca": "Wilson",
+   "modelo": "Defy Pro V1 2025",
+   "jugador": "Javi Garrido",
+   "forma": "diamante",
+   "peso": [
+    370,
+    370
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbono 15K",
+    "en": "15K carbon"
+   },
+   "nucleo": {
+    "es": "Power Foam",
+    "en": "Power Foam"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Potencia",
+    "en": "Power"
+   },
+   "coleccion": "2025",
+   "precio": 330.0,
+   "handle": "pala-wilson-defy-pro-v1-javi-garrido",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Diamante: el peso y el punto dulce se van hacia arriba, donde se remata.",
+     "Pesa 370 g. La tienda no publica el balance. Peso de competición.",
+     "Cara de carbono 15K, núcleo Power Foam y superficie rugosa."
+    ],
+    "en": [
+     "Diamond: weight and sweet spot move up the head, where you smash.",
+     "It weighs 370 g. The shop doesn't publish the balance. Competition weight.",
+     "15K carbon face, Power Foam core and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Juegas a buen nivel y te gusta terminar el punto con el remate.",
+    "en": "You play at a good level and like to finish the point with a smash."
+   },
+   "no": {
+    "es": "Buscas una pala que perdone los golpes descentrados. También si buscas algo ligero.",
+    "en": "You want a racket that forgives off-centre hits. Also if you want something light."
+   }
+  },
+  {
+   "id": "wilson-defy-v1-2025",
+   "slug": "wilson-defy-v1-2025",
+   "marca": "Wilson",
+   "modelo": "Defy V1 2025",
+   "forma": "diamante",
+   "peso": [
+    370,
+    370
+   ],
+   "balance_mm": 0,
+   "balance": {
+    "es": "No publicado",
+    "en": "Not published"
+   },
+   "bal_cat": 2.5,
+   "bal_estimado": true,
+   "marco": {
+    "es": "Fibra de carbono",
+    "en": "Carbon fibre"
+   },
+   "cara": {
+    "es": "Carbono 3K",
+    "en": "3K carbon"
+   },
+   "nucleo": {
+    "es": "Power Foam",
+    "en": "Power Foam"
+   },
+   "rugosidad": {
+    "es": "Rugosa",
+    "en": "Rough"
+   },
+   "nivel": {
+    "es": "Avanzado",
+    "en": "Advanced"
+   },
+   "estilo": {
+    "es": "Potencia",
+    "en": "Power"
+   },
+   "coleccion": "2025",
+   "precio": 280.0,
+   "handle": "pala-wilson-defy-v1",
+   "fuentes": {
+    "es": "PadelPROShop",
+    "en": "PadelPROShop"
+   },
+   "auto": true,
+   "texto": {
+    "es": [
+     "Diamante. Más pegada arriba y menos margen cuando la bola te pilla baja.",
+     "Pesa 370 g. La tienda no publica el balance. Peso de competición.",
+     "Cara de carbono 3K, núcleo Power Foam y superficie rugosa."
+    ],
+    "en": [
+     "Diamond. More punch up top and less margin when the ball catches you low.",
+     "It weighs 370 g. The shop doesn't publish the balance. Competition weight.",
+     "3K carbon face, Power Foam core and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Tienes técnica, atacas mucho y quieres cerrar los puntos por arriba.",
+    "en": "You have the technique, attack a lot and want to finish points overhead."
+   },
+   "no": {
+    "es": "Tu juego es aguantar desde atrás y esperar el error. También si buscas algo ligero.",
+    "en": "Your game is hanging in from the back and waiting for the error. Also if you want something light."
    }
   }
  ]

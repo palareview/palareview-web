@@ -34,6 +34,9 @@ JUNTAR = {
     "pala-adidas-metalbone-2027-ale-galan": (["pala-adidas-metalbone-red-2027-ale-galan"], "Metalbone 2027", "Negra y blanca, o roja (Red)", "Black and white, or red (Red)"),
     "pala-lok-be-flow-gen-3-green-2027": (["pala-lok-be-flow-gen-3-pink-2027"], "Be Flow Gen 3 2027", "Green y Pink", "Green and Pink"),
     "pala-siux-diablo-pro-marine-blue-2027": (["pala-siux-diablo-pro-metallic-blue-2027"], "Diablo Pro 2027", "Marine Blue y Metallic Blue", "Marine Blue and Metallic Blue"),
+    # palas de temporadas anteriores (4/12)
+    "pala-head-evo-chrome-black-exclusiva-padelproshop": (["pala-head-evo-chrome-white-exclusiva-padelproshop"], "Evo Chrome", "Negra y blanca", "Black and white"),
+    "pala-starvie-exodus-black": (["pala-starvie-exodus-gold"], "Exodus 2025", "Black y Gold", "Black and Gold"),
 }
 JUGADOR_EN_GRUPO = {"pala-siux-electra-pro-red-2027-franco-stupaczuk": "Franco Stupaczuk", "pala-siux-fenix-pro-black-2027-leo-augsburger": "Leo Augsburger",
                     "pala-siux-pegasus-pro-black-2027": "Alex Chozas", "pala-siux-pegasus-pro-2026-lava-orange": "Alex Chozas", "pala-siux-fenix-pro-black-2026": "Leo Augsburger"}
@@ -45,9 +48,16 @@ JUGADORES = {"Ale Galán": "Ale Galán", "Agustín Tapia": "Agustín Tapia", "Ag
              "Aranzazu Osoro": "Aranzazu Osoro", "Tino Libaak": "Tino Libaak", "Franco Stupaczuk": "Franco Stupaczuk", "Leo Augsburger": "Leo Augsburger", "Alex Chozas": "Alex Chozas",
              "Sofía Araújo": "Sofía Araújo", "Sanyo Gutiérrez": "Sanyo Gutiérrez", "Tamara Icardo": "Tamara Icardo", "L. Campagnolo": "L. Campagnolo", "A. Sanchez": "Ari Sánchez",
              "Marta Ortega": "Marta Ortega", "Martita Ortega": "Marta Ortega", "Ari Sánchez": "Ari Sánchez", "Maxi Arce": "Maxi Arce", "Bea Caldera": "Bea Caldera",
-             "Carmen Goenaga": "Carmen Goenaga", "Fran Guerrero": "Fran Guerrero", "Andrea Ustero": "Andrea Ustero", "Aimar Goñi": "Aimar Goñi"}
+             "Carmen Goenaga": "Carmen Goenaga", "Fran Guerrero": "Fran Guerrero", "Andrea Ustero": "Andrea Ustero", "Aimar Goñi": "Aimar Goñi",
+             # palas de temporadas anteriores (4/12): el jugador sale en el título de la tienda
+             "A. Tapia": "Agustín Tapia", "Seba Nerone": "Seba Nerone", "Álex Ruiz": "Álex Ruiz", "Juan Martín Díaz": "Juan Martín Díaz",
+             "Jon Sanz": "Jon Sanz", "F. Stupaczuk": "Franco Stupaczuk", "Javi Garrido": "Javi Garrido",
+             "Coello": "Arturo Coello", "Bela": "Fernando Belasteguín"}
+# el jugador no sale en el título pero sí en la tabla «Detalles del producto» de la tienda
+JUGADOR_HANDLE = {"pala-starvie-exodus-black": "Bea González", "pala-starvie-exodus-gold": "Bea González",
+                  "pala-siux-electra-st3-stupa-pro": "Franco Stupaczuk"}   # «Stupa» va en el nombre del modelo: no se quita del título
 MARCA = {"Star Vie": "StarVie", "Vibor-a": "Vibor-A", "Nox": "Nox", "LOK": "LOK"}
-PREFIJO = re.compile(r"^(adidas|babolat|bullpadel|drop shot|head|joma|lacoste|lok|nox|oxdog|siux|starvie|vibor-a|wilson)\s+", re.I)
+PREFIJO = re.compile(r"^(adidas|babolat|bullpadel|drop shot|dunlop|head|joma|lacoste|lok|nox|oxdog|puma|set|siux|starvie|vibor-a|wilson)\s+", re.I)
 FORMA = {"D": "diamante", "R": "redonda", "L": "lágrima", "G": "diamante"}   # geométrica (Bullpadel) va con diamante (Luis, 1/12)
 NIVEL = {"A": ("Avanzado", "Advanced"), "I": ("Intermedio", "Intermediate"), "N": ("Iniciación", "Beginner")}
 ESTILO = {"diamante": ("Potencia", "Power"), "geométrica": ("Potencia", "Power"), "lágrima": ("Polivalente", "All-round"), "redonda": ("Control", "Control")}
@@ -181,7 +191,7 @@ def main():
         marca = MARCA.get(vendor, vendor)
         t = re.sub(r"\s*\(Exclusiva PadelPROShop\)\s*", " ", titulo).strip()
         exclusiva = "Exclusiva PadelPROShop" in titulo
-        jugador = next((v for k, v in JUGADORES.items() if k in t), "")
+        jugador = JUGADOR_HANDLE.get(h) or next((v for k, v in JUGADORES.items() if k in t), "")
         modelo = PREFIJO.sub("", t)
         for k in JUGADORES:
             modelo = modelo.replace(" by " + k, "").replace(" " + k, "")

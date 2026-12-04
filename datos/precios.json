@@ -1,8 +1,8 @@
 {
- "comprobado": "2026-12-03T11:43+01:00",
- "fecha": "2026-12-03",
+ "comprobado": "2026-12-04T08:16+01:00",
+ "fecha": "2026-12-04",
  "fuente": "padelproshop.com/products.json",
- "hora": "11:43",
+ "hora": "08:16",
  "palas": {
   "pala-adidas-arrow-hit-2026": {
    "hay": true,
@@ -207,7 +207,7 @@
   "pala-bullpadel-elite-02-2027": {
    "hay": true,
    "pvp": 294.95,
-   "venta": 221.9
+   "venta": 265.9
   },
   "pala-bullpadel-elite-02-fip-world-cup-espana-2026-gemma-triay": {
    "hay": true,
@@ -222,7 +222,7 @@
   "pala-bullpadel-flow-2027": {
    "hay": true,
    "pvp": 269.95,
-   "venta": 202.9
+   "venta": 242.95
   },
   "pala-bullpadel-flow-legend-226": {
    "hay": true,
@@ -242,12 +242,12 @@
   "pala-bullpadel-hack-05-2027": {
    "hay": true,
    "pvp": 349.9,
-   "venta": 262.9
+   "venta": 314.95
   },
   "pala-bullpadel-hack-05-comfort-2027": {
    "hay": true,
    "pvp": 259.95,
-   "venta": 194.9
+   "venta": 233.95
   },
   "pala-bullpadel-hack-05-fip-world-cup-espana-2026-paquito-navarro": {
    "hay": true,
@@ -257,7 +257,7 @@
   "pala-bullpadel-hack-05-hybrid-2027": {
    "hay": true,
    "pvp": 349.95,
-   "venta": 262.9
+   "venta": 314.95
   },
   "pala-bullpadel-hack-4-226": {
    "hay": true,
@@ -277,7 +277,7 @@
   "pala-bullpadel-icon-2027": {
    "hay": true,
    "pvp": 274.95,
-   "venta": 206.9
+   "venta": 247.0
   },
   "pala-bullpadel-icon-226": {
    "hay": true,
@@ -307,17 +307,17 @@
   "pala-bullpadel-neuron-02-2027": {
    "hay": true,
    "pvp": 339.95,
-   "venta": 254.9
+   "venta": 305.0
   },
   "pala-bullpadel-neuron-02-edge-2027": {
    "hay": true,
    "pvp": 339.95,
-   "venta": 254.9
+   "venta": 305.0
   },
   "pala-bullpadel-neuron-02-edge-comfort-2027": {
    "hay": true,
    "pvp": 259.95,
-   "venta": 194.9
+   "venta": 233.95
   },
   "pala-bullpadel-neuron-02-premiere-padel-2026": {
    "hay": true,
@@ -342,12 +342,12 @@
   "pala-bullpadel-pearl-bea-gonzalez-2027": {
    "hay": true,
    "pvp": 294.95,
-   "venta": 221.9
+   "venta": 224.95
   },
   "pala-bullpadel-vertex-05-2027": {
    "hay": true,
    "pvp": 349.95,
-   "venta": 262.9
+   "venta": 314.95
   },
   "pala-bullpadel-vertex-05-geo-2026-premier-padel": {
    "hay": true,
@@ -357,12 +357,12 @@
   "pala-bullpadel-vertex-05-geo-2027": {
    "hay": true,
    "pvp": 349.95,
-   "venta": 262.9
+   "venta": 314.95
   },
   "pala-bullpadel-vertex-05-hybrid-2027": {
    "hay": true,
    "pvp": 349.95,
-   "venta": 262.9
+   "venta": 314.95
   },
   "pala-bullpadel-vertex-05-light-2026-premier-padel": {
    "hay": true,
@@ -372,7 +372,7 @@
   "pala-bullpadel-vertex-05-w-2027": {
    "hay": true,
    "pvp": 294.95,
-   "venta": 221.9
+   "venta": 265.5
   },
   "pala-bullpadel-vertex-05-w-cloud-delfi-brea2026": {
    "hay": true,
@@ -397,17 +397,17 @@
   "pala-bullpadel-wonder-2027": {
    "hay": true,
    "pvp": 284.95,
-   "venta": 213.9
+   "venta": 256.0
   },
   "pala-bullpadel-xplo-02-2027": {
    "hay": true,
    "pvp": 329.95,
-   "venta": 247.9
+   "venta": 296.95
   },
   "pala-bullpadel-xplo-02-comfort-2027": {
    "hay": true,
    "pvp": 249.95,
-   "venta": 187.9
+   "venta": 224.95
   },
   "pala-bullpadel-xplo-226": {
    "hay": true,
@@ -627,7 +627,7 @@
   "pala-nox-at10-genius-18k-alum-by-agustin-tapia-2027": {
    "hay": true,
    "pvp": 389.95,
-   "venta": 278.95
+   "venta": 329.0
   },
   "pala-nox-at10-genius-attack-12k-xtrem-by-agustin-tapia-2027": {
    "hay": true,
@@ -642,7 +642,7 @@
   "pala-nox-at10-genuis-18k-alum-by-agustin-tapia": {
    "hay": true,
    "pvp": 390.0,
-   "venta": 204.0
+   "venta": 199.9
   },
   "pala-nox-at10-pro-cup-hard-by-agustin-tapia-2027": {
    "hay": true,

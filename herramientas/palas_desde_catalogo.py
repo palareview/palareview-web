@@ -28,6 +28,12 @@ JUNTAR = {
     "pala-siux-trilogy-pro-noir-fog-2026": (["pala-siux-trilogy-pro-ash-green-2026"], "Trilogy Pro 2026", "Noir Fog y Ash Green", "Noir Fog and Ash Green"),
     "pala-siux-fenix-pro-black-2026": (["pala-siux-fenix-pro-glow-purple-2026"], "Fenix Pro 2026", "Black y Glow Purple", "Black and Glow Purple"),
     "pala-vibor-a-black-mamba-evo-pro-black": (["pala-vibor-a-black-mamba-evo-pro-white-226"], "Black Mamba Evo Pro 2026", "Black y White", "Black and White"),
+    # colecciones 2027 añadidas el 4/12/2026
+    "pala-adidas-match-black-2027": (["pala-adidas-match-lime-2027"], "Match 2027", "Black y Lime", "Black and Lime"),
+    "pala-adidas-drive-black-2027": (["pala-adidas-drive-blue-2027"], "Drive 2027", "Black y Blue", "Black and Blue"),
+    "pala-adidas-metalbone-2027-ale-galan": (["pala-adidas-metalbone-red-2027-ale-galan"], "Metalbone 2027", "Negra y blanca, o roja (Red)", "Black and white, or red (Red)"),
+    "pala-lok-be-flow-gen-3-green-2027": (["pala-lok-be-flow-gen-3-pink-2027"], "Be Flow Gen 3 2027", "Green y Pink", "Green and Pink"),
+    "pala-siux-diablo-pro-marine-blue-2027": (["pala-siux-diablo-pro-metallic-blue-2027"], "Diablo Pro 2027", "Marine Blue y Metallic Blue", "Marine Blue and Metallic Blue"),
 }
 JUGADOR_EN_GRUPO = {"pala-siux-electra-pro-red-2027-franco-stupaczuk": "Franco Stupaczuk", "pala-siux-fenix-pro-black-2027-leo-augsburger": "Leo Augsburger",
                     "pala-siux-pegasus-pro-black-2027": "Alex Chozas", "pala-siux-pegasus-pro-2026-lava-orange": "Alex Chozas", "pala-siux-fenix-pro-black-2026": "Leo Augsburger"}
@@ -38,7 +44,8 @@ JUGADORES = {"Ale Galán": "Ale Galán", "Agustín Tapia": "Agustín Tapia", "Ag
              "Vero Virseda": "Vero Virseda", "Mike Yanguas": "Mike Yanguas", "Edu Alonso": "Edu Alonso", "Miguel Lamperti": "Miguel Lamperti", "Marina Guinart": "Marina Guinart",
              "Aranzazu Osoro": "Aranzazu Osoro", "Tino Libaak": "Tino Libaak", "Franco Stupaczuk": "Franco Stupaczuk", "Leo Augsburger": "Leo Augsburger", "Alex Chozas": "Alex Chozas",
              "Sofía Araújo": "Sofía Araújo", "Sanyo Gutiérrez": "Sanyo Gutiérrez", "Tamara Icardo": "Tamara Icardo", "L. Campagnolo": "L. Campagnolo", "A. Sanchez": "A. Sanchez",
-             "Marta Ortega": "Marta Ortega"}
+             "Marta Ortega": "Marta Ortega", "Martita Ortega": "Marta Ortega", "Ari Sánchez": "Ari Sánchez", "Maxi Arce": "Maxi Arce", "Bea Caldera": "Bea Caldera",
+             "Carmen Goenaga": "Carmen Goenaga", "Fran Guerrero": "Fran Guerrero", "Andrea Ustero": "Andrea Ustero", "Aimar Goñi": "Aimar Goñi"}
 MARCA = {"Star Vie": "StarVie", "Vibor-a": "Vibor-A", "Nox": "Nox", "LOK": "LOK"}
 PREFIJO = re.compile(r"^(adidas|babolat|bullpadel|drop shot|head|joma|lacoste|lok|nox|oxdog|siux|starvie|vibor-a|wilson)\s+", re.I)
 FORMA = {"D": "diamante", "R": "redonda", "L": "lágrima", "G": "diamante"}   # geométrica (Bullpadel) va con diamante (Luis, 1/12)

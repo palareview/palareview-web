@@ -1,6 +1,6 @@
 """Textos legales de PalaReview (ES + EN). Los usa construir.py.
 Si cambia lo que hace la web (cookies, analítica, formularios...), cambiar estos textos y FECHA antes de publicar."""
-FECHA = {"es": "2 de diciembre de 2026", "en": "2 December 2026"}
+FECHA = {"es": "4 de diciembre de 2026", "en": "4 December 2026"}
 
 PAGES = {
     "aviso":  {"es": "aviso-legal",  "en": "legal-notice"},
@@ -49,7 +49,7 @@ def es_aviso():
       "<p>Al usar la web aceptas este aviso legal.</p>"),
      ("afiliacion", "Enlaces de afiliado",
       "<p>Los botones de compra son enlaces de afiliado. Llevan a PadelPROShop con el código de descuento BOLAPADEL ya aplicado.</p>"
-      "<p>Si compras desde ellos, PadelPROShop paga una comisión al titular de PalaReview. Así se mantiene la web.</p>"
+      "<p>Si compras desde ellos, el titular de PalaReview gana una comisión que hace viable el proyecto.</p>"
       "<p>A ti no te cuesta más. Al revés: el código te da un 10 % de descuento, en las condiciones que marque la tienda. Lo aviso junto a cada botón de compra.</p>"
       "<p>La comisión no decide lo que cuento de cada pala.</p>"
       "<p>El pedido lo haces en PadelPROShop, con sus precios, sus condiciones de venta y su política de privacidad. PalaReview no interviene en el pago, el envío, la garantía ni las devoluciones. Para todo eso, habla con la tienda.</p>"),
@@ -77,7 +77,7 @@ def es_aviso():
         desc="Aviso legal de PalaReview: titular, enlaces de afiliado, datos de las palas y condiciones de uso.",
         short=short("En corto", [
             "PalaReview es un buscador y comparador de palas. No vende nada.",
-            "Los botones de compra llevan a PadelPROShop con el código BOLAPADEL. Si compras, la tienda me paga una comisión. A ti no te cuesta más.",
+            "Los botones de compra llevan a PadelPROShop con el código BOLAPADEL. Si compras, PalaReview gana una comisión que hace viable el proyecto. A ti no te cuesta más.",
             "Los datos de cada pala son los oficiales de marcas y tiendas. El texto es mío.",
             "La compra, el pago y el envío son cosa de la tienda."]),
         sections=s)
@@ -192,7 +192,7 @@ def en_aviso():
       "<p>By using the site you accept this legal notice.</p>"),
      ("affiliate", "Affiliate links",
       "<p>The buy buttons are affiliate links. They take you to PadelPROShop with the BOLAPADEL discount code already applied.</p>"
-      "<p>If you buy through them, PadelPROShop pays a commission to the owner of PalaReview. That's how the site keeps going.</p>"
+      "<p>If you buy through them, the owner of PalaReview earns a commission that keeps the project going.</p>"
       "<p>It costs you nothing extra. The opposite: the code gives you 10% off, on the shop's terms. I say so next to every buy button.</p>"
       "<p>The commission doesn't decide what I say about each racket.</p>"
       "<p>You place your order with PadelPROShop, under its prices, terms of sale and privacy policy. PalaReview has no part in payment, delivery, warranty or returns. For all of that, contact the shop.</p>"),
@@ -220,7 +220,7 @@ def en_aviso():
         desc="PalaReview legal notice: owner, affiliate links, racket specs and terms of use.",
         short=short("In short", [
             "PalaReview is a padel racket finder and comparison site. It sells nothing.",
-            "Buy buttons go to PadelPROShop with the BOLAPADEL code. If you buy, the shop pays me a commission. It costs you nothing extra.",
+            "Buy buttons go to PadelPROShop with the BOLAPADEL code. If you buy, PalaReview earns a commission that keeps the project going. It costs you nothing extra.",
             "The specs are the official ones from brands and shops. The words are mine.",
             "Purchase, payment and delivery are handled by the shop."]),
         sections=s)

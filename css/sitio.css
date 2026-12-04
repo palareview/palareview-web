@@ -72,7 +72,7 @@ svg .cota .s{font-size:19px;fill-opacity:.8}
 .hero .in{display:grid;gap:26px}
 .ttl{max-width:760px}
 .ttl .lead{font-size:18px;margin-top:12px}
-.qs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px clamp(20px,2.5vw,36px);align-items:start}
+.qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px clamp(20px,2.5vw,36px);align-items:start}
 label.q{display:block}
 #bmarca{width:100%;max-width:16em;font-weight:600}
 @media(max-width:1180px){.qs{grid-template-columns:repeat(3,minmax(0,1fr))}}

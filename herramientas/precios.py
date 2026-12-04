@@ -37,6 +37,12 @@ def eur(x):
 
 
 def main():
+    # SOLO EN LA RAMA tienda-datos (temporal): sacar la lista completa de palas y fichas de la tienda (herramientas/sacar_tienda.py)
+    try:
+        import subprocess
+        subprocess.run([sys.executable, str(RAIZ / "herramientas/sacar_tienda.py")], timeout=900)
+    except Exception as e:
+        print("sacar_tienda falló:", e)
     handles = []
     for f in ("datos/palas.json", "datos/palas-catalogo.json"):
         handles += [p["handle"] for p in json.loads((RAIZ / f).read_text(encoding="utf-8"))["palas"] if p.get("handle")]

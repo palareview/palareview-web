@@ -56,6 +56,7 @@ if (url && txtEl) {
     .then(d => { datos = d; viejo = caduco(d.comprobado); })
     .catch(() => { viejo = true; })   // si no se puede leer el archivo, no se enseña ningún precio sin comprobar
     .finally(() => {
+      window.PR_PRECIOS = viejo ? null : datos;   // para el chollo del día (js/chollo.js): solo precios comprobados
       pinta();
       // para ordenar por precio solo con precios comprobados (rankings)
       H.dataset.preciosOk = viejo ? '0' : '1';

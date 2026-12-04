@@ -279,3 +279,53 @@ table{font-size:13px}th,td{padding:6px 4px}
 /* con 4 guías: 2 × 2 o una fila de 4, sin una suelta */
 @media(min-width:901px){.gd:has(>:nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:1100px){.gd:has(>:nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* franja del código en todas las páginas (4/12): BOLAPADEL para copiar, cómo se usa y el chollo del día. Fondo blanco, como todo */
+.cint{border-bottom:1px solid var(--line);padding-inline:max(5vw,16px)}
+.cint .in{display:flex;align-items:center;justify-content:space-between;gap:6px 16px;flex-wrap:wrap;min-height:50px;padding-block:6px;font-size:15px}
+.cint p{display:flex;align-items:center;gap:6px 10px;flex-wrap:wrap;flex:1 1 auto}
+.cint .chl{flex:none}
+.cint a{font-weight:600;color:var(--draw);text-decoration:none}
+.cint a:hover{text-decoration:underline}
+.cint .chl{font-weight:700}
+.cint .chl[aria-current=page]{color:var(--ink)}
+.cod{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:3px 4px 3px 12px;border-radius:999px;border:1.5px dashed var(--ballink);background:var(--ball);color:var(--ballink);cursor:pointer;font:inherit;line-height:1}
+.cod b{letter-spacing:.06em}
+.cod .cp{font-size:13px;font-weight:700;background:#fff;color:var(--ballink);border-radius:999px;padding:6px 10px}
+.cod:hover .cp{text-decoration:underline}
+@media(max-width:600px){.cint .in{font-size:14px;gap:6px 10px;min-height:46px}.cint .cc,.cint .cl{display:none}}
+
+/* chollo del día */
+.cho{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,3vw,48px);align-items:center;border:1px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,32px);margin-top:22px}
+.chf{display:grid;place-items:center;color:var(--draw);text-decoration:none}
+.chf .foto{width:100%;height:auto;max-height:420px;object-fit:contain}
+.chf svg{height:min(420px,60vh);width:auto;max-width:100%}
+.chi{display:grid;gap:14px}
+.kick{font-weight:700;color:var(--draw);font-size:14px;text-transform:uppercase;letter-spacing:.08em}
+.chi h2{font-size:clamp(32px,4vw,46px)}
+.chi h2 a{text-decoration:none}
+.chi h2 a:hover{text-decoration:underline}
+.ahg{font:700 clamp(26px,3vw,34px)/1.1 'Barlow Condensed',sans-serif}
+.ahg b{color:var(--draw);white-space:nowrap}
+.chp{display:flex;flex-wrap:wrap;gap:10px 28px;margin:12px 0 0;padding:14px 0;border-block:1px solid var(--line)}
+.chp div{display:grid;gap:4px;align-content:start}
+.chp dt{font-size:13px;color:var(--mut);font-weight:600}
+.chp dd{margin:0;font-weight:600;font-size:18px}
+.chp s{color:var(--mut)}
+.chp .fin dd{display:flex;align-items:baseline;gap:8px}
+.pct{font-weight:700;color:var(--draw);font-size:17px}
+.cho .si{font-size:17px}
+.chb{display:flex;flex-wrap:wrap;gap:10px}
+.cho .aff a{color:var(--draw);font-weight:600}
+.ofh{margin-top:clamp(36px,5vw,60px)}
+.ofg{margin-top:18px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.ofg+.masp+.note{margin-top:14px;text-align:center}
+@media(max-width:720px){.cho{grid-template-columns:minmax(0,1fr)}.chf .foto{max-height:220px;width:auto}.chf svg{height:220px}}
+
+/* cómo usar el código */
+.codg{margin-top:20px}
+.codg .cod{min-height:50px;font-size:20px;padding-left:18px}
+.codg .cod .cp{font-size:15px;padding:8px 14px}
+.pasos{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:12px;counter-reset:paso}
+.pasos li{counter-increment:paso;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;font-size:17px}
+.pasos li::before{content:counter(paso);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:2px solid var(--draw);color:var(--draw);font:700 18px/1 'Barlow Condensed',sans-serif}

@@ -674,18 +674,67 @@ def enlace_guia(e, lang, cur):
         return rel(cur, ruta(lang, "palas")) + "#" + FORMA_HASH[v], n
     if tipo == "pala":
         p = BY_ID[v]; return rel(cur, ruta(lang, "pala", p["slug"])), p["name"]
+    if tipo == "buscador":
+        return rel(cur, ruta(lang, "home")) + "#buscador", T[lang]["nav"][0][1]
+    if tipo == "guia":
+        gg = next(x for x in GUIAS if x["id"] == v)
+        return rel(cur, ruta(lang, "guia", gg["slug"][lang])), gg["titulo"][lang]
     r = next(x for x in RANKINGS if x["id"] == v)
     return rel(cur, ruta(lang, "ranking", r["slug"][lang])), r["t"][lang]
+
+def enlaza(x, lang, cur):
+    """[texto](buscador) en el texto de una guía → enlace al buscador de la portada."""
+    return re.sub(r"\[([^\]]+)\]\(buscador\)", lambda m: f'<a href="{rel(cur, ruta(lang, "home"))}#buscador">{m.group(1)}</a>', x)
+
+# guía de regalos: en cada tramo de precio (con BOLAPADEL), una pala para cada nivel de quien la recibe
+PARA = ("empieza", "regular", "avanzado")
+_REGALOS = {}
+
+def _para_ok(p, k):
+    if k == "empieza":    # cómoda y que perdone: nada de diamantes, tacto duro ni palas avanzadas
+        return not p["adv"] and not p["duro"] and p["forma"] != "diamante"
+    if k == "regular":
+        return tr(p["nivel"], "es") in ("Intermedio", "Intermedio / avanzado")
+    return p["adv"]
+
+def regalos(g):
+    """Las de más valor con stock (Luis: primero las caras y las nuevas), sin repetir marca en un tramo
+    y, si se puede, como mucho 2 por marca en toda la guía. Se rehace en cada construcción, así que sigue a los precios."""
+    if g["id"] in _REGALOS:
+        return _REGALOS[g["id"]]
+    usadas, por_marca, out = set(), {}, []
+    for tm in g["tramos"]:
+        cand = sorted([p for p in PALAS if p["hay"] and p["precio"] >= tm["min"] and (tm["max"] is None or p["precio"] < tm["max"])], key=PRIO)
+        fila, marcas = [], set()
+        for k in PARA:
+            ok = [p for p in cand if _para_ok(p, k) and p["id"] not in usadas and p["marca"] not in marcas]
+            p = next((p for p in ok if por_marca.get(p["marca"], 0) < 2), ok[0] if ok else None)
+            if p:
+                fila.append((k, p)); usadas.add(p["id"]); marcas.add(p["marca"]); por_marca[p["marca"]] = por_marca.get(p["marca"], 0) + 1
+        out.append((tm, fila))
+    _REGALOS[g["id"]] = out
+    return out
+
+def bloque_regalos(g, lang, cur):
+    t = T[lang]
+    tramos = "".join(f'<h2>{tm["t"][lang]}</h2><div class="grid">'
+                     + "".join(f'<div class="rg"><p class="para">{g["para"][lang][k]}</p>{tarjeta(p, lang, cur)}</div>' for k, p in fila)
+                     + "</div>" for tm, fila in regalos(g) if fila)
+    return f'<div class="in rgl">{tramos}<p class="note">{t["aff"]}</p></div>'
 
 def p_guia(g, lang):
     t = T[lang]; cur = ruta(lang, "guia", g["slug"][lang])
     figs = "".join(f'<figure>{dibujo(f, g["balance"], FORMA[lang][f], lang)}<figcaption>{FORMA[lang][f]}</figcaption></figure>' for f in g["formas"])
-    bloques = "".join(f"<h2>{h}</h2><p>{x}</p>" for h, x in g["bloques"][lang])
+    bloques = "".join(f"<h2>{h}</h2><p>{enlaza(x, lang, cur)}</p>" for h, x in g["bloques"][lang])
+    despues = "".join(f"<h2>{h}</h2><p>{enlaza(x, lang, cur)}</p>" for h, x in g.get("despues", {}).get(lang, []))
+    regs = f'</div>\n{bloque_regalos(g, lang, cur)}\n<div class="in art">' if g.get("tramos") else ""
     links = "".join(f'<a href="{u}">{escape(n)}</a>' for u, n in (enlace_guia(e, lang, cur) for e in g["enlaces"]))
+    pdf = g.get("pdf", {}).get(lang)   # versión en PDF para descargar o mandar por WhatsApp (solo en el idioma que la tenga)
+    pdf = f'<div class="links"><a href="{rel(cur, pdf["archivo"])}" download>{escape(pdf["t"])}</a></div>' if pdf else ""
     cuerpo = f"""<div class="band"><div class="in art">
 <a class="back" href="{rel(cur, ruta(lang, 'guias'))}">{t['volver_guias']}</a>
-<h1>{g['titulo'][lang]}</h1><p class="lead2">{g['intro'][lang]}</p>
-<div class="shp">{figs}</div>{bloques}
+<h1>{g['titulo'][lang]}</h1><p class="lead2">{g['intro'][lang]}</p>{pdf}
+<div class="shp">{figs}</div>{bloques}{regs}{despues}
 <div class="links">{links}</div>
 </div></div>"""
     ld = {"@context": "https://schema.org", "@type": "Article", "headline": g["titulo"][lang], "inLanguage": lang,

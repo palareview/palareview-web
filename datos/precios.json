@@ -1,8 +1,8 @@
 {
- "comprobado": "2026-12-04T17:19+01:00",
- "fecha": "2026-12-04",
+ "comprobado": "2026-12-05T00:27+01:00",
+ "fecha": "2026-12-05",
  "fuente": "padelproshop.com/products.json",
- "hora": "17:19",
+ "hora": "00:27",
  "palas": {
   "metalbone-3-3": {
    "hay": true,
@@ -1265,7 +1265,7 @@
    "venta": 309.0
   },
   "pala-oxdog-hyper-woman-air-2-0": {
-   "hay": true,
+   "hay": false,
    "pvp": null,
    "venta": 239.0
   },
@@ -1412,7 +1412,7 @@
   "pala-siux-electra-pro-shadow-red-2026": {
    "hay": true,
    "pvp": 349.95,
-   "venta": 142.9
+   "venta": 149.9
   },
   "pala-siux-electra-pro-st4-2025-f-stupaczuk": {
    "hay": true,

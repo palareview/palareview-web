@@ -33,10 +33,10 @@ if (res && D) {
   const T = {defiendo: 10, todo: 50, ataco: 92};
   const TANDA = 12;
   const mas = $('#mas'), cuenta = $('#rcuenta');
-  const bmarca = $('#bmarca');
-  let st = {nivel: 'intermedio', juego: 'todo', marca: ''};
+  const bmarca = $('#bmarca'), bjug = $('#bjug');
+  let st = {nivel: 'intermedio', juego: 'todo', marca: '', jug: ''};
   let orden = [], vistas = TANDA, aviso = '';
-  try { const s = JSON.parse(localStorage.getItem('pr-buscador') || 'null'); if (s && T[s.juego] !== undefined) st = {nivel: s.nivel || st.nivel, juego: s.juego, marca: s.marca || ''}; } catch (e) {}   // sin peso ni material (Luis, 4/12)
+  try { const s = JSON.parse(localStorage.getItem('pr-buscador') || 'null'); if (s && T[s.juego] !== undefined) st = {nivel: s.nivel || st.nivel, juego: s.juego, marca: s.marca || '', jug: s.jug || ''}; } catch (e) {}   // sin peso ni material (Luis, 4/12)
   const score = p => {
     let s = 100 - Math.abs(p.pow - T[st.juego]);
     // quien empieza: de las que quedan, primero las de más valor (como puntua() en construir.py)
@@ -48,7 +48,7 @@ if (res && D) {
     return s;
   };
   // como encaja() en construir.py: la marca elegida; quien empieza, sin avanzadas ni tacto duro; quien es avanzado, sin las de iniciación
-  const encaja = (p, q) => (!q.marca || p.marca === q.marca) && (q.nivelLibre || (!(q.nivel === 'empiezo' && (p.adv || p.duro)) && !(q.nivel === 'avanzado' && p.ini)));
+  const encaja = (p, q) => (!q.marca || p.marca === q.marca) && (!q.jug || p.jug === q.jug) && (q.nivelLibre || (!(q.nivel === 'empiezo' && (p.adv || p.duro)) && !(q.nivel === 'avanzado' && p.ini)));
   // como lista() en construir.py. En cada tanda de 12, los puestos 1, 5 y 9 son para palas de jugador con stock
   // (Luis, 4/12: «esas palas deben estar visibles»): las de más valor y, a igual valor, la que más encaja; un jugador por tanda y, sin marca elegida, una marca.
   // El resto, por encaje: en las tres primeras, dos como mucho de la misma marca; en cada tanda, tres como mucho.
@@ -62,7 +62,7 @@ if (res && D) {
       const quedan = new Set(resto.map(p => p.id)), est = [], jug = new Set(), mar = new Set();
       for (const p of cand) {
         if (est.length === ESTRELLAS.length) break;
-        if (!quedan.has(p.id) || jug.has(p.jug) || (!q.marca && mar.has(p.marca))) continue;
+        if (!quedan.has(p.id) || (jug.has(p.jug) && !q.jug) || (!q.marca && !q.jug && mar.has(p.marca))) continue;
         est.push(p); jug.add(p.jug); mar.add(p.marca);
       }
       const ids = new Set(est.map(p => p.id));
@@ -91,12 +91,13 @@ if (res && D) {
     if (!cuenta) return;
     const d = cuenta.dataset;
     const plantilla = aviso === 'nivel' ? d.avisoNivel : '';
-    cuenta.textContent = plantilla ? plantilla.replace(/\{marca\}/g, st.marca)
+    cuenta.textContent = plantilla ? plantilla.replace(/\{marca\}/g, st.jug || st.marca)
       : orden.length > 1 ? d.plantilla.replace('{}', orden.length) : orden.length ? d.uno : d.cero;
   };
   const pinta = () => {
     $$('.seg').forEach(g => $$('button', g).forEach(b => b.setAttribute('aria-pressed', String(st[g.dataset.q] === b.dataset.v))));
     if (bmarca) { if (st.marca && ![...bmarca.options].some(o => o.value === st.marca)) st.marca = ''; bmarca.value = st.marca; }
+    if (bjug) { if (st.jug && ![...bjug.options].some(o => o.value === st.jug)) st.jug = ''; bjug.value = st.jug; }
     [orden, aviso] = busca(); vistas = TANDA;
     res.innerHTML = orden.slice(0, vistas).map(tarjeta).join('');
     pie();
@@ -113,8 +114,14 @@ if (res && D) {
     try { localStorage.setItem('pr-buscador', JSON.stringify(st)); } catch (err) {}
     pinta();
   }));
+  // marca y jugador, uno u otro: elegir uno quita el otro
+  if (bjug) bjug.addEventListener('change', () => {
+    st.jug = bjug.value; if (st.jug) st.marca = '';
+    try { localStorage.setItem('pr-buscador', JSON.stringify(st)); } catch (err) {}
+    pinta();
+  });
   if (bmarca) bmarca.addEventListener('change', () => {
-    st.marca = bmarca.value;
+    st.marca = bmarca.value; if (st.marca) st.jug = '';
     try { localStorage.setItem('pr-buscador', JSON.stringify(st)); } catch (err) {}
     pinta();
   });

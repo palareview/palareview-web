@@ -72,10 +72,12 @@ svg .cota .s{font-size:19px;fill-opacity:.8}
 .hero .in{display:grid;gap:26px}
 .ttl{max-width:760px}
 .ttl .lead{font-size:18px;margin-top:12px}
-.qs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px clamp(20px,2.5vw,36px);align-items:start}
+.qs{display:grid;grid-template-columns:max-content minmax(190px,250px) minmax(190px,250px);grid-template-areas:"nivel marca jug" "juego juego juego";justify-content:start;gap:22px clamp(28px,4vw,56px);align-items:start}
+.q-nivel{grid-area:nivel}.q-juego{grid-area:juego}.q-marca{grid-area:marca}.q-jug{grid-area:jug}
+.q-nivel .seg,.q-juego .seg{flex-wrap:nowrap}
 label.q{display:block}
-#bmarca{width:100%;max-width:16em;font-weight:600}
-@media(max-width:1180px){.qs{grid-template-columns:repeat(3,minmax(0,1fr))}}
+#bmarca,#bjug{width:100%;font-weight:600}
+@media(max-width:900px){.qs{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"nivel nivel" "juego juego" "marca jug"}.q-nivel .seg,.q-juego .seg{flex-wrap:wrap}}
 .q{font:600 16px/1.3 Barlow,sans-serif;letter-spacing:0;margin:0 0 8px}
 .seg{display:flex;flex-wrap:wrap;gap:8px}
 .seg button{min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font-weight:600;cursor:pointer}
@@ -260,7 +262,7 @@ select{min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-ra
 @media(max-width:720px){.pg{grid-template-columns:minmax(0,1fr)}.plate{position:static}.plate svg{height:340px}.spec{grid-template-columns:minmax(0,1fr)}.ab{grid-template-columns:minmax(0,1fr)}.gd{grid-template-columns:minmax(0,1fr)}.foot .in{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){
 .top .in{padding-block:6px}.top nav{order:5;margin:0 -8px;width:calc(100% + 16px);overflow-x:auto;padding-bottom:4px}.top nav a{padding:10px 8px}.lang{margin-left:auto}.endorse{display:none}
-.qs{grid-template-columns:minmax(0,1fr)}.res{grid-template-columns:minmax(0,1fr)}.rc{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center}.rc .draw{height:140px}.rc .si{-webkit-line-clamp:4}
+.qs{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"nivel nivel" "juego juego" "marca jug";gap:18px 12px}.res{grid-template-columns:minmax(0,1fr)}.rc{display:grid;grid-template-columns:104px minmax(0,1fr);align-items:center}.rc .draw{height:140px}.rc .si{-webkit-line-clamp:4}
 .fit{grid-template-columns:minmax(0,1fr)}
 body.vp .buybar{display:flex}body.vp{padding-bottom:76px}
 .rkl li{grid-template-columns:1.6em 52px minmax(0,1fr)}.rkl .mini{height:88px}.rkl .pw{grid-column:3}.rkl .buy{grid-column:3;justify-self:start}

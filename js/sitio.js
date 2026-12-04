@@ -48,12 +48,15 @@ if (res && D) {
     return s;
   };
   // como encaja() en construir.py: la marca elegida; quien empieza, sin avanzadas ni tacto duro; quien es avanzado, sin las de iniciación
-  const encaja = (p, q) => (!q.marca || p.marca === q.marca) && (!q.jug || p.jug === q.jug) && (q.nivelLibre || (!(q.nivel === 'empiezo' && (p.adv || p.duro)) && !(q.nivel === 'avanzado' && p.ini)));
+  // con un jugador elegido, todas sus palas, sin mirar el nivel (Luis, 4/12: «se muestren TODAS las palas de ese jugador»)
+  const encaja = (p, q) => q.jug ? p.jug === q.jug : (!q.marca || p.marca === q.marca) && (q.nivelLibre || (!(q.nivel === 'empiezo' && (p.adv || p.duro)) && !(q.nivel === 'avanzado' && p.ini)));
   // como lista() en construir.py. En cada tanda de 12, los puestos 1, 5 y 9 son para palas de jugador con stock
   // (Luis, 4/12: «esas palas deben estar visibles»): las de más valor y, a igual valor, la que más encaja; un jugador por tanda y, sin marca elegida, una marca.
   // El resto, por encaje: en las tres primeras, dos como mucho de la misma marca; en cada tanda, tres como mucho.
   const ESTRELLAS = [0, 4, 8, 12, 16, 20];
   const ordena = (q = st) => {
+    // jugador elegido: todas sus palas, primero las que hay en stock y, dentro, de más valor a menos (como lista() en construir.py)
+    if (q.jug) return D.palas.filter(p => encaja(p, q)).sort((a, b) => (b.hay - a.hay) || (b.prio - a.prio));
     const pun = new Map(D.palas.map(p => [p.id, score(p)]));
     let resto = D.palas.filter(p => encaja(p, q)).sort((a, b) => pun.get(b.id) - pun.get(a.id));
     const cand = resto.filter(p => p.jug && p.hay).sort((a, b) => (b.prio - a.prio) || (pun.get(b.id) - pun.get(a.id)));
@@ -90,6 +93,7 @@ if (res && D) {
     if (mas) mas.hidden = vistas >= orden.length;
     if (!cuenta) return;
     const d = cuenta.dataset;
+    if (st.jug) { cuenta.textContent = (orden.length > 1 ? d.jugN : d.jugUno).replace('{jug}', st.jug).replace('{n}', orden.length); return; }
     const plantilla = aviso === 'nivel' ? d.avisoNivel : '';
     cuenta.textContent = plantilla ? plantilla.replace(/\{marca\}/g, st.jug || st.marca)
       : orden.length > 1 ? d.plantilla.replace('{}', orden.length) : orden.length ? d.uno : d.cero;

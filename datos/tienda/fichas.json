@@ -129,5 +129,3985 @@
 ]
 ],
 "plano": "Detalles del producto\nColor\nGris\nColección\n2024\nGénero\nHombre, Mujer\nPeso\n365-375g\nNivel de juego\nAvanzado\nForma\nRedonda (Control)\nMarco\nFibra de carbono\nMaterial cara\nCarbon Alum 18K\nGoma\nMLD Black Eva\nSuperficie\nRugosa\n¿Eres B2B?\nContacta con nosotros en este enlace .\n.swym-consent-popup {\nposition: fixed;\ntop: 0;\nleft: 0;\nwidth: 100%;\nheight: 100%;\nz-index: 999999;\ndisplay: flex;\nalign-items: center;\njustify-content: center;\nopacity: 0;\nvisibility: hidden;\ntransition: opacity 0.2s ease, visibility 0.2s ease;\n}\n.swym-consent-popup[aria-hidden=\"false\"] {\nopacity: 1;\nvisibility: visible;\n}\n.swym-consent-popup-overlay {\nposition: absolute;\ntop: 0;\nleft: 0;\nwidth: 100%;\nheight: 100%;\nbackground: rgba(0, 0, 0, 0.5);\ncursor: pointer;\n}\n.swym-consent-popup-content {\nposition: relative;\nbackground: #fff;\npadding: 32px;\nborder-radius: 12px;\nmax-width: 440px;\nwidth: 90%;\nbox-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);\nz-index: 1;\ntext-align: left;\n}\n.swym-consent-popup[aria-hidden=\"false\"] .swym-consent-popup-content {\nanimation: swymPopupSlideIn 0.25s ease;\n}\n@keyframes swymPopupSlideIn {\nfrom {\nopacity: 0;\ntransform: translateY(-20px) scale(0.95);\n}\nto {\nopacity: 1;\ntransform: translateY(0) scale(1);\n}\n}\n.swym-consent-popup-close {\nposition: absolute;\ntop: 12px;\nright: 12px;\nbackground: none;\nborder: none;\ncursor: pointer;\npadding: 4px;\ncolor: #666;\ntransition: color 0.15s ease;\n}\n.swym-consent-popup-close:hover {\ncolor: #000;\n}\n.swym-consent-popup-title {\nmargin: 0 0 12px 0;\nfont-size: 20px;\nfont-weight: 600;\ncolor: #111;\ntext-align: center;\n}\n.swym-consent-popup-message {\nmargin: 0 0 24px 0;\nfont-size: 14px;\nline-height: 1.6;\ncolor: #555;\ntext-align: left;\n}\n.swym-consent-popup-actions {\ndisplay: flex;\ngap: 12px;\njustify-content: center;\n}\n.swym-consent-btn {\nflex: 1;\npadding: 12px 24px;\nfont-size: 14px;\nfont-weight: 500;\nborder-radius: 6px;\ncursor: pointer;\ntransition: all 0.15s ease;\nmin-width: 100px;\nmin-height: 44px;\nbackground: #fff;\ncolor: #111;\nborder: 1px solid #ccc;\nposition: relative;\ntext-align: center;\n}\n.swym-consent-btn:hover {\nbackground: #f5f5f5;\nborder-color: #999;\n}\n.swym-consent-popup-disclaimer {\nmargin: 16px 0 0 0;\nfont-size: 12px;\nline-height: 1.5;\ncolor: #888;\nfont-style: italic;\ntext-align: left;\n}\n.swym-consent-btn[data-swym-consent-accept] {\nfont-weight: 600;\n}\n.swym-consent-btn .swym-consent-spinner {\ndisplay: none;\nwidth: 16px;\nheight: 16px;\nborder: 2px solid #111;\nborder-top-color: transparent;\nborder-radius: 50%;\nanimation: swymConsentSpin 0.7s linear infinite;\n}\n.swym-consent-btn.swym-loading {\npointer-events: none;\n}\n.swym-consent-btn.swym-loading .swym-consent-btn-text {\nvisibility: hidden;\n}\n.swym-consent-btn.swym-loading .swym-consent-spinner {\ndisplay: block;\nposition: absolute;\ntop: 50%;\nleft: 50%;\ntransform: translate(-50%, -50%);\n}\n@keyframes swymConsentSpin {\nto { transform: translate(-50%, -50%) rotate(360deg); }\n}\n.swym-consent-popup-note {\ndisplay: none;\n}\n@media (max-width: 480px) {\n.swym-consent-popup-content {\npadding: 24px 20px;\nmargin: 16px;\n}\n.swym-consent-popup-actions {\nflex-direction: column;\n}\n.swym-consent-btn {\nwidth: 100%;\n}\n}\n.swym-ghost-toast {\nposition: fixed;\nbottom: 20px;\nleft: 50%;\ntransform: translateX(-50%) translateY(100px);\nbackground: #111;\ncolor: #fff;\npadding: 14px 20px;\nborder-radius: 8px;\ndisplay: flex;\nalign-items: center;\ngap: 12px;\nz-index: 999999;\nbox-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);\nopacity: 0;\ntransition: opacity 0.3s ease, transform 0.3s ease;\nmax-width: 90%;\n}\n.swym-ghost-toast-visible {\nopacity: 1;\ntransform: translateX(-50%) translateY(0);\n}\n.swym-ghost-toast-message {\nfont-size: 14px;\n}\n.swym-ghost-toast-cta {\ncolor: #fff;\ntext-decoration: underline;\nfont-weight: 600;\nfont-size: 14px;\nwhite-space: nowrap;\n}\n.swym-ghost-toast-close {\nbackground: none;\nborder: none;\ncolor: #999;\nfont-size: 18px;\ncursor: pointer;\npadding: 0 0 0 4px;\nline-height: 1;\n}\n.swym-ghost-toast-close:hover {\ncolor: #fff;\n}\n.swym-consent-confirm-alert {\nposition: fixed;\ntop: 0"
+},
+"pala-adidas-adipower-legend-2025": {
+"tabla": [
+[
+"Color",
+"Azul, Negro"
+],
+[
+"Colección",
+"2025"
+],
+[
+"Género",
+"Hombre, Mujer"
+],
+[
+"Peso",
+"360-370"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Lagrima (Polivalente)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbono 3k"
+],
+[
+"Goma",
+"Eva Soft Performance"
+],
+[
+"Superficie",
+"Spin Blade Decal"
+]
+]
+},
+"pala-adidas-adipower-multiweight-ctrl-pro-edt-alex-ruiz-224": {
+"tabla": [
+[
+"Color",
+"Azul"
+],
+[
+"Colección",
+"2024"
+],
+[
+"Género",
+"Hombre"
+],
+[
+"Peso",
+"365-380g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Redonda (Control)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbon 18k"
+],
+[
+"Goma",
+"Eva High Memory"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-adidas-cross-it-3-4": {
+"tabla": [
+[
+"Color",
+"Negro"
+],
+[
+"Colección",
+"2025"
+],
+[
+"Género",
+"Hombre"
+],
+[
+"Peso",
+"360-375gr"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Diamante (Potencia)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbono 15K"
+],
+[
+"Goma",
+"High Memory"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-adidas-cross-it-light-3-4": {
+"tabla": [
+[
+"Color",
+"Blanco"
+],
+[
+"Colección",
+"2025"
+],
+[
+"Género",
+"Mujer"
+],
+[
+"Peso",
+"345-360g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Redonda (Control)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbon Aluminized 24K"
+],
+[
+"Goma",
+"EVA Soft"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-adidas-cross-it-light-224": {
+"tabla": [
+[
+"Colección",
+"2024"
+],
+[
+"Género",
+"Mujer"
+],
+[
+"Peso",
+"345-360g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Redonda (Control)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbon Aluminized 24k"
+],
+[
+"Goma",
+"Eva High Memory"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-adidas-granite-2-copia": {
+"tabla": [
+[
+"Color",
+"Negro"
+],
+[
+"Colección",
+"2024"
+],
+[
+"Género",
+"Hombre, Mujer"
+],
+[
+"Ancho",
+"38mm"
+],
+[
+"Peso",
+"360-375g"
+],
+[
+"Nivel de juego",
+"Intermedio"
+],
+[
+"Forma",
+"Redonda (Control)"
+],
+[
+"Material cara",
+"Carbono 3K"
+],
+[
+"Goma",
+"EVA Soft Performance"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"metalbone-3-3": {
+"tabla": [
+[
+"Color",
+"Negro"
+],
+[
+"Colección",
+"2024"
+],
+[
+"Género",
+"Hombre"
+],
+[
+"Peso",
+"350-360g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Diamante (Potencia)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbon Aluminized 2 T0 1"
+],
+[
+"Goma",
+"Goma EVA High Memory"
+],
+[
+"Superficie",
+"Spin Blade Decal"
+]
+]
+},
+"pala-adidas-metalbone-hrd-224": {
+"tabla": [
+[
+"Colección",
+"2024"
+],
+[
+"Género",
+"Hombre"
+],
+[
+"Peso",
+"355-360g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Diamante (Potencia)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbon Aluminized 2 T0 1"
+],
+[
+"Goma",
+"Goma EVA Hifh Memory"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-adidas-metalbone-3-5-argentina-2026": {
+"tabla": [
+[
+"Color",
+"Blanco, Azul"
+],
+[
+"Colección",
+"2026"
+],
+[
+"Género",
+"Mujer, Hombre"
+],
+[
+"Peso",
+"345-360g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Diamante (Potencia)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"carbono aluminizado 16k"
+],
+[
+"Goma",
+"Eva Soft Performance"
+],
+[
+"Superficie",
+"Spin Blade Decal"
+]
+]
+},
+"pala-adidas-metalbone-ctrl-3-3-224": {
+"tabla": [
+[
+"Colección",
+"2024"
+],
+[
+"Género",
+"Hombre"
+],
+[
+"Peso",
+"345-375 g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Redonda (Control)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbon Aluminized 2 T0 1"
+],
+[
+"Goma",
+"Goma EVA Soft Performance"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-adidas-metalbone-ctrl-3-4": {
+"tabla": [
+[
+"Color",
+"Negro, Dorado"
+],
+[
+"Colección",
+"2025"
+],
+[
+"Género",
+"Hombre, Mujer"
+],
+[
+"Peso",
+"360-380g"
+],
+[
+"Nivel de juego",
+"Intermedio"
+],
+[
+"Forma",
+"Redonda (Control)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbon Aluminized 16k"
+],
+[
+"Goma",
+"Soft Performance"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-adidas-metalbone-carbon-3-3-224": {
+"tabla": [
+[
+"Colección",
+"2024"
+],
+[
+"Género",
+"Hombre"
+],
+[
+"Peso",
+"345-375 g"
+],
+[
+"Nivel de juego",
+"Intermedio"
+],
+[
+"Forma",
+"Redonda (Control)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbono 6k"
+],
+[
+"Goma",
+"Soft Performance EVA"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-adidas-metalbone-carbon-apa-asociacion-de-padel-argentino-2026": {
+"tabla": [
+[
+"Color",
+"Blanco, Azul"
+],
+[
+"Colección",
+"2026"
+],
+[
+"Género",
+"Hombre, Mujer"
+],
+[
+"Peso",
+"360-375G"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Diamante (Potencia)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Fibra de carbono 6k"
+],
+[
+"Goma",
+"Eva Soft Performance"
+],
+[
+"Superficie",
+"Spin Blade Decal"
+]
+]
+},
+"pala-adidas-metalbone-pro-edt-2026": {
+"tabla": [
+[
+"Color",
+"Rojo, Negro"
+],
+[
+"Colección",
+"2026"
+],
+[
+"Género",
+"Hombre"
+],
+[
+"Peso",
+"345-360g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Diamante (Potencia)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbon Aluminized 16k"
+],
+[
+"Goma",
+"Eva Soft Performance"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-adidas-metalbone-zinedine-zidane-team-2026": {
+"tabla": [
+[
+"Color",
+"Negro, Dorado"
+],
+[
+"Colección",
+"2026"
+],
+[
+"Género",
+"Hombre, Mujer"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Redonda (Control)"
+],
+[
+"Marco",
+"Fibra de vidrio"
+],
+[
+"Goma",
+"Eva Soft"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-adidas-metalbone-3-4-ale-galan": {
+"tabla": [
+[
+"Color",
+"Negro"
+],
+[
+"Colección",
+"2025"
+],
+[
+"Género",
+"Hombre"
+],
+[
+"Peso",
+"360-380 g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Diamante (Potencia)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbon Aluminized 16k"
+],
+[
+"Goma",
+"Soft Performance"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-babolat-dyna-energy": {
+"tabla": [
+[
+"Color",
+"Blanco, Rosa"
+],
+[
+"Género",
+"Mujer"
+],
+[
+"Peso",
+"330-340g"
+],
+[
+"Nivel de juego",
+"Intermedio"
+],
+[
+"Forma",
+"Lagrima (Polivalente)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbon Flex"
+],
+[
+"Goma",
+"EVA"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-babolat-stima-energy-223": {
+"tabla": [
+[
+"Color",
+"Negro"
+],
+[
+"Género",
+"Hombre, Mujer"
+],
+[
+"Ancho",
+"38mm"
+],
+[
+"Peso",
+"335-345g"
+],
+[
+"Nivel de juego",
+"Iniciación"
+],
+[
+"Forma",
+"Redonda (Control)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbono"
+],
+[
+"Goma",
+"EVA"
+],
+[
+"Superficie",
+"Rugosa 3D"
+]
+]
+},
+"pala-babolat-te-chnical-viper": {
+"tabla": [
+[
+"Color",
+"Rojo"
+],
+[
+"Colección",
+"2025"
+],
+[
+"Género",
+"Hombre"
+],
+[
+"Peso",
+"365g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Diamante (Potencia)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbono 12K"
+],
+[
+"Goma",
+"X EVA"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-bullpadel-icon-cloud-juan-diaz": {
+"tabla": [
+[
+"Color",
+"Negro"
+],
+[
+"Colección",
+"2025"
+],
+[
+"Género",
+"Hombre"
+],
+[
+"Peso",
+"370g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Diamante (Potencia)"
+],
+[
+"Marco",
+"Fibra de vidrio"
+],
+[
+"Material cara",
+"Elastic Fiber"
+],
+[
+"Goma",
+"Cloud EVA"
+],
+[
+"Superficie",
+"Lisa"
+]
+]
+},
+"pala-bullpadel-vertex-3-ctr-223": {
+"tabla": [
+[
+"Color",
+"Negro, Amarillo"
+],
+[
+"Género",
+"Hombre, Mujer"
+],
+[
+"Peso",
+"365-375 g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Redonda (Control)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"XT-Carbon 12K"
+],
+[
+"Goma",
+"MultiEva"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-drop-shot-axion-attack-1-ltd-jon-sanz": {
+"tabla": [
+[
+"Color",
+"Gris"
+],
+[
+"Colección",
+"2025"
+],
+[
+"Género",
+"Hombre"
+],
+[
+"Peso",
+"360-370g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Lagrima (Polivalente)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbon 24K Twill"
+],
+[
+"Goma",
+"Eva Pro High Density"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-drop-shot-axion-comfort": {
+"tabla": [
+[
+"Color",
+"Gris"
+],
+[
+"Colección",
+"2025"
+],
+[
+"Género",
+"Hombre"
+],
+[
+"Peso",
+"360-370 g"
+],
+[
+"Nivel de juego",
+"Intermedio"
+],
+[
+"Forma",
+"Redonda (Control)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbon 3K"
+],
+[
+"Goma",
+"Soft EVA"
+],
+[
+"Superficie",
+"Lisa"
+]
+]
+},
+"pala-drop-shot-axion-control": {
+"tabla": [
+[
+"Color",
+"Negro"
+],
+[
+"Colección",
+"2025"
+],
+[
+"Género",
+"Hombre, Mujer"
+],
+[
+"Peso",
+"360-370g"
+],
+[
+"Nivel de juego",
+"Intermedio"
+],
+[
+"Forma",
+"Redonda (Control)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbon 12K Textreme"
+],
+[
+"Goma",
+"Eva Soft Low Density"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-drop-shot-canyon-pro-control": {
+"tabla": [
+[
+"Color",
+"Negro"
+],
+[
+"Colección",
+"2025"
+],
+[
+"Género",
+"Hombre"
+],
+[
+"Peso",
+"362-370g"
+],
+[
+"Nivel de juego",
+"Intermedio"
+],
+[
+"Forma",
+"Redonda (Control)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbono 12K"
+],
+[
+"Goma",
+"EVA Pro High"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-drop-shot-conqueror-control": {
+"tabla": [
+[
+"Color",
+"Negro"
+],
+[
+"Colección",
+"2025"
+],
+[
+"Género",
+"Hombre"
+],
+[
+"Peso",
+"360-370g"
+],
+[
+"Nivel de juego",
+"Intermedio"
+],
+[
+"Forma",
+"Redonda (Control)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbono 12K Textreme"
+],
+[
+"Goma",
+"EVA Pro"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-drop-shot-explorer-pro-225-1": {
+"tabla": [
+[
+"Color",
+"Amarillo"
+],
+[
+"Colección",
+"2025"
+],
+[
+"Género",
+"Hombre, Mujer"
+],
+[
+"Peso",
+"360-370g"
+],
+[
+"Nivel de juego",
+"Intermedio"
+],
+[
+"Forma",
+"Redonda (Control)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbon 3K"
+],
+[
+"Goma",
+"Eva Soft Low density"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-drop-shot-explorer-pro": {
+"tabla": [
+[
+"Color",
+"Blanco"
+],
+[
+"Colección",
+"2025"
+],
+[
+"Género",
+"Hombre"
+],
+[
+"Peso",
+"360 - 370g"
+],
+[
+"Nivel de juego",
+"Intermedio"
+],
+[
+"Forma",
+"Redonda (Control)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbon 12K Textreme"
+],
+[
+"Goma",
+"Eva Soft Low Density"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-drop-shot-explorer-soft-women-2026": {
+"tabla": [
+[
+"Peso",
+"355-365"
+],
+[
+"Nivel de juego",
+"Intermedio"
+]
+]
+},
+"pala-drop-shot-furia-attack-2-0-2026": {
+"tabla": [
+[
+"Colección",
+"2026"
+],
+[
+"Peso",
+"360-375g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+]
+]
+},
+"pala-drop-shot-yukon-pro-1": {
+"tabla": [
+[
+"Color",
+"Negro"
+],
+[
+"Género",
+"Hombre"
+],
+[
+"Peso",
+"350-375g"
+],
+[
+"Nivel de juego",
+"Intermedio"
+],
+[
+"Forma",
+"Lagrima (Polivalente)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Cubicarbon"
+],
+[
+"Goma",
+"EVA Soft"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-head-evo-chrome-black-exclusiva-padelproshop": {
+"tabla": [
+[
+"Color",
+"Negro"
+],
+[
+"Colección",
+"2026"
+],
+[
+"Género",
+"Hombre, Mujer"
+],
+[
+"Peso",
+"350g"
+],
+[
+"Nivel de juego",
+"Iniciación"
+],
+[
+"Forma",
+"Lagrima (Polivalente)"
+],
+[
+"Marco",
+"Fibra de vidrio"
+],
+[
+"Material cara",
+"Fibra de vidrio"
+],
+[
+"Goma",
+"Soft Foam"
+],
+[
+"Superficie",
+"Lisa"
+]
+]
+},
+"pala-head-evo-chrome-white-exclusiva-padelproshop": {
+"tabla": [
+[
+"Color",
+"Blanco"
+],
+[
+"Colección",
+"2026"
+],
+[
+"Género",
+"Hombre, Mujer"
+],
+[
+"Peso",
+"350g"
+],
+[
+"Nivel de juego",
+"Iniciación"
+],
+[
+"Forma",
+"Lagrima (Polivalente)"
+],
+[
+"Marco",
+"Fibra de vidrio"
+],
+[
+"Material cara",
+"Fibra de vidrio"
+],
+[
+"Goma",
+"Soft Foam"
+],
+[
+"Superficie",
+"Lisa"
+]
+]
+},
+"pala-head-extreme-chrome-exclusiva-padelproshop": {
+"tabla": [
+[
+"Color",
+"Negro"
+],
+[
+"Colección",
+"2026"
+],
+[
+"Género",
+"Hombre, Mujer"
+],
+[
+"Peso",
+"360g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Diamante (Potencia)"
+],
+[
+"Marco",
+"Fibra de vidrio"
+],
+[
+"Material cara",
+"Fibra de vidrio"
+],
+[
+"Goma",
+"Power Foam"
+],
+[
+"Superficie",
+"Lisa"
+]
+]
+},
+"pala-head-coello-motion": {
+"tabla": [
+[
+"Color",
+"Negro"
+],
+[
+"Colección",
+"2025"
+],
+[
+"Género",
+"Hombre"
+],
+[
+"Peso",
+"360g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Diamante (Potencia)"
+],
+[
+"Marco",
+"Composición híbrida"
+],
+[
+"Material cara",
+"Carbon Hybrid HS"
+],
+[
+"Goma",
+"Power Foam"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-head-coello-pro": {
+"tabla": [
+[
+"Color",
+"Negro"
+],
+[
+"Colección",
+"2025"
+],
+[
+"Género",
+"Hombre"
+],
+[
+"Peso",
+"375g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Diamante (Potencia)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbono"
+],
+[
+"Goma",
+"Power Foam"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-head-extreme-motion-2023": {
+"tabla": [
+[
+"Color",
+"Gris, Verde"
+],
+[
+"Género",
+"Hombre, Mujer"
+],
+[
+"Peso",
+"360g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Diamante (Potencia)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Hybrid Woven (carbono y fibra de vidrio)"
+],
+[
+"Goma",
+"Power Foam"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-head-extreme-one-25": {
+"tabla": [
+[
+"Color",
+"Azul"
+],
+[
+"Colección",
+"2025"
+],
+[
+"Género",
+"Hombre"
+],
+[
+"Peso",
+"350g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Diamante (Potencia)"
+],
+[
+"Material cara",
+"Carbono 12K"
+],
+[
+"Goma",
+"Power Foam"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-head-extreme": {
+"tabla": [
+[
+"Color",
+"Azul"
+],
+[
+"Colección",
+"2025"
+],
+[
+"Género",
+"Hombre"
+],
+[
+"Peso",
+"370g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Diamante (Potencia)"
+],
+[
+"Material cara",
+"Carbono 12K"
+],
+[
+"Goma",
+"Foam"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-head-extreme-pro-224": {
+"tabla": [
+[
+"Color",
+"Verde"
+],
+[
+"Género",
+"Hombre, Mujer"
+],
+[
+"Ancho",
+"38mm"
+],
+[
+"Peso",
+"370 gr"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Diamante (Potencia)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbono 12K"
+],
+[
+"Goma",
+"PowerFoam"
+],
+[
+"Superficie",
+"Lisa"
+]
+]
+},
+"pala-head-extreme-pro-226": {
+"tabla": [
+[
+"Color",
+"Negro"
+],
+[
+"Colección",
+"2026"
+],
+[
+"Género",
+"Hombre"
+],
+[
+"Peso",
+"370g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Diamante (Potencia)"
+],
+[
+"Marco",
+"Composición híbrida"
+],
+[
+"Material cara",
+"Hybrid Woven"
+],
+[
+"Goma",
+"Power Foam"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-head-extreme-team-226": {
+"tabla": [
+[
+"Color",
+"Verde"
+],
+[
+"Colección",
+"2026"
+],
+[
+"Género",
+"Hombre, Mujer"
+],
+[
+"Peso",
+"360g"
+],
+[
+"Nivel de juego",
+"Intermedio"
+],
+[
+"Forma",
+"Diamante (Potencia)"
+],
+[
+"Marco",
+"Fibra de vidrio"
+],
+[
+"Material cara",
+"Fibra de vidrio"
+],
+[
+"Goma",
+"Power Foam"
+],
+[
+"Superficie",
+"Lisa"
+]
+]
+},
+"pala-head-gravity-pro-2025": {
+"tabla": [
+[
+"Color",
+"Blanco, Verde"
+],
+[
+"Colección",
+"2025"
+],
+[
+"Género",
+"Hombre, Mujer"
+],
+[
+"Peso",
+"365-380g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Redonda (Control)"
+],
+[
+"Marco",
+"Composición híbrida"
+],
+[
+"Material cara",
+"Superficie híbrida"
+],
+[
+"Goma",
+"Foam"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-head-radical-pro-224": {
+"tabla": [
+[
+"Color",
+"Negro"
+],
+[
+"Colección",
+"2024"
+],
+[
+"Género",
+"Hombre, Mujer"
+],
+[
+"Ancho",
+"38mm"
+],
+[
+"Peso",
+"370g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Lagrima (Polivalente)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbono 3K"
+],
+[
+"Goma",
+"Foam"
+]
+]
+},
+"pala-head-speed-one": {
+"tabla": [
+[
+"Color",
+"Negro"
+],
+[
+"Colección",
+"2025"
+],
+[
+"Género",
+"Hombre, Mujer"
+],
+[
+"Peso",
+"345g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Lagrima (Polivalente)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbono"
+],
+[
+"Goma",
+"Power Foam"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-head-speed-one-x": {
+"tabla": [
+[
+"Color",
+"Negro"
+],
+[
+"Colección",
+"2025"
+],
+[
+"Género",
+"Hombre, Mujer"
+],
+[
+"Peso",
+"365g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Lagrima (Polivalente)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbono 2D"
+],
+[
+"Goma",
+"Power Foam"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-head-speed-pro": {
+"tabla": [
+[
+"Color",
+"Negro"
+],
+[
+"Colección",
+"2025"
+],
+[
+"Género",
+"Hombre, Mujer"
+],
+[
+"Peso",
+"370g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Lagrima (Polivalente)"
+],
+[
+"Marco",
+"Composición híbrida"
+],
+[
+"Material cara",
+"Fibra de carbono + Fibra de vidrio"
+],
+[
+"Goma",
+"Power Foam"
+],
+[
+"Superficie",
+"Lisa"
+]
+]
+},
+"pala-head-speed-pro-x": {
+"tabla": [
+[
+"Color",
+"Negro"
+],
+[
+"Colección",
+"2025"
+],
+[
+"Género",
+"Hombre, Mujer"
+],
+[
+"Ancho",
+"38mm"
+],
+[
+"Peso",
+"360-370g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Lagrima (Polivalente)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbono 12K"
+],
+[
+"Goma",
+"Foam"
+],
+[
+"Superficie",
+"Lisa"
+]
+]
+},
+"pala-joma-valkiria-pro-hrd-black-light-gray": {
+"tabla": [
+[
+"Color",
+"Negro, Gris"
+],
+[
+"Colección",
+"2027"
+],
+[
+"Género",
+"Mujer"
+],
+[
+"Peso",
+"350-360g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Redonda (Control)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbono 12K"
+],
+[
+"Goma",
+"Black EVA HRD"
+],
+[
+"Superficie",
+"Rugosa 3D"
+]
+]
+},
+"pala-lok-carb-on-hype-fdb": {
+"tabla": [
+[
+"Color",
+"Azul"
+],
+[
+"Colección",
+"2025"
+],
+[
+"Género",
+"Hombre, Mujer"
+],
+[
+"Peso",
+"360-375g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Diamante (Potencia)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbono"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-lok-maxx-hype-2-yanguas-world": {
+"tabla": [
+[
+"Color",
+"Negro, Rojo"
+],
+[
+"Colección",
+"2026"
+],
+[
+"Género",
+"Hombre"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Diamante (Potencia)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbono 18K"
+],
+[
+"Goma",
+"Custom EVA"
+],
+[
+"Superficie",
+"Rugosa 3D"
+]
+]
+},
+"pala-nox-at10-genius-attack-12k-alum-xtrem-by-agustin-tapia-2026": {
+"tabla": [
+[
+"Color",
+"Blanco"
+],
+[
+"Colección",
+"2026"
+],
+[
+"Género",
+"Hombre"
+],
+[
+"Peso",
+"360 - 375g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Diamante (Potencia)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbon Fiber 12K Alum Xtrem"
+],
+[
+"Goma",
+"HR3 BLACK EVA"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-nox-at10-genius-attack-18k-alum-by-agustin-tapia": {
+"tabla": [
+[
+"Color",
+"Negro"
+],
+[
+"Colección",
+"2026"
+],
+[
+"Género",
+"Hombre"
+],
+[
+"Peso",
+"360 - 375g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Diamante (Potencia)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbon Fiber 18K Alum"
+],
+[
+"Goma",
+"MLD Black Eva"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-nox-ea10-ventus-hybrid-12k-xtrem-by-edu-alonso-2026-azul": {
+"tabla": [
+[
+"Color",
+"Azul"
+],
+[
+"Colección",
+"2026"
+],
+[
+"Género",
+"Hombre"
+],
+[
+"Peso",
+"360 - 375g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Diamante (Potencia)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbon Fiber 12K Xtrem"
+],
+[
+"Goma",
+"MLD Black Eva"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-nox-ea10-ventus-hybrid-12k-xtrem-by-edu-alonso-2026": {
+"tabla": [
+[
+"Color",
+"Rojo"
+],
+[
+"Colección",
+"2026"
+],
+[
+"Género",
+"Hombre"
+],
+[
+"Peso",
+"360 - 375g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Lagrima (Polivalente)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbon Fiber 12K Xtrem"
+],
+[
+"Goma",
+"MLD Black Eva"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-nox-ml10-ventus-control-3k-by-miguel-lamperti-2026": {
+"tabla": [
+[
+"Color",
+"Negro"
+],
+[
+"Colección",
+"2026"
+],
+[
+"Género",
+"Hombre"
+],
+[
+"Peso",
+"360 - 375g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Redonda (Control)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbon Fiber 3K"
+],
+[
+"Goma",
+"HR3 Color EVA"
+],
+[
+"Superficie",
+"Dual Spin"
+]
+]
+},
+"pala-nox-vk10-ventus-control-12k-by-aranzazu-osoro-2026": {
+"tabla": [
+[
+"Color",
+"Azul"
+],
+[
+"Colección",
+"2026"
+],
+[
+"Género",
+"Mujer"
+],
+[
+"Peso",
+"360 - 375g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Redonda (Control)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbon Fiber 12K"
+],
+[
+"Goma",
+"MLD Black Eva"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-nox-at10-genius-12k-alum-xtrem-lite-by-agustin-tapia-2026": {
+"tabla": [
+[
+"Color",
+"Blanco"
+],
+[
+"Colección",
+"2026"
+],
+[
+"Género",
+"Hombre"
+],
+[
+"Peso",
+"355 - 365g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Lagrima (Polivalente)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbono 12K Alum Xtrem"
+],
+[
+"Goma",
+"HR3 WHITE EVA"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-nox-at1-genius-18k-limited-edition-agustin-tapia": {
+"tabla": [
+[
+"Género",
+"Hombre, Mujer"
+],
+[
+"Ancho",
+"38mm"
+],
+[
+"Peso",
+"360 - 380g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Lagrima (Polivalente)"
+],
+[
+"Jugador",
+"A. Tapia"
+],
+[
+"Material cara",
+"Carbono 18K"
+],
+[
+"Goma",
+"HR3"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-nox-at10-genius-18k-negro-oro": {
+"tabla": [
+[
+"Color",
+"Negro, Dorado"
+],
+[
+"Colección",
+"2026"
+],
+[
+"Género",
+"Hombre"
+],
+[
+"Peso",
+"360-375g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Lagrima (Polivalente)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbon Fiber 18K"
+],
+[
+"Goma",
+"HR3"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-nox-at-genius-attack-18k-limited-edition": {
+"tabla": [
+[
+"Color",
+"Negro"
+],
+[
+"Género",
+"Hombre, Mujer"
+],
+[
+"Ancho",
+"38mm"
+],
+[
+"Peso",
+"360 - 375g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Diamante (Potencia)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Jugador",
+"A. Tapia"
+],
+[
+"Material cara",
+"Carbono 18K"
+],
+[
+"Goma",
+"Medium EVA"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-nox-advenced-series-exclusiva-padelproshop": {
+"tabla": [
+[
+"Color",
+"Azul"
+],
+[
+"Colección",
+"2026"
+],
+[
+"Género",
+"Hombre"
+],
+[
+"Peso",
+"360-375g"
+],
+[
+"Nivel de juego",
+"Intermedio"
+],
+[
+"Forma",
+"Redonda (Control)"
+],
+[
+"Marco",
+"Fibra de vidrio"
+],
+[
+"Material cara",
+"3K Fiber Glas"
+],
+[
+"Goma",
+"HR3"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-nox-ventus-hybrid-12k-lite-2026": {
+"tabla": [
+[
+"Color",
+"Azul"
+],
+[
+"Colección",
+"2026"
+],
+[
+"Género",
+"Mujer"
+],
+[
+"Peso",
+"355 - 365g"
+],
+[
+"Nivel de juego",
+"Intermedio"
+],
+[
+"Forma",
+"Redonda (Control)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbon Fiber 12K"
+],
+[
+"Goma",
+"MLD Black Eva"
+]
+]
+},
+"pala-nox-x-zero-negro-oro": {
+"tabla": [
+[
+"Color",
+"Negro, Dorado"
+],
+[
+"Colección",
+"2026"
+],
+[
+"Género",
+"Hombre, Mujer"
+],
+[
+"Peso",
+"350 - 360g"
+],
+[
+"Nivel de juego",
+"Iniciación"
+],
+[
+"Forma",
+"Redonda (Control)"
+],
+[
+"Marco",
+"Fibra de vidrio"
+],
+[
+"Material cara",
+"Fibra de vidrio"
+],
+[
+"Goma",
+"HR3 SOFT EVA"
+],
+[
+"Superficie",
+"Lisa"
+]
+]
+},
+"pala-oxdog-hyper-pro-plus-2-0-2026": {
+"tabla": [
+[
+"Color",
+"Negro"
+],
+[
+"Colección",
+"2026"
+],
+[
+"Nivel de juego",
+"Intermedio"
+],
+[
+"Forma",
+"Lagrima (Polivalente)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"HES Carbon"
+],
+[
+"Goma",
+"Dura"
+]
+]
+},
+"pala-oxdog-hyper-woman-air-2-0": {
+"tabla": [
+[
+"Color",
+"Azul, Blanco"
+],
+[
+"Colección",
+"2026"
+],
+[
+"Género",
+"Mujer"
+],
+[
+"Peso",
+"345"
+],
+[
+"Nivel de juego",
+"Intermedio"
+],
+[
+"Forma",
+"Lagrima (Polivalente)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"HES Carbon 18K Aluminizado"
+],
+[
+"Goma",
+"Medio"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-oxdog-pure-woman-air": {
+"tabla": [
+[
+"Color",
+"Azul, Blanco"
+],
+[
+"Colección",
+"2026"
+],
+[
+"Género",
+"Mujer"
+],
+[
+"Peso",
+"340"
+],
+[
+"Nivel de juego",
+"Intermedio"
+],
+[
+"Forma",
+"Diamante (Potencia)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"HES Carbon 18K Aluminizado"
+],
+[
+"Goma",
+"Media"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-oxdog-classic-series": {
+"tabla": [
+[
+"Color",
+"Negro"
+],
+[
+"Colección",
+"2025"
+],
+[
+"Género",
+"Mujer, Hombre"
+],
+[
+"Peso",
+"365g"
+],
+[
+"Nivel de juego",
+"Intermedio"
+],
+[
+"Forma",
+"Redonda (Control)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"HES Carbon"
+],
+[
+"Goma",
+"EVA Medium+"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-oxdog-ultimate-court-224": {
+"tabla": [
+[
+"Color",
+"Negro, Rojo"
+],
+[
+"Colección",
+"2024"
+],
+[
+"Género",
+"Hombre, Mujer"
+],
+[
+"Peso",
+"365g"
+],
+[
+"Nivel de juego",
+"Intermedio"
+],
+[
+"Forma",
+"Diamante (Potencia)"
+],
+[
+"Marco",
+"Composición híbrida"
+],
+[
+"Goma",
+"Medium EVA"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-oxdog-ultimate-pro": {
+"tabla": [
+[
+"Color",
+"Negro"
+],
+[
+"Colección",
+"2025"
+],
+[
+"Género",
+"Hombre, Mujer"
+],
+[
+"Peso",
+"365g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Diamante (Potencia)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"HES Carbon"
+],
+[
+"Goma",
+"EVA Medium+"
+]
+]
+},
+"pala-oxdog-ultimate-pro-smash": {
+"tabla": [
+[
+"Color",
+"Negro"
+],
+[
+"Colección",
+"2025"
+],
+[
+"Género",
+"Hombre"
+],
+[
+"Peso",
+"365g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Diamante (Potencia)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"HES Carbon"
+],
+[
+"Goma",
+"Power+"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-oxdog-ultimate-woman-air": {
+"tabla": [
+[
+"Color",
+"Azul, Blanco"
+],
+[
+"Colección",
+"2026"
+],
+[
+"Género",
+"Mujer"
+],
+[
+"Peso",
+"350"
+],
+[
+"Nivel de juego",
+"Intermedio"
+],
+[
+"Forma",
+"Diamante (Potencia)"
+],
+[
+"Material cara",
+"HES Carbon 18K Aluminizado"
+],
+[
+"Goma",
+"Media"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-set-platinum-wolf-control-sanyo-gutierrez": {
+"tabla": [
+[
+"Color",
+"Gris"
+],
+[
+"Colección",
+"2025"
+],
+[
+"Género",
+"Hombre"
+],
+[
+"Peso",
+"360-370g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Diamante (Potencia)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carboo 3K"
+],
+[
+"Goma",
+"Soft EVA"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-siux-electra-pro-it-26": {
+"tabla": [
+[
+"Color",
+"Negro, Gris"
+],
+[
+"Colección",
+"2026"
+],
+[
+"Género",
+"Hombre"
+],
+[
+"Peso",
+"355-375g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Lagrima (Polivalente)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbono 12K"
+],
+[
+"Goma",
+"EVA"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-siux-electra-pro-rulo-2-0": {
+"tabla": [
+[
+"Color",
+"Negro, Rojo"
+],
+[
+"Colección",
+"2026"
+],
+[
+"Género",
+"Hombre"
+],
+[
+"Peso",
+"355-375"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Lagrima (Polivalente)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbono 12K"
+],
+[
+"Goma",
+"EVA"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-siux-electra-pro-st4-2025-f-stupaczuk": {
+"tabla": [
+[
+"Color",
+"Amarillo"
+],
+[
+"Colección",
+"2025"
+],
+[
+"Género",
+"Hombre"
+],
+[
+"Peso",
+"355-375g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Lagrima (Polivalente)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbono 15K"
+],
+[
+"Goma",
+"Black EVA"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-siux-electra-st2-pro-evo-exclusiva-padelproshop": {
+"tabla": [
+[
+"Color",
+"Amarillo, Negro"
+],
+[
+"Colección",
+"2027"
+],
+[
+"Género",
+"Hombre, Mujer"
+],
+[
+"Peso",
+"355-375g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Lagrima (Polivalente)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbono 12K"
+],
+[
+"Goma",
+"EVA"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-siux-electra-st3-stupa-pro": {
+"tabla": [
+[
+"Color",
+"Negro, Verde"
+],
+[
+"Colección",
+"2024"
+],
+[
+"Género",
+"Hombre"
+],
+[
+"Peso",
+"355 - 375g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Lagrima (Polivalente)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbono 15K"
+],
+[
+"Goma",
+"EVA Hard"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-siux-electra-st4-rulo": {
+"tabla": [
+[
+"Color",
+"Azul"
+],
+[
+"Colección",
+"2025"
+],
+[
+"Género",
+"Hombre"
+],
+[
+"Peso",
+"360-370g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Lagrima (Polivalente)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbono 15K"
+],
+[
+"Goma",
+"EVA Hard"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-siux-fenix-pro-5": {
+"tabla": [
+[
+"Color",
+"Marron"
+],
+[
+"Colección",
+"2025"
+],
+[
+"Género",
+"Hombre"
+],
+[
+"Peso",
+"360-370g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Diamante (Potencia)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbono 24K"
+],
+[
+"Goma",
+"Black EVA"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-siux-fenix-pro-5-black": {
+"tabla": [
+[
+"Color",
+"Negro"
+],
+[
+"Colección",
+"2025"
+],
+[
+"Género",
+"Hombre"
+],
+[
+"Peso",
+"365-375g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Diamante (Potencia)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbono 24K"
+],
+[
+"Goma",
+"Black EVA"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-siux-fenix-pro-mad-special-edition": {
+"tabla": [
+[
+"Color",
+"Negro"
+],
+[
+"Género",
+"Hombre"
+],
+[
+"Peso",
+"355-375"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Diamante (Potencia)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbono 12K Honeycomb"
+],
+[
+"Goma",
+"EVA Hard"
+],
+[
+"Superficie",
+"Rugosa 3D"
+]
+]
+},
+"pala-siux-gea": {
+"tabla": [
+[
+"Color",
+"Marron"
+],
+[
+"Colección",
+"2025"
+],
+[
+"Género",
+"Hombre, Mujer"
+],
+[
+"Peso",
+"355-370g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Redonda (Control)"
+],
+[
+"Material cara",
+"3K AMPLITEX"
+],
+[
+"Goma",
+"MidTouch"
+],
+[
+"Superficie",
+"Lisa"
+]
+]
+},
+"pala-siux-spyder-lite-4": {
+"tabla": [
+[
+"Color",
+"Verde, Negro"
+],
+[
+"Colección",
+"2024"
+],
+[
+"Género",
+"Hombre, Mujer"
+],
+[
+"Peso",
+"355-375 g"
+],
+[
+"Nivel de juego",
+"Intermedio"
+],
+[
+"Forma",
+"Redonda (Control)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbono 12K"
+],
+[
+"Goma",
+"Eva Hard"
+],
+[
+"Superficie",
+"Lisa"
+]
+]
+},
+"pala-siux-trilogy-go-5": {
+"tabla": [
+[
+"Color",
+"Verde"
+],
+[
+"Colección",
+"2025"
+],
+[
+"Género",
+"Hombre, Mujer"
+],
+[
+"Peso",
+"360-375g"
+],
+[
+"Nivel de juego",
+"Intermedio"
+],
+[
+"Forma",
+"Redonda (Control)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbono 3k Alumesh"
+],
+[
+"Goma",
+"EVA"
+],
+[
+"Superficie",
+"Lisa"
+]
+]
+},
+"pala-siux-ultra-pro": {
+"tabla": [
+[
+"Color",
+"Negro, Marron"
+],
+[
+"Colección",
+"2024"
+],
+[
+"Género",
+"Hombre"
+],
+[
+"Peso",
+"355 - 375 g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Lagrima (Polivalente)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbono 12K"
+],
+[
+"Goma",
+"EVA"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-siux-valkiria-pro-2026": {
+"tabla": [
+[
+"Color",
+"Gris"
+],
+[
+"Colección",
+"2026"
+],
+[
+"Género",
+"Mujer"
+],
+[
+"Peso",
+"350-360"
+],
+[
+"Nivel de juego",
+"Avanzado"
+]
+]
+},
+"pala-starvie-exodus-black": {
+"tabla": [
+[
+"Color",
+"Amarillo, Negro"
+],
+[
+"Colección",
+"2025"
+],
+[
+"Género",
+"Hombre, Mujer"
+],
+[
+"Ancho",
+"38mm"
+],
+[
+"Peso",
+"350-385g"
+],
+[
+"Nivel de juego",
+"Intermedio"
+],
+[
+"Forma",
+"Redonda (Control)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Jugador",
+"Bea González"
+],
+[
+"Material cara",
+"Carbono 15K"
+],
+[
+"Goma",
+"EVA Ultra Speed Soft"
+],
+[
+"Superficie",
+"Lisa"
+]
+]
+},
+"pala-starvie-exodus-gold": {
+"tabla": [
+[
+"Color",
+"Amarillo"
+],
+[
+"Colección",
+"2025"
+],
+[
+"Género",
+"Hombre, Mujer"
+],
+[
+"Ancho",
+"38mm"
+],
+[
+"Peso",
+"350-385g"
+],
+[
+"Nivel de juego",
+"Intermedio"
+],
+[
+"Forma",
+"Redonda (Control)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Jugador",
+"Bea González"
+],
+[
+"Material cara",
+"Carbono 15K"
+],
+[
+"Goma",
+"EVA Ultra Speed Soft"
+],
+[
+"Superficie",
+"Lisa"
+]
+]
+},
+"pala-vibor-a-black-mamba-radical-12k-2": {
+"tabla": [
+[
+"Color",
+"Negro"
+],
+[
+"Colección",
+"2025"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Lagrima (Polivalente)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbono 12K"
+],
+[
+"Goma",
+"EVA"
+],
+[
+"Superficie",
+"Lisa"
+]
+]
+},
+"pala-vibor-a-yarara-radical-12k-2": {
+"tabla": [
+[
+"Nivel de juego",
+"Avanzado"
+]
+]
+},
+"pala-wilson-bela-pro-v3": {
+"tabla": [
+[
+"Color",
+"Negro"
+],
+[
+"Colección",
+"2026"
+],
+[
+"Género",
+"Hombre"
+],
+[
+"Peso",
+"360-375g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Diamante (Potencia)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbono 24K"
+],
+[
+"Goma",
+"Foam"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-wilson-be-la-v3": {
+"tabla": [
+[
+"Color",
+"Negro"
+],
+[
+"Colección",
+"2026"
+],
+[
+"Género",
+"Hombre"
+],
+[
+"Peso",
+"365-375g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Diamante (Potencia)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbono"
+],
+[
+"Goma",
+"Foam"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-wilson-defy-pro-v1-javi-garrido": {
+"tabla": [
+[
+"Color",
+"Negro"
+],
+[
+"Colección",
+"2025"
+],
+[
+"Género",
+"Hombre"
+],
+[
+"Peso",
+"370g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Diamante (Potencia)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbono 15K"
+],
+[
+"Goma",
+"Power Foam"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
+},
+"pala-wilson-defy-v1": {
+"tabla": [
+[
+"Color",
+"Negro"
+],
+[
+"Colección",
+"2025"
+],
+[
+"Peso",
+"370g"
+],
+[
+"Nivel de juego",
+"Avanzado"
+],
+[
+"Forma",
+"Diamante (Potencia)"
+],
+[
+"Marco",
+"Fibra de carbono"
+],
+[
+"Material cara",
+"Carbono 3K"
+],
+[
+"Goma",
+"Power Foam"
+],
+[
+"Superficie",
+"Rugosa"
+]
+]
 }
 }

@@ -7,7 +7,7 @@
 Datos: datos/palas.json y datos/guias.json. Textos legales: contenido/legales.py.
 Solo usa la biblioteca estándar de Python.
 """
-import json, pathlib, re, shutil, sys
+import datetime, json, pathlib, re, shutil, sys
 from html import escape
 from urllib.parse import quote
 
@@ -44,11 +44,14 @@ OTRO = {"es": "en", "en": "es"}
 
 RUTAS = {
     "es": {"home": "", "palas": "palas/", "pala": "palas/{}/", "comparar": "comparar/", "rankings": "rankings/", "ranking": "rankings/{}/",
-           "guias": "guias/", "guia": "guias/{}/", "about": "quien-soy/", "aviso": "aviso-legal/", "priv": "privacidad/", "cook": "cookies/"},
+           "guias": "guias/", "guia": "guias/{}/", "about": "quien-soy/", "aviso": "aviso-legal/", "priv": "privacidad/", "cook": "cookies/",
+           "chollo": "chollo-del-dia/", "codigo": "codigo-bolapadel/"},
     "en": {"home": "en/", "palas": "en/rackets/", "pala": "en/rackets/{}/", "comparar": "en/compare/", "rankings": "en/rankings/", "ranking": "en/rankings/{}/",
-           "guias": "en/guides/", "guia": "en/guides/{}/", "about": "en/about/", "aviso": "en/legal-notice/", "priv": "en/privacy-policy/", "cook": "en/cookie-policy/"},
+           "guias": "en/guides/", "guia": "en/guides/{}/", "about": "en/about/", "aviso": "en/legal-notice/", "priv": "en/privacy-policy/", "cook": "en/cookie-policy/",
+           "chollo": "en/deal-of-the-day/", "codigo": "en/bolapadel-code/"},
 }
-SALIDA = ["index.html", "404.html", "sitemap.xml", "robots.txt", "palas", "comparar", "rankings", "guias", "quien-soy", "quienes-somos", "aviso-legal", "privacidad", "cookies", "en"]
+SALIDA = ["index.html", "404.html", "sitemap.xml", "robots.txt", "palas", "comparar", "rankings", "guias", "quien-soy", "quienes-somos", "aviso-legal", "privacidad", "cookies",
+          "chollo-del-dia", "codigo-bolapadel", "en"]
 
 FORMA = {"es": {"redonda": "Redonda", "lágrima": "Lágrima", "híbrida": "Híbrida", "diamante": "Diamante"},
          "en": {"redonda": "Round", "lágrima": "Teardrop", "híbrida": "Hybrid", "diamante": "Diamond"}}
@@ -108,13 +111,34 @@ T = {
     volver_rankings="← Rankings", rankings_t="Rankings de palas de pádel · PalaReview", rankings_d="Rankings de palas de pádel ordenados con los datos oficiales de cada marca.",
     volver_guias="← Guías", guias_t="Guías para elegir pala de pádel · PalaReview", guias_d="Guías cortas para elegir pala: la forma, el peso y el balance, y qué mirar en tu primera pala.",
     upd="Última actualización: {}", trans="", toc="En esta página", legal="Legal",
-    pie=[("home#buscador", "Buscador"), ("palas", "Palas"), ("rankings", "Rankings"), ("comparar", "Comparar"), ("guias", "Guías"), ("about", "Quién soy")],
+    pie=[("home#buscador", "Buscador"), ("palas", "Palas"), ("chollo", "Chollo del día"), ("rankings", "Rankings"), ("comparar", "Comparar"), ("guias", "Guías"), ("codigo", "Código BOLAPADEL"), ("about", "Quién soy")],
     pie_legal=[("aviso", "Aviso legal"), ("priv", "Privacidad"), ("cook", "Cookies")],
     pie_about="PalaReview es un proyecto de Bola Pádel.", pie_bp="Noticias de pádel en bolapadel.es",
     pie_aff="Algunos enlaces son de afiliado: si compras desde aquí, PalaReview gana una comisión que hace viable el proyecto, y a ti no te cuesta más. Con el código BOLAPADEL tienes un 10 % de descuento en PadelPROShop.",
     no_t="Página no encontrada · PalaReview", no_h="Esta página no existe", no_p="Puede que la haya movido. Empieza por el buscador o mira todas las palas.",
     silueta="Silueta de la {}, forma {}",
     foto_alt="Pala {}", perfil="Forma y balance",
+    # franja del código en todas las páginas (Luis, 4/12: «lo que tienen ellos es lo que quiero»)
+    cint_tx=("−10 %", " en PadelPROShop"), cint_como="Cómo se usa", cint_cho="Chollo del día →", copiar="Copiar", copiado="Copiado",
+    # chollo del día: cada día, una de las palas con más ahorro con BOLAPADEL; debajo, el resto de rebajas
+    cho_t="Chollo del día: una pala de pádel rebajada cada día · PalaReview",
+    cho_d="Cada día, una de las palas con más rebaja de PadelPROShop, con su precio de hoy y lo que pagas con el código BOLAPADEL. Debajo, el resto de rebajas.",
+    cho_h="Chollo del día", cho_lead="Cada día, una de las palas con más rebaja de PadelPROShop. Te enseño lo que pagas con mi código BOLAPADEL.",
+    cho_k="Chollo del {}", meses=["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"], fecha="{d} de {m}",
+    cho_ah="Hoy te ahorras {}", cho_pvp="PVP", cho_tienda="En PadelPROShop", cho_cod="Con BOLAPADEL", cho_ficha="Ver ficha", pct="−{} %",
+    cho_exp="El ahorro es la diferencia entre el PVP y lo que pagas con el código.", cho_como="Cómo se usa el código",
+    cho_viejo="Hoy no he podido comprobar los precios. Míralos en PadelPROShop.",
+    cho_ninguna="Hoy no hay palas rebajadas con stock. Mira todas las palas.",
+    reb_h="Más rebajas de hoy", reb_sub="Otras {} palas rebajadas con stock, de más a menos ahorro con BOLAPADEL.", reb_ah="Te ahorras {}", reb_mas="Ver más rebajas",
+    # cómo usar el código
+    cod_t="Cómo usar el código BOLAPADEL en PadelPROShop · PalaReview",
+    cod_d="Con el código BOLAPADEL pagas un 10 % menos en PadelPROShop, también en palas rebajadas. Desde PalaReview ya va puesto. Así se usa.",
+    cod_h="Cómo usar el código BOLAPADEL", cod_lead="Con BOLAPADEL pagas un 10 % menos en PadelPROShop, también en las palas que ya están rebajadas. Si compras desde PalaReview, el código ya va puesto.",
+    cod_secs=[("Si entras desde PalaReview", ["Todos los botones «Comprar en PadelPROShop» de esta web llevan el código. Al abrir la tienda, el código se queda guardado y se aplica al pagar."],
+               ["Elige tu pala aquí y pulsa «Comprar en PadelPROShop».", "En la tienda, añádela al carrito.", "Al pagar, mira el resumen: el descuento de BOLAPADEL tiene que salir ya restado.", "Si no sale, escribe BOLAPADEL en la casilla del código de descuento."]),
+              ("Si entras directamente en la tienda", ["Escribe BOLAPADEL en la casilla del código de descuento cuando vayas a pagar. El 10 % se resta del precio de venta."], None),
+              ("¿Vale en palas rebajadas?", ["Sí. El 10 % se aplica sobre el precio de venta, también cuando la pala ya está rebajada. Por eso en cada ficha te enseño tres precios: el PVP, el de la tienda y el que pagas con el código."], None),
+              ("Qué gana PalaReview", ["Si compras con el código, PalaReview gana una comisión que hace viable el proyecto. A ti no te cuesta más: pagas un 10 % menos."], None)],
  ),
  "en": dict(
     nav=[("home#buscador", "Finder"), ("palas", "Rackets"), ("rankings", "Rankings"), ("comparar", "Compare"), ("guias", "Guides")],
@@ -162,13 +186,31 @@ T = {
     volver_rankings="← Rankings", rankings_t="Padel racket rankings · PalaReview", rankings_d="Padel racket rankings sorted by each brand's official specs.",
     volver_guias="← Guides", guias_t="Guides to choosing a padel racket · PalaReview", guias_d="Short guides to choosing a racket: shape, weight and balance, and what to look for in your first racket.",
     upd="Last updated: {}", trans="English translation. If it differs from the Spanish version, the Spanish version applies.", toc="On this page", legal="Legal",
-    pie=[("home#buscador", "Finder"), ("palas", "Rackets"), ("rankings", "Rankings"), ("comparar", "Compare"), ("guias", "Guides"), ("about", "About me")],
+    pie=[("home#buscador", "Finder"), ("palas", "Rackets"), ("chollo", "Deal of the day"), ("rankings", "Rankings"), ("comparar", "Compare"), ("guias", "Guides"), ("codigo", "Code BOLAPADEL"), ("about", "About me")],
     pie_legal=[("aviso", "Legal notice"), ("priv", "Privacy"), ("cook", "Cookies")],
     pie_about="PalaReview is a Bola Pádel project.", pie_bp="Padel news at bolapadel.es",
     pie_aff="Some links are affiliate links: if you buy through them, PalaReview earns a commission that keeps the project going, at no extra cost to you. With the code BOLAPADEL you get 10% off at PadelPROShop.",
     no_t="Page not found · PalaReview", no_h="This page doesn't exist", no_p="I may have moved it. Start with the finder or browse all the rackets.",
     silueta="Outline of the {}, {} shape",
     foto_alt="{} padel racket", perfil="Shape and balance",
+    cint_tx=("10% off", " at PadelPROShop"), cint_como="How to use it", cint_cho="Deal of the day →", copiar="Copy", copiado="Copied",
+    cho_t="Deal of the day: a discounted padel racket every day · PalaReview",
+    cho_d="Every day, one of the most discounted rackets at PadelPROShop, with today's price and what you pay with the code BOLAPADEL. Below, the rest of the deals.",
+    cho_h="Deal of the day", cho_lead="Every day, one of the most discounted rackets at PadelPROShop. I show you what you pay with my code BOLAPADEL.",
+    cho_k="Deal for {}", meses=["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], fecha="{d} {m}",
+    cho_ah="You save {} today", cho_pvp="RRP", cho_tienda="At PadelPROShop", cho_cod="With BOLAPADEL", cho_ficha="See specs", pct="−{}%",
+    cho_exp="The saving is the difference between the RRP and what you pay with the code.", cho_como="How to use the code",
+    cho_viejo="I couldn't check the prices today. See them at PadelPROShop.",
+    cho_ninguna="No discounted rackets in stock today. Browse all the rackets.",
+    reb_h="More deals today", reb_sub="{} other discounted rackets in stock, from the biggest saving with BOLAPADEL down.", reb_ah="You save {}", reb_mas="Show more deals",
+    cod_t="How to use the code BOLAPADEL at PadelPROShop · PalaReview",
+    cod_d="With the code BOLAPADEL you pay 10% less at PadelPROShop, sale rackets included. From PalaReview it's already applied. Here's how it works.",
+    cod_h="How to use the code BOLAPADEL", cod_lead="With BOLAPADEL you pay 10% less at PadelPROShop, even on rackets that are already on sale. If you buy from PalaReview, the code is already applied.",
+    cod_secs=[("If you come from PalaReview", ["Every “Buy at PadelPROShop” button on this site carries the code. When the shop opens, the code is saved and applied at checkout."],
+               ["Pick your racket here and tap “Buy at PadelPROShop”.", "In the shop, add it to your basket.", "At checkout, look at the summary: the BOLAPADEL discount should already be taken off.", "If it isn't, type BOLAPADEL in the discount code box."]),
+              ("If you go straight to the shop", ["Type BOLAPADEL in the discount code box when you check out. The 10% comes off the sale price."], None),
+              ("Does it work on sale rackets?", ["Yes. The 10% comes off the sale price, even when the racket is already discounted. That's why every racket page shows three prices: the RRP, the shop's price and what you pay with the code."], None),
+              ("What PalaReview gets", ["If you buy with the code, PalaReview earns a commission that keeps the project going. It costs you nothing extra: you pay 10% less."], None)],
  ),
 }
 
@@ -223,11 +265,11 @@ def peso_txt(p):
     a, b = p["peso"]
     return f"{a} g" if a == b else f"{a}–{b} g"
 
-def compra(p, lang):
+def compra(p, lang, camp="fichas"):
     pre = "/en" if lang == "en" else ""
     dest = f"{pre}/products/{p['handle']}" if p.get("handle") else f"{pre}/search?q={p['busqueda']}"
     return (f"https://padelproshop.com/discount/BOLAPADEL?redirect={quote(dest, safe='')}"
-            f"&utm_source=palareview&utm_medium=web&utm_campaign=fichas&utm_content={p['id']}")
+            f"&utm_source=palareview&utm_medium=web&utm_campaign={camp}&utm_content={p['id']}")
 
 # ------------------------------------------------------------ fotos de las palas
 def foto(p, cur, grande=False):
@@ -423,12 +465,12 @@ def mat_mt(p, lang):
     """« · Carbono» para la línea de datos de tarjetas y resultados (nada si no hay fuente)."""
     return f" · {MATERIAL[lang][p['mat']]}" if p["mat"] else ""
 
-def tarjeta(p, lang, cur):
+def tarjeta(p, lang, cur, camp="fichas"):
     t = T[lang]; url = rel(cur, ruta(lang, "pala", p["slug"]))
     return (f'<article class="card" data-forma="{FORMA_HASH[p["forma"]]}" data-marca="{escape(p["marca"])}" data-nivel="{NIVEL_K.get(tr(p["nivel"], "es"), "avanzado")}" data-mat="{p["mat"] or ""}" data-pow="{p["pow"]}" data-avg="{p["avg"]:g}" data-precio="{p["precio"]:g}" data-prio="{p["prio"]:g}">'
             f'<a class="cd" href="{url}"><div class="mini">{img_pala(p, lang, cur) or dibujo(p["forma"], p["balance_mm"], p["name"], lang)}</div>'
             f'<div><p class="br">{escape(p["marca"])}</p><h3>{escape(p["modelo"])}</h3><p class="mt">{FORMA[lang][p["forma"]]} · {peso_txt(p)} · {escape(tr(p["estilo"], lang))}{mat_mt(p, lang)}</p></div></a>'
-            f'<div class="cf">{pz(p, lang)}<a class="buy sm" href="{escape(compra(p, lang))}" target="_blank" rel="sponsored noopener">{t["ver"]}</a></div></article>')
+            f'<div class="cf">{pz(p, lang)}<a class="buy sm" href="{escape(compra(p, lang, camp))}" target="_blank" rel="sponsored noopener">{t["ver"]}</a></div></article>')
 
 def resultado(p, lang, cur):
     t = T[lang]; url = rel(cur, ruta(lang, "pala", p["slug"]))
@@ -452,7 +494,13 @@ def datos_js(lang, cur, extra=None):
 LOGO = ('<picture><source srcset="{up}img/palareview-logo-oscuro.svg" media="(prefers-color-scheme: dark)">'
         '<img src="{up}img/palareview-logo.svg" alt="PalaReview" width="{w}" height="{h}"></picture>')
 
-def pagina(lang, key, arg, cur, titulo, desc, cuerpo, nav_key=None, jsonld=None, js=False, body_class="", alt=None, og_img=None):
+def cod_btn(lang, clase="cod"):
+    """Botón que copia BOLAPADEL (js/codigo.js). Solo copia el texto: no guarda ni manda nada."""
+    t = T[lang]
+    return (f'<button type="button" class="{clase}" data-copia="BOLAPADEL" data-ok="{t["copiado"]}">'
+            f'<b>BOLAPADEL</b><span class="cp" aria-live="polite">{t["copiar"]}</span></button>')
+
+def pagina(lang, key, arg, cur, titulo, desc, cuerpo, nav_key=None, jsonld=None, js=False, body_class="", alt=None, og_img=None, scripts=()):
     """alt: (key, arg) de la página equivalente en el otro idioma; por defecto, la misma clave."""
     t = T[lang]; o = OTRO[lang]; up = rel(cur, "") if cur else ""
     up = "../" * cur.count("/")
@@ -499,6 +547,10 @@ def pagina(lang, key, arg, cur, titulo, desc, cuerpo, nav_key=None, jsonld=None,
 <nav aria-label="{'Principal' if lang == 'es' else 'Main'}">{nav}</nav>
 <a class="lang" href="{otro_rel}" hreflang="{o}" lang="{o}">{t['otro']}</a>
 </div></header>
+<div class="cint"><div class="in">
+<p>{cod_btn(lang)} <span class="ctx">{t['cint_tx'][0]}<span class="cl">{t['cint_tx'][1]}</span></span> <a class="cc" href="{rel(cur, ruta(lang, 'codigo'))}">{t['cint_como']}</a></p>
+<a class="chl" href="{rel(cur, ruta(lang, 'chollo'))}"{' aria-current="page"' if key == 'chollo' else ''}>{t['cint_cho']}</a>
+</div></div>
 <main>
 {cuerpo}
 </main>
@@ -515,7 +567,8 @@ def pagina(lang, key, arg, cur, titulo, desc, cuerpo, nav_key=None, jsonld=None,
 </div></footer>
 <script type="application/json" id="pr-ptxt">{json.dumps({k: t[k] for k in ("con_cod", "pvp_l", "en_tienda", "con_codigo", "ahorras", "agotada", "precio_nota", "hora_hoy", "hora_dia", "sin_precio", "sin_precio_f")}, ensure_ascii=False).replace("</", "<\\/")}</script>
 <script src="{up}js/precios.js" defer></script>
-{f'<script src="{up}js/sitio.js" defer></script>' if js else ''}
+{f'<script src="{up}js/sitio.js" defer></script>' if js else ''}{''.join(f'{chr(10)}<script src="{up}js/{s}" defer></script>' for s in scripts)}
+<script src="{up}js/codigo.js" defer></script>
 <script src="{up}js/visitas.js" defer></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="{UMAMI_ID}" data-domains="palareview.com" data-do-not-track="true"></script>
 </body>
@@ -775,6 +828,88 @@ def p_about(lang):
     cuerpo = bloque_about(lang, cur, "h1").replace('class="band line"', 'class="band"', 1)
     return cur, pagina(lang, "about", None, cur, t["about_t"], t["about_d"], cuerpo)
 
+# ------------------------------------------------- chollo del día y rebajas de hoy
+# Luis (4/12, tras ver cómo vende la cuenta que más vende en PadelPROShop): «lo que tienen ellos es lo que quiero».
+# Cada día, una de las 7 palas con más ahorro con BOLAPADEL (sobre el PVP), rotando por días; debajo, el resto de rebajas.
+# js/chollo.js hace lo mismo con los precios de hoy y la fecha de Madrid; aquí solo va la versión de la construcción.
+POOL_CHOLLO = 7
+
+def ahorro(p):
+    return round(p["pvp"] - p["precio"], 2) if p["pvp"] else 0
+
+def rebajadas():
+    return sorted([p for p in PALAS if p["hay"] and p["pvp"] and p.get("handle")], key=lambda p: (-ahorro(p), -p["pvp"]))
+
+def dia_n(fecha):
+    """Días desde el 1/1/1970: lo mismo que Date.UTC(…)/864e5 en js/chollo.js."""
+    return datetime.date.fromisoformat(fecha).toordinal() - 719163
+
+def fecha_txt(fecha, lang):
+    d = datetime.date.fromisoformat(fecha)
+    return T[lang]["fecha"].format(d=d.day, m=T[lang]["meses"][d.month - 1])
+
+def bloque_chollo(p, lang, cur, fecha):
+    t = T[lang]; url = rel(cur, ruta(lang, "pala", p["slug"]))
+    pct = round(100 * (1 - p["precio"] / p["pvp"]))
+    return f"""<section class="cho" id="chollo" aria-labelledby="cho-n">
+<a class="chf" data-k="fl" href="{url}" tabindex="-1" aria-hidden="true">{img_pala(p, lang, cur, True, "foto") or dibujo(p["forma"], p["balance_mm"], p["name"], lang)}</a>
+<div class="chi">
+<p class="kick" data-k="kick">{t['cho_k'].format(fecha_txt(fecha, lang))}</p>
+<div><p class="br" data-k="br">{escape(p['marca'])}</p><h2 id="cho-n"><a data-k="nm" href="{url}">{escape(p['modelo'])}</a></h2>
+<p class="mt" data-k="mt">{FORMA[lang][p['forma']]} · {peso_txt(p)} · {escape(tr(p['estilo'], lang))}{mat_mt(p, lang)}</p></div>
+<div data-k="pz"><p class="ahg">{t['cho_ah'].format(f'<b>{eur(ahorro(p), lang)}</b>')}</p>
+<dl class="chp"><div><dt>{t['cho_pvp']}</dt><dd><s>{eur(p['pvp'], lang)}</s></dd></div><div><dt>{t['cho_tienda']}</dt><dd>{eur(p['venta'], lang)}</dd></div>
+<div class="fin"><dt>{t['cho_cod']}</dt><dd><span class="pr big">{eur(p['precio'], lang)}</span> <span class="pct">{t['pct'].format(pct)}</span></dd></div></dl></div>
+<p class="si" data-k="si"{'' if p['si'] else ' hidden'}>{escape(tr(p['si'], lang)) if p['si'] else ''}</p>
+<div class="chb"><a class="buy" data-k="buy" href="{escape(compra(p, lang, 'chollo'))}" target="_blank" rel="sponsored noopener">{t['ver']}</a>
+<a class="ghost" data-k="fi" href="{url}">{t['cho_ficha']}</a></div>
+<p class="aff">{t['aff']} <a href="{rel(cur, ruta(lang, 'codigo'))}">{t['cho_como']}</a></p>
+<p class="pn" data-k="pn">{t['precio_nota']} {t['cho_exp']}</p>
+</div></section>"""
+
+def p_chollo(lang):
+    t = T[lang]; cur = ruta(lang, "chollo")
+    fecha = PRECIOS.get("fecha") or datetime.date.today().isoformat()
+    reb = rebajadas()
+    if reb:
+        pool = reb[:POOL_CHOLLO]; cho = pool[dia_n(fecha) % len(pool)]
+        caja = bloque_chollo(cho, lang, cur, fecha)
+    else:
+        cho = None; caja = f'<section class="cho" id="chollo"><p class="ahg">{t["cho_ninguna"]}</p></section>'
+    resto = [p for p in reb if p is not cho]
+    def item(p):
+        si = f' data-si="{escape(tr(p["si"], lang))}"' if p["si"] else ""
+        oculto = p is cho or resto.index(p) >= POR_TANDA
+        return (f'<div class="rg ofe" data-h="{escape(p["handle"])}"{si}{" data-cho" if p is cho else ""}{" hidden" if oculto else ""}>'
+                f'<p class="para" data-k="ah">{t["reb_ah"].format(eur(ahorro(p), lang))}</p>{tarjeta(p, lang, cur, "chollo")}</div>')
+    items = "".join(item(p) for p in reb)
+    txt = {k: t[k] for k in ("cho_k", "meses", "fecha", "cho_ah", "cho_pvp", "cho_tienda", "cho_cod", "pct", "cho_viejo", "cho_ninguna", "reb_ah", "reb_sub",
+                             "precio_nota", "hora_hoy", "hora_dia", "cho_exp")}
+    cuerpo = f"""<div class="band"><div class="in">
+<h1>{t['cho_h']}</h1><p class="sub">{t['cho_lead']}</p>
+{caja}
+<h2 class="ofh">{t['reb_h']}</h2><p class="sub" id="ofcuenta">{t['reb_sub'].format(len(resto))}</p>
+<div class="grid ofg" id="ofertas">{items}</div>
+<p class="masp"><button type="button" class="ghost" id="masof"{'' if len(resto) > POR_TANDA else ' hidden'}>{t['reb_mas']}</button></p>
+<p class="note">{t['aff']}</p>
+</div></div>
+<script type="application/json" id="ch-txt">{json.dumps(txt, ensure_ascii=False).replace("</", "<\\/")}</script>"""
+    return cur, pagina(lang, "chollo", None, cur, t["cho_t"], t["cho_d"], cuerpo, scripts=("chollo.js",))
+
+def p_codigo(lang):
+    t = T[lang]; cur = ruta(lang, "codigo")
+    secs = "".join(f"<h2>{h}</h2>" + "".join(f"<p>{x}</p>" for x in ps) + (f'<ol class="pasos">{"".join(f"<li>{x}</li>" for x in pasos)}</ol>' if pasos else "")
+                   for h, ps, pasos in t["cod_secs"])
+    links = (f'<a href="{rel(cur, ruta(lang, "chollo"))}">{t["cho_h"]}</a><a href="{rel(cur, ruta(lang, "home"))}#buscador">{t["nav"][0][1]}</a>'
+             f'<a href="{rel(cur, ruta(lang, "palas"))}">{t["ver_todas"]}</a>')
+    cuerpo = f"""<div class="band"><div class="in art">
+<h1>{t['cod_h']}</h1><p class="lead2">{t['cod_lead']}</p>
+<p class="codg">{cod_btn(lang)}</p>
+{secs}
+<div class="links">{links}</div>
+</div></div>"""
+    return cur, pagina(lang, "codigo", None, cur, t["cod_t"], t["cod_d"], cuerpo)
+
 def p_legal(key, lang):
     t = T[lang]; cur = ruta(lang, key); c = legales.CONTENT[lang][key]()
     toc = "".join(f'<a href="#{i}">{ti}</a>' for i, ti, _ in c["sections"])
@@ -811,7 +946,7 @@ def construir():
         elif x.exists(): x.unlink()
     paginas = []
     for lang in LANGS:
-        paginas += [p_home(lang), p_palas(lang), p_comparar(lang), p_rankings(lang), p_guias(lang), p_about(lang)]
+        paginas += [p_home(lang), p_palas(lang), p_comparar(lang), p_rankings(lang), p_guias(lang), p_about(lang), p_chollo(lang), p_codigo(lang)]
         paginas += [p_pala(p, lang) for p in PALAS]
         paginas += [p_ranking(r, lang) for r in RANKINGS]
         paginas += [p_guia(g, lang) for g in GUIAS]

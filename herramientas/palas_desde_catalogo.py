@@ -43,7 +43,7 @@ JUGADORES = {"Ale Galán": "Ale Galán", "Agustín Tapia": "Agustín Tapia", "Ag
              "Gemma Triay": "Gemma Triay", "Paquito Navarro": "Paquito Navarro", "Bea González": "Bea González", "Delfi Brea": "Delfi Brea", "Juanlu Esbri": "Juanlu Esbri",
              "Vero Virseda": "Vero Virseda", "Mike Yanguas": "Mike Yanguas", "Edu Alonso": "Edu Alonso", "Miguel Lamperti": "Miguel Lamperti", "Marina Guinart": "Marina Guinart",
              "Aranzazu Osoro": "Aranzazu Osoro", "Tino Libaak": "Tino Libaak", "Franco Stupaczuk": "Franco Stupaczuk", "Leo Augsburger": "Leo Augsburger", "Alex Chozas": "Alex Chozas",
-             "Sofía Araújo": "Sofía Araújo", "Sanyo Gutiérrez": "Sanyo Gutiérrez", "Tamara Icardo": "Tamara Icardo", "L. Campagnolo": "L. Campagnolo", "A. Sanchez": "A. Sanchez",
+             "Sofía Araújo": "Sofía Araújo", "Sanyo Gutiérrez": "Sanyo Gutiérrez", "Tamara Icardo": "Tamara Icardo", "L. Campagnolo": "L. Campagnolo", "A. Sanchez": "Ari Sánchez",
              "Marta Ortega": "Marta Ortega", "Martita Ortega": "Marta Ortega", "Ari Sánchez": "Ari Sánchez", "Maxi Arce": "Maxi Arce", "Bea Caldera": "Bea Caldera",
              "Carmen Goenaga": "Carmen Goenaga", "Fran Guerrero": "Fran Guerrero", "Andrea Ustero": "Andrea Ustero", "Aimar Goñi": "Aimar Goñi"}
 MARCA = {"Star Vie": "StarVie", "Vibor-a": "Vibor-A", "Nox": "Nox", "LOK": "LOK"}

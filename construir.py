@@ -37,6 +37,9 @@ for _p in PALAS:
     elif _p.get("auto"):
         # sin plantilla (Luis, 4/12: «No puede llevar plantilla!!!»): hasta que tenga su texto propio, la pala enseña solo sus datos
         _p["texto"] = {"es": [], "en": []}; _p["si"] = _p["no"] = ""
+JUG_IGUAL = {"A. Sanchez": "Ari Sánchez"}   # la tienda da a la misma jugadora dos nombres (Arrow Hit Light 2026 y 2027): uno solo, para que el filtro saque todas sus palas
+for _p in PALAS:
+    if _p.get("jugador") in JUG_IGUAL: _p["jugador"] = JUG_IGUAL[_p["jugador"]]
 DESTACADAS = 12   # palas en la portada
 GUIAS = json.loads((RAIZ / "datos/guias.json").read_text(encoding="utf-8"))["guias"]
 LANGS = ("es", "en")
@@ -75,7 +78,7 @@ T = {
                ("juego", "Cómo juegas", [("defiendo", "Defiendo y construyo"), ("todo", "Un poco de todo"), ("ataco", "Ataco y remato")]),
 ],
     nota_buscador="Las ordeno con los datos de cada pala: nivel, forma, balance y precio.", tres="Las tres que mejor encajan",
-    encajan="Las que mejor encajan contigo", encajan_n="{} palas, de la que más encaja a la que menos.", encajan_1="Solo encaja una pala.", aviso_nivel="Ninguna pala de {marca} encaja con tu nivel. Te enseño las suyas que más se acercan.", encajan_0="Ninguna pala encaja con estas respuestas. Prueba con otra marca o con otro jugador.", jug_lbl="Jugador", todos_jug="Todos",
+    encajan="Las que mejor encajan contigo", encajan_n="{} palas, de la que más encaja a la que menos.", encajan_1="Solo encaja una pala.", aviso_nivel="Ninguna pala de {marca} encaja con tu nivel. Te enseño las suyas que más se acercan.", encajan_0="Ninguna pala encaja con estas respuestas. Prueba con otra marca o con otro jugador.", jug_lbl="Jugador", todos_jug="Todos", jug_n="Todas las palas de {jug}: {n}.", jug_1="La pala de {jug}.",
     mas="Ver más palas", atajos_rk="Rankings", atajos_gu="Guías",
     rankings="Rankings", rankings_sub="Ordenados con los datos de cada marca.", ver_ranking="Ver ranking",
     todas="Todas las palas", todas_sub="Cada pala con sus datos oficiales. Filtra por forma, marca, nivel o material, u ordénalas.", chip_todas="Todas",
@@ -150,7 +153,7 @@ T = {
                ("juego", "How you play", [("defiendo", "I defend and build"), ("todo", "A bit of everything"), ("ataco", "I attack and smash")]),
 ],
     nota_buscador="I rank them with each racket's specs: level, shape, balance and price.", tres="The three that fit best",
-    encajan="The ones that suit you best", encajan_n="{} rackets, from best fit down.", encajan_1="Only one racket fits.", aviso_nivel="No {marca} racket fits your level. Here are its closest ones.", encajan_0="No racket fits these answers. Try another brand or another player.", jug_lbl="Player", todos_jug="All",
+    encajan="The ones that suit you best", encajan_n="{} rackets, from best fit down.", encajan_1="Only one racket fits.", aviso_nivel="No {marca} racket fits your level. Here are its closest ones.", encajan_0="No racket fits these answers. Try another brand or another player.", jug_lbl="Player", todos_jug="All", jug_n="All of {jug}'s rackets: {n}.", jug_1="{jug}'s racket.",
     mas="Show more rackets", atajos_rk="Rankings", atajos_gu="Guides",
     rankings="Rankings", rankings_sub="Ranked with each brand's specs.", ver_ranking="See ranking",
     todas="All rackets", todas_sub="Every racket with its official specs. Filter by shape, brand, level or material, or sort them.", chip_todas="All",
@@ -401,8 +404,10 @@ POR_TANDA = 24   # Luis, 4/12: «En la portada aparecen 12 palas. Pon el doble, 
 def encaja(p, st):
     """Palas que entran en la lista del buscador: la marca elegida; quien empieza, sin avanzadas ni tacto duro; quien es avanzado, sin las de iniciación.
     Sin preguntas de peso ni de material (Luis, 4/12: «no dar tantas opciones de filtro»)."""
+    # filtro de jugador (Luis, 4/12: «mete el filtro jugador»): con un jugador elegido salen TODAS sus palas, sin mirar el nivel
+    # (Luis, 4/12, 13:00: «cuando se elija como filtro a un jugador se muestren TODAS las palas de ese jugador, sin tener en cuenta el nivel»)
+    if st.get("jug"): return p.get("jugador") == st["jug"]
     if st.get("marca") and p["marca"] != st["marca"]: return False   # filtro de marca (Luis, 4/12)
-    if st.get("jug") and p.get("jugador") != st["jug"]: return False   # filtro de jugador (Luis, 4/12: «mete el filtro jugador»)
     if st.get("nivel_libre"): return True   # sin las exclusiones de nivel: solo cuando no queda ninguna (busca())
     if st["nivel"] == "empiezo" and (p["adv"] or p["duro"]): return False
     if st["nivel"] == "avanzado" and p["ini"]: return False
@@ -415,7 +420,10 @@ def lista(st):
     En cada tanda, los puestos 1, 5 y 9 son para palas de jugador con stock (la pala de Galán, la de Tapia…):
     las de más valor y, a igual valor, la que más encaja; un jugador por tanda y, sin marca elegida, una marca.
     El resto, por encaje, sin repetir mucho la misma marca: en las tres primeras, dos como mucho; en cada tanda, tres como mucho
-    (si no hay más, se rellena). Lo mismo en js/sitio.js (ordena)."""
+    (si no hay más, se rellena). Lo mismo en js/sitio.js (ordena).
+    Con un jugador elegido: todas sus palas, primero las que hay en stock y, dentro, de más valor a menos."""
+    if st.get("jug"):
+        return sorted((p for p in PALAS if encaja(p, st)), key=lambda p: (not p["hay"], -p["prio"]))
     pun = {p["id"]: puntua(p, st) for p in PALAS}
     resto = sorted((p for p in PALAS if encaja(p, st)), key=lambda p: -pun[p["id"]])
     cand = sorted((p for p in resto if p.get("jugador") and p["hay"]), key=lambda p: (-p["prio"], -pun[p["id"]]))
@@ -597,7 +605,7 @@ def p_home(lang):
 <div class="qs">{qs}</div>
 </div></div>
 <div class="band" id="resultados"><div class="in">
-<div class="rhead"><h2>{t['encajan']}</h2><p class="sub" id="rcuenta" data-plantilla="{escape(t['encajan_n'])}" data-uno="{escape(t['encajan_1'])}" data-cero="{escape(t['encajan_0'])}" data-aviso-nivel="{escape(t['aviso_nivel'])}">{t['encajan_n'].format(len(todas))}</p></div>
+<div class="rhead"><h2>{t['encajan']}</h2><p class="sub" id="rcuenta" data-plantilla="{escape(t['encajan_n'])}" data-uno="{escape(t['encajan_1'])}" data-cero="{escape(t['encajan_0'])}" data-aviso-nivel="{escape(t['aviso_nivel'])}" data-jug-n="{escape(t['jug_n'])}" data-jug-uno="{escape(t['jug_1'])}">{t['encajan_n'].format(len(todas))}</p></div>
 <div class="res" id="res" aria-live="polite">{''.join(resultado(p, lang, cur) for p in todas[:POR_TANDA])}</div>
 <p class="masp"><button type="button" class="ghost" id="mas"{'' if len(todas) > POR_TANDA else ' hidden'}>{t['mas']}</button></p>
 <p class="note">{t['nota_buscador']}</p>

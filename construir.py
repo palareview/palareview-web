@@ -28,6 +28,12 @@ PRECIOS = json.loads(_PRF.read_text(encoding="utf-8")) if _PRF.exists() else {"f
 UMAMI_ID = "7a0e7b7c-2429-4d78-9398-c76fee5f1a69"
 DESCUENTO = 10   # % del código BOLAPADEL sobre el precio de venta (también en palas rebajadas)
 PALAS = _MANUALES + [p for p in _CATALOGO if p.get("handle") not in _h]   # las fichas hechas a mano mandan
+# textos escritos a mano para palas del catálogo (Luis, 4/12: las descripciones de plantilla se repetían).
+# Mandan sobre texto, si y no del catálogo; los datos técnicos siguen saliendo del catálogo.
+TEXTOS = json.loads((RAIZ / "datos/textos.json").read_text(encoding="utf-8"))["palas"]
+for _p in PALAS:
+    if _p["id"] in TEXTOS:
+        _p.update(TEXTOS[_p["id"]]); _p["texto_propio"] = True
 DESTACADAS = 12   # palas en la portada
 GUIAS = json.loads((RAIZ / "datos/guias.json").read_text(encoding="utf-8"))["guias"]
 LANGS = ("es", "en")
@@ -574,8 +580,11 @@ def p_pala(p, lang):
     boton = t["ver_tienda"] if p.get("handle") else t["buscar_tienda"]
     pc = f'{FORMA[lang][p["forma"]]} · {peso_txt(p)}' + ("" if p["balance_mm"] else f' · balance {escape(tr(p["balance"], lang).lower())}')
     ft = img_pala(p, lang, cur, True, "foto")
-    plate = (f'{ft}<figure class="perfil">{dibujo(p["forma"], p["balance_mm"], p["name"], lang, 2)}<figcaption>{t["perfil"]}</figcaption></figure>'
-             if ft else dibujo(p["forma"], p["balance_mm"], p["name"], lang, 2))
+    # ficha más corta (Luis, 4/12): con foto, el dibujo de forma y balance va pequeño junto a las barras
+    plate = ft or dibujo(p["forma"], p["balance_mm"], p["name"], lang, 2)
+    sil = f'<figure class="sil">{dibujo(p["forma"], p["balance_mm"], p["name"], lang, 1)}<figcaption>{t["perfil"]}</figcaption></figure>' if ft else ""
+    barras = f'{ax(*t["ejes"][0], p["pow"], lang)}{ax(*t["ejes"][1], wpos(p), lang)}<p class="note">{t["ejes_nota_sin"] if p.get("bal_estimado") else t["ejes_nota"]}</p>'
+    axes = f'<div class="axes con">{sil}<div class="bars">{barras}</div></div>' if sil else f'<div class="axes">{barras}</div>'
     cuerpo = f"""<div class="band"><div class="in">
 <a class="back" href="{rel(cur, ruta(lang, 'palas'))}">{t['volver_palas']}</a>
 <div class="pg"><div class="plate">{plate}<p class="pc">{pc}</p></div>
@@ -587,7 +596,7 @@ def p_pala(p, lang):
 <a class="buy" href="{escape(compra(p, lang))}" target="_blank" rel="sponsored noopener">{boton}</a>
 <a class="ghost" href="{rel(cur, ruta(lang, 'comparar'))}#{p['id']}">{t['comparar_btn']}</a>
 <p class="aff">{t['aff']}</p></div>
-<div class="axes">{ax(*t['ejes'][0], p['pow'], lang)}{ax(*t['ejes'][1], wpos(p), lang)}<p class="note">{t['ejes_nota_sin'] if p.get('bal_estimado') else t['ejes_nota']}</p></div>
+{axes}
 <h2>{t['asi']}</h2>{''.join(f'<p>{escape(x)}</p>' for x in p['texto'][lang])}
 <div class="fit"><div><h3>{t['si']}</h3><p>{escape(tr(p['si'], lang))}</p></div><div><h3>{t['no']}</h3><p>{escape(tr(p['no'], lang))}</p></div></div>
 <h2>{t['tecnica']}</h2><dl class="spec">{spec}</dl><p class="src">{t['datos'].format(escape(tr(p['fuentes'], lang)))}</p></div></div>

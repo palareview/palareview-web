@@ -1,0 +1,665 @@
+{
+ "_nota": "Textos escritos a mano para palas del catálogo (Luis, 4/12/2026: las descripciones de plantilla se repetían). Mandan sobre texto, si y no de datos/palas-catalogo.json; los datos técnicos siguen saliendo del catálogo. Solo datos de la tienda y de la marca, nada copiado. Primera tanda: las 30 de más valor.",
+ "palas": {
+  "nox-at10-genius-12k-xtrem-2027": {
+   "texto": {
+    "es": [
+     "La AT10 de Agustín Tapia para 2027, con cara de carbono 12K Alum Xtrem.",
+     "Es lágrima: el punto dulce queda a media altura. Puedes atacar sin quedarte vendido cuando toca defender.",
+     "Su gemela es la AT10 Genius 18K Alum: misma forma, mismo peso (360–375 g), mismo núcleo MLD Black EVA y misma rugosidad Dual Spin. Solo cambia la cara. La tienda le da tacto intermedio."
+    ],
+    "en": [
+     "Agustín Tapia's AT10 for 2027, with a 12K Alum Xtrem carbon face.",
+     "It's a teardrop: the sweet spot sits in the middle. You can attack without being left exposed when it's time to defend.",
+     "Its twin is the AT10 Genius 18K Alum: same shape, same weight (360–375 g), same MLD Black EVA core and same Dual Spin texture. Only the face changes. The shop lists a medium feel."
+    ]
+   },
+   "si": {
+    "es": "Quieres la pala de Tapia y juegas igual de fondo que en la red.",
+    "en": "You want Tapia's racket and play as much from the back as at the net."
+   },
+   "no": {
+    "es": "Buscas una pala de remate: para eso está la Genius Attack, de diamante.",
+    "en": "You're after a smash racket: that's what the Genius Attack is for, a diamond."
+   }
+  },
+  "nox-at10-genius-18k-alum-2027": {
+   "texto": {
+    "es": [
+     "La versión 2027 de la AT10 Genius 18K Alum, la lágrima de Agustín Tapia.",
+     "18K quiere decir que cada hilo de carbono de la cara lleva 18.000 filamentos. Es lo único que la separa de la Genius 12K Xtrem: forma, peso, núcleo y rugosidad son los mismos.",
+     "Marco de fibra de carbono, núcleo MLD Black EVA y tacto intermedio, según la tienda. Pesa entre 360 y 375 g."
+    ],
+    "en": [
+     "The 2027 version of the AT10 Genius 18K Alum, Agustín Tapia's teardrop.",
+     "18K means each carbon thread in the face has 18,000 filaments. That's the only thing separating it from the Genius 12K Xtrem: shape, weight, core and texture are the same.",
+     "Carbon fibre frame, MLD Black EVA core and a medium feel, according to the shop. It weighs between 360 and 375 g."
+    ]
+   },
+   "si": {
+    "es": "Te va la lágrima de Tapia y prefieres cara de carbono 18K.",
+    "en": "You like Tapia's teardrop and prefer an 18K carbon face."
+   },
+   "no": {
+    "es": "Buscas algo ligero: no baja de 360 g.",
+    "en": "You want something light: it doesn't go below 360 g."
+   }
+  },
+  "nox-at10-genius-attack-12k-xtrem-2027": {
+   "texto": {
+    "es": [
+     "La AT10 de Tapia para atacar. Deja la lágrima y pasa a diamante, con balance alto según la tienda.",
+     "Más peso arriba ayuda en la bandeja y en el remate. A cambio, las bolas bajas cuestan más.",
+     "Por dentro es como la Genius 12K Xtrem: cara de carbono 12K Alum Xtrem, núcleo MLD Black EVA y rugosidad Dual Spin. La diferencia está en la forma."
+    ],
+    "en": [
+     "Tapia's AT10 for attacking. It swaps the teardrop for a diamond, with a high balance according to the shop.",
+     "More weight up top helps with the bandeja and the smash. The trade-off: low balls are harder.",
+     "Inside it's like the Genius 12K Xtrem: 12K Alum Xtrem carbon face, MLD Black EVA core and Dual Spin texture. The difference is the shape."
+    ]
+   },
+   "si": {
+    "es": "Te gusta la AT10, pero quieres más pegada arriba.",
+    "en": "You like the AT10 but want more punch up top."
+   },
+   "no": {
+    "es": "Defiendes mucho desde el fondo: la Genius de lágrima te da más margen.",
+    "en": "You defend a lot from the back: the teardrop Genius gives you more margin."
+   }
+  },
+  "nox-at10-genius-attack-18k-2027": {
+   "texto": {
+    "es": [
+     "Diamante y balance alto, como la Attack 12K Xtrem. Aquí la cara es de carbono 18K aluminizado.",
+     "Con las cuatro AT10 Genius de 2027, la elección es sencilla: lágrima o diamante, y cara 12K o 18K. Esta es diamante y 18K.",
+     "Marco de fibra de carbono, núcleo MLD Black EVA, rugosidad Dual Spin y tacto intermedio. Pesa de 360 a 375 g."
+    ],
+    "en": [
+     "Diamond and high balance, like the Attack 12K Xtrem. Here the face is 18K aluminised carbon.",
+     "With the four AT10 Genius for 2027, the choice is simple: teardrop or diamond, and a 12K or 18K face. This one is diamond and 18K.",
+     "Carbon fibre frame, MLD Black EVA core, Dual Spin texture and a medium feel. It weighs 360 to 375 g."
+    ]
+   },
+   "si": {
+    "es": "Rematas mucho y prefieres cara de carbono 18K.",
+    "en": "You smash a lot and prefer an 18K carbon face."
+   },
+   "no": {
+    "es": "Las palas con el peso arriba te cansan el brazo.",
+    "en": "Head-heavy rackets tire your arm."
+   }
+  },
+  "babolat-viper-3-1-2027": {
+   "texto": {
+    "es": [
+     "La Viper de Juan Lebrón para 2027. Diamante, 370 g y núcleo Hard EVA.",
+     "Goma dura y mucho peso: la bola sale cuando la golpeas con ganas, no sola. Es una pala para quien tiene brazo y técnica.",
+     "Cara de carbono 3K y rugosidad 3D. La tienda no publica el balance. Si quieres la misma forma con un tacto más blando, está la Viper Soft 3.1."
+    ],
+    "en": [
+     "Juan Lebrón's Viper for 2027. Diamond, 370 g and a Hard EVA core.",
+     "Hard rubber and plenty of weight: the ball comes off when you hit it with intent, not on its own. It's a racket for players with arm speed and technique.",
+     "3K carbon face and 3D rough texture. The shop doesn't publish the balance. If you want the same shape with a softer feel, there's the Viper Soft 3.1."
+    ]
+   },
+   "si": {
+    "es": "Pegas fuerte y quieres una pala dura que te devuelva todo lo que le metes.",
+    "en": "You hit hard and want a firm racket that gives back everything you put in."
+   },
+   "no": {
+    "es": "Buscas un tacto blando: mira la Viper Soft 3.1.",
+    "en": "You want a soft feel: look at the Viper Soft 3.1."
+   }
+  },
+  "siux-electra-pro-2027": {
+   "texto": {
+    "es": [
+     "La Electra de Franco Stupaczuk. Lágrima de balance medio: el peso ni se va arriba ni se queda abajo.",
+     "Cara de carbono 3K SC Power y goma EVA Mid. La tienda habla de tacto firme.",
+     "La Electra Elite 2027 tiene la misma forma, el mismo balance y la misma goma. Cambia la cara: 3K SC Comfort. Sale en dos colores, Red y White."
+    ],
+    "en": [
+     "Franco Stupaczuk's Electra. A teardrop with a medium balance: the weight doesn't drift to the top or stay at the bottom.",
+     "3K SC Power carbon face and EVA Mid rubber. The shop describes a firm feel.",
+     "The Electra Elite 2027 has the same shape, balance and rubber. The face changes: 3K SC Comfort. It comes in two colours, Red and White."
+    ]
+   },
+   "si": {
+    "es": "Juegas de todo y te gusta notar la bola firme en la pala.",
+    "en": "You play a bit of everything and like feeling the ball firm on the racket."
+   },
+   "no": {
+    "es": "Quieres una pala blanda que te ayude en las bolas lentas.",
+    "en": "You want a soft racket that helps on slow balls."
+   }
+  },
+  "siux-fenix-pro-2027": {
+   "texto": {
+    "es": [
+     "Lleva el nombre de Leo Augsburger. Diamante, balance alto y goma EVA Hard: todo empuja hacia el remate.",
+     "Frente a la Fenix Pro 2026 cambia la cara, de carbono 12K a 3K SC Power, y la rugosidad pasa a 3D.",
+     "Pesa de 355 a 375 g. Colores: Black y Purple."
+    ],
+    "en": [
+     "It carries Leo Augsburger's name. Diamond, high balance and EVA Hard rubber: everything pushes towards the smash.",
+     "Compared with the Fenix Pro 2026, the face changes from 12K carbon to 3K SC Power, and the texture becomes 3D.",
+     "It weighs 355 to 375 g. Colours: Black and Purple."
+    ]
+   },
+   "si": {
+    "es": "Vives en la red y quieres cerrar los puntos por arriba.",
+    "en": "You live at the net and want to close points from above."
+   },
+   "no": {
+    "es": "Aún estás afinando la técnica: un diamante con balance alto castiga los golpes descentrados.",
+    "en": "You're still polishing your technique: a high-balance diamond punishes off-centre hits."
+   }
+  },
+  "siux-obsidian-pro-2027": {
+   "texto": {
+    "es": [
+     "De las cinco Pro de Siux para 2027, es la única con balance bajo.",
+     "Peso abajo y goma EVA Soft: se mueve rápido y la bola sale sin apretar. Es lágrima, así que no renuncia a atacar.",
+     "Cara de carbono 16K y rugosidad 3D. La Obsidian Elite 2027 comparte forma, balance y goma, con cara 3K SC Comfort. Colores: Black y Silver."
+    ],
+    "en": [
+     "Of Siux's five Pro rackets for 2027, it's the only one with a low balance.",
+     "Weight down low and EVA Soft rubber: it moves quickly and the ball comes off without forcing it. It's a teardrop, so it doesn't give up on attacking.",
+     "16K carbon face and 3D texture. The Obsidian Elite 2027 shares the shape, balance and rubber, with a 3K SC Comfort face. Colours: Black and Silver."
+    ]
+   },
+   "si": {
+    "es": "Defiendes, contraatacas y quieres una pala rápida en la red.",
+    "en": "You defend, counter-attack and want a quick racket at the net."
+   },
+   "no": {
+    "es": "Buscas pegada arriba: aquí el peso está abajo.",
+    "en": "You want punch up top: here the weight sits low."
+   }
+  },
+  "siux-pegasus-pro-2027": {
+   "texto": {
+    "es": [
+     "El modelo de Alex Chozas. Lágrima de balance medio con goma EVA Hard y tacto duro, según la tienda.",
+     "Una goma dura da poco regalo en los golpes lentos y mucho control cuando aprietas. Pide brazo.",
+     "Cara de carbono 12K y rugosidad 3D. La Pegasus Elite 2027 lleva la misma goma y el mismo tacto, con cara 3K SC Comfort. Colores: Black y Silver."
+    ],
+    "en": [
+     "Alex Chozas's model. A medium-balance teardrop with EVA Hard rubber and a hard feel, according to the shop.",
+     "Hard rubber gives little help on slow shots and plenty of control when you swing hard. It needs arm speed.",
+     "12K carbon face and 3D texture. The Pegasus Elite 2027 has the same rubber and feel, with a 3K SC Comfort face. Colours: Black and Silver."
+    ]
+   },
+   "si": {
+    "es": "Juegas en toda la pista, golpeas fuerte y te gusta el tacto duro.",
+    "en": "You play all over the court, hit hard and like a hard feel."
+   },
+   "no": {
+    "es": "Buscas salida de bola fácil en los golpes lentos.",
+    "en": "You want easy ball exit on slow shots."
+   }
+  },
+  "siux-valkiria-pro-2027": {
+   "texto": {
+    "es": [
+     "El modelo de Sofía Araújo y la más ligera de las Pro de Siux para 2027: 340–360 g. Las otras cuatro van de 355 a 375 g.",
+     "Lágrima de balance medio con goma EVA Soft y tacto medio. Fácil de mover y con salida de bola.",
+     "Cara de carbono 12K y rugosidad 3D. La Valkiria Elite 2027 es la misma idea con cara 3K SC Comfort."
+    ],
+    "en": [
+     "Sofía Araújo's model and the lightest of Siux's Pro rackets for 2027: 340–360 g. The other four range from 355 to 375 g.",
+     "A medium-balance teardrop with EVA Soft rubber and a medium feel. Easy to move, with good ball exit.",
+     "12K carbon face and 3D texture. The Valkiria Elite 2027 is the same idea with a 3K SC Comfort face."
+    ]
+   },
+   "si": {
+    "es": "Quieres una pala de nivel avanzado con menos peso en la mano.",
+    "en": "You want an advanced racket with less weight in your hand."
+   },
+   "no": {
+    "es": "Buscas una pala pesada y dura para rematar.",
+    "en": "You want a heavy, hard racket for smashing."
+   }
+  },
+  "adidas-arrow-hit-pro-edt-2026": {
+   "texto": {
+    "es": [
+     "La tienda da cara ASC, un carbono de Adidas, solo a esta Arrow Hit.",
+     "Es diamante, pero con balance equilibrado según la tienda. No lleva el peso tan arriba como otras diamantes de ataque.",
+     "Pesa de 360 a 375 g. Goma EVA Soft Performance, la misma que el resto de Arrow Hit, y superficie rugosa."
+    ],
+    "en": [
+     "The shop lists an ASC face, an Adidas carbon, only on this Arrow Hit.",
+     "It's a diamond, but with a balanced weight according to the shop. The weight isn't as far up as on other attacking diamonds.",
+     "It weighs 360 to 375 g. EVA Soft Performance rubber, the same as the rest of the Arrow Hit line, and a rough surface."
+    ]
+   },
+   "si": {
+    "es": "Quieres una diamante para atacar sin todo el peso en la cabeza.",
+    "en": "You want a diamond for attacking without all the weight in the head."
+   },
+   "no": {
+    "es": "Juegas sobre todo desde el fondo: mira la Arrow Hit Ctrl, que es redonda.",
+    "en": "You mostly play from the back: look at the Arrow Hit Ctrl, which is round."
+   }
+  },
+  "bullpadel-hack-05-hybrid-2027": {
+   "texto": {
+    "es": [
+     "La Hack para quien no vive solo del remate. La Hack 05 es diamante; la Hybrid es lágrima.",
+     "Es la única lágrima de las Hack 05 que tengo en la web. Pesa de 365 a 375 g, como sus hermanas.",
+     "Cara de carbono 18K, núcleo MultiEVA, rugosidad 3D y tacto intermedio, según la tienda."
+    ],
+    "en": [
+     "The Hack for players who don't live on the smash alone. The Hack 05 is a diamond; the Hybrid is a teardrop.",
+     "It's the only teardrop among the Hack 05 rackets on the site. It weighs 365 to 375 g, like its sisters.",
+     "18K carbon face, MultiEVA core, 3D texture and a medium feel, according to the shop."
+    ]
+   },
+   "si": {
+    "es": "Te gusta la Hack, pero quieres más margen cuando toca defender.",
+    "en": "You like the Hack but want more margin when you have to defend."
+   },
+   "no": {
+    "es": "Buscas la pegada pura de la Hack 05.",
+    "en": "You want the pure punch of the Hack 05."
+   }
+  },
+  "bullpadel-vertex-05-geo-2027": {
+   "texto": {
+    "es": [
+     "La Vertex 05 con cara de carbono 3K. La Vertex 05 2027 lleva 12K.",
+     "Comparte con ella forma de diamante, 365–375 g, núcleo MultiEVA y rugosidad Top Spin. La tienda no publica el balance de la GEO.",
+     "Frente a la Vertex 05 Geo de 2026, cambia la superficie: aquella era rugosa y esta lleva el acabado Top Spin."
+    ],
+    "en": [
+     "The Vertex 05 with a 3K carbon face. The Vertex 05 2027 uses 12K.",
+     "It shares the diamond shape, 365–375 g, MultiEVA core and Top Spin texture with it. The shop doesn't publish the GEO's balance.",
+     "Compared with the 2026 Vertex 05 Geo, the surface changes: that one was rough and this one has the Top Spin finish."
+    ]
+   },
+   "si": {
+    "es": "Quieres una Vertex de ataque y prefieres cara de carbono 3K.",
+    "en": "You want an attacking Vertex and prefer a 3K carbon face."
+   },
+   "no": {
+    "es": "Quieres una pala de control: es diamante, hecha para atacar.",
+    "en": "You want a control racket: it's a diamond, made for attacking."
+   }
+  },
+  "nox-ea10-ventus-hybrid-12k-xtrem-2027": {
+   "texto": {
+    "es": [
+     "La Ventus de Edu Alonso. Lágrima con balance medio: la tienda la da como equilibrada.",
+     "El núcleo MLD Black EVA y la rugosidad Dual Spin son los mismos que en las AT10 Genius de 2027. La cara es de carbono 12K Xtrem y el tacto, intermedio.",
+     "Pesa de 360 a 375 g. Si te sobra peso, la Ventus Hybrid 12K Lite baja a 350–360 g."
+    ],
+    "en": [
+     "Edu Alonso's Ventus. A teardrop with a medium balance: the shop lists it as balanced.",
+     "The MLD Black EVA core and Dual Spin texture are the same as on the 2027 AT10 Genius. The face is 12K Xtrem carbon and the feel is medium.",
+     "It weighs 360 to 375 g. If that's too much, the Ventus Hybrid 12K Lite drops to 350–360 g."
+    ]
+   },
+   "si": {
+    "es": "Buscas una lágrima equilibrada para jugar en todas las zonas de la pista.",
+    "en": "You want a balanced teardrop to play from every part of the court."
+   },
+   "no": {
+    "es": "Quieres irte a un extremo: control puro o pegada pura.",
+    "en": "You want to go to an extreme: pure control or pure power."
+   }
+  },
+  "nox-ml10-ventus-control-3k-2027": {
+   "texto": {
+    "es": [
+     "El modelo de Miguel Lamperti. Se llama Control, pero es una lágrima de balance medio y la tienda la pone como polivalente.",
+     "Es la única Ventus de 2027 con núcleo HR3 Black EVA; las demás llevan MLD Black EVA. La tienda le da tacto seco: notas el golpe directo, con poca amortiguación.",
+     "Cara de carbono 3K, rugosidad Dual Spin y 360–375 g."
+    ],
+    "en": [
+     "Miguel Lamperti's model. It's called Control, but it's a medium-balance teardrop and the shop lists it as all-round.",
+     "It's the only 2027 Ventus with an HR3 Black EVA core; the others use MLD Black EVA. The shop gives it a dry feel: you feel the hit directly, with little cushioning.",
+     "3K carbon face, Dual Spin texture and 360–375 g."
+    ]
+   },
+   "si": {
+    "es": "Te gusta notar la bola seca y ganar los puntos colocando.",
+    "en": "You like a dry feel on the ball and win points with placement."
+   },
+   "no": {
+    "es": "Quieres una pala blanda que haga el trabajo por ti.",
+    "en": "You want a soft racket that does the work for you."
+   }
+  },
+  "bullpadel-hack-05-2027": {
+   "texto": {
+    "es": [
+     "Como la Hack 04, la Hack 05 es diamante. La tienda le da balance alto: 26,5 cm.",
+     "Frente a la Hack 04 de 2026 repite peso (365–375 g), cara Tricarbon 18K y núcleo MultiEVA. Cambia la superficie, que ahora es rugosa 3D. Tacto intermedio.",
+     "Si prefieres una cara de carbono y vidrio, la Hack 05 Comfort tiene la misma forma con Fibrix."
+    ],
+    "en": [
+     "Like the Hack 04, the Hack 05 is a diamond. The shop gives it a high balance: 26.5 cm.",
+     "Compared with the 2026 Hack 04 it keeps the weight (365–375 g), the Tricarbon 18K face and the MultiEVA core. The surface changes and is now 3D rough. Medium feel.",
+     "If you prefer a carbon-and-glass face, the Hack 05 Comfort has the same shape with Fibrix."
+    ]
+   },
+   "si": {
+    "es": "Rematas mucho y quieres el peso arriba.",
+    "en": "You smash a lot and want the weight up top."
+   },
+   "no": {
+    "es": "Necesitas una pala rápida para las voleas: el balance alto se nota.",
+    "en": "You need a quick racket for volleys: the high balance shows."
+   }
+  },
+  "bullpadel-neuron-02-2027": {
+   "texto": {
+    "es": [
+     "La Neuron 02 de 2027 es lágrima. Su hermana, la Neuron 02 Edge, es diamante.",
+     "Balance medio (25,5 cm según la tienda), goma Hard EVA y tacto firme. Una lágrima dura, para quien manda en el punto con control.",
+     "Cara X-Tend Carbon 3K y superficie 3D Grain. Pesa de 365 a 375 g."
+    ],
+    "en": [
+     "The 2027 Neuron 02 is a teardrop. Its sister, the Neuron 02 Edge, is a diamond.",
+     "Medium balance (25.5 cm according to the shop), Hard EVA rubber and a firm feel. A hard teardrop for players who control the point.",
+     "X-Tend Carbon 3K face and 3D Grain surface. It weighs 365 to 375 g."
+    ]
+   },
+   "si": {
+    "es": "Quieres una lágrima firme para jugar de todo con control.",
+    "en": "You want a firm teardrop to play everything with control."
+   },
+   "no": {
+    "es": "Buscas una goma blanda y cómoda.",
+    "en": "You want soft, comfortable rubber."
+   }
+  },
+  "bullpadel-neuron-02-edge-2027": {
+   "texto": {
+    "es": [
+     "La Neuron para atacar: diamante y balance alto.",
+     "Frente a la Edge de 2026 cambian dos cosas: la goma pasa de MultiEVA a Hard EVA y la superficie deja de ser lisa, ahora es 3D Grain.",
+     "Misma cara que la Neuron 02, X-Tend Carbon 3K. Pesa de 365 a 375 g."
+    ],
+    "en": [
+     "The Neuron for attacking: diamond and high balance.",
+     "Compared with the 2026 Edge, two things change: the rubber goes from MultiEVA to Hard EVA and the surface is no longer smooth, it's now 3D Grain.",
+     "Same face as the Neuron 02, X-Tend Carbon 3K. It weighs 365 to 375 g."
+    ]
+   },
+   "si": {
+    "es": "Pegas fuerte y quieres una diamante dura con superficie rugosa.",
+    "en": "You hit hard and want a hard diamond with a rough surface."
+   },
+   "no": {
+    "es": "Te gusta defender desde el fondo: la Neuron 02, de lágrima, te irá mejor.",
+    "en": "You like defending from the back: the teardrop Neuron 02 will suit you better."
+   }
+  },
+  "starvie-eternal-2027": {
+   "texto": {
+    "es": [
+     "Lleva el nombre de Sanyo Gutiérrez. Lágrima de 350 a 370 g: empieza por debajo de muchas avanzadas.",
+     "Cara 18K Carbon Hybrid, núcleo M-EVA Balance y rugosidad Top Spin. La tienda no publica el balance.",
+     "Comparte cara y núcleo con la Triton T-One, que es diamante. Si dudas entre las dos, la forma decide: lágrima para todo, diamante para atacar."
+    ],
+    "en": [
+     "It carries Sanyo Gutiérrez's name. A teardrop from 350 to 370 g: it starts lighter than many advanced rackets.",
+     "18K Carbon Hybrid face, M-EVA Balance core and Top Spin texture. The shop doesn't publish the balance.",
+     "It shares the face and core with the Triton T-One, which is a diamond. If you're torn between them, the shape decides: teardrop for everything, diamond for attacking."
+    ]
+   },
+   "si": {
+    "es": "Construyes los puntos con colocación y quieres una lágrima para todo.",
+    "en": "You build points with placement and want an all-round teardrop."
+   },
+   "no": {
+    "es": "Buscas una pala de remate con el peso arriba.",
+    "en": "You want a smash racket with the weight up top."
+   }
+  },
+  "bullpadel-xplo-02-2027": {
+   "texto": {
+    "es": [
+     "Diamante, balance alto y 365–375 g. La Xplo sigue siendo una pala para pegar.",
+     "Respecto a la Xplo de 2026, la cara pasa de carbono 12K a X-Tend Carbon 3K y la superficie, a 3D Grain. El núcleo sigue siendo MultiEVA.",
+     "La Xplo 02 Comfort tiene la misma forma con cara Fibrix, de carbono y vidrio."
+    ],
+    "en": [
+     "Diamond, high balance and 365–375 g. The Xplo is still a racket for hitting hard.",
+     "Compared with the 2026 Xplo, the face goes from 12K carbon to X-Tend Carbon 3K and the surface to 3D Grain. The core is still MultiEVA.",
+     "The Xplo 02 Comfort has the same shape with a Fibrix face, carbon and glass."
+    ]
+   },
+   "si": {
+    "es": "Buscas pegada y no te asusta una pala con el peso arriba.",
+    "en": "You want power and a head-heavy racket doesn't scare you."
+   },
+   "no": {
+    "es": "Necesitas una pala que perdone: diamante y balance alto dejan poco margen.",
+    "en": "You need a forgiving racket: diamond plus high balance leaves little margin."
+   }
+  },
+  "starvie-raptor-plus-2027": {
+   "texto": {
+    "es": [
+     "La única StarVie de la web con cara 3D Carbon.",
+     "Lágrima polivalente de 350 a 370 g, con núcleo M-EVA Balance, el mismo que la Eternal, y superficie rugosa.",
+     "La tienda no publica el balance. Es para quien quiere una StarVie que valga para atacar y para defender."
+    ],
+    "en": [
+     "The only StarVie on the site with a 3D Carbon face.",
+     "An all-round teardrop from 350 to 370 g, with an M-EVA Balance core, the same as the Eternal, and a rough surface.",
+     "The shop doesn't publish the balance. It's for players who want a StarVie that works for both attack and defence."
+    ]
+   },
+   "si": {
+    "es": "Quieres una StarVie de nivel para jugar en toda la pista.",
+    "en": "You want an advanced StarVie to play all over the court."
+   },
+   "no": {
+    "es": "Necesitas una redonda que perdone: esta es lágrima y de nivel avanzado.",
+    "en": "You need a forgiving round racket: this is an advanced teardrop."
+   }
+  },
+  "oxdog-ultimate-pro-light-2027": {
+   "texto": {
+    "es": [
+     "La Ultimate de Oxdog en versión ligera: 350 g. La Ultimate Pro de 2026 pesa 365 g y la Pro + llega a 370.",
+     "Sigue siendo diamante con balance alto. La idea de ataque se mantiene, con menos peso que mover.",
+     "Cara HES Carbon 8K y goma media-dura. La tienda la pone en nivel avanzado; las Ultimate de 2026, en intermedio."
+    ],
+    "en": [
+     "Oxdog's Ultimate in a light version: 350 g. The 2026 Ultimate Pro weighs 365 g and the Pro + reaches 370.",
+     "It's still a high-balance diamond. The attacking idea stays, with less weight to move.",
+     "HES Carbon 8K face and medium-hard rubber. The shop lists it as advanced; the 2026 Ultimates as intermediate."
+    ]
+   },
+   "si": {
+    "es": "Te gusta atacar, pero las palas de 365–375 g te pesan.",
+    "en": "You like attacking, but 365–375 g rackets feel heavy."
+   },
+   "no": {
+    "es": "Buscas una pala de control.",
+    "en": "You want a control racket."
+   }
+  },
+  "starvie-black-titan-blue-2027": {
+   "texto": {
+    "es": [
+     "Lágrima, pero con balance alto según la tienda: el peso tira hacia la cabeza.",
+     "Comparte cara 24K Carbon Master y núcleo H-EVA Power con la Black Titan de 2026.",
+     "24K es la cifra de carbono más alta de las StarVie que tengo en la web. Pesa de 350 a 370 g."
+    ],
+    "en": [
+     "A teardrop, but with a high balance according to the shop: the weight pulls towards the head.",
+     "It shares the 24K Carbon Master face and H-EVA Power core with the 2026 Black Titan.",
+     "24K is the highest carbon count among the StarVie rackets on the site. It weighs 350 to 370 g."
+    ]
+   },
+   "si": {
+    "es": "Quieres una lágrima con el peso hacia arriba para rematar.",
+    "en": "You want a teardrop with the weight up top for smashing."
+   },
+   "no": {
+    "es": "Buscas una pala manejable con el peso abajo.",
+    "en": "You want a manoeuvrable racket with the weight down low."
+   }
+  },
+  "starvie-triton-t-one-2027": {
+   "texto": {
+    "es": [
+     "Lleva el nombre de Tamara Icardo. Diamante, pero con balance medio.",
+     "Pesa de 347 a 366 g, un poco menos que las Triton Balance+ y Power+ (350–370 g).",
+     "Cara 18K Carbon Hybrid, la misma que la Eternal, núcleo M-EVA Balance y superficie rugosa."
+    ],
+    "en": [
+     "It carries Tamara Icardo's name. A diamond, but with a medium balance.",
+     "It weighs 347 to 366 g, a little less than the Triton Balance+ and Power+ (350–370 g).",
+     "18K Carbon Hybrid face, the same as the Eternal, M-EVA Balance core and a rough surface."
+    ]
+   },
+   "si": {
+    "es": "Quieres una diamante con el peso más repartido.",
+    "en": "You want a diamond with the weight more evenly spread."
+   },
+   "no": {
+    "es": "Buscas remate con el peso arriba: mira la Triton Power+, con balance alto.",
+    "en": "You want to smash with the weight up top: look at the Triton Power+, with a high balance."
+   }
+  },
+  "bullpadel-hack-05-fip-world-cup-espana-2026": {
+   "texto": {
+    "es": [
+     "La edición FIP World Cup España de la Hack 05. En la tienda va con el nombre de Paquito Navarro.",
+     "Los datos coinciden con los de la Hack 05 2027: diamante, balance alto de 26,5 cm, 365–375 g, cara Tricarbon 18K, núcleo MultiEVA y tacto intermedio.",
+     "La superficie aparece como 3D Grain y la tienda la pone en la colección 2026."
+    ],
+    "en": [
+     "The FIP World Cup España edition of the Hack 05. The shop lists it under Paquito Navarro's name.",
+     "The data matches the Hack 05 2027: diamond, high 26.5 cm balance, 365–375 g, Tricarbon 18K face, MultiEVA core and a medium feel.",
+     "The surface is listed as 3D Grain and the shop puts it in the 2026 collection."
+    ]
+   },
+   "si": {
+    "es": "Quieres la Hack 05 en su edición del Mundial FIP.",
+    "en": "You want the Hack 05 in its FIP World Cup edition."
+   },
+   "no": {
+    "es": "Te cuesta llegar a las bolas bajas: el peso está arriba.",
+    "en": "You struggle with low balls: the weight is up top."
+   }
+  },
+  "adidas-arrow-hit-attk-2026": {
+   "texto": {
+    "es": [
+     "Attk, de ataque: la Arrow Hit de diamante.",
+     "Pesa de 355 a 365 g, menos que la Ctrl, la Carbon o la Pro EDT, que van de 360 a 375 g.",
+     "Cara y marco de fibra de carbono, superficie rugosa y goma Soft EVA Performance, que te ayuda cuando el golpe es lento. La tienda no publica el balance."
+    ],
+    "en": [
+     "Attk, as in attack: the diamond Arrow Hit.",
+     "It weighs 355 to 365 g, less than the Ctrl, the Carbon or the Pro EDT, which range from 360 to 375 g.",
+     "Carbon fibre face and frame, rough surface and Soft EVA Performance rubber, which helps when the shot is slow. The shop doesn't publish the balance."
+    ]
+   },
+   "si": {
+    "es": "Quieres atacar con una diamante que no pese tanto.",
+    "en": "You want to attack with a diamond that isn't too heavy."
+   },
+   "no": {
+    "es": "Lo tuyo es el control: su hermana, la Arrow Hit Ctrl, es redonda.",
+    "en": "Control is your thing: its sister, the Arrow Hit Ctrl, is round."
+   }
+  },
+  "adidas-arrow-hit-ctrl-2026": {
+   "texto": {
+    "es": [
+     "Ctrl, de control: la Arrow Hit redonda. El punto dulce baja y está más centrado, así que perdona más.",
+     "Mismos materiales que la Attk: cara y marco de fibra de carbono, superficie rugosa y goma Soft EVA Performance. Cambian la forma y el peso: de 360 a 375 g.",
+     "La tienda la pone en nivel avanzado y no publica el balance."
+    ],
+    "en": [
+     "Ctrl, as in control: the round Arrow Hit. The sweet spot sits lower and more central, so it's more forgiving.",
+     "Same materials as the Attk: carbon fibre face and frame, rough surface and Soft EVA Performance rubber. The shape and weight change: 360 to 375 g.",
+     "The shop lists it as advanced and doesn't publish the balance."
+    ]
+   },
+   "si": {
+    "es": "Juegas desde el fondo, con globo y paciencia, y quieres una pala de nivel.",
+    "en": "You play from the back, with lobs and patience, and want an advanced racket."
+   },
+   "no": {
+    "es": "Te gusta terminar los puntos con remate.",
+    "en": "You like finishing points with a smash."
+   }
+  },
+  "nox-ventus-hybrid-12k-lite-2027": {
+   "texto": {
+    "es": [
+     "El modelo de Marina Guinart: la Ventus Hybrid en versión ligera, de 350 a 360 g.",
+     "Mismo núcleo MLD Black EVA, misma rugosidad Dual Spin y mismo tacto intermedio que la EA10 Ventus Hybrid 12K Xtrem. Pesa unos 10–15 g menos.",
+     "Cara de carbono 12K y balance medio."
+    ],
+    "en": [
+     "Marina Guinart's model: the Ventus Hybrid in a light version, 350 to 360 g.",
+     "Same MLD Black EVA core, same Dual Spin texture and same medium feel as the EA10 Ventus Hybrid 12K Xtrem. It's about 10–15 g lighter.",
+     "12K carbon face and medium balance."
+    ]
+   },
+   "si": {
+    "es": "Quieres una lágrima de nivel avanzado sin cargar el brazo.",
+    "en": "You want an advanced teardrop without loading your arm."
+   },
+   "no": {
+    "es": "Buscas peso y pegada arriba.",
+    "en": "You want weight and punch up top."
+   }
+  },
+  "nox-vk10-ventus-control-12k-2027": {
+   "texto": {
+    "es": [
+     "El modelo de Aranzazu Osoro. Es la Ventus redonda, la de control de la familia.",
+     "En una redonda el punto dulce queda bajo y centrado: más margen en defensa y menos pegada arriba.",
+     "Cara de carbono 12K, núcleo MLD Black EVA, rugosidad Dual Spin y tacto intermedio, como la Ventus Hybrid 12K Lite. Pesa más: de 360 a 375 g. La tienda no publica el balance."
+    ],
+    "en": [
+     "Aranzazu Osoro's model. It's the round Ventus, the control option in the family.",
+     "On a round racket the sweet spot is low and central: more margin in defence and less punch up top.",
+     "12K carbon face, MLD Black EVA core, Dual Spin texture and a medium feel, like the Ventus Hybrid 12K Lite. It's heavier: 360 to 375 g. The shop doesn't publish the balance."
+    ]
+   },
+   "si": {
+    "es": "Defender te resulta cómodo y quieres una redonda de carbono para competir.",
+    "en": "You're comfortable defending and want a carbon round racket to compete with."
+   },
+   "no": {
+    "es": "Quieres rematar fuerte: la forma redonda no está hecha para eso.",
+    "en": "You want to smash hard: a round shape isn't built for that."
+   }
+  },
+  "babolat-viper-soft-3-1-2027": {
+   "texto": {
+    "es": [
+     "La Viper de Lebrón en versión blanda. Misma forma de diamante, 5 g menos (365 g) y tacto suave, según la tienda.",
+     "Cambia lo de dentro: cara Soft Carbon y goma EVA negra, frente al carbono 3K y la Hard EVA de la Viper 3.1.",
+     "Rugosidad 3D, como su hermana. La tienda no publica el balance."
+    ],
+    "en": [
+     "Lebrón's Viper in a soft version. Same diamond shape, 5 g lighter (365 g) and a soft feel, according to the shop.",
+     "What changes is inside: Soft Carbon face and black EVA rubber, versus the 3K carbon and Hard EVA of the Viper 3.1.",
+     "3D rough texture, like its sister. The shop doesn't publish the balance."
+    ]
+   },
+   "si": {
+    "es": "Te gusta la Viper, pero quieres que la bola salga con menos esfuerzo.",
+    "en": "You like the Viper but want the ball to come off with less effort."
+   },
+   "no": {
+    "es": "Buscas el tacto duro de la Viper 3.1.",
+    "en": "You want the hard feel of the Viper 3.1."
+   }
+  }
+ }
+}

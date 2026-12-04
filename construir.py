@@ -64,6 +64,8 @@ T = {
                ("peso", "Peso", [("ligera", "Ligera"), ("normal", "Normal"), ("igual", "Me da igual")]),
                ("mat", "Material", [("carbono", "Carbono"), ("mixta", "Carbono y vidrio"), ("vidrio", "Fibra de vidrio"), ("igual", "Me da igual")])],
     nota_buscador="Las ordeno con los datos de cada pala: forma, balance, peso, material y precio.", tres="Las tres que mejor encajan",
+    encajan="Las que mejor encajan contigo", encajan_n="{} palas, de la que más encaja a la que menos.", encajan_0="Ninguna pala encaja con estas respuestas. Prueba a cambiar el material o el peso.",
+    mas="Ver más palas", atajos_rk="Rankings", atajos_gu="Guías",
     rankings="Rankings", rankings_sub="Ordenados con los datos de cada marca.", ver_ranking="Ver ranking",
     todas="Todas las palas", todas_sub="Cada pala con sus datos oficiales. Filtra por forma, marca, nivel o material, u ordénalas.", chip_todas="Todas",
     rk_orden=[("ranking", "Ranking"), ("baratas", "Más baratas"), ("caras", "Más caras")],
@@ -117,6 +119,8 @@ T = {
                ("peso", "Weight", [("ligera", "Light"), ("normal", "Normal"), ("igual", "Don't mind")]),
                ("mat", "Material", [("carbono", "Carbon"), ("mixta", "Carbon and glass"), ("vidrio", "Fibreglass"), ("igual", "Don't mind")])],
     nota_buscador="I rank them with each racket's specs: shape, balance, weight, material and price.", tres="The three that fit best",
+    encajan="The ones that suit you best", encajan_n="{} rackets, from best fit down.", encajan_0="No racket fits these answers. Try changing the material or the weight.",
+    mas="Show more rackets", atajos_rk="Rankings", atajos_gu="Guides",
     rankings="Rankings", rankings_sub="Ranked with each brand's specs.", ver_ranking="See ranking",
     todas="All rackets", todas_sub="Every racket with its official specs. Filter by shape, brand, level or material, or sort them.", chip_todas="All",
     rk_orden=[("ranking", "Ranking"), ("baratas", "Cheapest"), ("caras", "Most expensive")],
@@ -346,14 +350,32 @@ def puntua(p, st):
     s += p["prio_n"] * (40 if st["nivel"] == "empiezo" else 10)   # empujón a las más caras y nuevas
     return s
 
-def tres(orden):
-    """Las tres primeras, con dos como mucho de la misma marca."""
-    top, n = [], {}
-    for p in orden:
-        if n.get(p["marca"], 0) < 2:
-            top.append(p); n[p["marca"]] = n.get(p["marca"], 0) + 1
-        if len(top) == 3: break
-    return top
+POR_TANDA = 12   # palas que enseña el buscador cada vez (Luis, 4/12: «Solo aparecen tres… Deberían aparecer más»)
+
+def encaja(p, st):
+    """Palas que entran en la lista del buscador: el material elegido; quien empieza, sin avanzadas ni tacto duro; quien es avanzado, sin las de iniciación."""
+    if st.get("mat", "igual") != "igual" and p["mat"] != st["mat"]: return False
+    if st["nivel"] == "empiezo" and (p["adv"] or p["duro"]): return False
+    if st["nivel"] == "avanzado" and p["ini"]: return False
+    return True
+
+def lista(st):
+    """Todas las palas que encajan, de más a menos. Sin repetir mucho la misma marca:
+    en las tres primeras, dos como mucho; en cada tanda de 12, tres como mucho (si no hay más, se rellena)."""
+    resto = sorted((p for p in PALAS if encaja(p, st)), key=lambda p: -puntua(p, st))
+    out = []
+    while resto:
+        lote, n, sobra = [], {}, []
+        for p in resto:
+            lim = 2 if not out and len(lote) < 3 else 3
+            if len(lote) < POR_TANDA and n.get(p["marca"], 0) < lim:
+                lote.append(p); n[p["marca"]] = n.get(p["marca"], 0) + 1
+            else:
+                sobra.append(p)
+        while len(lote) < POR_TANDA and sobra:
+            lote.append(sobra.pop(0))
+        out += lote; resto = sobra
+    return out
 
 def wpos(p):
     return max(0, min(100, (p["avg"] - 340) / 40 * 100))
@@ -391,7 +413,7 @@ def datos_js(lang, cur, extra=None):
     d = {"lang": lang, "txt": {"conCod": t["con_cod"], "ver": t["ver"], "ficha": t["ficha"], "ninguna": t["ninguna"], "silueta": t["silueta"], "formas": FORMA[lang]},
          "palas": [{"id": p["id"], "name": p["name"], "marca": p["marca"], "modelo": p["modelo"], "formaTxt": FORMA[lang][p["forma"]],
                     "pesoTxt": peso_txt(p), "mat": p["mat"] or "", "matTxt": MATERIAL[lang][p["mat"]] if p["mat"] else "", "avg": p["avg"], "pow": p["pow"], "forma": p["forma"], "bal": p["balance_mm"], "precio": p["precio"], "precioTxt": eur(p["precio"], lang), "pvpTxt": eur(p["pvp"], lang) if p["pvp"] else "", "hay": p["hay"], "prioN": round(p["prio_n"], 3),
-                    "duro": p["duro"], "exp": p["exp"], "adv": p["adv"], "ini": p["ini"], "si": tr(p["si"], lang),
+                    "duro": p["duro"], "exp": p["exp"], "adv": p["adv"], "ini": p["ini"], "si": tr(p["si"], lang), "h": p.get("handle") or "",
                     "url": rel(cur, ruta(lang, "pala", p["slug"])), "buy": compra(p, lang),
                     "foto": foto(p, cur) or "", "fotoG": foto(p, cur, True) or "", "alt": T[lang]["foto_alt"].format(p["name"])} for p in PALAS]}
     if extra: extra(d)
@@ -472,27 +494,30 @@ def pagina(lang, key, arg, cur, titulo, desc, cuerpo, nav_key=None, jsonld=None,
 
 # ------------------------------------------------------------------- páginas
 def p_home(lang):
+    # portada sencilla (Luis, 4/12: «Solo aparecen tres. Bajas y se ven siempre las mismas. Deberían aparecer más»):
+    # las cuatro preguntas arriba, debajo todas las palas que encajan (de 12 en 12) y los rankings y las guías como enlaces
     t = T[lang]; cur = ruta(lang, "home")
     st = {"nivel": "intermedio", "juego": "todo", "peso": "normal", "mat": "igual"}
-    top = tres(sorted(PALAS, key=lambda p: -puntua(p, st)))
+    todas = lista(st)
     qs = "".join(f'<div><h2 class="q">{q}</h2><div class="seg" data-q="{k}" role="group" aria-label="{q}">'
                  + "".join(f'<button type="button" data-v="{v}" aria-pressed="{str(st[k] == v).lower()}">{n}</button>' for v, n in ops)
                  + "</div></div>" for k, q, ops in t["preguntas"])
-    rk = "".join(f'<article class="rkc"><h3><a href="{rel(cur, ruta(lang, "ranking", r["slug"][lang]))}">{r["t"][lang]}</a></h3><ol>'
-                 + "".join(f'<li><a href="{rel(cur, ruta(lang, "pala", p["slug"]))}">{escape(p["name"])}</a></li>' for p in r["f"](PALAS)[:3])
-                 + f'</ol><a class="more" href="{rel(cur, ruta(lang, "ranking", r["slug"][lang]))}">{t["ver_ranking"]}</a></article>' for r in RANKINGS)
+    rk = "".join(f'<a href="{rel(cur, ruta(lang, "ranking", r["slug"][lang]))}">{r["t"][lang]}</a>' for r in RANKINGS)
+    gu = "".join(f'<a href="{rel(cur, ruta(lang, "guia", g["slug"][lang]))}">{g["titulo"][lang]}</a>' for g in GUIAS)
     cuerpo = f"""<div class="hero band" id="buscador"><div class="in">
 <div class="ttl"><h1>{t['h1']}</h1><p class="lead">{t['lead']}</p></div>
-<div class="qs">{qs}<p class="note">{t['nota_buscador']}</p></div>
-<div class="rs"><h2 class="q">{t['tres']}</h2><div class="res" id="res" aria-live="polite">{''.join(resultado(p, lang, cur) for p in top)}</div></div>
+<div class="qs">{qs}</div>
 </div></div>
-<div class="band" id="rankings"><div class="in">
-<h2>{t['rankings']}</h2><p class="sub">{t['rankings_sub']}</p>
-<div class="rk">{rk}</div>
+<div class="band" id="resultados"><div class="in">
+<div class="rhead"><h2>{t['encajan']}</h2><p class="sub" id="rcuenta" data-plantilla="{escape(t['encajan_n'])}" data-cero="{escape(t['encajan_0'])}">{t['encajan_n'].format(len(todas))}</p></div>
+<div class="res" id="res" aria-live="polite">{''.join(resultado(p, lang, cur) for p in todas[:POR_TANDA])}</div>
+<p class="masp"><button type="button" class="ghost" id="mas"{'' if len(todas) > POR_TANDA else ' hidden'}>{t['mas']}</button></p>
+<p class="note">{t['nota_buscador']}</p>
 </div></div>
-{bloque_muestra(lang, cur)}
-{bloque_guias(lang, cur)}
-{bloque_about(lang, cur, "h2")}
+<div class="band line atajos"><div class="in">
+<div><h2 class="q">{t['atajos_rk']}</h2><div class="links">{rk}</div></div>
+<div><h2 class="q">{t['atajos_gu']}</h2><div class="links">{gu}</div></div>
+</div></div>
 {datos_js(lang, cur)}"""
     ld = {"@context": "https://schema.org", "@type": "WebSite", "name": "PalaReview", "url": DOMINIO + "/" + cur, "inLanguage": lang,
           "publisher": {"@type": "Organization", "name": "Bola Pádel", "url": "https://bolapadel.es"}}
@@ -518,25 +543,6 @@ def bloque_rejilla(lang, cur, hn):
 <label class="sel" for="orden">{t['ordenar']}<select id="orden">{ords}</select></label></div>
 <div class="grid" id="grid">{cards}</div>
 <p class="empty" id="vacio" hidden>{t['vacio']}</p>
-</div></div>"""
-
-def destacadas():
-    # las de más prioridad, como mucho 2 por marca para que la portada no sea de una sola marca
-    elegidas, por_marca = [], {}
-    for p in sorted([p for p in PALAS if p["hay"]], key=PRIO):
-        if por_marca.get(p["marca"], 0) < 2:
-            elegidas.append(p); por_marca[p["marca"]] = por_marca.get(p["marca"], 0) + 1
-        if len(elegidas) == DESTACADAS:
-            break
-    return elegidas
-
-def bloque_muestra(lang, cur):
-    t = T[lang]
-    cards = "".join(tarjeta(p, lang, cur) for p in destacadas())
-    return f"""<div class="band line" id="palas"><div class="in">
-<h2>{t['muestra']}</h2><p class="sub">{t['muestra_sub'].format(len(PALAS))}</p>
-<div class="grid" style="margin-top:22px">{cards}</div>
-<p style="margin-top:20px"><a class="ghost" href="{rel(cur, ruta(lang, 'palas'))}">{t['ver_n'].format(len(PALAS))}</a></p>
 </div></div>"""
 
 def bloque_guias(lang, cur):

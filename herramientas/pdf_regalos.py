@@ -167,7 +167,7 @@ def cierre():
 <p class="menos">Con mi código pagas un 10 % menos en PadelPROShop.</p>
 <a class="btn" href="{escape(GUIA)}">palareview.com/guias/que-pala-regalar →</a>
 <p class="tip">Antes de Reyes, mira los plazos de envío. No lo dejes para el último día.</p>
-<p class="legal">Algunos enlaces son de afiliado: si compras desde ellos, cobro una comisión y a ti no te cuesta más.<br>PalaReview es un proyecto de Bola Pádel.</p>
+<p class="legal">Algunos enlaces son de afiliado: si compras desde ellos, gano una comisión que hace viable el proyecto, y a ti no te cuesta más.<br>PalaReview es un proyecto de Bola Pádel.</p>
 </section>"""
 
 def html():

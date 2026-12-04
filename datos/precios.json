@@ -1,8 +1,8 @@
 {
- "comprobado": "2026-12-04T14:45+01:00",
+ "comprobado": "2026-12-04T17:19+01:00",
  "fecha": "2026-12-04",
  "fuente": "padelproshop.com/products.json",
- "hora": "14:45",
+ "hora": "17:19",
  "palas": {
   "metalbone-3-3": {
    "hay": true,
@@ -47,7 +47,7 @@
   "pala-adidas-arrow-hit-carbon-ctrl-2026": {
    "hay": true,
    "pvp": 269.95,
-   "venta": 159.0
+   "venta": 157.9
   },
   "pala-adidas-arrow-hit-carbon-ctrl-2027": {
    "hay": true,
@@ -747,7 +747,7 @@
   "pala-head-coello-motion-2026": {
    "hay": false,
    "pvp": 349.95,
-   "venta": 168.9
+   "venta": 167.9
   },
   "pala-head-coello-pro": {
    "hay": true,
@@ -757,7 +757,7 @@
   "pala-head-coello-pro-2026": {
    "hay": true,
    "pvp": 349.95,
-   "venta": 168.9
+   "venta": 167.9
   },
   "pala-head-coello-team-2026": {
    "hay": false,
@@ -1112,7 +1112,7 @@
   "pala-nox-at10-genius-12k-xtrem-by-agustin-tapia-2027": {
    "hay": true,
    "pvp": 389.95,
-   "venta": 308.9
+   "venta": 307.95
   },
   "pala-nox-at10-genius-12k-xtrem-lite-by-agustin-tapia-2027": {
    "hay": false,
@@ -1127,7 +1127,7 @@
   "pala-nox-at10-genius-18k-alum-by-agustin-tapia-2027": {
    "hay": true,
    "pvp": 389.95,
-   "venta": 329.0
+   "venta": 328.9
   },
   "pala-nox-at10-genius-18k-negro-oro": {
    "hay": true,
@@ -1142,7 +1142,7 @@
   "pala-nox-at10-genius-attack-12k-xtrem-by-agustin-tapia-2027": {
    "hay": true,
    "pvp": 389.95,
-   "venta": 308.9
+   "venta": 307.95
   },
   "pala-nox-at10-genius-attack-18k-alum-by-agustin-tapia": {
    "hay": true,
@@ -1152,7 +1152,7 @@
   "pala-nox-at10-genius-attack-18k-by-agustin-tapia-2027": {
    "hay": true,
    "pvp": 389.95,
-   "venta": 289.9
+   "venta": 288.95
   },
   "pala-nox-at10-genuis-18k-alum-by-agustin-tapia": {
    "hay": true,
@@ -1167,7 +1167,7 @@
   "pala-nox-at10-pro-cup-soft-by-agustin-tapia-2027": {
    "hay": true,
    "pvp": 199.95,
-   "venta": 198.9
+   "venta": 169.9
   },
   "pala-nox-ea10-ventus-hybrid-12k-xtrem-by-edu-alonso-2026": {
    "hay": true,
@@ -1182,7 +1182,7 @@
   "pala-nox-ea10-ventus-hybrid-12k-xtrem-by-edu-alonso-2027": {
    "hay": true,
    "pvp": 349.95,
-   "venta": 296.9
+   "venta": 295.95
   },
   "pala-nox-equation-hard-advanced-2026": {
    "hay": false,
@@ -1237,7 +1237,7 @@
   "pala-nox-ventus-hybrid-12k-lite-2027-marina-guinart": {
    "hay": true,
    "pvp": 299.95,
-   "venta": 298.9
+   "venta": 297.95
   },
   "pala-nox-vk10-ventus-control-12k-by-aranzazu-osoro-2026": {
    "hay": true,
@@ -1390,7 +1390,7 @@
    "venta": 220.95
   },
   "pala-siux-electra-pro-fire-red-2026": {
-   "hay": false,
+   "hay": true,
    "pvp": 349.95,
    "venta": 138.9
   },
@@ -1402,7 +1402,7 @@
   "pala-siux-electra-pro-red-2027-franco-stupaczuk": {
    "hay": true,
    "pvp": 359.9,
-   "venta": 293.95
+   "venta": 269.9
   },
   "pala-siux-electra-pro-rulo-2-0": {
    "hay": true,
@@ -1462,7 +1462,7 @@
   "pala-siux-fenix-pro-black-2027-leo-augsburger": {
    "hay": true,
    "pvp": 359.9,
-   "venta": 267.95
+   "venta": 267.9
   },
   "pala-siux-fenix-pro-mad-special-edition": {
    "hay": true,

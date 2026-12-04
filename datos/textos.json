@@ -1,5 +1,5 @@
 {
- "_nota": "Textos escritos a mano para palas del catálogo (Luis, 4/12/2026: las descripciones de plantilla se repetían). Mandan sobre texto, si y no de datos/palas-catalogo.json; los datos técnicos siguen saliendo del catálogo. Solo datos de la tienda y de la marca, nada copiado. Primera tanda: las 30 de más valor.",
+ "_nota": "Textos escritos a mano para palas del catálogo (Luis, 4/12/2026: las descripciones de plantilla se repetían). Mandan sobre texto, si y no de datos/palas-catalogo.json; los datos técnicos siguen saliendo del catálogo. Solo datos de la tienda y de la marca, nada copiado. Primera tanda: las 30 de más valor (4/12). Después, las 56 palas 2027 nuevas (4/12, PR #13).",
  "palas": {
   "nox-at10-genius-12k-xtrem-2027": {
    "texto": {
@@ -659,6 +659,1154 @@
    "no": {
     "es": "Buscas el tacto duro de la Viper 3.1.",
     "en": "You want the hard feel of the Viper 3.1."
+   }
+  },
+  "adidas-metalbone-2027": {
+   "texto": {
+    "es": [
+     "La Metalbone de Ale Galán para 2027. Diamante, 345–360 g y cara de carbono aluminizado 16K.",
+     "Respecto a la Metalbone 3.5 de 2026 repite forma, peso, cara y goma EVA Soft Performance. Cambia la superficie: de rugosa 3D a Spin Blade Decal.",
+     "Sale en dos versiones con los mismos datos: la negra y blanca, y la roja (Red)."
+    ],
+    "en": [
+     "Ale Galán's Metalbone for 2027. Diamond, 345–360 g and a 16K aluminised carbon face.",
+     "Compared with the 2026 Metalbone 3.5 it keeps the shape, weight, face and EVA Soft Performance rubber. The surface changes: from 3D rough to Spin Blade Decal.",
+     "It comes in two versions with the same specs: black and white, or red (Red)."
+    ]
+   },
+   "si": {
+    "es": "Quieres la pala de Galán para atacar, con goma EVA Soft Performance.",
+    "en": "You want Galán's racket for attacking, with EVA Soft Performance rubber."
+   },
+   "no": {
+    "es": "Prefieres la goma EVA High Memory: la lleva la Metalbone HRD+.",
+    "en": "You prefer EVA High Memory rubber: the Metalbone HRD+ has it."
+   }
+  },
+  "adidas-metalbone-hrd-plus-2027": {
+   "texto": {
+    "es": [
+     "La otra Metalbone de Galán. Misma forma de diamante, mismo peso (345–360 g) y misma cara de carbono aluminizado 16K que la Metalbone 2027.",
+     "Lo que cambia es la goma: EVA High Memory en lugar de EVA Soft Performance. Superficie Spin Blade Decal.",
+     "La Metalbone 3.5 HRD+ de 2026 iba de 350 a 365 g; la de 2027 baja a 345–360 g."
+    ],
+    "en": [
+     "Galán's other Metalbone. Same diamond shape, same weight (345–360 g) and same 16K aluminised carbon face as the Metalbone 2027.",
+     "What changes is the rubber: EVA High Memory instead of EVA Soft Performance. Spin Blade Decal surface.",
+     "The 2026 Metalbone 3.5 HRD+ weighed 350 to 365 g; the 2027 one drops to 345–360 g."
+    ]
+   },
+   "si": {
+    "es": "Quieres la Metalbone de Galán con goma EVA High Memory, la misma que lleva la Cross It Ctrl.",
+    "en": "You want Galán's Metalbone with EVA High Memory rubber, the same as the Cross It Ctrl."
+   },
+   "no": {
+    "es": "Prefieres la goma EVA Soft Performance: la tiene la Metalbone 2027.",
+    "en": "You prefer EVA Soft Performance rubber: the Metalbone 2027 has it."
+   }
+  },
+  "adidas-metalbone-ctrl-2027": {
+   "texto": {
+    "es": [
+     "La Metalbone redonda. Misma cara de carbono aluminizado 16K y misma goma EVA Soft Performance que la Metalbone 2027, pero con el punto dulce más bajo y centrado.",
+     "Pesa de 345 a 360 g. Frente a la Metalbone Ctrl de 2026 repite forma, peso y materiales; la superficie pasa de rugosa a Spin Blade Decal."
+    ],
+    "en": [
+     "The round Metalbone. Same 16K aluminised carbon face and same EVA Soft Performance rubber as the Metalbone 2027, but with a lower, more central sweet spot.",
+     "It weighs 345 to 360 g. Compared with the 2026 Metalbone Ctrl it keeps the shape, weight and materials; the surface goes from rough to Spin Blade Decal."
+    ]
+   },
+   "si": {
+    "es": "Te gusta la Metalbone, pero juegas más de fondo que de red.",
+    "en": "You like the Metalbone but play more from the back than at the net."
+   },
+   "no": {
+    "es": "Lo tuyo es rematar: la Metalbone de diamante te da más pegada arriba.",
+    "en": "Smashing is your thing: the diamond Metalbone gives you more punch up top."
+   }
+  },
+  "adidas-metalbone-carbon-2027": {
+   "texto": {
+    "es": [
+     "La Metalbone de diamante con cara de carbono 6K en lugar de aluminizado 16K.",
+     "Pesa más que la Metalbone de Galán: 360–375 g frente a 345–360 g. Goma EVA Soft Performance y superficie Spin Blade Decal.",
+     "Tiene pareja redonda, la Metalbone Carbon Ctrl."
+    ],
+    "en": [
+     "The diamond Metalbone with a 6K carbon face instead of 16K aluminised.",
+     "It's heavier than Galán's Metalbone: 360–375 g against 345–360 g. EVA Soft Performance rubber and Spin Blade Decal surface.",
+     "It has a round partner, the Metalbone Carbon Ctrl."
+    ]
+   },
+   "si": {
+    "es": "Quieres una Metalbone de diamante de carbono con algo más de peso.",
+    "en": "You want a carbon diamond Metalbone with a bit more weight."
+   },
+   "no": {
+    "es": "Prefieres una pala ligera: la Metalbone de Galán pesa 345–360 g.",
+    "en": "You prefer a light racket: Galán's Metalbone weighs 345–360 g."
+   }
+  },
+  "adidas-metalbone-carbon-ctrl-2027": {
+   "texto": {
+    "es": [
+     "La Metalbone Carbon en redonda: misma cara de carbono 6K, misma goma EVA Soft Performance y mismo peso, 360–375 g.",
+     "Frente a la Metalbone Ctrl, lleva carbono 6K en vez de aluminizado 16K y pesa un poco más."
+    ],
+    "en": [
+     "The Metalbone Carbon in round form: same 6K carbon face, same EVA Soft Performance rubber and same weight, 360–375 g.",
+     "Compared with the Metalbone Ctrl, it has 6K carbon instead of 16K aluminised and weighs a little more."
+    ]
+   },
+   "si": {
+    "es": "Defiendes mucho y quieres una Metalbone redonda de carbono.",
+    "en": "You defend a lot and want a round carbon Metalbone."
+   },
+   "no": {
+    "es": "Te gusta terminar el punto por arriba: mira la Metalbone Carbon de diamante.",
+    "en": "You like finishing points up top: look at the diamond Metalbone Carbon."
+   }
+  },
+  "adidas-metalbone-team-2027": {
+   "texto": {
+    "es": [
+     "La Metalbone de fibra de vidrio: cara y marco de vidrio, sin carbono. Diamante de 360 a 375 g.",
+     "Goma EVA Soft Performance y superficie Spin Blade Decal, como las Metalbone de carbono. La tienda la pone en nivel avanzado."
+    ],
+    "en": [
+     "The fibreglass Metalbone: glass face and frame, no carbon. A diamond from 360 to 375 g.",
+     "EVA Soft Performance rubber and Spin Blade Decal surface, like the carbon Metalbones. The shop lists it as advanced."
+    ]
+   },
+   "si": {
+    "es": "Quieres la forma de la Metalbone con cara de fibra de vidrio.",
+    "en": "You want the Metalbone shape with a fibreglass face."
+   },
+   "no": {
+    "es": "Buscas carbono: la Metalbone Carbon lleva cara de carbono 6K.",
+    "en": "You want carbon: the Metalbone Carbon has a 6K carbon face."
+   }
+  },
+  "adidas-metalbone-team-light-2027": {
+   "texto": {
+    "es": [
+     "A diferencia de la Metalbone Team, la tienda da esta con forma redonda.",
+     "Pesa menos (345–360 g frente a 360–375 g) y repite cara y marco de fibra de vidrio, goma EVA Soft Performance y superficie Spin Blade Decal."
+    ],
+    "en": [
+     "Unlike the Metalbone Team, the shop lists this one as round.",
+     "It's lighter (345–360 g against 360–375 g) and keeps the fibreglass face and frame, EVA Soft Performance rubber and Spin Blade Decal surface."
+    ]
+   },
+   "si": {
+    "es": "Quieres una pala de fibra de vidrio, ligera y redonda.",
+    "en": "You want a light, round fibreglass racket."
+   },
+   "no": {
+    "es": "Buscas la pegada de un diamante.",
+    "en": "You want the punch of a diamond."
+   }
+  },
+  "adidas-metalbone-superlight-2027": {
+   "texto": {
+    "es": [
+     "La Metalbone más ligera: 330–345 g. Es diamante, pero la tienda la pone en nivel de iniciación.",
+     "Cara y marco de fibra de vidrio, goma EVA Soft Performance y superficie Smart Holes Curve. Sus datos coinciden con los de la Superlight de 2026."
+    ],
+    "en": [
+     "The lightest Metalbone: 330–345 g. It's a diamond, but the shop lists it as a beginner racket.",
+     "Fibreglass face and frame, EVA Soft Performance rubber and Smart Holes Curve surface. Its specs match the 2026 Superlight."
+    ]
+   },
+   "si": {
+    "es": "Empiezas y quieres una pala muy ligera con la forma de la Metalbone.",
+    "en": "You're starting out and want a very light racket with the Metalbone shape."
+   },
+   "no": {
+    "es": "Ya juegas con nivel y buscas una pala de carbono.",
+    "en": "You already play at a good level and want a carbon racket."
+   }
+  },
+  "adidas-arrow-hit-2027": {
+   "texto": {
+    "es": [
+     "La Arrow Hit de diamante para 2027, con cara ASC Signature Carbon.",
+     "Pesa de 360 a 375 g, con goma EVA Soft Performance y superficie Spin Blade Decal.",
+     "Su pareja redonda es la Arrow Hit Ctrl 2027: misma cara, misma goma y mismo peso."
+    ],
+    "en": [
+     "The diamond Arrow Hit for 2027, with an ASC Signature Carbon face.",
+     "It weighs 360 to 375 g, with EVA Soft Performance rubber and a Spin Blade Decal surface.",
+     "Its round partner is the Arrow Hit Ctrl 2027: same face, same rubber and same weight."
+    ]
+   },
+   "si": {
+    "es": "Quieres una diamante de carbono para atacar.",
+    "en": "You want a carbon diamond for attacking."
+   },
+   "no": {
+    "es": "Juegas sobre todo de fondo: la Arrow Hit Ctrl 2027 te da más margen.",
+    "en": "You mostly play from the back: the Arrow Hit Ctrl 2027 gives you more margin."
+   }
+  },
+  "adidas-arrow-hit-ctrl-2027": {
+   "texto": {
+    "es": [
+     "La Arrow Hit redonda de 2027. Cara ASC Signature Carbon, goma EVA Soft Performance y 360–375 g, como la Arrow Hit 2027 de diamante.",
+     "Frente a la Arrow Hit Ctrl de 2026 cambian la cara, antes de fibra de carbono, y la superficie, que pasa de rugosa a Spin Blade Decal."
+    ],
+    "en": [
+     "The round Arrow Hit for 2027. ASC Signature Carbon face, EVA Soft Performance rubber and 360–375 g, like the diamond Arrow Hit 2027.",
+     "Compared with the 2026 Arrow Hit Ctrl, the face changes (it was carbon fibre) and so does the surface, from rough to Spin Blade Decal."
+    ]
+   },
+   "si": {
+    "es": "Te gusta la Arrow Hit, pero juegas más desde atrás.",
+    "en": "You like the Arrow Hit but play more from the back."
+   },
+   "no": {
+    "es": "Vives en la red buscando el remate.",
+    "en": "You live at the net looking for the smash."
+   }
+  },
+  "adidas-arrow-hit-carbon-2027": {
+   "texto": {
+    "es": [
+     "Según la tienda, la Arrow Hit Carbon 2027 lleva lo mismo que la Arrow Hit 2027: diamante, cara ASC Signature Carbon, goma EVA Soft Performance y 360–375 g.",
+     "Con esos datos, la diferencia no se ve en la ficha. Si dudas entre las dos, compara su precio de hoy.",
+     "En 2026, la Arrow Hit Carbon llevaba cara de carbono 3K."
+    ],
+    "en": [
+     "According to the shop, the Arrow Hit Carbon 2027 has the same as the Arrow Hit 2027: diamond, ASC Signature Carbon face, EVA Soft Performance rubber and 360–375 g.",
+     "With those specs, the spec sheet shows no difference. If you're torn between them, compare today's prices.",
+     "In 2026, the Arrow Hit Carbon had a 3K carbon face."
+    ]
+   },
+   "si": {
+    "es": "Quieres la Arrow Hit 2027 de diamante y miras bien el precio.",
+    "en": "You want the diamond Arrow Hit 2027 and you watch the price."
+   },
+   "no": {
+    "es": "Prefieres una redonda: está la Arrow Hit Carbon Ctrl.",
+    "en": "You prefer a round racket: there's the Arrow Hit Carbon Ctrl."
+   }
+  },
+  "adidas-arrow-hit-carbon-ctrl-2027": {
+   "texto": {
+    "es": [
+     "La Arrow Hit Carbon en redonda. Cara ASC Signature Carbon, goma EVA Soft Performance y 360–375 g.",
+     "La tienda le da los mismos datos que a la Arrow Hit Ctrl 2027. Si dudas entre las dos, compara su precio de hoy.",
+     "La Carbon Ctrl de 2026 llevaba cara de carbono 3K."
+    ],
+    "en": [
+     "The Arrow Hit Carbon in round form. ASC Signature Carbon face, EVA Soft Performance rubber and 360–375 g.",
+     "The shop gives it the same specs as the Arrow Hit Ctrl 2027. If you're torn between them, compare today's prices.",
+     "The 2026 Carbon Ctrl had a 3K carbon face."
+    ]
+   },
+   "si": {
+    "es": "Defiendes, construyes y quieres una redonda de carbono de 2027.",
+    "en": "You defend, build points and want a 2027 carbon round racket."
+   },
+   "no": {
+    "es": "Buscas un diamante para atacar.",
+    "en": "You want a diamond for attacking."
+   }
+  },
+  "adidas-arrow-hit-carbon-light-2027": {
+   "texto": {
+    "es": [
+     "La Arrow Hit Carbon con menos peso: 345–360 g, frente a los 360–375 g de la Carbon.",
+     "Cara ASC Signature Carbon, goma EVA Soft Performance y forma de diamante. Comparte datos con la Arrow Hit Light 2027 de Ari Sánchez."
+    ],
+    "en": [
+     "The Arrow Hit Carbon with less weight: 345–360 g, against the Carbon's 360–375 g.",
+     "ASC Signature Carbon face, EVA Soft Performance rubber and a diamond shape. It shares its specs with Ari Sánchez's Arrow Hit Light 2027."
+    ]
+   },
+   "si": {
+    "es": "Quieres una diamante de carbono que no pese tanto.",
+    "en": "You want a carbon diamond that isn't too heavy."
+   },
+   "no": {
+    "es": "Te gusta una pala pesada que empuje en el remate.",
+    "en": "You like a heavy racket that drives the smash."
+   }
+  },
+  "adidas-arrow-hit-light-2027": {
+   "texto": {
+    "es": [
+     "La Arrow Hit de Ari Sánchez para 2027. Diamante de 345 a 360 g con cara ASC Signature Carbon.",
+     "Goma EVA Soft Performance y superficie Spin Blade Decal. En la ficha de la tienda, sus datos coinciden con los de la Arrow Hit Carbon Light 2027.",
+     "La de 2026 tenía el mismo peso."
+    ],
+    "en": [
+     "Ari Sánchez's Arrow Hit for 2027. A diamond from 345 to 360 g with an ASC Signature Carbon face.",
+     "EVA Soft Performance rubber and Spin Blade Decal surface. On the shop's spec sheet, it matches the Arrow Hit Carbon Light 2027.",
+     "The 2026 one had the same weight."
+    ]
+   },
+   "si": {
+    "es": "Quieres la pala de Ari Sánchez: ataque con menos peso.",
+    "en": "You want Ari Sánchez's racket: attack with less weight."
+   },
+   "no": {
+    "es": "Buscas una redonda de control.",
+    "en": "You want a round control racket."
+   }
+  },
+  "adidas-arrow-hit-team-2027": {
+   "texto": {
+    "es": [
+     "La Arrow Hit de fibra de vidrio: cara y marco de vidrio, diamante y 360–375 g.",
+     "Goma EVA Soft Performance y superficie Spin Blade Decal, como las Arrow Hit de carbono. La tienda la pone en nivel avanzado."
+    ],
+    "en": [
+     "The fibreglass Arrow Hit: glass face and frame, diamond and 360–375 g.",
+     "EVA Soft Performance rubber and Spin Blade Decal surface, like the carbon Arrow Hits. The shop lists it as advanced."
+    ]
+   },
+   "si": {
+    "es": "Quieres la Arrow Hit de diamante con cara de fibra de vidrio.",
+    "en": "You want the diamond Arrow Hit with a fibreglass face."
+   },
+   "no": {
+    "es": "Buscas carbono en la cara.",
+    "en": "You want carbon in the face."
+   }
+  },
+  "adidas-arrow-hit-team-ctrl-light-2027": {
+   "texto": {
+    "es": [
+     "La Arrow Hit Team en redonda y con menos peso: 345–360 g, frente a los 360–375 g de la Arrow Hit Team.",
+     "Cara y marco de fibra de vidrio, goma EVA Soft Performance y superficie Spin Blade Decal."
+    ],
+    "en": [
+     "The Arrow Hit Team in round form and lighter: 345–360 g, against the Arrow Hit Team's 360–375 g.",
+     "Fibreglass face and frame, EVA Soft Performance rubber and Spin Blade Decal surface."
+    ]
+   },
+   "si": {
+    "es": "Quieres una redonda ligera de fibra de vidrio.",
+    "en": "You want a light round fibreglass racket."
+   },
+   "no": {
+    "es": "Buscas una diamante para rematar.",
+    "en": "You want a diamond for smashing."
+   }
+  },
+  "adidas-cross-it-ctrl-2027": {
+   "texto": {
+    "es": [
+     "La Cross It Ctrl de 2027 repite la receta de la de 2026: redonda, 360–375 g, cara de carbono aluminizado 15K y goma EVA High Memory.",
+     "Superficie rugosa 3D, para dar efecto."
+    ],
+    "en": [
+     "The 2027 Cross It Ctrl repeats the 2026 recipe: round, 360–375 g, 15K aluminised carbon face and EVA High Memory rubber.",
+     "3D rough surface, for spin."
+    ]
+   },
+   "si": {
+    "es": "Juegas de fondo y quieres una redonda de carbono aluminizado.",
+    "en": "You play from the back and want a round aluminised-carbon racket."
+   },
+   "no": {
+    "es": "Quieres una pala ligera: la Cross It Light baja a 345–360 g.",
+    "en": "You want a light racket: the Cross It Light drops to 345–360 g."
+   }
+  },
+  "adidas-cross-it-light-2027": {
+   "texto": {
+    "es": [
+     "La pala de Marta Ortega. Redonda, 345–360 g y cara de carbono aluminizado 24K.",
+     "Goma EVA Soft Energy y superficie rugosa 3D. Como la de 2026: repite peso, cara y goma."
+    ],
+    "en": [
+     "Marta Ortega's racket. Round, 345–360 g and a 24K aluminised carbon face.",
+     "EVA Soft Energy rubber and 3D rough surface. Like the 2026 one: same weight, face and rubber."
+    ]
+   },
+   "si": {
+    "es": "Quieres una redonda ligera de carbono para controlar el punto.",
+    "en": "You want a light round carbon racket to control the point."
+   },
+   "no": {
+    "es": "Buscas pegada arriba: la Cross It Carbon es de diamante.",
+    "en": "You want punch up top: the Cross It Carbon is a diamond."
+   }
+  },
+  "adidas-cross-it-carbon-2027": {
+   "texto": {
+    "es": [
+     "La Cross It para atacar: la de Maxi Arce es de diamante, mientras que la Cross It Ctrl y la Light son redondas.",
+     "Cara de carbono 6K, goma EVA Soft Performance, superficie Spin Blade Decal y 360–375 g.",
+     "La Cross It Carbon de 2026 tenía la misma cara de carbono 6K; su superficie era rugosa."
+    ],
+    "en": [
+     "The Cross It for attacking: Maxi Arce's racket is a diamond, while the Cross It Ctrl and Light are round.",
+     "6K carbon face, EVA Soft Performance rubber, Spin Blade Decal surface and 360–375 g.",
+     "The 2026 Cross It Carbon had the same 6K carbon face; its surface was rough."
+    ]
+   },
+   "si": {
+    "es": "Te gusta la familia Cross It, pero quieres pegada.",
+    "en": "You like the Cross It family but want punch."
+   },
+   "no": {
+    "es": "Juegas sobre todo de fondo: su pareja redonda es la Cross It Carbon Ctrl.",
+    "en": "You mostly play from the back: its round partner is the Cross It Carbon Ctrl."
+   }
+  },
+  "adidas-cross-it-carbon-ctrl-2027": {
+   "texto": {
+    "es": [
+     "La Cross It Carbon en redonda. Cara de carbono 6K, goma EVA Soft Performance y 360–375 g.",
+     "Frente a la Cross It Ctrl cambian la cara (6K frente a aluminizado 15K), la goma (Soft Performance frente a High Memory) y la superficie (Spin Blade Decal frente a rugosa 3D)."
+    ],
+    "en": [
+     "The Cross It Carbon in round form. 6K carbon face, EVA Soft Performance rubber and 360–375 g.",
+     "Compared with the Cross It Ctrl, the face (6K against 15K aluminised), the rubber (Soft Performance against High Memory) and the surface (Spin Blade Decal against 3D rough) all change."
+    ]
+   },
+   "si": {
+    "es": "Quieres una redonda de carbono con goma EVA Soft Performance.",
+    "en": "You want a round carbon racket with EVA Soft Performance rubber."
+   },
+   "no": {
+    "es": "Buscas un diamante: la Cross It Carbon de Maxi Arce.",
+    "en": "You want a diamond: Maxi Arce's Cross It Carbon."
+   }
+  },
+  "adidas-cross-it-team-ctrl-2027": {
+   "texto": {
+    "es": [
+     "La Cross It de fibra de vidrio en redonda: cara y marco de vidrio, 360–375 g.",
+     "Goma EVA Soft Performance y superficie Spin Blade Decal. Su hermana ligera es la Cross It Team Light, de 345 a 360 g."
+    ],
+    "en": [
+     "The fibreglass Cross It in round form: glass face and frame, 360–375 g.",
+     "EVA Soft Performance rubber and Spin Blade Decal surface. Its lighter sister is the Cross It Team Light, 345 to 360 g."
+    ]
+   },
+   "si": {
+    "es": "Quieres una redonda de fibra de vidrio con peso normal.",
+    "en": "You want a round fibreglass racket of normal weight."
+   },
+   "no": {
+    "es": "Buscas carbono en la cara: mira la Cross It Carbon Ctrl.",
+    "en": "You want carbon in the face: look at the Cross It Carbon Ctrl."
+   }
+  },
+  "adidas-cross-it-team-light-2027": {
+   "texto": {
+    "es": [
+     "La Cross It Team con menos peso: 345–360 g. Redonda, con cara y marco de fibra de vidrio.",
+     "Goma EVA Soft Performance y superficie Spin Blade Decal. La tienda la pone en nivel avanzado; la Team Light de 2026 estaba en intermedio."
+    ],
+    "en": [
+     "The Cross It Team with less weight: 345–360 g. Round, with a fibreglass face and frame.",
+     "EVA Soft Performance rubber and Spin Blade Decal surface. The shop lists it as advanced; the 2026 Team Light was intermediate."
+    ]
+   },
+   "si": {
+    "es": "Buscas una redonda de fibra de vidrio que pese poco.",
+    "en": "You want a round fibreglass racket that weighs little."
+   },
+   "no": {
+    "es": "Quieres una pala de carbono para competir.",
+    "en": "You want a carbon racket to compete with."
+   }
+  },
+  "adidas-match-2027": {
+   "texto": {
+    "es": [
+     "Lágrima de fibra de vidrio para empezar: cara y marco de vidrio, 360–375 g.",
+     "Goma EVA Soft Performance y superficie Smart Holes Lineal. Sale en Black y en Lime, con los mismos datos."
+    ],
+    "en": [
+     "A fibreglass teardrop for starting out: glass face and frame, 360–375 g.",
+     "EVA Soft Performance rubber and Smart Holes Lineal surface. It comes in Black and Lime, with the same specs."
+    ]
+   },
+   "si": {
+    "es": "Empiezas y quieres una lágrima para aprender de todo.",
+    "en": "You're starting out and want a teardrop to learn every shot."
+   },
+   "no": {
+    "es": "Ya juegas con nivel y buscas carbono.",
+    "en": "You already play well and want carbon."
+   }
+  },
+  "adidas-match-light-2027": {
+   "texto": {
+    "es": [
+     "La Match con menos peso: 345–360 g, frente a los 360–375 g de la Match.",
+     "Misma lágrima de fibra de vidrio, misma goma EVA Soft Performance y misma superficie Smart Holes Lineal."
+    ],
+    "en": [
+     "The Match with less weight: 345–360 g, against the Match's 360–375 g.",
+     "Same fibreglass teardrop, same EVA Soft Performance rubber and same Smart Holes Lineal surface."
+    ]
+   },
+   "si": {
+    "es": "Empiezas y quieres una pala que no te pese en el brazo.",
+    "en": "You're starting out and want a racket that doesn't weigh on your arm."
+   },
+   "no": {
+    "es": "Prefieres una redonda: mira la Drive Light.",
+    "en": "You prefer a round racket: look at the Drive Light."
+   }
+  },
+  "adidas-drive-2027": {
+   "texto": {
+    "es": [
+     "Redonda de fibra de vidrio para empezar: cara y marco de vidrio, 360–375 g.",
+     "Goma EVA Soft Performance y superficie Smart Holes Lineal, como la Match. Cambia la forma: redonda en lugar de lágrima.",
+     "Sale en Black y en Blue."
+    ],
+    "en": [
+     "A round fibreglass racket for starting out: glass face and frame, 360–375 g.",
+     "EVA Soft Performance rubber and Smart Holes Lineal surface, like the Match. The shape changes: round instead of teardrop.",
+     "It comes in Black and Blue."
+    ]
+   },
+   "si": {
+    "es": "Empiezas y quieres una redonda que perdone.",
+    "en": "You're starting out and want a forgiving round racket."
+   },
+   "no": {
+    "es": "Quieres una forma más de ataque.",
+    "en": "You want a more attacking shape."
+   }
+  },
+  "adidas-drive-light-2027": {
+   "texto": {
+    "es": [
+     "La Drive con menos peso: 345–360 g.",
+     "Redonda de fibra de vidrio, con goma EVA Soft Performance y superficie Smart Holes Lineal."
+    ],
+    "en": [
+     "The Drive with less weight: 345–360 g.",
+     "A round fibreglass racket, with EVA Soft Performance rubber and a Smart Holes Lineal surface."
+    ]
+   },
+   "si": {
+    "es": "Empiezas y buscas una redonda ligera.",
+    "en": "You're starting out and want a light round racket."
+   },
+   "no": {
+    "es": "Ya tienes nivel y buscas carbono.",
+    "en": "You already have a good level and want carbon."
+   }
+  },
+  "head-speed-evo-2027": {
+   "texto": {
+    "es": [
+     "La Speed para empezar. Lágrima de fibra de vidrio, 345–365 g.",
+     "Goma Soft Foam y superficie lisa. Es la base de la familia Speed 2027, que sube por Team, Motion, Pro y Pro X."
+    ],
+    "en": [
+     "The Speed for starting out. A fibreglass teardrop, 345–365 g.",
+     "Soft Foam rubber and smooth surface. It's the base of the 2027 Speed family, which goes up through Team, Motion, Pro and Pro X."
+    ]
+   },
+   "si": {
+    "es": "Empiezas y quieres una lágrima con goma blanda.",
+    "en": "You're starting out and want a teardrop with soft rubber."
+   },
+   "no": {
+    "es": "Juegas a buen nivel: mira la Speed Motion o la Speed Pro.",
+    "en": "You play at a good level: look at the Speed Motion or the Speed Pro."
+   }
+  },
+  "head-speed-team-2027": {
+   "texto": {
+    "es": [
+     "Un escalón por encima de la Speed Evo. Lágrima de fibra de vidrio, 340–360 g.",
+     "Cambia la goma: Comfort Foam en vez de Soft Foam. Superficie lisa. La tienda la pone en nivel intermedio."
+    ],
+    "en": [
+     "One step above the Speed Evo. A fibreglass teardrop, 340–360 g.",
+     "The rubber changes: Comfort Foam instead of Soft Foam. Smooth surface. The shop lists it as intermediate."
+    ]
+   },
+   "si": {
+    "es": "Ya juegas con regularidad y quieres una lágrima ligera de fibra de vidrio.",
+    "en": "You play regularly and want a light fibreglass teardrop."
+   },
+   "no": {
+    "es": "Quieres carbono: la Speed Motion ya lo lleva en la cara.",
+    "en": "You want carbon: the Speed Motion already has it in the face."
+   }
+  },
+  "head-speed-motion-2027": {
+   "texto": {
+    "es": [
+     "La Speed que mezcla materiales: cara Dual Weave, de carbono y fibra de vidrio, y marco de composición híbrida.",
+     "Lágrima de 350 a 370 g, goma Comfort Foam y superficie rugosa. La tienda la pone en nivel intermedio."
+    ],
+    "en": [
+     "The Speed that mixes materials: Dual Weave face, carbon and fibreglass, and a hybrid frame.",
+     "A teardrop from 350 to 370 g, Comfort Foam rubber and rough surface. The shop lists it as intermediate."
+    ]
+   },
+   "si": {
+    "es": "Quieres dar el salto al carbono sin dejar del todo la fibra de vidrio.",
+    "en": "You want to move up to carbon without leaving fibreglass behind completely."
+   },
+   "no": {
+    "es": "Buscas carbono sin vidrio: mira la Speed Pro X.",
+    "en": "You want carbon without glass: look at the Speed Pro X."
+   }
+  },
+  "head-speed-pro-2027": {
+   "texto": {
+    "es": [
+     "La pala de Carmen Goenaga. Lágrima de 350 a 370 g con cara de carbono híbrido.",
+     "Goma Power Foam y superficie rugosa. Frente a la Speed Motion cambian la cara y la goma, que pasa de Comfort Foam a Power Foam."
+    ],
+    "en": [
+     "Carmen Goenaga's racket. A teardrop from 350 to 370 g with a hybrid carbon face.",
+     "Power Foam rubber and rough surface. Compared with the Speed Motion, the face and rubber change, from Comfort Foam to Power Foam."
+    ]
+   },
+   "si": {
+    "es": "Juegas a buen nivel y quieres una lágrima de carbono.",
+    "en": "You play at a good level and want a carbon teardrop."
+   },
+   "no": {
+    "es": "Empiezas: la Speed Evo o la Speed Team te irán mejor.",
+    "en": "You're starting out: the Speed Evo or the Speed Team will suit you better."
+   }
+  },
+  "head-speed-pro-x-2027": {
+   "texto": {
+    "es": [
+     "La pala de Fran Guerrero: cara de carbono 12K y marco de fibra de carbono.",
+     "Lágrima de 355 a 375 g, la que más pesa de las Speed 2027, con goma Power Foam y superficie rugosa."
+    ],
+    "en": [
+     "Fran Guerrero's racket: 12K carbon face and carbon fibre frame.",
+     "A teardrop from 355 to 375 g, the heaviest of the 2027 Speeds, with Power Foam rubber and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Tienes nivel y quieres una lágrima de carbono con algo más de peso.",
+    "en": "You have a good level and want a carbon teardrop with a bit more weight."
+   },
+   "no": {
+    "es": "Prefieres una pala ligera: la Speed Team baja a 340–360 g.",
+    "en": "You prefer a light racket: the Speed Team drops to 340–360 g."
+   }
+  },
+  "head-gravity-evo-2027": {
+   "texto": {
+    "es": [
+     "La Gravity para empezar. Redonda de 335 a 355 g, la más ligera de las Gravity 2027.",
+     "Cara de fibra de vidrio, goma Soft Foam y superficie lisa. La tienda le da marco de fibra de carbono."
+    ],
+    "en": [
+     "The Gravity for starting out. A round racket from 335 to 355 g, the lightest of the 2027 Gravitys.",
+     "Fibreglass face, Soft Foam rubber and smooth surface. The shop lists a carbon fibre frame."
+    ]
+   },
+   "si": {
+    "es": "Empiezas y quieres una redonda ligera que perdone.",
+    "en": "You're starting out and want a light, forgiving round racket."
+   },
+   "no": {
+    "es": "Ya tienes nivel: mira la Gravity Motion o la Gravity Pro.",
+    "en": "You already have a good level: look at the Gravity Motion or the Gravity Pro."
+   }
+  },
+  "head-gravity-team-2027": {
+   "texto": {
+    "es": [
+     "Redonda de fibra de vidrio para quien ya juega con regularidad: la tienda la pone en nivel intermedio.",
+     "Pesa de 340 a 360 g, con goma Comfort Foam y superficie lisa. Es la versión redonda de la Speed Team."
+    ],
+    "en": [
+     "A round fibreglass racket for players who already play regularly: the shop lists it as intermediate.",
+     "It weighs 340 to 360 g, with Comfort Foam rubber and smooth surface. It's the round version of the Speed Team."
+    ]
+   },
+   "si": {
+    "es": "Juegas cada semana y quieres una redonda de fibra de vidrio.",
+    "en": "You play every week and want a round fibreglass racket."
+   },
+   "no": {
+    "es": "Buscas algo de carbono: mira la Gravity Motion.",
+    "en": "You want some carbon: look at the Gravity Motion."
+   }
+  },
+  "head-gravity-motion-2027": {
+   "texto": {
+    "es": [
+     "La Gravity de carbono y fibra de vidrio: cara Dual Weave y marco de composición híbrida.",
+     "Redonda de 350 a 370 g, goma Control Foam y superficie rugosa. La Speed Motion lleva la misma cara, en lágrima y con Comfort Foam."
+    ],
+    "en": [
+     "The carbon-and-fibreglass Gravity: Dual Weave face and hybrid frame.",
+     "A round racket from 350 to 370 g, Control Foam rubber and rough surface. The Speed Motion has the same face, as a teardrop and with Comfort Foam."
+    ]
+   },
+   "si": {
+    "es": "Quieres una redonda con algo de carbono para controlar el punto.",
+    "en": "You want a round racket with some carbon to control the point."
+   },
+   "no": {
+    "es": "Buscas una pala más ligera para empezar: la Gravity Evo pesa menos.",
+    "en": "You want a lighter racket to start with: the Gravity Evo weighs less."
+   }
+  },
+  "head-gravity-pro-2027": {
+   "texto": {
+    "es": [
+     "La pala de Andrea Ustero. Redonda de carbono híbrido, 350–370 g.",
+     "Goma Control Foam y superficie rugosa. Es la pareja redonda de la Speed Pro, con Control Foam en vez de Power Foam."
+    ],
+    "en": [
+     "Andrea Ustero's racket. A hybrid carbon round racket, 350–370 g.",
+     "Control Foam rubber and rough surface. It's the round partner of the Speed Pro, with Control Foam instead of Power Foam."
+    ]
+   },
+   "si": {
+    "es": "Juegas de fondo, con nivel, y quieres una redonda de carbono.",
+    "en": "You play from the back, at a good level, and want a round carbon racket."
+   },
+   "no": {
+    "es": "Te gusta atacar: la Speed Pro es la misma idea en lágrima.",
+    "en": "You like to attack: the Speed Pro is the same idea as a teardrop."
+   }
+  },
+  "head-gravity-pro-x-2027": {
+   "texto": {
+    "es": [
+     "La Gravity con cara de carbono 12K y marco de fibra de carbono.",
+     "Redonda de 355 a 375 g, la que más pesa de las Gravity 2027, con goma Control Foam y superficie rugosa."
+    ],
+    "en": [
+     "The Gravity with a 12K carbon face and carbon fibre frame.",
+     "A round racket from 355 to 375 g, the heaviest of the 2027 Gravitys, with Control Foam rubber and rough surface."
+    ]
+   },
+   "si": {
+    "es": "Tienes nivel y quieres una redonda de carbono 12K.",
+    "en": "You have a good level and want a round 12K carbon racket."
+   },
+   "no": {
+    "es": "Buscas una redonda ligera: la Gravity Team baja a 340–360 g.",
+    "en": "You want a light round racket: the Gravity Team drops to 340–360 g."
+   }
+  },
+  "lok-be-flow-gen-3-2027": {
+   "texto": {
+    "es": [
+     "La entrada a la Gen 3 de LOK. La tienda pone las Be en nivel de iniciación, y Flow es la forma redonda.",
+     "Cara Flex Fiber, de fibra de vidrio y carbono, marco de composición híbrida, goma EVA y superficie lisa. Pesa de 360 a 375 g.",
+     "Sale en Green y en Pink."
+    ],
+    "en": [
+     "The way into LOK's Gen 3. The shop lists the Be rackets as beginner, and Flow is the round shape.",
+     "Flex Fiber face, fibreglass and carbon, hybrid frame, EVA rubber and smooth surface. It weighs 360 to 375 g.",
+     "It comes in Green and Pink."
+    ]
+   },
+   "si": {
+    "es": "Empiezas y quieres una redonda sencilla para aprender.",
+    "en": "You're starting out and want a simple round racket to learn with."
+   },
+   "no": {
+    "es": "Buscas carbono y superficie rugosa: mira la Carb-on Flow.",
+    "en": "You want carbon and a rough surface: look at the Carb-on Flow."
+   }
+  },
+  "lok-be-hype-gen-3-2027": {
+   "texto": {
+    "es": [
+     "La Be en diamante: misma cara Flex Fiber, mismo marco híbrido y mismo peso (360–375 g) que la Be Flow.",
+     "Superficie lisa y goma EVA. La tienda la pone en iniciación, aunque la forma es de ataque."
+    ],
+    "en": [
+     "The Be as a diamond: same Flex Fiber face, same hybrid frame and same weight (360–375 g) as the Be Flow.",
+     "Smooth surface and EVA rubber. The shop lists it as beginner, even though the shape is an attacking one."
+    ]
+   },
+   "si": {
+    "es": "Empiezas, pero lo tuyo es subir a la red a rematar.",
+    "en": "You're starting out, but you love going to the net to smash."
+   },
+   "no": {
+    "es": "Quieres margen en defensa: la Be Flow es redonda.",
+    "en": "You want margin in defence: the Be Flow is round."
+   }
+  },
+  "lok-easy-flow-gen-3-2027": {
+   "texto": {
+    "es": [
+     "Un paso por encima de la Be Flow: la tienda pone las Easy en nivel intermedio.",
+     "Redonda, con cara Flex Fiber, marco híbrido, goma EVA, superficie lisa y 360–375 g."
+    ],
+    "en": [
+     "One step above the Be Flow: the shop lists the Easy rackets as intermediate.",
+     "Round, with a Flex Fiber face, hybrid frame, EVA rubber, smooth surface and 360–375 g."
+    ]
+   },
+   "si": {
+    "es": "Juegas cada semana y quieres una redonda para construir el punto.",
+    "en": "You play every week and want a round racket to build points."
+   },
+   "no": {
+    "es": "Buscas carbono en la cara: mira la Carb-on Flow.",
+    "en": "You want carbon in the face: look at the Carb-on Flow."
+   }
+  },
+  "lok-easy-hype-gen-3-2027": {
+   "texto": {
+    "es": [
+     "La Easy en diamante. Misma cara Flex Fiber, mismo marco híbrido y misma superficie lisa que la Easy Flow.",
+     "Pesa de 360 a 375 g y lleva goma EVA. Para quien ya juega con regularidad y quiere atacar."
+    ],
+    "en": [
+     "The Easy as a diamond. Same Flex Fiber face, same hybrid frame and same smooth surface as the Easy Flow.",
+     "It weighs 360 to 375 g with EVA rubber. For players who already play regularly and want to attack."
+    ]
+   },
+   "si": {
+    "es": "Juegas con regularidad y te gusta atacar.",
+    "en": "You play regularly and like to attack."
+   },
+   "no": {
+    "es": "Empiezas desde cero: la Be Hype está en iniciación.",
+    "en": "You're starting from scratch: the Be Hype is a beginner racket."
+   }
+  },
+  "lok-carb-on-flow-gen-3-2027": {
+   "texto": {
+    "es": [
+     "En la Gen 3, es la Flow donde entra el carbono: cara de carbono C6 y marco de fibra de carbono.",
+     "Redonda de 360 a 375 g, goma EVA y superficie rugosa. Respecto a la Easy Flow, cambia el material y aparece la rugosidad."
+    ],
+    "en": [
+     "In Gen 3, this is the Flow where carbon comes in: C6 carbon face and carbon fibre frame.",
+     "A round racket from 360 to 375 g, EVA rubber and rough surface. Compared with the Easy Flow, the material changes and the rough finish appears."
+    ]
+   },
+   "si": {
+    "es": "Quieres una redonda de carbono para competir.",
+    "en": "You want a round carbon racket to compete with."
+   },
+   "no": {
+    "es": "Buscas el carbono C18 de la gama alta: está en la Maxx Flow.",
+    "en": "You want the top-range C18 carbon: it's in the Maxx Flow."
+   }
+  },
+  "lok-carb-on-hype-gen-3-2027": {
+   "texto": {
+    "es": [
+     "La Carb-on en diamante: cara de carbono C6, marco de fibra de carbono, superficie rugosa y 360–375 g.",
+     "Queda entre la Easy Hype, de Flex Fiber, y la Maxx Hype, de carbono C18."
+    ],
+    "en": [
+     "The Carb-on as a diamond: C6 carbon face, carbon fibre frame, rough surface and 360–375 g.",
+     "It sits between the Easy Hype, in Flex Fiber, and the Maxx Hype, in C18 carbon."
+    ]
+   },
+   "si": {
+    "es": "Quieres una diamante de carbono sin ir a lo más alto de la gama.",
+    "en": "You want a carbon diamond without going to the top of the range."
+   },
+   "no": {
+    "es": "Prefieres una redonda: la Carb-on Flow tiene los mismos materiales.",
+    "en": "You prefer a round racket: the Carb-on Flow has the same materials."
+   }
+  },
+  "lok-maxx-flow-gen-3-2027": {
+   "texto": {
+    "es": [
+     "La pala de Bea Caldera. Redonda con cara de carbono C18, el de la gama Maxx.",
+     "Marco de fibra de carbono, goma EVA, superficie rugosa y 360–375 g. Respecto a la Carb-on Flow, sube de carbono C6 a C18."
+    ],
+    "en": [
+     "Bea Caldera's racket. A round racket with a C18 carbon face, the one used in the Maxx range.",
+     "Carbon fibre frame, EVA rubber, rough surface and 360–375 g. Compared with the Carb-on Flow, it goes up from C6 to C18 carbon."
+    ]
+   },
+   "si": {
+    "es": "Juegas a buen nivel y quieres una redonda de carbono C18.",
+    "en": "You play at a good level and want a round C18 carbon racket."
+   },
+   "no": {
+    "es": "Lo tuyo es el remate: la Maxx Hype es la misma en diamante.",
+    "en": "Smashing is your thing: the Maxx Hype is the same as a diamond."
+   }
+  },
+  "lok-maxx-hype-gen-3-2027": {
+   "texto": {
+    "es": [
+     "La pala de Mike Yanguas. Diamante con cara de carbono C18 y marco de fibra de carbono.",
+     "Goma EVA, superficie rugosa y 360–375 g. Respecto a la Maxx Hype Gen 2 de 2026, la ficha de la tienda repite forma, peso y carbono 18."
+    ],
+    "en": [
+     "Mike Yanguas's racket. A diamond with a C18 carbon face and carbon fibre frame.",
+     "EVA rubber, rough surface and 360–375 g. Compared with the 2026 Maxx Hype Gen 2, the shop's spec sheet keeps the shape, weight and 18 carbon."
+    ]
+   },
+   "si": {
+    "es": "Atacas mucho y quieres la diamante de carbono C18 de la Gen 3.",
+    "en": "You attack a lot and want the Gen 3 C18 carbon diamond."
+   },
+   "no": {
+    "es": "Juegas de fondo: la Maxx Flow es la misma en redonda.",
+    "en": "You play from the back: the Maxx Flow is the same in round form."
+   }
+  },
+  "lok-maxx-hype-yanguas-world-2027": {
+   "texto": {
+    "es": [
+     "Edición Yanguas World de la Maxx Hype.",
+     "La ficha de la tienda da los mismos datos que la Maxx Hype Gen 3: diamante, carbono C18, marco de fibra de carbono, goma EVA, superficie rugosa y 360–375 g.",
+     "Si dudas entre las dos, compara su precio de hoy."
+    ],
+    "en": [
+     "The Yanguas World edition of the Maxx Hype.",
+     "The shop's spec sheet gives the same specs as the Maxx Hype Gen 3: diamond, C18 carbon, carbon fibre frame, EVA rubber, rough surface and 360–375 g.",
+     "If you're torn between them, compare today's prices."
+    ]
+   },
+   "si": {
+    "es": "Quieres la Maxx Hype en su edición Yanguas World.",
+    "en": "You want the Maxx Hype in its Yanguas World edition."
+   },
+   "no": {
+    "es": "Buscas una redonda.",
+    "en": "You want a round racket."
+   }
+  },
+  "lok-jungle-evolution-2027": {
+   "texto": {
+    "es": [
+     "La Jungle de carbono para 2027: diamante, cara de carbono C18 y marco de fibra de carbono.",
+     "Pesa de 360 a 375 g, con goma EVA y superficie rugosa. La ficha de la tienda da los mismos datos que a la Jungle de 2026."
+    ],
+    "en": [
+     "The carbon Jungle for 2027: diamond, C18 carbon face and carbon fibre frame.",
+     "It weighs 360 to 375 g, with EVA rubber and rough surface. The shop's spec sheet matches the 2026 Jungle."
+    ]
+   },
+   "si": {
+    "es": "Quieres una diamante de carbono C18 fuera de la Gen 3.",
+    "en": "You want a C18 carbon diamond outside the Gen 3 range."
+   },
+   "no": {
+    "es": "Juegas a nivel intermedio: mira la Jungle Lite 2.",
+    "en": "You play at an intermediate level: look at the Jungle Lite 2."
+   }
+  },
+  "lok-jungle-lite-2-2027": {
+   "texto": {
+    "es": [
+     "La Jungle para nivel intermedio: diamante con cara Flex Fiber, de fibra de vidrio y carbono, y marco de composición híbrida.",
+     "Pese al nombre, la tienda le da el mismo peso que a la Jungle Evolution: 360–375 g. Goma EVA y superficie rugosa.",
+     "La Jungle Lite de 2026 era de fibra de vidrio."
+    ],
+    "en": [
+     "The Jungle for intermediate players: a diamond with a Flex Fiber face, fibreglass and carbon, and a hybrid frame.",
+     "Despite the name, the shop gives it the same weight as the Jungle Evolution: 360–375 g. EVA rubber and rough surface.",
+     "The 2026 Jungle Lite was fibreglass."
+    ]
+   },
+   "si": {
+    "es": "Juegas con regularidad y quieres una diamante con algo de carbono.",
+    "en": "You play regularly and want a diamond with some carbon."
+   },
+   "no": {
+    "es": "Buscas carbono sin vidrio: la Jungle Evolution lleva C18.",
+    "en": "You want carbon without glass: the Jungle Evolution has C18."
+   }
+  },
+  "nox-at10-genius-12k-xtrem-lite-2027": {
+   "texto": {
+    "es": [
+     "La AT10 Genius de Tapia en versión ligera: 350–360 g, frente a los 360–375 g de la Genius 12K Xtrem.",
+     "Misma lágrima, misma cara de carbono 12K Alum Xtrem y misma rugosidad Dual Spin. Cambia la goma: HR3 White EVA en lugar de MLD Black EVA."
+    ],
+    "en": [
+     "Tapia's AT10 Genius in a light version: 350–360 g, against the Genius 12K Xtrem's 360–375 g.",
+     "Same teardrop, same 12K Alum Xtrem carbon face and same Dual Spin texture. The rubber changes: HR3 White EVA instead of MLD Black EVA."
+    ]
+   },
+   "si": {
+    "es": "Quieres la AT10 de Tapia con menos peso en el brazo.",
+    "en": "You want Tapia's AT10 with less weight on your arm."
+   },
+   "no": {
+    "es": "Lo tuyo es el remate: la Genius Attack es la AT10 de diamante.",
+    "en": "Smashing is your thing: the Genius Attack is the diamond AT10."
+   }
+  },
+  "nox-ventus-attack-12k-xtrem-2027": {
+   "texto": {
+    "es": [
+     "La Ventus para atacar, con el nombre de Aimar Goñi. Diamante de 360 a 375 g.",
+     "Cara Carbon Fiber 12K Xtrem, goma MLD Black EVA y rugosidad Dual Spin: lo mismo que la EA10 Ventus Hybrid, pero en diamante."
+    ],
+    "en": [
+     "The Ventus for attacking, with Aimar Goñi's name on it. A diamond from 360 to 375 g.",
+     "Carbon Fiber 12K Xtrem face, MLD Black EVA rubber and Dual Spin texture: the same as the EA10 Ventus Hybrid, but as a diamond."
+    ]
+   },
+   "si": {
+    "es": "Te gusta la Ventus y quieres más pegada arriba.",
+    "en": "You like the Ventus and want more punch up top."
+   },
+   "no": {
+    "es": "Prefieres una lágrima equilibrada: la EA10 Ventus Hybrid.",
+    "en": "You prefer a balanced teardrop: the EA10 Ventus Hybrid."
+   }
+  },
+  "siux-diablo-pro-2027": {
+   "texto": {
+    "es": [
+     "La Diablo de Tino Libaak para 2027. Lágrima de 355 a 375 g con cara de carbono 3K SC Balance.",
+     "Goma EVA Mid y superficie rugosa 3D. La Diablo Elite 2027 lleva la misma goma, con cara 3K SC Comfort.",
+     "Sale en Marine Blue y Metallic Blue."
+    ],
+    "en": [
+     "Tino Libaak's Diablo for 2027. A teardrop from 355 to 375 g with a 3K SC Balance carbon face.",
+     "EVA Mid rubber and 3D rough surface. The Diablo Elite 2027 has the same rubber, with a 3K SC Comfort face.",
+     "It comes in Marine Blue and Metallic Blue."
+    ]
+   },
+   "si": {
+    "es": "Quieres una lágrima de carbono de la gama Pro de Siux.",
+    "en": "You want a carbon teardrop from Siux's Pro range."
+   },
+   "no": {
+    "es": "Buscas un diamante para rematar: mira la Fenix Pro.",
+    "en": "You want a diamond for smashing: look at the Fenix Pro."
+   }
+  },
+  "siux-beat-play-hybrid-2027": {
+   "texto": {
+    "es": [
+     "Lágrima de fibra de vidrio para empezar: cara y marco de vidrio, 355–375 g.",
+     "Goma EVA Soft y superficie lisa. Tiene una versión más ligera, la Hybrid Air (340–360 g), y una redonda, la Beat Play Control."
+    ],
+    "en": [
+     "A fibreglass teardrop for starting out: glass face and frame, 355–375 g.",
+     "EVA Soft rubber and smooth surface. It has a lighter version, the Hybrid Air (340–360 g), and a round one, the Beat Play Control."
+    ]
+   },
+   "si": {
+    "es": "Empiezas y quieres una lágrima para aprender.",
+    "en": "You're starting out and want a teardrop to learn with."
+   },
+   "no": {
+    "es": "Tienes nivel y quieres una pala de carbono: mira la Diablo Pro.",
+    "en": "You have a good level and want a carbon racket: look at the Diablo Pro."
+   }
+  },
+  "siux-beat-play-hybrid-air-2027": {
+   "texto": {
+    "es": [
+     "La Beat Play Hybrid con menos peso: 340–360 g.",
+     "Misma lágrima de fibra de vidrio, misma goma EVA Soft y misma superficie lisa."
+    ],
+    "en": [
+     "The Beat Play Hybrid with less weight: 340–360 g.",
+     "Same fibreglass teardrop, same EVA Soft rubber and same smooth surface."
+    ]
+   },
+   "si": {
+    "es": "Empiezas y quieres una pala ligera.",
+    "en": "You're starting out and want a light racket."
+   },
+   "no": {
+    "es": "Te gusta notar más peso: la Beat Play Hybrid va de 355 a 375 g.",
+    "en": "You like to feel more weight: the Beat Play Hybrid goes from 355 to 375 g."
+   }
+  },
+  "siux-beat-play-control-2027": {
+   "texto": {
+    "es": [
+     "La Beat Play en redonda: fibra de vidrio, goma EVA Soft y superficie lisa.",
+     "Pesa de 355 a 375 g, como la Beat Play Hybrid. Cambia la forma: redonda, con el punto dulce más bajo y centrado."
+    ],
+    "en": [
+     "The Beat Play in round form: fibreglass, EVA Soft rubber and smooth surface.",
+     "It weighs 355 to 375 g, like the Beat Play Hybrid. The shape changes: round, with a lower, more central sweet spot."
+    ]
+   },
+   "si": {
+    "es": "Empiezas y quieres la forma que más perdona.",
+    "en": "You're starting out and want the most forgiving shape."
+   },
+   "no": {
+    "es": "Buscas una forma para atacar.",
+    "en": "You want a shape for attacking."
+   }
+  },
+  "wilson-defy-pro-v2-2027": {
+   "texto": {
+    "es": [
+     "La Defy de gama alta para 2027. Diamante con cara de carbono 15K y marco de fibra de carbono.",
+     "Pesa de 360 a 380 g, lleva goma COILCORE y superficie rugosa 3D.",
+     "Respecto a la Defy Pro V1 SE 2 de 2026 repite el carbono 15K y cambia la goma: de Power Foam a COILCORE."
+    ],
+    "en": [
+     "The top-range Defy for 2027. A diamond with a 15K carbon face and carbon fibre frame.",
+     "It weighs 360 to 380 g, with COILCORE rubber and a 3D rough surface.",
+     "Compared with the 2026 Defy Pro V1 SE 2 it keeps the 15K carbon and changes the rubber: from Power Foam to COILCORE."
+    ]
+   },
+   "si": {
+    "es": "Atacas mucho y no te asusta una pala que puede llegar a 380 g.",
+    "en": "You attack a lot and a racket that can reach 380 g doesn't scare you."
+   },
+   "no": {
+    "es": "Buscas una pala ligera: la Defy LS V2 baja a 345–365 g.",
+    "en": "You want a light racket: the Defy LS V2 drops to 345–365 g."
+   }
+  },
+  "wilson-defy-v2-2027": {
+   "texto": {
+    "es": [
+     "La Defy V2 con cara de carbono 3K, entre la Defy Pro V2 (15K) y la Defy LS V2.",
+     "Diamante de 355 a 375 g, marco de fibra de carbono, goma COILCORE y superficie rugosa 3D."
+    ],
+    "en": [
+     "The Defy V2 with a 3K carbon face, between the Defy Pro V2 (15K) and the Defy LS V2.",
+     "A diamond from 355 to 375 g, carbon fibre frame, COILCORE rubber and 3D rough surface."
+    ]
+   },
+   "si": {
+    "es": "Quieres una Defy de carbono sin llegar al peso de la Pro.",
+    "en": "You want a carbon Defy without the Pro's weight."
+   },
+   "no": {
+    "es": "Prefieres una redonda.",
+    "en": "You prefer a round racket."
+   }
+  },
+  "wilson-defy-ls-v2-2027": {
+   "texto": {
+    "es": [
+     "La Defy ligera: 345–365 g. La tienda la pone en nivel intermedio.",
+     "Cara ComfortFlex, marco de fibra de carbono, goma COILCORE y superficie rugosa 3D. La tienda no dice de qué material es la cara ComfortFlex, así que no le pongo material."
+    ],
+    "en": [
+     "The light Defy: 345–365 g. The shop lists it as intermediate.",
+     "ComfortFlex face, carbon fibre frame, COILCORE rubber and 3D rough surface. The shop doesn't say what the ComfortFlex face is made of, so I don't give it a material."
+    ]
+   },
+   "si": {
+    "es": "Quieres la forma de la Defy con menos peso.",
+    "en": "You want the Defy shape with less weight."
+   },
+   "no": {
+    "es": "Buscas la Defy de carbono de gama alta: la Defy Pro V2.",
+    "en": "You want the top-range carbon Defy: the Defy Pro V2."
    }
   }
  }

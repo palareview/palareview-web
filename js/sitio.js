@@ -51,18 +51,35 @@ if (res && D) {
   };
   // como encaja() en construir.py: el material y la marca elegidos; quien empieza, sin avanzadas ni tacto duro; quien es avanzado, sin las de iniciación
   const encaja = (p, q) => (q.mat === 'igual' || p.mat === q.mat) && (!q.marca || p.marca === q.marca) && (q.nivelLibre || (!(q.nivel === 'empiezo' && (p.adv || p.duro)) && !(q.nivel === 'avanzado' && p.ini)));
-  // como lista() en construir.py: en las tres primeras, dos como mucho de la misma marca; en cada tanda de 12, tres como mucho
+  // como lista() en construir.py. En cada tanda de 12, los puestos 1, 5 y 9 son para palas de jugador con stock
+  // (Luis, 4/12: «esas palas deben estar visibles»): las de más valor y, a igual valor, la que más encaja; un jugador por tanda y, sin marca elegida, una marca.
+  // El resto, por encaje: en las tres primeras, dos como mucho de la misma marca; en cada tanda, tres como mucho.
+  const ESTRELLAS = [0, 4, 8];
   const ordena = (q = st) => {
-    let resto = D.palas.filter(p => encaja(p, q)).map(p => ({p, s: score(p)})).sort((a, b) => b.s - a.s).map(x => x.p);
+    const pun = new Map(D.palas.map(p => [p.id, score(p)]));
+    let resto = D.palas.filter(p => encaja(p, q)).sort((a, b) => pun.get(b.id) - pun.get(a.id));
+    const cand = resto.filter(p => p.jug && p.hay).sort((a, b) => (b.prio - a.prio) || (pun.get(b.id) - pun.get(a.id)));
     const out = [];
     while (resto.length) {
-      const lote = [], n = {}, sobra = [];
-      resto.forEach(p => {
-        const lim = !out.length && lote.length < 3 ? 2 : 3;
-        if (lote.length < TANDA && (n[p.marca] || 0) < lim) { lote.push(p); n[p.marca] = (n[p.marca] || 0) + 1; } else sobra.push(p);
-      });
-      while (lote.length < TANDA && sobra.length) lote.push(sobra.shift());
-      out.push(...lote); resto = sobra;
+      const quedan = new Set(resto.map(p => p.id)), est = [], jug = new Set(), mar = new Set();
+      for (const p of cand) {
+        if (est.length === ESTRELLAS.length) break;
+        if (!quedan.has(p.id) || jug.has(p.jug) || (!q.marca && mar.has(p.marca))) continue;
+        est.push(p); jug.add(p.jug); mar.add(p.marca);
+      }
+      const ids = new Set(est.map(p => p.id));
+      const fits = resto.filter(p => !ids.has(p.id)), lote = [], n = {};
+      while (lote.length < TANDA && (fits.length || est.length)) {
+        let p;
+        if (est.length && (ESTRELLAS.includes(lote.length) || !fits.length)) p = est.shift();
+        else {
+          const lim = !out.length && lote.length < 3 ? 2 : 3;
+          const k = fits.findIndex(x => (n[x.marca] || 0) < lim);
+          p = fits.splice(k < 0 ? 0 : k, 1)[0];
+        }
+        lote.push(p); n[p.marca] = (n[p.marca] || 0) + 1;
+      }
+      out.push(...lote); resto = fits.concat(est);
     }
     return out;
   };
@@ -75,7 +92,7 @@ if (res && D) {
     return [ordena(Object.assign(q, {nivelLibre: true})), 'nivel'];
   };
   const matTxt = () => { const b = $(`.seg[data-q="mat"] button[data-v="${st.mat}"]`); return b ? b.textContent.trim().toLowerCase() : ''; };
-  const tarjeta = p => `<article class="rc"><a class="draw" href="${esc(p.url)}" aria-label="${esc(D.txt.ficha)} ${esc(p.name)}">${imagen(p)}</a><div style="display:grid;gap:8px"><div><p class="br">${esc(p.marca)}</p><h3><a href="${esc(p.url)}">${esc(p.modelo)}</a></h3><p class="mt">${esc(p.formaTxt)} · ${esc(p.pesoTxt)}${p.matTxt ? ' · ' + esc(p.matTxt) : ''}</p></div><p class="si">${esc(p.si)}</p><div class="rb">${precioH(p)}<a class="buy sm" href="${esc(p.buy)}" target="_blank" rel="sponsored noopener">${D.txt.ver}</a></div></div></article>`;
+  const tarjeta = p => `<article class="rc"><a class="draw" href="${esc(p.url)}" aria-label="${esc(D.txt.ficha)} ${esc(p.name)}">${imagen(p)}</a><div style="display:grid;gap:8px"><div><p class="br">${esc(p.marca)}</p><h3><a href="${esc(p.url)}">${esc(p.modelo)}</a></h3>${p.jug ? `<p class="jg">${esc(D.txt.deJug.replace('{}', p.jug))}</p>` : ''}<p class="mt">${esc(p.formaTxt)} · ${esc(p.pesoTxt)}${p.matTxt ? ' · ' + esc(p.matTxt) : ''}</p></div>${p.si ? `<p class="si">${esc(p.si)}</p>` : ''}<div class="rb">${precioH(p)}<a class="buy sm" href="${esc(p.buy)}" target="_blank" rel="sponsored noopener">${D.txt.ver}</a></div></div></article>`;
   const pie = () => {
     if (mas) mas.hidden = vistas >= orden.length;
     if (!cuenta) return;

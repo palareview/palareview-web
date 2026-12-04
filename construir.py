@@ -336,7 +336,7 @@ for p in PALAS:   # valor = PVP (o precio de venta) + 100 € si es de la colecc
     p["prio"] = round((p["pvp"] or p["venta"]) + (100 if p["anio"] == ANIO_NUEVO else 0), 2)
 _pmin, _pmax = min(p["prio"] for p in PALAS), max(p["prio"] for p in PALAS)
 for p in PALAS:
-    p["prio_n"] = (p["prio"] - _pmin) / ((_pmax - _pmin) or 1)   # 0 = la de menos prioridad, 1 = la de más
+    p["prio_n"] = round((p["prio"] - _pmin) / ((_pmax - _pmin) or 1), 3)   # 0 = la de menos prioridad, 1 = la de más (redondeado como en el JS, para que ordenen igual)
 PRIO = lambda p: -p["prio"]
 BY_ID = {p["id"]: p for p in PALAS}
 
@@ -370,22 +370,37 @@ def encaja(p, st):
     if st["nivel"] == "avanzado" and p["ini"]: return False
     return True
 
+ESTRELLAS = (0, 4, 8)   # puestos 1, 5 y 9 de cada tanda: palas de jugador (Luis, 4/12: «esas palas deben estar visibles»)
+
 def lista(st):
-    """Todas las palas que encajan, de más a menos. Sin repetir mucho la misma marca:
-    en las tres primeras, dos como mucho; en cada tanda de 12, tres como mucho (si no hay más, se rellena)."""
-    resto = sorted((p for p in PALAS if encaja(p, st)), key=lambda p: -puntua(p, st))
+    """Todas las palas que encajan, de más a menos, en tandas de 12.
+    En cada tanda, los puestos 1, 5 y 9 son para palas de jugador con stock (la pala de Galán, la de Tapia…):
+    las de más valor y, a igual valor, la que más encaja; un jugador por tanda y, sin marca elegida, una marca.
+    El resto, por encaje, sin repetir mucho la misma marca: en las tres primeras, dos como mucho; en cada tanda, tres como mucho
+    (si no hay más, se rellena). Lo mismo en js/sitio.js (ordena)."""
+    pun = {p["id"]: puntua(p, st) for p in PALAS}
+    resto = sorted((p for p in PALAS if encaja(p, st)), key=lambda p: -pun[p["id"]])
+    cand = sorted((p for p in resto if p.get("jugador") and p["hay"]), key=lambda p: (-p["prio"], -pun[p["id"]]))
     out = []
     while resto:
-        lote, n, sobra = [], {}, []
-        for p in resto:
-            lim = 2 if not out and len(lote) < 3 else 3
-            if len(lote) < POR_TANDA and n.get(p["marca"], 0) < lim:
-                lote.append(p); n[p["marca"]] = n.get(p["marca"], 0) + 1
+        quedan = {p["id"] for p in resto}
+        est, jug, mar = [], set(), set()
+        for p in cand:
+            if len(est) == len(ESTRELLAS): break
+            if p["id"] not in quedan or p["jugador"] in jug or (not st.get("marca") and p["marca"] in mar): continue
+            est.append(p); jug.add(p["jugador"]); mar.add(p["marca"])
+        ids = {p["id"] for p in est}
+        fits = [p for p in resto if p["id"] not in ids]
+        lote, n = [], {}
+        while len(lote) < POR_TANDA and (fits or est):
+            if est and (len(lote) in ESTRELLAS or not fits):
+                p = est.pop(0)
             else:
-                sobra.append(p)
-        while len(lote) < POR_TANDA and sobra:
-            lote.append(sobra.pop(0))
-        out += lote; resto = sobra
+                lim = 2 if not out and len(lote) < 3 else 3
+                k = next((i for i, q in enumerate(fits) if n.get(q["marca"], 0) < lim), 0)
+                p = fits.pop(k)
+            lote.append(p); n[p["marca"]] = n.get(p["marca"], 0) + 1
+        out += lote; resto = fits + est
     return out
 
 def busca(st):
@@ -427,15 +442,16 @@ def resultado(p, lang, cur):
     t = T[lang]; url = rel(cur, ruta(lang, "pala", p["slug"]))
     return (f'<article class="rc"><a class="draw" href="{url}" aria-label="{t["ficha"]} {escape(p["name"])}">{img_pala(p, lang, cur) or dibujo(p["forma"], p["balance_mm"], p["name"], lang, 1)}</a>'
             f'<div style="display:grid;gap:8px"><div><p class="br">{escape(p["marca"])}</p><h3><a href="{url}">{escape(p["modelo"])}</a></h3>'
+            f'{f'<p class="jg">{escape(t["de_jug"].format(p["jugador"]))}</p>' if p.get("jugador") else ""}'
             f'<p class="mt">{FORMA[lang][p["forma"]]} · {peso_txt(p)}{mat_mt(p, lang)}</p></div>{f'<p class="si">{escape(tr(p["si"], lang))}</p>' if p["si"] else ""}'
             f'<div class="rb">{pz(p, lang)}<a class="buy sm" href="{escape(compra(p, lang))}" target="_blank" rel="sponsored noopener">{t["ver"]}</a></div></div></article>')
 
 def datos_js(lang, cur, extra=None):
     t = T[lang]
-    d = {"lang": lang, "txt": {"conCod": t["con_cod"], "ver": t["ver"], "ficha": t["ficha"], "ninguna": t["ninguna"], "silueta": t["silueta"], "formas": FORMA[lang]},
+    d = {"lang": lang, "txt": {"conCod": t["con_cod"], "ver": t["ver"], "ficha": t["ficha"], "ninguna": t["ninguna"], "silueta": t["silueta"], "formas": FORMA[lang], "deJug": t["de_jug"]},
          "palas": [{"id": p["id"], "name": p["name"], "marca": p["marca"], "modelo": p["modelo"], "formaTxt": FORMA[lang][p["forma"]],
                     "pesoTxt": peso_txt(p), "mat": p["mat"] or "", "matTxt": MATERIAL[lang][p["mat"]] if p["mat"] else "", "avg": p["avg"], "pow": p["pow"], "forma": p["forma"], "bal": p["balance_mm"], "precio": p["precio"], "precioTxt": eur(p["precio"], lang), "pvpTxt": eur(p["pvp"], lang) if p["pvp"] else "", "hay": p["hay"], "prioN": round(p["prio_n"], 3),
-                    "duro": p["duro"], "exp": p["exp"], "adv": p["adv"], "ini": p["ini"], "si": tr(p["si"], lang), "h": p.get("handle") or "",
+                    "duro": p["duro"], "exp": p["exp"], "adv": p["adv"], "ini": p["ini"], "si": tr(p["si"], lang), "h": p.get("handle") or "", "jug": p.get("jugador") or "", "prio": p["prio"],
                     "url": rel(cur, ruta(lang, "pala", p["slug"])), "buy": compra(p, lang),
                     "foto": foto(p, cur) or "", "fotoG": foto(p, cur, True) or "", "alt": T[lang]["foto_alt"].format(p["name"])} for p in PALAS]}
     if extra: extra(d)

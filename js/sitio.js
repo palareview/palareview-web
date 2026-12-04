@@ -33,7 +33,8 @@ if (res && D) {
   const T = {defiendo: 10, todo: 50, ataco: 92};
   const TANDA = 12;
   const mas = $('#mas'), cuenta = $('#rcuenta');
-  let st = {nivel: 'intermedio', juego: 'todo', peso: 'normal', mat: 'igual'};
+  const bmarca = $('#bmarca');
+  let st = {nivel: 'intermedio', juego: 'todo', peso: 'normal', mat: 'igual', marca: ''};
   let orden = [], vistas = TANDA;
   try { const s = JSON.parse(localStorage.getItem('pr-buscador') || 'null'); if (s && T[s.juego] !== undefined) st = Object.assign(st, s); } catch (e) {}
   const score = p => {
@@ -48,8 +49,8 @@ if (res && D) {
     if (st.nivel === 'avanzado' && p.adv) s += 6; if (!p.hay) s -= 40; s += (p.prioN || 0) * (st.nivel === 'empiezo' ? 40 : 10);
     return s;
   };
-  // como encaja() en construir.py: el material elegido; quien empieza, sin avanzadas ni tacto duro; quien es avanzado, sin las de iniciación
-  const encaja = p => (st.mat === 'igual' || p.mat === st.mat) && !(st.nivel === 'empiezo' && (p.adv || p.duro)) && !(st.nivel === 'avanzado' && p.ini);
+  // como encaja() en construir.py: el material y la marca elegidos; quien empieza, sin avanzadas ni tacto duro; quien es avanzado, sin las de iniciación
+  const encaja = p => (st.mat === 'igual' || p.mat === st.mat) && (!st.marca || p.marca === st.marca) && !(st.nivel === 'empiezo' && (p.adv || p.duro)) && !(st.nivel === 'avanzado' && p.ini);
   // como lista() en construir.py: en las tres primeras, dos como mucho de la misma marca; en cada tanda de 12, tres como mucho
   const ordena = () => {
     let resto = D.palas.filter(encaja).map(p => ({p, s: score(p)})).sort((a, b) => b.s - a.s).map(x => x.p);
@@ -68,10 +69,11 @@ if (res && D) {
   const tarjeta = p => `<article class="rc"><a class="draw" href="${esc(p.url)}" aria-label="${esc(D.txt.ficha)} ${esc(p.name)}">${imagen(p)}</a><div style="display:grid;gap:8px"><div><p class="br">${esc(p.marca)}</p><h3><a href="${esc(p.url)}">${esc(p.modelo)}</a></h3><p class="mt">${esc(p.formaTxt)} · ${esc(p.pesoTxt)}${p.matTxt ? ' · ' + esc(p.matTxt) : ''}</p></div><p class="si">${esc(p.si)}</p><div class="rb">${precioH(p)}<a class="buy sm" href="${esc(p.buy)}" target="_blank" rel="sponsored noopener">${D.txt.ver}</a></div></div></article>`;
   const pie = () => {
     if (mas) mas.hidden = vistas >= orden.length;
-    if (cuenta) cuenta.textContent = orden.length ? cuenta.dataset.plantilla.replace('{}', orden.length) : cuenta.dataset.cero;
+    if (cuenta) cuenta.textContent = orden.length > 1 ? cuenta.dataset.plantilla.replace('{}', orden.length) : orden.length ? cuenta.dataset.uno : cuenta.dataset.cero;
   };
   const pinta = () => {
     $$('.seg').forEach(g => $$('button', g).forEach(b => b.setAttribute('aria-pressed', String(st[g.dataset.q] === b.dataset.v))));
+    if (bmarca) { if (st.marca && ![...bmarca.options].some(o => o.value === st.marca)) st.marca = ''; bmarca.value = st.marca; }
     orden = ordena(); vistas = TANDA;
     res.innerHTML = orden.slice(0, vistas).map(tarjeta).join('');
     pie();
@@ -88,6 +90,11 @@ if (res && D) {
     try { localStorage.setItem('pr-buscador', JSON.stringify(st)); } catch (err) {}
     pinta();
   }));
+  if (bmarca) bmarca.addEventListener('change', () => {
+    st.marca = bmarca.value;
+    try { localStorage.setItem('pr-buscador', JSON.stringify(st)); } catch (err) {}
+    pinta();
+  });
   // la página trae las 12 primeras de las respuestas por defecto; con respuestas guardadas, se repinta. «Ver más» necesita el orden siempre.
   let guardadas = false; try { guardadas = !!localStorage.getItem('pr-buscador'); } catch (e) {}
   if (guardadas) pinta(); else { orden = ordena(); pie(); }

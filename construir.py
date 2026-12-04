@@ -58,13 +58,13 @@ T = {
     endorse="de Bola Pádel", bp_url="https://bolapadel.es", otro="English", inicio="Portada de PalaReview",
     home_t="PalaReview · Encuentra la pala que va con tu juego",
     home_d="Buscador y comparador de palas de pádel con sus datos oficiales: forma, peso, balance y materiales, explicados para que elijas bien.",
-    h1="Encuentra la pala que va con tu juego", lead="Cuatro preguntas y te enseño las palas que encajan contigo. Con sus datos oficiales, explicados para que se entiendan.",
+    h1="Encuentra la pala que va con tu juego", lead="Cuatro preguntas y, si quieres, una marca. Te enseño las palas que encajan contigo, con sus datos oficiales explicados para que se entiendan.",
     preguntas=[("nivel", "Tu nivel", [("empiezo", "Empiezo"), ("intermedio", "Intermedio"), ("avanzado", "Avanzado")]),
                ("juego", "Cómo juegas", [("defiendo", "Defiendo y construyo"), ("todo", "Un poco de todo"), ("ataco", "Ataco y remato")]),
                ("peso", "Peso", [("ligera", "Ligera"), ("normal", "Normal"), ("igual", "Me da igual")]),
                ("mat", "Material", [("carbono", "Carbono"), ("mixta", "Carbono y vidrio"), ("vidrio", "Fibra de vidrio"), ("igual", "Me da igual")])],
     nota_buscador="Las ordeno con los datos de cada pala: forma, balance, peso, material y precio.", tres="Las tres que mejor encajan",
-    encajan="Las que mejor encajan contigo", encajan_n="{} palas, de la que más encaja a la que menos.", encajan_0="Ninguna pala encaja con estas respuestas. Prueba a cambiar el material o el peso.",
+    encajan="Las que mejor encajan contigo", encajan_n="{} palas, de la que más encaja a la que menos.", encajan_1="Solo encaja una pala.", encajan_0="Ninguna pala encaja con estas respuestas. Prueba con otra marca o con otro material.",
     mas="Ver más palas", atajos_rk="Rankings", atajos_gu="Guías",
     rankings="Rankings", rankings_sub="Ordenados con los datos de cada marca.", ver_ranking="Ver ranking",
     todas="Todas las palas", todas_sub="Cada pala con sus datos oficiales. Filtra por forma, marca, nivel o material, u ordénalas.", chip_todas="Todas",
@@ -113,13 +113,13 @@ T = {
     endorse="by Bola Pádel", bp_url="https://bolapadel.es/en/", otro="Español", inicio="PalaReview home",
     home_t="PalaReview · Find the padel racket that suits your game",
     home_d="Padel racket finder and comparison with official specs: shape, weight, balance and materials, explained so you can choose well.",
-    h1="Find the racket that suits your game", lead="Four questions and I'll show you the rackets that fit. With their official specs, explained so they make sense.",
+    h1="Find the racket that suits your game", lead="Four questions and, if you like, a brand. I'll show you the rackets that fit, with their official specs explained so they make sense.",
     preguntas=[("nivel", "Your level", [("empiezo", "Beginner"), ("intermedio", "Intermediate"), ("avanzado", "Advanced")]),
                ("juego", "How you play", [("defiendo", "I defend and build"), ("todo", "A bit of everything"), ("ataco", "I attack and smash")]),
                ("peso", "Weight", [("ligera", "Light"), ("normal", "Normal"), ("igual", "Don't mind")]),
                ("mat", "Material", [("carbono", "Carbon"), ("mixta", "Carbon and glass"), ("vidrio", "Fibreglass"), ("igual", "Don't mind")])],
     nota_buscador="I rank them with each racket's specs: shape, balance, weight, material and price.", tres="The three that fit best",
-    encajan="The ones that suit you best", encajan_n="{} rackets, from best fit down.", encajan_0="No racket fits these answers. Try changing the material or the weight.",
+    encajan="The ones that suit you best", encajan_n="{} rackets, from best fit down.", encajan_1="Only one racket fits.", encajan_0="No racket fits these answers. Try another brand or another material.",
     mas="Show more rackets", atajos_rk="Rankings", atajos_gu="Guides",
     rankings="Rankings", rankings_sub="Ranked with each brand's specs.", ver_ranking="See ranking",
     todas="All rackets", todas_sub="Every racket with its official specs. Filter by shape, brand, level or material, or sort them.", chip_todas="All",
@@ -353,8 +353,9 @@ def puntua(p, st):
 POR_TANDA = 12   # palas que enseña el buscador cada vez (Luis, 4/12: «Solo aparecen tres… Deberían aparecer más»)
 
 def encaja(p, st):
-    """Palas que entran en la lista del buscador: el material elegido; quien empieza, sin avanzadas ni tacto duro; quien es avanzado, sin las de iniciación."""
+    """Palas que entran en la lista del buscador: el material y la marca elegidos; quien empieza, sin avanzadas ni tacto duro; quien es avanzado, sin las de iniciación."""
     if st.get("mat", "igual") != "igual" and p["mat"] != st["mat"]: return False
+    if st.get("marca") and p["marca"] != st["marca"]: return False   # filtro de marca (Luis, 4/12)
     if st["nivel"] == "empiezo" and (p["adv"] or p["duro"]): return False
     if st["nivel"] == "avanzado" and p["ini"]: return False
     return True
@@ -495,13 +496,15 @@ def pagina(lang, key, arg, cur, titulo, desc, cuerpo, nav_key=None, jsonld=None,
 # ------------------------------------------------------------------- páginas
 def p_home(lang):
     # portada sencilla (Luis, 4/12: «Solo aparecen tres. Bajas y se ven siempre las mismas. Deberían aparecer más»):
-    # las cuatro preguntas arriba, debajo todas las palas que encajan (de 12 en 12) y los rankings y las guías como enlaces
+    # las cuatro preguntas y la marca arriba (Luis, 4/12: «Podríamos añadir como filtro la marca?»), debajo todas las palas que encajan (de 12 en 12) y los rankings y las guías como enlaces
     t = T[lang]; cur = ruta(lang, "home")
-    st = {"nivel": "intermedio", "juego": "todo", "peso": "normal", "mat": "igual"}
+    st = {"nivel": "intermedio", "juego": "todo", "peso": "normal", "mat": "igual", "marca": ""}
     todas = lista(st)
     qs = "".join(f'<div><h2 class="q">{q}</h2><div class="seg" data-q="{k}" role="group" aria-label="{q}">'
                  + "".join(f'<button type="button" data-v="{v}" aria-pressed="{str(st[k] == v).lower()}">{n}</button>' for v, n in ops)
                  + "</div></div>" for k, q, ops in t["preguntas"])
+    marcas = "".join(f'<option value="{escape(m)}">{escape(m)}</option>' for m in sorted({p["marca"] for p in PALAS}, key=str.lower))
+    qs += f'<div><label class="q" for="bmarca">{t["marca_lbl"]}</label><select id="bmarca"><option value="">{t["todas_marcas"]}</option>{marcas}</select></div>'
     rk = "".join(f'<a href="{rel(cur, ruta(lang, "ranking", r["slug"][lang]))}">{r["t"][lang]}</a>' for r in RANKINGS)
     gu = "".join(f'<a href="{rel(cur, ruta(lang, "guia", g["slug"][lang]))}">{g["titulo"][lang]}</a>' for g in GUIAS)
     cuerpo = f"""<div class="hero band" id="buscador"><div class="in">
@@ -509,7 +512,7 @@ def p_home(lang):
 <div class="qs">{qs}</div>
 </div></div>
 <div class="band" id="resultados"><div class="in">
-<div class="rhead"><h2>{t['encajan']}</h2><p class="sub" id="rcuenta" data-plantilla="{escape(t['encajan_n'])}" data-cero="{escape(t['encajan_0'])}">{t['encajan_n'].format(len(todas))}</p></div>
+<div class="rhead"><h2>{t['encajan']}</h2><p class="sub" id="rcuenta" data-plantilla="{escape(t['encajan_n'])}" data-uno="{escape(t['encajan_1'])}" data-cero="{escape(t['encajan_0'])}">{t['encajan_n'].format(len(todas))}</p></div>
 <div class="res" id="res" aria-live="polite">{''.join(resultado(p, lang, cur) for p in todas[:POR_TANDA])}</div>
 <p class="masp"><button type="button" class="ghost" id="mas"{'' if len(todas) > POR_TANDA else ' hidden'}>{t['mas']}</button></p>
 <p class="note">{t['nota_buscador']}</p>

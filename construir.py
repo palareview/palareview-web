@@ -73,7 +73,7 @@ T = {
                ("peso", "Peso", [("ligera", "Ligera"), ("normal", "Normal"), ("igual", "Me da igual")]),
                ("mat", "Material", [("carbono", "Carbono"), ("mixta", "Carbono y vidrio"), ("vidrio", "Fibra de vidrio"), ("igual", "Me da igual")])],
     nota_buscador="Las ordeno con los datos de cada pala: forma, balance, peso, material y precio.", tres="Las tres que mejor encajan",
-    encajan="Las que mejor encajan contigo", encajan_n="{} palas, de la que más encaja a la que menos.", encajan_1="Solo encaja una pala.", encajan_0="Ninguna pala encaja con estas respuestas. Prueba con otra marca o con otro material.",
+    encajan="Las que mejor encajan contigo", encajan_n="{} palas, de la que más encaja a la que menos.", encajan_1="Solo encaja una pala.", aviso_mat="Ninguna pala de {marca} es de {mat}. Te enseño las que mejor encajan con el resto de tus respuestas.", aviso_mat_sin="Ninguna pala de {mat} encaja con tu nivel. Te enseño las que mejor encajan con el resto de tus respuestas.", aviso_nivel="Ninguna pala de {marca} encaja con tu nivel. Te enseño las suyas que más se acercan.", aviso_nivel_mat="Ninguna pala de {marca} encaja con tu nivel y ese material. Te enseño las suyas que más se acercan.", encajan_0="Ninguna pala encaja con estas respuestas. Prueba con otra marca o con otro material.",
     mas="Ver más palas", atajos_rk="Rankings", atajos_gu="Guías",
     rankings="Rankings", rankings_sub="Ordenados con los datos de cada marca.", ver_ranking="Ver ranking",
     todas="Todas las palas", todas_sub="Cada pala con sus datos oficiales. Filtra por forma, marca, nivel o material, u ordénalas.", chip_todas="Todas",
@@ -128,7 +128,7 @@ T = {
                ("peso", "Weight", [("ligera", "Light"), ("normal", "Normal"), ("igual", "Don't mind")]),
                ("mat", "Material", [("carbono", "Carbon"), ("mixta", "Carbon and glass"), ("vidrio", "Fibreglass"), ("igual", "Don't mind")])],
     nota_buscador="I rank them with each racket's specs: shape, balance, weight, material and price.", tres="The three that fit best",
-    encajan="The ones that suit you best", encajan_n="{} rackets, from best fit down.", encajan_1="Only one racket fits.", encajan_0="No racket fits these answers. Try another brand or another material.",
+    encajan="The ones that suit you best", encajan_n="{} rackets, from best fit down.", encajan_1="Only one racket fits.", aviso_mat="No {marca} racket is {mat}. Here are the ones that best fit the rest of your answers.", aviso_mat_sin="No {mat} racket fits your level. Here are the ones that best fit the rest of your answers.", aviso_nivel="No {marca} racket fits your level. Here are its closest ones.", aviso_nivel_mat="No {marca} racket fits your level and that material. Here are its closest ones.", encajan_0="No racket fits these answers. Try another brand or another material.",
     mas="Show more rackets", atajos_rk="Rankings", atajos_gu="Guides",
     rankings="Rankings", rankings_sub="Ranked with each brand's specs.", ver_ranking="See ranking",
     todas="All rackets", todas_sub="Every racket with its official specs. Filter by shape, brand, level or material, or sort them.", chip_todas="All",
@@ -365,6 +365,7 @@ def encaja(p, st):
     """Palas que entran en la lista del buscador: el material y la marca elegidos; quien empieza, sin avanzadas ni tacto duro; quien es avanzado, sin las de iniciación."""
     if st.get("mat", "igual") != "igual" and p["mat"] != st["mat"]: return False
     if st.get("marca") and p["marca"] != st["marca"]: return False   # filtro de marca (Luis, 4/12)
+    if st.get("nivel_libre"): return True   # sin las exclusiones de nivel: solo cuando no queda ninguna (busca())
     if st["nivel"] == "empiezo" and (p["adv"] or p["duro"]): return False
     if st["nivel"] == "avanzado" and p["ini"]: return False
     return True
@@ -386,6 +387,17 @@ def lista(st):
             lote.append(sobra.pop(0))
         out += lote; resto = sobra
     return out
+
+def busca(st):
+    """La lista del buscador, sin pantallas vacías (Luis, 4/12: «Elijo Babolat y no aparece ninguna»).
+    Si no encaja ninguna: primero, sin el material; si aún nada, tampoco las exclusiones de nivel (la marca elegida se respeta).
+    Devuelve (lista, aviso): aviso "" | "mat" | "nivel". Lo mismo en js/sitio.js."""
+    l = lista(st)
+    if l: return l, ""
+    s = dict(st, mat="igual")
+    l = lista(s)
+    if l: return l, "mat"
+    return lista(dict(s, nivel_libre=True)), "nivel"
 
 def wpos(p):
     return max(0, min(100, (p["avg"] - 340) / 40 * 100))
@@ -508,7 +520,7 @@ def p_home(lang):
     # las cuatro preguntas y la marca arriba (Luis, 4/12: «Podríamos añadir como filtro la marca?»), debajo todas las palas que encajan (de 12 en 12) y los rankings y las guías como enlaces
     t = T[lang]; cur = ruta(lang, "home")
     st = {"nivel": "intermedio", "juego": "todo", "peso": "normal", "mat": "igual", "marca": ""}
-    todas = lista(st)
+    todas, _ = busca(st)
     qs = "".join(f'<div><h2 class="q">{q}</h2><div class="seg" data-q="{k}" role="group" aria-label="{q}">'
                  + "".join(f'<button type="button" data-v="{v}" aria-pressed="{str(st[k] == v).lower()}">{n}</button>' for v, n in ops)
                  + "</div></div>" for k, q, ops in t["preguntas"])
@@ -521,7 +533,7 @@ def p_home(lang):
 <div class="qs">{qs}</div>
 </div></div>
 <div class="band" id="resultados"><div class="in">
-<div class="rhead"><h2>{t['encajan']}</h2><p class="sub" id="rcuenta" data-plantilla="{escape(t['encajan_n'])}" data-uno="{escape(t['encajan_1'])}" data-cero="{escape(t['encajan_0'])}">{t['encajan_n'].format(len(todas))}</p></div>
+<div class="rhead"><h2>{t['encajan']}</h2><p class="sub" id="rcuenta" data-plantilla="{escape(t['encajan_n'])}" data-uno="{escape(t['encajan_1'])}" data-cero="{escape(t['encajan_0'])}" data-aviso-mat="{escape(t['aviso_mat'])}" data-aviso-mat-sin="{escape(t['aviso_mat_sin'])}" data-aviso-nivel="{escape(t['aviso_nivel'])}" data-aviso-nivel-mat="{escape(t['aviso_nivel_mat'])}">{t['encajan_n'].format(len(todas))}</p></div>
 <div class="res" id="res" aria-live="polite">{''.join(resultado(p, lang, cur) for p in todas[:POR_TANDA])}</div>
 <p class="masp"><button type="button" class="ghost" id="mas"{'' if len(todas) > POR_TANDA else ' hidden'}>{t['mas']}</button></p>
 <p class="note">{t['nota_buscador']}</p>

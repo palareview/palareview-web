@@ -580,11 +580,9 @@ def p_pala(p, lang):
     boton = t["ver_tienda"] if p.get("handle") else t["buscar_tienda"]
     pc = f'{FORMA[lang][p["forma"]]} · {peso_txt(p)}' + ("" if p["balance_mm"] else f' · balance {escape(tr(p["balance"], lang).lower())}')
     ft = img_pala(p, lang, cur, True, "foto")
-    # ficha más corta (Luis, 4/12): con foto, el dibujo de forma y balance va pequeño junto a las barras
+    # ficha más corta (Luis, 4/12): sin dibujo de forma y balance si hay foto; la forma y el balance ya van en la ficha técnica
     plate = ft or dibujo(p["forma"], p["balance_mm"], p["name"], lang, 2)
-    sil = f'<figure class="sil">{dibujo(p["forma"], p["balance_mm"], p["name"], lang, 1)}<figcaption>{t["perfil"]}</figcaption></figure>' if ft else ""
-    barras = f'{ax(*t["ejes"][0], p["pow"], lang)}{ax(*t["ejes"][1], wpos(p), lang)}<p class="note">{t["ejes_nota_sin"] if p.get("bal_estimado") else t["ejes_nota"]}</p>'
-    axes = f'<div class="axes con">{sil}<div class="bars">{barras}</div></div>' if sil else f'<div class="axes">{barras}</div>'
+    axes = f'<div class="axes">{ax(*t["ejes"][0], p["pow"], lang)}{ax(*t["ejes"][1], wpos(p), lang)}<p class="note">{t["ejes_nota_sin"] if p.get("bal_estimado") else t["ejes_nota"]}</p></div>'
     cuerpo = f"""<div class="band"><div class="in">
 <a class="back" href="{rel(cur, ruta(lang, 'palas'))}">{t['volver_palas']}</a>
 <div class="pg"><div class="plate">{plate}<p class="pc">{pc}</p></div>

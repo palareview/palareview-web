@@ -1,8 +1,8 @@
 {
- "comprobado": "2026-12-05T00:27+01:00",
+ "comprobado": "2026-12-05T05:41+01:00",
  "fecha": "2026-12-05",
  "fuente": "padelproshop.com/products.json",
- "hora": "00:27",
+ "hora": "05:41",
  "palas": {
   "metalbone-3-3": {
    "hay": true,
@@ -172,7 +172,7 @@
   "pala-adidas-drive-black-2026": {
    "hay": true,
    "pvp": 79.95,
-   "venta": 51.9
+   "venta": 54.9
   },
   "pala-adidas-drive-black-2027": {
    "hay": true,
@@ -1705,7 +1705,7 @@
    "venta": 181.95
   },
   "pala-wilson-optix-v2-power-red-2026": {
-   "hay": true,
+   "hay": false,
    "pvp": 130.0,
    "venta": 84.9
   },

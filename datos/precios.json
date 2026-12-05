@@ -1,8 +1,8 @@
 {
- "comprobado": "2026-12-05T05:41+01:00",
+ "comprobado": "2026-12-05T14:50+01:00",
  "fecha": "2026-12-05",
  "fuente": "padelproshop.com/products.json",
- "hora": "05:41",
+ "hora": "14:50",
  "palas": {
   "metalbone-3-3": {
    "hay": true,
@@ -737,7 +737,7 @@
   "pala-head-bolt-white-grey-2026": {
    "hay": true,
    "pvp": 100.0,
-   "venta": 63.9
+   "venta": 67.9
   },
   "pala-head-coello-motion": {
    "hay": true,
@@ -1107,7 +1107,7 @@
   "pala-nox-at10-genius-12k-alum-xtrem-lite-by-agustin-tapia-2026": {
    "hay": true,
    "pvp": 339.95,
-   "venta": 169.95
+   "venta": 175.95
   },
   "pala-nox-at10-genius-12k-xtrem-by-agustin-tapia-2027": {
    "hay": true,
@@ -1137,7 +1137,7 @@
   "pala-nox-at10-genius-attack-12k-alum-xtrem-by-agustin-tapia-2026": {
    "hay": true,
    "pvp": 359.95,
-   "venta": 139.9
+   "venta": 145.9
   },
   "pala-nox-at10-genius-attack-12k-xtrem-by-agustin-tapia-2027": {
    "hay": true,
@@ -1157,7 +1157,7 @@
   "pala-nox-at10-genuis-18k-alum-by-agustin-tapia": {
    "hay": true,
    "pvp": 390.0,
-   "venta": 199.9
+   "venta": 209.9
   },
   "pala-nox-at10-pro-cup-hard-by-agustin-tapia-2027": {
    "hay": true,
@@ -1382,7 +1382,7 @@
   "pala-siux-diablo-pro-se-2026": {
    "hay": true,
    "pvp": 349.95,
-   "venta": 190.95
+   "venta": 196.95
   },
   "pala-siux-electra-elite-2027": {
    "hay": true,
@@ -1390,7 +1390,7 @@
    "venta": 220.95
   },
   "pala-siux-electra-pro-fire-red-2026": {
-   "hay": true,
+   "hay": false,
    "pvp": 349.95,
    "venta": 138.9
   },
@@ -1412,7 +1412,7 @@
   "pala-siux-electra-pro-shadow-red-2026": {
    "hay": true,
    "pvp": 349.95,
-   "venta": 149.9
+   "venta": 155.9
   },
   "pala-siux-electra-pro-st4-2025-f-stupaczuk": {
    "hay": true,

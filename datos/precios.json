@@ -1,8 +1,8 @@
 {
- "comprobado": "2026-12-05T14:50+01:00",
+ "comprobado": "2026-12-05T22:48+01:00",
  "fecha": "2026-12-05",
  "fuente": "padelproshop.com/products.json",
- "hora": "14:50",
+ "hora": "22:48",
  "palas": {
   "metalbone-3-3": {
    "hay": true,
@@ -1155,7 +1155,7 @@
    "venta": 288.95
   },
   "pala-nox-at10-genuis-18k-alum-by-agustin-tapia": {
-   "hay": true,
+   "hay": false,
    "pvp": 390.0,
    "venta": 209.9
   },
@@ -1705,7 +1705,7 @@
    "venta": 181.95
   },
   "pala-wilson-optix-v2-power-red-2026": {
-   "hay": false,
+   "hay": true,
    "pvp": 130.0,
    "venta": 84.9
   },

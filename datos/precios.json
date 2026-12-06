@@ -1,8 +1,8 @@
 {
- "comprobado": "2026-12-06T04:04+01:00",
+ "comprobado": "2026-12-06T12:58+01:00",
  "fecha": "2026-12-06",
  "fuente": "padelproshop.com/products.json",
- "hora": "04:04",
+ "hora": "12:58",
  "palas": {
   "metalbone-3-3": {
    "hay": true,
@@ -227,7 +227,7 @@
   "pala-adidas-metalbone-3-4-ale-galan": {
    "hay": true,
    "pvp": 389.95,
-   "venta": 192.0
+   "venta": 187.95
   },
   "pala-adidas-metalbone-3-5-argentina-2026": {
    "hay": true,
@@ -277,7 +277,7 @@
   "pala-adidas-metalbone-hrd-2026": {
    "hay": true,
    "pvp": 389.95,
-   "venta": 178.95
+   "venta": 182.95
   },
   "pala-adidas-metalbone-hrd-2027-ale-galan": {
    "hay": true,
@@ -292,7 +292,7 @@
   "pala-adidas-metalbone-hrd-3-4-ale-galan": {
    "hay": true,
    "pvp": 389.95,
-   "venta": 199.0
+   "venta": 189.95
   },
   "pala-adidas-metalbone-pro-edt-2026": {
    "hay": true,
@@ -767,7 +767,7 @@
   "pala-head-evo-chrome-black-exclusiva-padelproshop": {
    "hay": true,
    "pvp": 90.0,
-   "venta": 75.0
+   "venta": 59.95
   },
   "pala-head-extreme": {
    "hay": true,
@@ -777,7 +777,7 @@
   "pala-head-extreme-chrome-exclusiva-padelproshop": {
    "hay": true,
    "pvp": 240.0,
-   "venta": 180.0
+   "venta": 129.0
   },
   "pala-head-extreme-motion-2023": {
    "hay": true,
@@ -1137,7 +1137,7 @@
   "pala-nox-at10-genius-attack-12k-alum-xtrem-by-agustin-tapia-2026": {
    "hay": true,
    "pvp": 359.95,
-   "venta": 145.9
+   "venta": 147.9
   },
   "pala-nox-at10-genius-attack-12k-xtrem-by-agustin-tapia-2027": {
    "hay": true,
@@ -1427,7 +1427,7 @@
   "pala-siux-electra-st2-pro-evo-exclusiva-padelproshop": {
    "hay": true,
    "pvp": 325.0,
-   "venta": 139.0
+   "venta": 99.0
   },
   "pala-siux-electra-st3-stupa-pro": {
    "hay": true,
@@ -1437,7 +1437,7 @@
   "pala-siux-electra-st4-rulo": {
    "hay": true,
    "pvp": 350.0,
-   "venta": 189.0
+   "venta": 169.0
   },
   "pala-siux-fenix-elite-2027": {
    "hay": true,
@@ -1452,7 +1452,7 @@
   "pala-siux-fenix-pro-5-black": {
    "hay": true,
    "pvp": 325.0,
-   "venta": 119.9
+   "venta": 124.9
   },
   "pala-siux-fenix-pro-black-2026": {
    "hay": true,
@@ -1472,7 +1472,7 @@
   "pala-siux-fenix-pro-se-fep-2026": {
    "hay": true,
    "pvp": 349.0,
-   "venta": 179.0
+   "venta": 159.0
   },
   "pala-siux-gea": {
    "hay": true,
@@ -1547,7 +1547,7 @@
   "pala-siux-velox-rulo-black-2026": {
    "hay": true,
    "pvp": 129.95,
-   "venta": 65.0
+   "venta": 49.0
   },
   "pala-siux-velox-rulo-light-2026": {
    "hay": true,

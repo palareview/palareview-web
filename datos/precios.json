@@ -1,8 +1,8 @@
 {
- "comprobado": "2026-12-06T12:58+01:00",
+ "comprobado": "2026-12-06T21:20+01:00",
  "fecha": "2026-12-06",
  "fuente": "padelproshop.com/products.json",
- "hora": "12:58",
+ "hora": "21:20",
  "palas": {
   "metalbone-3-3": {
    "hay": true,
@@ -1195,7 +1195,7 @@
    "venta": 123.9
   },
   "pala-nox-equation-soft-advanced-2027": {
-   "hay": true,
+   "hay": false,
    "pvp": 124.95,
    "venta": 123.9
   },

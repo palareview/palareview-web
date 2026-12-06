@@ -1,5 +1,6 @@
 """Textos legales de PalaReview (ES + EN). Los usa construir.py.
 Si cambia lo que hace la web (cookies, analítica, formularios...), cambiar estos textos y FECHA antes de publicar."""
+WHATSAPP = ""   # lo pone construir.py: con número, la política de privacidad habla de WhatsApp. Al activarlo, cambiar FECHA.
 FECHA = {"es": "4 de diciembre de 2026", "en": "4 December 2026"}
 
 PAGES = {
@@ -95,6 +96,12 @@ def es_priv():
       "<ul><li><b>Para qué:</b> contestarte y atender lo que me pidas.</li>"
       "<li><b>Base legal:</b> mi interés legítimo en responder a quien me escribe (artículo 6.1.f del RGPD).</li>"
       "<li><b>Cuánto tiempo:</b> lo necesario para resolver lo que me plantees. Después lo borro, salvo que una ley me obligue a guardarlo.</li></ul>"
+      + ("<h3>Si me escribes por WhatsApp</h3>"
+      "<p>Trato tu número de teléfono, el nombre y la foto que tengas a la vista en WhatsApp y lo que me cuentes. El botón solo abre WhatsApp con un mensaje empezado: no me llega nada hasta que tú lo envías.</p>"
+      "<ul><li><b>Para qué:</b> contestar a tu duda. No te mando publicidad ni te meto en grupos o listas.</li>"
+      "<li><b>Base legal:</b> mi interés legítimo en responder a quien me escribe (artículo 6.1.f del RGPD).</li>"
+      "<li><b>Cuánto tiempo:</b> lo necesario para resolver tu duda. Después borro la conversación, salvo que una ley me obligue a guardarla.</li>"
+      f"<li><b>Si prefieres no usar WhatsApp:</b> escríbeme a {h['mail']}.</li></ul>" if WHATSAPP else "") +
       "<h3>Cuando visitas la web</h3>"
       "<p>La web está alojada en GitHub Pages, un servicio de GitHub. Cuando entras, su servidor registra tu dirección IP por seguridad, tengas o no cuenta en GitHub. Yo no tengo acceso a esos registros.</p>"
       "<ul><li><b>Para qué:</b> proteger la web y que funcione.</li>"
@@ -115,6 +122,7 @@ def es_priv():
       "<tr><td>GitHub, Inc.</td><td>Aloja la web.</td></tr>"
       "<tr><td>IONOS</td><td>Da el servicio de correo de palareview.com. Recibe los correos que me mandas.</td></tr>"
       "<tr><td>Umami Software, Inc.</td><td>Cuenta las visitas, sin cookies.</td></tr>"
+      + ('<tr><td>WhatsApp Ireland Limited</td><td>Da el servicio de WhatsApp, solo si me escribes por ahí. Trata tus datos según su <a href="https://www.whatsapp.com/legal/privacy-policy-eea">política de privacidad</a>.</td></tr>' if WHATSAPP else "") +
       "</tbody></table>"
       "<p>GitHub está en Estados Unidos y está adherida al Marco de Privacidad de Datos UE-EE. UU. Por eso la Comisión Europea considera que protege tus datos de forma adecuada.</p>"
       "<p>Umami también está en Estados Unidos. Trata los datos de las visitas solo por encargo mío, según su acuerdo de tratamiento de datos.</p>"
@@ -141,7 +149,7 @@ def es_priv():
         short=short("En corto", [
             "No hay registro, formularios ni newsletter.",
             "Cuento las visitas con Umami, sin cookies y sin saber quién eres.",
-            "Si me escribes, uso tu correo solo para contestarte.",
+            "Si me escribes por correo o por WhatsApp, uso tus datos solo para contestarte." if WHATSAPP else "Si me escribes, uso tu correo solo para contestarte.",
             "GitHub, que aloja la web, guarda tu dirección IP por seguridad.",
             "No vendo ni cedo tus datos.",
             "Cuando pulsas «Comprar en PadelPROShop», pasas a PadelPROShop y rige su política."]),
@@ -238,6 +246,12 @@ def en_priv():
       "<ul><li><b>Why:</b> to reply and deal with your request.</li>"
       "<li><b>Legal basis:</b> my legitimate interest in replying to people who write to me (Article 6(1)(f) GDPR).</li>"
       "<li><b>How long:</b> as long as it takes to deal with your request. Then I delete it, unless a law requires me to keep it.</li></ul>"
+      + ("<h3>If you message me on WhatsApp</h3>"
+      "<p>I handle your phone number, the name and photo you show on WhatsApp, and whatever you tell me. The button only opens WhatsApp with a message started: nothing reaches me until you send it.</p>"
+      "<ul><li><b>Why:</b> to answer your question. I don't send you advertising or add you to groups or lists.</li>"
+      "<li><b>Legal basis:</b> my legitimate interest in replying to people who write to me (Article 6(1)(f) GDPR).</li>"
+      "<li><b>How long:</b> as long as it takes to answer you. Then I delete the chat, unless a law requires me to keep it.</li>"
+      f"<li><b>If you'd rather not use WhatsApp:</b> email {h['mail']}.</li></ul>" if WHATSAPP else "") +
       "<h3>When you visit the site</h3>"
       "<p>The site is hosted on GitHub Pages, a GitHub service. When you visit, its server logs your IP address for security, whether or not you have a GitHub account. I have no access to those logs.</p>"
       "<ul><li><b>Why:</b> to protect the site and keep it running.</li>"
@@ -258,6 +272,7 @@ def en_priv():
       "<tr><td>GitHub, Inc.</td><td>Hosts the site.</td></tr>"
       "<tr><td>IONOS</td><td>Provides the palareview.com email service. Receives the emails you send me.</td></tr>"
       "<tr><td>Umami Software, Inc.</td><td>Counts visits, without cookies.</td></tr>"
+      + ('<tr><td>WhatsApp Ireland Limited</td><td>Provides WhatsApp, only if you message me there. It handles your data under its own <a href="https://www.whatsapp.com/legal/privacy-policy-eea">privacy policy</a>.</td></tr>' if WHATSAPP else "") +
       "</tbody></table>"
       "<p>GitHub is based in the United States and takes part in the EU-U.S. Data Privacy Framework. That's why the European Commission considers it protects your data adequately.</p>"
       "<p>Umami is also based in the United States. It handles visit data only on my behalf, under its data processing agreement.</p>"
@@ -284,7 +299,7 @@ def en_priv():
         short=short("In short", [
             "No sign-up, forms or newsletter.",
             "I count visits with Umami, without cookies and without knowing who you are.",
-            "If you email me, I only use your address to reply.",
+            "If you write to me by email or WhatsApp, I only use your details to reply." if WHATSAPP else "If you email me, I only use your address to reply.",
             "GitHub, which hosts the site, logs your IP address for security.",
             "I don't sell or share your data.",
             "When you tap “Buy at PadelPROShop”, you move to PadelPROShop and its policy applies."]),

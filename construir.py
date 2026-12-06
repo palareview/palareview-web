@@ -7,7 +7,7 @@
 Datos: datos/palas.json y datos/guias.json. Textos legales: contenido/legales.py.
 Solo usa la biblioteca estándar de Python.
 """
-import datetime, json, pathlib, re, shutil, sys
+import datetime, json, os, pathlib, re, shutil, sys
 from html import escape
 from urllib.parse import quote
 
@@ -26,6 +26,10 @@ _PRF = RAIZ / "datos/precios.json"   # lo rehace cada día herramientas/precios.
 PRECIOS = json.loads(_PRF.read_text(encoding="utf-8")) if _PRF.exists() else {"fecha": None, "palas": {}}
 # contador de visitas (Luis, 1/12): Umami, sin cookies. Solo cuenta en palareview.com y respeta «No rastrear».
 UMAMI_ID = "7a0e7b7c-2429-4d78-9398-c76fee5f1a69"
+# botón «¿Dudas? Pregúntame por WhatsApp» (Luis, 6/12: contesta él). Número de WhatsApp Business de PalaReview, con prefijo y sin + ni espacios (34…).
+# Vacío = sin botón y sin WhatsApp en la política de privacidad. Para verlo sin número: PR_WHATSAPP=34600000000 python3 construir.py
+WHATSAPP = os.environ.get("PR_WHATSAPP", "")
+legales.WHATSAPP = WHATSAPP
 DESCUENTO = 10   # % del código BOLAPADEL sobre el precio de venta (también en palas rebajadas)
 PALAS = _MANUALES + [p for p in _CATALOGO if p.get("handle") not in _h]   # las fichas hechas a mano mandan
 # textos escritos a mano para palas del catálogo (Luis, 4/12: las descripciones de plantilla se repetían).
@@ -99,6 +103,8 @@ T = {
     hora_hoy=", comprobados hoy a las {}", hora_dia=", comprobados el {} a las {}",
     sin_precio="Mira el precio en la tienda", sin_precio_f="No he podido comprobar el precio hoy. Míralo en PadelPROShop.",
     con_cod="con BOLAPADEL", pvp_l="PVP", en_tienda="En PadelPROShop", con_codigo="con el código BOLAPADEL (−10 %)",
+    wa_btn="¿Dudas? Pregúntame por WhatsApp", wa_nota="Te contesto yo, Luis. En cuanto pueda.", wa_home="¿No lo tienes claro?", wa_home_btn="Pregúntame por WhatsApp",
+    wa_msg="Hola, Luis. Tengo una duda con la {}: ", wa_msg_home="Hola, Luis. Busco pala y no sé cuál elegir. ",
     ahorras="Te ahorras {} sobre el PVP.", agotada="Ahora mismo está agotada en la tienda.",
     codigo="Código BOLAPADEL: 10 % de descuento", comparar_btn="Comparar",
     aff="Enlace de afiliado: si compras, PalaReview gana una comisión que hace viable el proyecto. A ti no te cuesta más.",
@@ -174,6 +180,8 @@ T = {
     hora_hoy=", checked today at {} (Madrid time)", hora_dia=", checked on {} at {} (Madrid time)",
     sin_precio="See the price in the shop", sin_precio_f="I couldn't check the price today. See it at PadelPROShop.",
     con_cod="with BOLAPADEL", pvp_l="RRP", en_tienda="At PadelPROShop", con_codigo="with code BOLAPADEL (−10%)",
+    wa_btn="Questions? Ask me on WhatsApp", wa_nota="I reply myself, as soon as I can. Luis.", wa_home="Not sure?", wa_home_btn="Ask me on WhatsApp",
+    wa_msg="Hi Luis. I have a question about the {}: ", wa_msg_home="Hi Luis. I'm looking for a racket and don't know which one to choose. ",
     ahorras="You save {} on the RRP.", agotada="Out of stock in the shop right now.",
     codigo="Code BOLAPADEL: 10% off", comparar_btn="Compare",
     aff="Affiliate link: if you buy, PalaReview earns a commission that keeps the project going. It costs you nothing extra.",
@@ -503,6 +511,15 @@ def datos_js(lang, cur, extra=None):
 LOGO = ('<picture><source srcset="{up}img/palareview-logo-oscuro.svg" media="(prefers-color-scheme: dark)">'
         '<img src="{up}img/palareview-logo.svg" alt="PalaReview" width="{w}" height="{h}"></picture>')
 
+WA_ICO = '<svg class="wai" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4.5h16v11.5h-9l-4.5 4v-4H4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>'
+
+def wa(lang, p=None):
+    """Botón de WhatsApp: en la ficha, con el nombre de la pala ya escrito; en la portada, general. Sin número, nada."""
+    if not WHATSAPP: return ""
+    t = T[lang]; msg = t["wa_msg"].format(p["name"]) if p else t["wa_msg_home"]
+    a = f'<a class="ghost wa" href="https://wa.me/{WHATSAPP}?text={quote(msg)}" target="_blank" rel="noopener nofollow">{WA_ICO}{t["wa_btn"] if p else t["wa_home_btn"]}</a>'
+    return f'<p class="duda">{a}<span>{t["wa_nota"]}</span></p>' if p else f'<p class="duda"><b>{t["wa_home"]}</b>{a}</p>'
+
 def cod_btn(lang, clase="cod"):
     """Botón que copia BOLAPADEL (js/codigo.js). Solo copia el texto: no guarda ni manda nada."""
     t = T[lang]
@@ -603,6 +620,7 @@ def p_home(lang):
     cuerpo = f"""<div class="hero band" id="buscador"><div class="in">
 <div class="ttl"><h1>{t['h1']}</h1><p class="lead">{t['lead']}</p></div>
 <div class="qs">{qs}</div>
+{wa(lang)}
 </div></div>
 <div class="band" id="resultados"><div class="in">
 <div class="rhead"><h2>{t['encajan']}</h2><p class="sub" id="rcuenta" data-plantilla="{escape(t['encajan_n'])}" data-uno="{escape(t['encajan_1'])}" data-cero="{escape(t['encajan_0'])}" data-aviso-nivel="{escape(t['aviso_nivel'])}" data-jug-n="{escape(t['jug_n'])}" data-jug-uno="{escape(t['jug_1'])}">{t['encajan_n'].format(len(todas))}</p></div>
@@ -690,6 +708,7 @@ def p_pala(p, lang):
 <a class="buy" href="{escape(compra(p, lang))}" target="_blank" rel="sponsored noopener">{boton}</a>
 <a class="ghost" href="{rel(cur, ruta(lang, 'comparar'))}#{p['id']}">{t['comparar_btn']}</a>
 <p class="aff">{t['aff']}</p></div>
+{wa(lang, p)}
 {axes}
 {f"<h2>{t['asi']}</h2>" + ''.join(f'<p>{escape(x)}</p>' for x in p['texto'][lang]) if p['texto'][lang] else ''}
 {f'<div class="fit"><div><h3>{t["si"]}</h3><p>{escape(tr(p["si"], lang))}</p></div><div><h3>{t["no"]}</h3><p>{escape(tr(p["no"], lang))}</p></div></div>' if p['si'] else ''}

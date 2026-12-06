@@ -176,6 +176,10 @@ select{min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-ra
 .pn{font-size:13px;color:var(--mut)}
 .dc{font-size:14px;font-weight:700;color:var(--draw)}
 .aff{font-size:13px;color:var(--mut);flex-basis:100%}
+/* ¿Dudas? Pregúntame por WhatsApp (ficha y portada) */
+.duda{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0}
+.duda span{font-size:14px;color:var(--mut)}
+.wa{display:inline-flex;align-items:center;gap:8px}.wai{width:20px;height:20px;flex:none}
 .axes{display:grid;gap:10px}
 .ax{display:grid;grid-template-columns:5.2em minmax(0,1fr) 5.2em;align-items:center;gap:10px;font-size:15px;font-weight:600}
 .ax .r{text-align:right}

@@ -1,8 +1,8 @@
 {
- "comprobado": "2026-12-06T21:20+01:00",
- "fecha": "2026-12-06",
+ "comprobado": "2026-12-07T03:00+01:00",
+ "fecha": "2026-12-07",
  "fuente": "padelproshop.com/products.json",
- "hora": "21:20",
+ "hora": "03:00",
  "palas": {
   "metalbone-3-3": {
    "hay": true,
@@ -560,7 +560,7 @@
    "venta": 189.0
   },
   "pala-bullpadel-neuron-2-geo": {
-   "hay": true,
+   "hay": false,
    "pvp": 319.95,
    "venta": 186.9
   },
@@ -855,7 +855,7 @@
    "venta": 159.95
   },
   "pala-head-radical-team-light-26": {
-   "hay": true,
+   "hay": false,
    "pvp": 149.95,
    "venta": 92.95
   },
@@ -1105,7 +1105,7 @@
    "venta": 149.0
   },
   "pala-nox-at10-genius-12k-alum-xtrem-lite-by-agustin-tapia-2026": {
-   "hay": true,
+   "hay": false,
    "pvp": 339.95,
    "venta": 175.95
   },

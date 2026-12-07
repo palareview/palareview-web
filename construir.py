@@ -790,12 +790,18 @@ def _para_ok(p, k):
         return tr(p["nivel"], "es") in ("Intermedio", "Intermedio / avanzado")
     return p["adv"]
 
+def estrellas(g):
+    """Las palas de los jugadores, lo primero de la guía (Luis, 7/12: «no hay palas de Tapia, de Lebrón, de Galán»).
+    Solo con stock y de más a menos precio: nunca las baratas primero (Luis, 7/12)."""
+    ids = g.get("estrellas", {}).get("ids", [])
+    return sorted((p for p in PALAS if p["id"] in ids and p["hay"]), key=lambda p: (-p["precio"], ids.index(p["id"])))
+
 def regalos(g):
     """Las de más valor con stock (Luis: primero las caras y las nuevas), sin repetir marca en un tramo
     y, si se puede, como mucho 2 por marca en toda la guía. Se rehace en cada construcción, así que sigue a los precios."""
     if g["id"] in _REGALOS:
         return _REGALOS[g["id"]]
-    usadas, por_marca, out = set(), {}, []
+    usadas, por_marca, out = {p["id"] for p in estrellas(g)}, {}, []
     for tm in g["tramos"]:
         cand = sorted([p for p in PALAS if p["hay"] and p["precio"] >= tm["min"] and (tm["max"] is None or p["precio"] < tm["max"])], key=PRIO)
         fila, marcas = [], set()
@@ -815,18 +821,26 @@ def bloque_regalos(g, lang, cur):
                      + "</div>" for tm, fila in regalos(g) if fila)
     return f'<div class="in rgl">{tramos}<p class="note">{t["aff"]}</p></div>'
 
+def bloque_estrellas(g, lang, cur):
+    ps = estrellas(g)
+    if not ps: return ""
+    t, e = T[lang], g["estrellas"]
+    return (f'<div class="in rgl"><h2>{e["t"][lang]}</h2><p style="margin-bottom:20px">{e["x"][lang]}</p><div class="grid">'
+            + "".join(f'<div class="rg"><p class="para">{escape(t["de_jug"].format(p["jugador"]))}</p>{tarjeta(p, lang, cur)}</div>' for p in ps) + "</div></div>")
+
 def p_guia(g, lang):
     t = T[lang]; cur = ruta(lang, "guia", g["slug"][lang])
     figs = "".join(f'<figure>{dibujo(f, g["balance"], FORMA[lang][f], lang)}<figcaption>{FORMA[lang][f]}</figcaption></figure>' for f in g["formas"])
     bloques = "".join(f"<h2>{h}</h2><p>{enlaza(x, lang, cur)}</p>" for h, x in g["bloques"][lang])
     despues = "".join(f"<h2>{h}</h2><p>{enlaza(x, lang, cur)}</p>" for h, x in g.get("despues", {}).get(lang, []))
     regs = f'</div>\n{bloque_regalos(g, lang, cur)}\n<div class="in art">' if g.get("tramos") else ""
+    ests = f'</div>\n{bloque_estrellas(g, lang, cur)}\n<div class="in art">' if g.get("estrellas") else ""
     links = "".join(f'<a href="{u}">{escape(n)}</a>' for u, n in (enlace_guia(e, lang, cur) for e in g["enlaces"]))
     pdf = g.get("pdf", {}).get(lang)   # versión en PDF para descargar o mandar por WhatsApp (solo en el idioma que la tenga)
     pdf = f'<div class="links"><a href="{rel(cur, pdf["archivo"])}" download>{escape(pdf["t"])}</a></div>' if pdf else ""
     cuerpo = f"""<div class="band"><div class="in art">
 <a class="back" href="{rel(cur, ruta(lang, 'guias'))}">{t['volver_guias']}</a>
-<h1>{g['titulo'][lang]}</h1><p class="lead2">{g['intro'][lang]}</p>{pdf}
+<h1>{g['titulo'][lang]}</h1><p class="lead2">{g['intro'][lang]}</p>{pdf}{ests}
 <div class="shp">{figs}</div>{bloques}{regs}{despues}
 <div class="links">{links}</div>
 </div></div>"""

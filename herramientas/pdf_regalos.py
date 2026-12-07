@@ -1,4 +1,4 @@
-"""PDF «Qué pala regalar» de PalaReview: portada, una página por nivel y cierre. 4:5 (1080 × 1350),
+"""PDF «Qué pala regalar» de PalaReview: portada, una página para Galán, otra para Tapia y otra para Lebrón (dos palas de cada uno), las de ellos, las de ellas, dos niveles y cierre. 4:5 (1080 × 1350),
 para descargar desde la guía, mandar por WhatsApp y subir como carrusel (PNG por página).
 Sin precios (cambian cada día; Luis, 2/12): cada pala enlaza a su ficha de palareview.com, con el precio de hoy.
 En cada nivel, las 4 de más valor con stock (Luis: «dar prioridad a las más caras»), sin repetir marca en una página
@@ -13,8 +13,27 @@ WEB = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(WEB))
 import construir as c
 
+# Luis, 7/12: «no están las mejores palas, no hay palas de Tapia, de Lebrón, de Galán». Van lo primero y con su nombre.
+# Dentro de cada página, de más a menos precio: nunca las baratas primero (Luis, 7/12).
+HEROES = [   # jugador, y sus dos palas de 2027 (Luis, 7/12: las dos Metalbone de Galán «tienen que estar»)
+    ("Galán", [("adidas-metalbone-hrd-plus-2027", "Con goma EVA High Memory."), ("adidas-metalbone-2027", "Con goma EVA Soft Performance.")]),
+    ("Tapia", [("nox-at10-genius-18k-alum-2027", "La lágrima. Ataca y defiende."), ("nox-at10-genius-attack-12k-xtrem-2027", "La de diamante. Para atacar.")]),
+    ("Lebrón", [("babolat-viper-3-1-2027", "Goma dura. Para quien tiene brazo."), ("babolat-viper-soft-3-1-2027", "Misma forma, tacto más blando.")]),
+]
+ELLOS = ["lok-maxx-hype-gen-3-2027", "siux-diablo-pro-2027", "bullpadel-hack-05-fip-world-cup-espana-2026", "siux-electra-pro-2027", "siux-fenix-pro-2027", "coello-pro"]
+ELLAS = ["adidas-arrow-hit-light-2027", "adidas-cross-it-light-2027", "bullpadel-elite-02-fip-world-cup-espana-2026", "vertex-05-w", "head-gravity-pro-2027", "bullpadel-pearl-2027"]
+POR_ID = {p["id"]: p for p in c.PALAS}
+
+def ficha(p):
+    return {"marca": p["marca"], "modelo": p["modelo"], "slug": p["slug"], "handle": p["handle"], "jugador": p.get("jugador") or "",
+            "forma": c.FORMA["es"][p["forma"]], "peso": c.peso_txt(p), "estilo": c.tr(p["estilo"], "es"),
+            "mat": c.MATERIAL["es"][p["mat"]] if p["mat"] else ""}
+
+def grupo(ids):
+    return [ficha(p) for p in sorted((POR_ID[i] for i in ids if POR_ID[i]["hay"]), key=lambda p: -p["precio"])]
+
 def _datos():
-    palas, usadas = {k: [] for k in c.PARA}, set()
+    palas, usadas = {k: [] for k in c.PARA}, {i for _, ps in HEROES for i, _ in ps} | set(ELLOS) | set(ELLAS)
     for k in c.PARA:
         marcas = set()
         for p in sorted((p for p in c.PALAS if p["hay"] and c._para_ok(p, k)), key=c.PRIO):
@@ -23,9 +42,7 @@ def _datos():
             if p["id"] in usadas or p["marca"] in marcas:
                 continue
             usadas.add(p["id"]); marcas.add(p["marca"])
-            palas[k].append({"marca": p["marca"], "modelo": p["modelo"], "slug": p["slug"], "handle": p["handle"],
-                             "forma": c.FORMA["es"][p["forma"]], "peso": c.peso_txt(p), "estilo": c.tr(p["estilo"], "es"),
-                             "mat": c.MATERIAL["es"][p["mat"]] if p["mat"] else ""})
+            palas[k].append(ficha(p))
     dib = {f: c.dibujo(f, b, c.FORMA["es"][f], "es") for f, b in (("redonda", 235), ("lágrima", 255), ("diamante", 280))}
     return {"palas": palas, "dibujos": dib, "holes": c.HOLES}
 
@@ -34,9 +51,8 @@ UTM = "utm_source=pdf&utm_medium=regalos&utm_campaign=navidad-2026"
 GUIA = f"https://palareview.com/guias/que-pala-regalar/?{UTM}"
 
 NIVELES = [
-    ("empieza", "Si empieza", "Cómodas y que perdonan. Ni diamantes ni tacto duro."),
-    ("regular", "Si juega con regularidad", "Juega cada semana y quiere dar un paso más."),
-    ("avanzado", "Si tiene nivel avanzado", "Ya juega bien y nota cada detalle."),
+    ("regular", "Si juega cada semana", "Ya le ha cogido el gusto y quiere dar un paso más."),
+    ("empieza", "Si está empezando", "Cómodas y que perdonan. Ni diamantes ni tacto duro."),
 ]
 
 def fuente(fam, peso, archivo):
@@ -86,6 +102,7 @@ h1,h2,.mod,.code{font-family:'Barlow Condensed',sans-serif;font-weight:700;line-
 .rey:nth-child(1) .corona{transform:rotate(-9deg) translateX(-6px)}
 .rey:nth-child(3) .corona{transform:rotate(9deg) translateX(6px)}
 .rey .pala svg{height:370px;width:auto;display:block}
+.cov .reyes{gap:0}
 .cov .pie{margin-top:36px;justify-content:space-between;border-top:2px solid var(--line);padding-top:24px}
 
 /* páginas de nivel */
@@ -101,6 +118,30 @@ h1,h2,.mod,.code{font-family:'Barlow Condensed',sans-serif;font-weight:700;line-
 .dat{font-size:20px;color:var(--mut);margin-top:6px;line-height:1.35;white-space:nowrap}
 .card .ver{margin-top:auto;font-size:21px;font-weight:700;color:var(--blue)}
 .niv .pie{padding-top:24px}
+
+/* la pala de cada jugador: foto grande, nombre enorme detrás */
+.hero .de{font-size:38px;font-weight:700;color:var(--blue);margin-top:26px}
+.hero h2{font-size:190px;line-height:.98;margin-top:-4px;text-transform:uppercase;letter-spacing:-.02em;white-space:nowrap}
+.hero .dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:26px}
+.hero .col{display:flex;flex-direction:column}
+.hero .col img{width:100%;height:530px;object-fit:cover;display:block}
+.hero .br{font-size:26px;margin-top:20px}
+.hero .mo{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:48px;line-height:1.02}
+.hero .largo .mo{min-height:98px}
+.hero .largo .col img{height:490px}
+.hero .dat{font-size:22px;margin-top:4px}
+.hero .par{font-size:27px;font-weight:600;line-height:1.25;margin-top:8px}
+.hero .ver{align-self:flex-start;margin-top:18px;background:var(--ball);color:var(--ballink);border:3px solid var(--ballink);border-radius:999px;padding:10px 26px;font-size:27px;font-weight:700}
+/* seis palas por página, con el jugador en grande */
+.seis .rej{gap:20px}
+.seis .card{height:286px;display:grid;grid-template-columns:178px minmax(0,1fr);gap:16px;align-items:center;padding:14px 18px}
+.seis .card img{width:178px;height:256px;object-fit:cover;margin:0}
+.seis .jg{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:40px;line-height:1}
+.seis .br{margin-top:10px}
+.seis .md{font-size:24px;font-weight:600;line-height:1.15;margin-top:2px}
+.seis .ver{display:block;margin-top:14px!important}
+.cov .reyes{margin-top:auto}
+.cov .reyes img{height:440px;width:310px;object-fit:cover;display:block}
 
 /* cierre */
 .fin h2{font-size:120px;margin-top:64px}
@@ -137,15 +178,41 @@ CORONA = ('<svg class="corona" viewBox="-4 -4 128 88" aria-hidden="true">'
           '<circle cx="106" cy="16" r="7" fill="#fff" stroke="var(--ballink)" stroke-width="4"/></svg>')
 
 def portada():
-    reyes = "".join(f'<div class="rey">{CORONA}<div class="pala">{D["dibujos"][f]}</div></div>' for f in ("redonda", "lágrima", "diamante"))
+    reyes = "".join(f'<div class="rey">{CORONA}<img src="file://{WEB}/img/palas/{POR_ID[h[1][0][0]]["handle"]}.webp" alt=""></div>' for h in (HEROES[1], HEROES[0], HEROES[2]))
     return f"""<section class="pg cov">
 <div class="marca">{logo(52)}<span>de Bola Pádel</span></div>
 <p class="que">Qué pala regalar · Reyes 2027</p>
 <h1>Este año, los Reyes<br>traen pala</h1>
-<p class="sub">El regalo que se usa cada semana. Te enseño las mejores para cada nivel.</p>
+<p class="sub">La de Galán, la de Tapia y la de Lebrón. Y las mejores para cada nivel.</p>
 <p class="cod"><span class="pill">BOLAPADEL</span> 10 % menos en PadelPROShop</p>
 <div class="reyes">{reyes}</div>
 <div class="pie"><span>Pídela con tiempo: el 6 de enero llega rápido.</span><a class="web" href="{escape(GUIA)}">palareview.com</a></div>
+</section>"""
+
+def heroe(nombre, palas):
+    cols = ""
+    for i, que in palas:
+        if not POR_ID[i]["hay"]: continue
+        p = ficha(POR_ID[i]); url = f'https://palareview.com/palas/{p["slug"]}/?{UTM}'
+        cols += (f'<a class="col" href="{escape(url)}"><img src="file://{WEB}/img/palas/{p["handle"]}.webp" alt=""><p class="br">{escape(p["marca"])}</p>'
+                 f'<p class="mo">{escape(p["modelo"])}</p><p class="dat">{p["forma"]} · {p["peso"]} · {p["mat"]}</p><p class="par">{que}</p><span class="ver">Ver precio de hoy →</span></a>')
+    return f"""<section class="pg hero">
+{top()}
+<p class="de">Las palas de</p>
+<h2>{nombre}</h2>
+<div class="dos{' largo' if any(len(POR_ID[i]["modelo"]) > 21 for i, _ in palas) else ''}">{cols}</div>
+<div class="pie">Para quien ya juega bien. Con mi código <span class="pill">BOLAPADEL</span> 10 % menos</div>
+</section>"""
+
+def seis(ids, titulo, sub):
+    cards = "".join(f'<a class="card" href="{escape(f"https://palareview.com/palas/{p['slug']}/?{UTM}")}"><img src="file://{WEB}/img/palas/{p["handle"]}.webp" alt="">'
+                    f'<div><p class="jg">{escape(p["jugador"])}</p><p class="br">{escape(p["marca"])}</p><p class="md">{escape(p["modelo"])}</p><span class="ver">Ver precio →</span></div></a>' for p in grupo(ids))
+    return f"""<section class="pg niv seis">
+{top()}
+<h2>{titulo}</h2>
+<p class="sub">{sub}</p>
+<div class="rej">{cards}</div>
+{PIE}
 </section>"""
 
 def nivel(k, titulo, sub):
@@ -176,7 +243,10 @@ def html():
 svg .ho{fill:currentColor;fill-opacity:.42}svg .ht{fill:#fff;stroke:currentColor;stroke-width:4}
 svg .ol{fill:none;stroke:currentColor;stroke-width:7;stroke-linejoin:round}svg .gr{fill:none;stroke:currentColor;stroke-opacity:.55;stroke-width:2.5}
 svg .bp{fill:var(--ball);stroke:var(--ballink);stroke-width:2.5}svg .seam{fill:none;stroke:var(--ballink);stroke-width:2}"""
-    paginas = [portada()] + [nivel(*n) for n in NIVELES] + [cierre()]
+    paginas = [portada()] + [heroe(*h) for h in HEROES if any(POR_ID[i]["hay"] for i, _ in h[1])] + [
+        seis(ELLOS, "Las palas de ellos", "Nivel avanzado. Para quien ya juega bien."),
+        seis(ELLAS, "Las palas de ellas", "Nivel avanzado. Y varias, más ligeras."),
+    ] + [nivel(*n) for n in NIVELES] + [cierre()]
     return f"""<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><title>Qué pala regalar · PalaReview</title>
 <style>{CSS}{svgcss}</style></head><body>{hoyos}{''.join(paginas)}</body></html>"""

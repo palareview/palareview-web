@@ -5,7 +5,12 @@
       "slug": {"es": "que-pala-regalar", "en": "padel-racket-gift-guide"},
       "formas": ["redonda", "diamante"], "balance": 0,
       "titulo": {"es": "Qué pala de pádel regalar en Navidad y Reyes", "en": "Which padel racket to give as a gift"},
-      "intro": {"es": "Se acierta si sabes dos cosas: cuánto quieres gastar y cómo juega quien la recibe. Aquí tienes palas para cada presupuesto y cada nivel.", "en": "You'll get it right if you know two things: how much you want to spend and how the person plays. Here are rackets for every budget and every level."},
+      "intro": {"es": "La de Galán, la de Tapia, la de Lebrón. Y, si todavía no juega a ese nivel, las mejores para cada presupuesto.", "en": "Galán's, Tapia's, Lebrón's. And if they don't play at that level yet, the best ones for every budget."},
+      "estrellas": {
+        "ids": ["adidas-metalbone-hrd-plus-2027", "adidas-metalbone-2027", "nox-at10-genius-18k-alum-2027", "babolat-viper-3-1-2027", "nox-at10-genius-attack-12k-xtrem-2027", "bullpadel-elite-02-fip-world-cup-espana-2026", "bullpadel-hack-05-fip-world-cup-espana-2026", "siux-fenix-pro-2027", "babolat-viper-soft-3-1-2027", "adidas-arrow-hit-light-2027", "vertex-05-w", "head-gravity-pro-2027"],
+        "t": {"es": "Las palas de los mejores", "en": "The pros' rackets"},
+        "x": {"es": "Las que llevan su nombre. Son de nivel avanzado: aciertas si quien la recibe ya juega bien.", "en": "The ones with their name on them. They're advanced rackets: a great gift if the person already plays well."}
+      },
       "bloques": {
         "es": [
           ["Primero, cómo juega", "Una pala avanzada en manos de quien empieza acaba en el armario. Y al revés: quien ya juega bien no quiere una pala de iniciación. Si no lo sabes, pregúntale con disimulo cuántas veces juega a la semana."],

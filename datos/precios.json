@@ -1,8 +1,8 @@
 {
- "comprobado": "2026-12-08T12:20+01:00",
+ "comprobado": "2026-12-08T23:35+01:00",
  "fecha": "2026-12-08",
  "fuente": "padelproshop.com/products.json",
- "hora": "12:20",
+ "hora": "23:35",
  "palas": {
   "metalbone-3-3": {
    "hay": true,
@@ -1472,7 +1472,7 @@
   "pala-siux-fenix-pro-se-fep-2026": {
    "hay": true,
    "pvp": 349.0,
-   "venta": 159.0
+   "venta": 169.0
   },
   "pala-siux-gea": {
    "hay": true,

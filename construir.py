@@ -78,7 +78,7 @@ T = {
                ("juego", "Cómo juegas", [("defiendo", "Defiendo y construyo"), ("todo", "Un poco de todo"), ("ataco", "Ataco y remato")]),
 ],
     nota_buscador="Las ordeno con los datos de cada pala: nivel, forma, balance y precio.", tres="Las tres que mejor encajan",
-    encajan="Las que mejor encajan contigo", encajan_n="{} palas, de la que más encaja a la que menos.", encajan_1="Solo encaja una pala.", aviso_nivel="Ninguna pala de {marca} encaja con tu nivel. Te enseño las suyas que más se acercan.", encajan_0="Ninguna pala encaja con estas respuestas. Prueba con otra marca o con otro jugador.", jug_lbl="Jugador", todos_jug="Todos", jug_n="Todas las palas de {jug}: {n}.", jug_1="La pala de {jug}.",
+    encajan="Las que encajan contigo", encajan_n="{} palas. Arriba destaco Bullpadel, Adidas, Nox y Babolat.", encajan_m="{n} palas de {marca}, de la que más encaja a la que menos.", encajan_1="Solo encaja una pala.", aviso_nivel="Ninguna pala de {marca} encaja con tu nivel. Te enseño las suyas que más se acercan.", encajan_0="Ninguna pala encaja con estas respuestas. Prueba con otra marca o con otro jugador.", jug_lbl="Jugador", todos_jug="Todos", jug_n="Todas las palas de {jug}: {n}.", jug_1="La pala de {jug}.",
     mas="Ver más palas", atajos_rk="Rankings", atajos_gu="Guías",
     rankings="Rankings", rankings_sub="Ordenados con los datos de cada marca.", ver_ranking="Ver ranking",
     todas="Todas las palas", todas_sub="Cada pala con sus datos oficiales. Filtra por forma, marca, nivel o material, u ordénalas.", chip_todas="Todas",
@@ -153,7 +153,7 @@ T = {
                ("juego", "How you play", [("defiendo", "I defend and build"), ("todo", "A bit of everything"), ("ataco", "I attack and smash")]),
 ],
     nota_buscador="I rank them with each racket's specs: level, shape, balance and price.", tres="The three that fit best",
-    encajan="The ones that suit you best", encajan_n="{} rackets, from best fit down.", encajan_1="Only one racket fits.", aviso_nivel="No {marca} racket fits your level. Here are its closest ones.", encajan_0="No racket fits these answers. Try another brand or another player.", jug_lbl="Player", todos_jug="All", jug_n="All of {jug}'s rackets: {n}.", jug_1="{jug}'s racket.",
+    encajan="The ones that suit you", encajan_n="{} rackets. I feature Bullpadel, Adidas, Nox and Babolat at the top.", encajan_m="{n} {marca} rackets, from best fit down.", encajan_1="Only one racket fits.", aviso_nivel="No {marca} racket fits your level. Here are its closest ones.", encajan_0="No racket fits these answers. Try another brand or another player.", jug_lbl="Player", todos_jug="All", jug_n="All of {jug}'s rackets: {n}.", jug_1="{jug}'s racket.",
     mas="Show more rackets", atajos_rk="Rankings", atajos_gu="Guides",
     rankings="Rankings", rankings_sub="Ranked with each brand's specs.", ver_ranking="See ranking",
     todas="All rackets", todas_sub="Every racket with its official specs. Filter by shape, brand, level or material, or sort them.", chip_todas="All",
@@ -381,6 +381,10 @@ _pmin, _pmax = min(p["prio"] for p in PALAS), max(p["prio"] for p in PALAS)
 for p in PALAS:
     p["prio_n"] = round((p["prio"] - _pmin) / ((_pmax - _pmin) or 1), 3)   # 0 = la de menos prioridad, 1 = la de más (redondeado como en el JS, para que ordenen igual)
 PRIO = lambda p: -p["prio"]
+# Luis, 8/12: «prioriza las mejores marcas arriba, Bullpadel, adidas, nox y babolat». En la primera tanda del buscador (lista()) y en «Destacadas» de /palas/ (+100 €)
+TOP_MARCAS = ("Bullpadel", "Adidas", "Nox", "Babolat")
+assert all(any(p["marca"] == m for p in PALAS) for m in TOP_MARCAS)
+for p in PALAS: p["dest"] = round(p["prio"] + (100 if p["marca"] in TOP_MARCAS else 0), 2)
 BY_ID = {p["id"]: p for p in PALAS}
 
 def puntua(p, st):
@@ -421,6 +425,8 @@ def lista(st):
     las de más valor y, a igual valor, la que más encaja; un jugador por tanda y, sin marca elegida, una marca.
     El resto, por encaje, sin repetir mucho la misma marca: en las tres primeras, dos como mucho; en cada tanda, tres como mucho
     (si no hay más, se rellena). Lo mismo en js/sitio.js (ordena).
+    Primera tanda, sin marca elegida: arriba, TOP_MARCAS con stock, a ser posible una de cada en cada fila de cuatro;
+    los dos últimos puestos de jugador quedan para otras marcas (Coello, Stupaczuk…).
     Con un jugador elegido: todas sus palas, primero las que hay en stock y, dentro, de más valor a menos."""
     if st.get("jug"):
         return sorted((p for p in PALAS if encaja(p, st)), key=lambda p: (not p["hay"], -p["prio"]))
@@ -431,7 +437,8 @@ def lista(st):
     while resto:
         quedan = {p["id"] for p in resto}
         est, jug, mar = [], set(), set()
-        for p in cand:
+        top = not out and not st.get("marca")
+        for p in (sorted(cand, key=lambda p: p["marca"] not in TOP_MARCAS) if top else cand):
             if len(est) == len(ESTRELLAS): break
             if p["id"] not in quedan or (p["jugador"] in jug and not st.get("jug")) or (not st.get("marca") and not st.get("jug") and p["marca"] in mar): continue
             est.append(p); jug.add(p["jugador"]); mar.add(p["marca"])
@@ -443,7 +450,13 @@ def lista(st):
             if est and (len(lote) in ESTRELLAS or not fits):
                 lote.append(est.pop(0)); continue
             lim = 2 if not out and len(lote) < 3 else 6
-            k = next((i for i, q in enumerate(fits) if n.get(q["marca"], 0) < lim), 0)
+            k = None
+            if top:
+                fila = {q["marca"] for q in lote[len(lote) // 4 * 4:]}
+                buenas = [i for i, q in enumerate(fits) if q["marca"] in TOP_MARCAS and q["hay"] and n.get(q["marca"], 0) < 6]
+                buenas.sort(key=lambda i: -(pun[fits[i]["id"]] + fits[i]["prio_n"] * (250 if st["nivel"] == "empiezo" else 80)))   # nunca las baratas primero (Luis, 7/12)
+                k = next((i for i in buenas if fits[i]["marca"] not in fila), buenas[0] if buenas else None)
+            if k is None: k = next((i for i, q in enumerate(fits) if n.get(q["marca"], 0) < lim), 0)
             p = fits.pop(k)
             lote.append(p); n[p["marca"]] = n.get(p["marca"], 0) + 1
         out += lote; resto = fits + est
@@ -476,7 +489,7 @@ def mat_mt(p, lang):
 
 def tarjeta(p, lang, cur, camp="fichas"):
     t = T[lang]; url = rel(cur, ruta(lang, "pala", p["slug"]))
-    return (f'<article class="card" data-forma="{FORMA_HASH[p["forma"]]}" data-marca="{escape(p["marca"])}" data-nivel="{NIVEL_K.get(tr(p["nivel"], "es"), "avanzado")}" data-mat="{p["mat"] or ""}" data-pow="{p["pow"]}" data-avg="{p["avg"]:g}" data-precio="{p["precio"]:g}" data-prio="{p["prio"]:g}">'
+    return (f'<article class="card" data-forma="{FORMA_HASH[p["forma"]]}" data-marca="{escape(p["marca"])}" data-nivel="{NIVEL_K.get(tr(p["nivel"], "es"), "avanzado")}" data-mat="{p["mat"] or ""}" data-pow="{p["pow"]}" data-avg="{p["avg"]:g}" data-precio="{p["precio"]:g}" data-prio="{p["dest"]:g}">'
             f'<a class="cd" href="{url}"><div class="mini">{img_pala(p, lang, cur) or dibujo(p["forma"], p["balance_mm"], p["name"], lang)}</div>'
             f'<div><p class="br">{escape(p["marca"])}</p><h3>{escape(p["modelo"])}</h3><p class="mt">{FORMA[lang][p["forma"]]} · {peso_txt(p)} · {escape(tr(p["estilo"], lang))}{mat_mt(p, lang)}</p></div></a>'
             f'<div class="cf">{pz(p, lang)}<a class="buy sm" href="{escape(compra(p, lang, camp))}" target="_blank" rel="sponsored noopener">{t["ver"]}</a></div></article>')
@@ -492,7 +505,7 @@ def resultado(p, lang, cur):
 def datos_js(lang, cur, extra=None):
     t = T[lang]
     d = {"lang": lang, "txt": {"conCod": t["con_cod"], "ver": t["ver"], "ficha": t["ficha"], "ninguna": t["ninguna"], "silueta": t["silueta"], "formas": FORMA[lang], "deJug": t["de_jug"]},
-         "palas": [{"id": p["id"], "name": p["name"], "marca": p["marca"], "modelo": p["modelo"], "formaTxt": FORMA[lang][p["forma"]],
+         "top": TOP_MARCAS, "palas": [{"id": p["id"], "name": p["name"], "marca": p["marca"], "modelo": p["modelo"], "formaTxt": FORMA[lang][p["forma"]],
                     "pesoTxt": peso_txt(p), "mat": p["mat"] or "", "matTxt": MATERIAL[lang][p["mat"]] if p["mat"] else "", "avg": p["avg"], "pow": p["pow"], "forma": p["forma"], "bal": p["balance_mm"], "precio": p["precio"], "precioTxt": eur(p["precio"], lang), "pvpTxt": eur(p["pvp"], lang) if p["pvp"] else "", "hay": p["hay"], "prioN": round(p["prio_n"], 3),
                     "duro": p["duro"], "exp": p["exp"], "adv": p["adv"], "ini": p["ini"], "si": tr(p["si"], lang), "h": p.get("handle") or "", "jug": p.get("jugador") or "", "prio": p["prio"],
                     "url": rel(cur, ruta(lang, "pala", p["slug"])), "buy": compra(p, lang),
@@ -605,7 +618,7 @@ def p_home(lang):
 <div class="qs">{qs}</div>
 </div></div>
 <div class="band" id="resultados"><div class="in">
-<div class="rhead"><h2>{t['encajan']}</h2><p class="sub" id="rcuenta" data-plantilla="{escape(t['encajan_n'])}" data-uno="{escape(t['encajan_1'])}" data-cero="{escape(t['encajan_0'])}" data-aviso-nivel="{escape(t['aviso_nivel'])}" data-jug-n="{escape(t['jug_n'])}" data-jug-uno="{escape(t['jug_1'])}">{t['encajan_n'].format(len(todas))}</p></div>
+<div class="rhead"><h2>{t['encajan']}</h2><p class="sub" id="rcuenta" data-plantilla="{escape(t['encajan_n'])}" data-marca-n="{escape(t['encajan_m'])}" data-uno="{escape(t['encajan_1'])}" data-cero="{escape(t['encajan_0'])}" data-aviso-nivel="{escape(t['aviso_nivel'])}" data-jug-n="{escape(t['jug_n'])}" data-jug-uno="{escape(t['jug_1'])}">{t['encajan_n'].format(len(todas))}</p></div>
 <div class="res" id="res" aria-live="polite">{''.join(resultado(p, lang, cur) for p in todas[:POR_TANDA])}</div>
 <p class="masp"><button type="button" class="ghost" id="mas"{'' if len(todas) > POR_TANDA else ' hidden'}>{t['mas']}</button></p>
 <p class="note">{t['nota_buscador']}</p>
@@ -629,7 +642,7 @@ def bloque_rejilla(lang, cur, hn):
     niveles = "".join(f'<option value="{k}">{n}</option>' for k, n in t["niveles"])
     mats = "".join(f'<option value="{k}">{MATERIAL[lang][k]}</option>' for k in ("carbono", "mixta", "vidrio") if any(p["mat"] == k for p in PALAS))
     ords = "".join(f'<option value="{v}">{n}</option>' for v, n in t["orden"])
-    cards = "".join(tarjeta(p, lang, cur) for p in sorted(PALAS, key=PRIO))
+    cards = "".join(tarjeta(p, lang, cur) for p in sorted(PALAS, key=lambda p: -p["dest"]))
     return f"""<div class="band" id="palas"><div class="in">
 <div class="gh"><div><{hn}>{t['todas']}</{hn}><p class="sub">{t['todas_sub']} <span id="cuenta" data-plantilla="{t['cuenta']}">{t['cuenta'].format(len(PALAS))}</span></p></div></div>
 <div class="ctrl" style="margin-bottom:20px"><div class="chips" id="fchips" role="group" aria-label="{t['campos']['forma']}">{chips}</div>

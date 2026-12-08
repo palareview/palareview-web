@@ -63,7 +63,9 @@ if (res && D) {
     const out = [];
     while (resto.length) {
       const quedan = new Set(resto.map(p => p.id)), est = [], jug = new Set(), mar = new Set();
-      for (const p of cand) {
+      const top = !out.length && !q.marca;   // primera tanda: arriba, las marcas de TOP_MARCAS (Luis, 8/12), como en construir.py
+      const esTop = p => D.top.includes(p.marca);
+      for (const p of top ? [...cand.filter(esTop), ...cand.filter(p => !esTop(p))] : cand) {
         if (est.length === ESTRELLAS.length) break;
         if (!quedan.has(p.id) || (jug.has(p.jug) && !q.jug) || (!q.marca && !q.jug && mar.has(p.marca))) continue;
         est.push(p); jug.add(p.jug); mar.add(p.marca);
@@ -74,7 +76,15 @@ if (res && D) {
       while (lote.length < TANDA && (fits.length || est.length)) {
         if (est.length && (ESTRELLAS.includes(lote.length) || !fits.length)) { lote.push(est.shift()); continue; }
         const lim = !out.length && lote.length < 3 ? 2 : 6;
-        const k = fits.findIndex(x => (n[x.marca] || 0) < lim);
+        let k = -1;
+        if (top) {
+          const fila = lote.slice(Math.floor(lote.length / 4) * 4).map(x => x.marca);
+          const vale = x => esTop(x) && x.hay && (n[x.marca] || 0) < 6;
+          const peso = x => pun.get(x.id) + x.prioN * (q.nivel === 'empiezo' ? 250 : 80);
+          const buenas = fits.filter(vale).sort((a, b) => peso(b) - peso(a));   // nunca las baratas primero (Luis, 7/12)
+          k = fits.indexOf(buenas.find(x => !fila.includes(x.marca)) || buenas[0]);
+        }
+        if (k < 0) k = fits.findIndex(x => (n[x.marca] || 0) < lim);
         const p = fits.splice(k < 0 ? 0 : k, 1)[0];
         lote.push(p); n[p.marca] = (n[p.marca] || 0) + 1;
       }
@@ -96,7 +106,7 @@ if (res && D) {
     if (st.jug) { cuenta.textContent = (orden.length > 1 ? d.jugN : d.jugUno).replace('{jug}', st.jug).replace('{n}', orden.length); return; }
     const plantilla = aviso === 'nivel' ? d.avisoNivel : '';
     cuenta.textContent = plantilla ? plantilla.replace(/\{marca\}/g, st.jug || st.marca)
-      : orden.length > 1 ? d.plantilla.replace('{}', orden.length) : orden.length ? d.uno : d.cero;
+      : orden.length > 1 ? (st.marca ? d.marcaN.replace('{n}', orden.length).replace('{marca}', st.marca) : d.plantilla.replace('{}', orden.length)) : orden.length ? d.uno : d.cero;
   };
   const pinta = () => {
     $$('.seg').forEach(g => $$('button', g).forEach(b => b.setAttribute('aria-pressed', String(st[g.dataset.q] === b.dataset.v))));

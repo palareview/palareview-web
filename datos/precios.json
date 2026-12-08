@@ -1,8 +1,8 @@
 {
- "comprobado": "2026-12-08T01:42+01:00",
+ "comprobado": "2026-12-08T12:20+01:00",
  "fecha": "2026-12-08",
  "fuente": "padelproshop.com/products.json",
- "hora": "01:42",
+ "hora": "12:20",
  "palas": {
   "metalbone-3-3": {
    "hay": true,
@@ -885,7 +885,7 @@
    "venta": 142.95
   },
   "pala-head-speed-pro-2027-carmen-goenaga": {
-   "hay": true,
+   "hay": false,
    "pvp": 280.0,
    "venta": 251.9
   },
@@ -1215,7 +1215,7 @@
    "venta": 148.9
   },
   "pala-nox-ml10-ventus-control-3k-by-miguel-lamperti-2026": {
-   "hay": true,
+   "hay": false,
    "pvp": 339.95,
    "venta": 129.9
   },

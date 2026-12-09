@@ -1,8 +1,8 @@
 {
- "comprobado": "2026-12-08T23:35+01:00",
- "fecha": "2026-12-08",
+ "comprobado": "2026-12-09T08:12+01:00",
+ "fecha": "2026-12-09",
  "fuente": "padelproshop.com/products.json",
- "hora": "23:35",
+ "hora": "08:12",
  "palas": {
   "metalbone-3-3": {
    "hay": true,
@@ -110,7 +110,7 @@
    "venta": 349.9
   },
   "pala-adidas-cross-it-light-2027-martita-ortega": {
-   "hay": true,
+   "hay": false,
    "pvp": null,
    "venta": 299.9
   },

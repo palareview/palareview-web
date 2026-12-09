@@ -1,8 +1,8 @@
 {
- "comprobado": "2026-12-09T08:12+01:00",
+ "comprobado": "2026-12-09T23:31+01:00",
  "fecha": "2026-12-09",
  "fuente": "padelproshop.com/products.json",
- "hora": "08:12",
+ "hora": "23:31",
  "palas": {
   "metalbone-3-3": {
    "hay": true,
@@ -297,7 +297,7 @@
   "pala-adidas-metalbone-pro-edt-2026": {
    "hay": true,
    "pvp": 425.0,
-   "venta": 219.0
+   "venta": 199.0
   },
   "pala-adidas-metalbone-reserve-edt-2026": {
    "hay": true,
@@ -420,7 +420,7 @@
    "venta": 259.0
   },
   "pala-babolat-viper-soft-3-1-2027-j-lebron": {
-   "hay": true,
+   "hay": false,
    "pvp": 299.9,
    "venta": 253.95
   },
@@ -612,7 +612,7 @@
   "pala-bullpadel-vertex-3-ctr-223": {
    "hay": true,
    "pvp": 349.95,
-   "venta": 145.0
+   "venta": 144.95
   },
   "pala-bullpadel-vertex-5-226": {
    "hay": true,
@@ -817,7 +817,7 @@
   "pala-head-gravity-evo-2027": {
    "hay": true,
    "pvp": 120.0,
-   "venta": 89.95
+   "venta": 107.95
   },
   "pala-head-gravity-motion-2027": {
    "hay": true,
@@ -895,7 +895,7 @@
    "venta": 129.0
   },
   "pala-head-speed-pro-x-2027-fran-guerrero": {
-   "hay": false,
+   "hay": true,
    "pvp": 320.0,
    "venta": 287.9
   },
@@ -1157,7 +1157,7 @@
   "pala-nox-at10-genuis-18k-alum-by-agustin-tapia": {
    "hay": false,
    "pvp": 390.0,
-   "venta": 194.95
+   "venta": 206.9
   },
   "pala-nox-at10-pro-cup-hard-by-agustin-tapia-2027": {
    "hay": true,
@@ -1407,7 +1407,7 @@
   "pala-siux-electra-pro-rulo-2-0": {
    "hay": true,
    "pvp": 350.0,
-   "venta": 315.0
+   "venta": 149.0
   },
   "pala-siux-electra-pro-shadow-red-2026": {
    "hay": true,
@@ -1422,7 +1422,7 @@
   "pala-siux-electra-st2-flex-exclusiva-padelproshop-2026": {
    "hay": true,
    "pvp": 250.0,
-   "venta": 125.0
+   "venta": 79.0
   },
   "pala-siux-electra-st2-pro-evo-exclusiva-padelproshop": {
    "hay": true,

@@ -95,7 +95,9 @@ T = {
     como=[("Datos oficiales", "Peso, balance, forma y materiales salen de la web de cada marca y de las tiendas. Si no coinciden, lo digo."), ("Texto mío", "Cuento para quién es cada pala, sin tecnicismos y sin copiar la descripción de la tienda."), ("Enlaces de afiliado", "Si compras desde aquí, PalaReview gana una comisión que hace viable el proyecto. A ti no te cuesta ni un euro más.")],
     about_t="Quién soy · PalaReview", about_d="PalaReview es un proyecto de Bola Pádel. Cómo trabajo y de dónde salen los datos de cada pala.",
     ver="Comprar en<br>PadelPROShop", ver_tienda="Comprar en<br>PadelPROShop", buscar_tienda="Buscar en<br>PadelPROShop", ficha="Ver ficha de la",
-    volver_palas="← Todas las palas", de_jug="La pala de {}", precio_nota="Precios de PadelPROShop<span class=\"ph\"></span>. Pueden cambiar: el que vale es el de la tienda.",
+    volver_palas="← Todas las palas", de_jug="La pala de {}",
+    motivo=dict(pre="Te encaja porque", y="y", ini="es de iniciación", suave="no es de nivel avanzado ni de tacto duro", inter="es de nivel intermedio", avz="es de nivel avanzado", exp="es de nivel experto",
+                control="su forma y su balance dan control", pegada="su forma y su balance dan pegada", equil="su forma y su balance reparten control y pegada"), precio_nota="Precios de PadelPROShop<span class=\"ph\"></span>. Pueden cambiar: el que vale es el de la tienda.",
     hora_hoy=", comprobados hoy a las {}", hora_dia=", comprobados el {} a las {}",
     sin_precio="Mira el precio en la tienda", sin_precio_f="No he podido comprobar el precio hoy. Míralo en PadelPROShop.",
     con_cod="con BOLAPADEL", pvp_l="PVP", en_tienda="En PadelPROShop", con_codigo="con el código BOLAPADEL (−10 %)",
@@ -170,7 +172,9 @@ T = {
     como=[("Official specs", "Weight, balance, shape and materials come from each brand's website and from shops. If they don't match, I say so."), ("My own words", "I explain who each racket is for, without jargon and without copying the shop's description."), ("Affiliate links", "If you buy from here, PalaReview earns a commission that keeps the project going. It doesn't cost you a cent more.")],
     about_t="About me · PalaReview", about_d="PalaReview is a Bola Pádel project. How I work and where the data for each racket comes from.",
     ver="Buy at<br>PadelPROShop", ver_tienda="Buy at<br>PadelPROShop", buscar_tienda="Search at<br>PadelPROShop", ficha="See the specs of the",
-    volver_palas="← All rackets", de_jug="{}'s racket", precio_nota="PadelPROShop prices<span class=\"ph\"></span>. They may change: the shop's price is the one that counts.",
+    volver_palas="← All rackets", de_jug="{}'s racket",
+    motivo=dict(pre="It fits you because", y="and", ini="it's a beginner racket", suave="it isn't advanced or hard-feeling", inter="it's intermediate level", avz="it's advanced level", exp="it's expert level",
+                control="its shape and balance give control", pegada="its shape and balance give power", equil="its shape and balance split control and power"), precio_nota="PadelPROShop prices<span class=\"ph\"></span>. They may change: the shop's price is the one that counts.",
     hora_hoy=", checked today at {} (Madrid time)", hora_dia=", checked on {} at {} (Madrid time)",
     sin_precio="See the price in the shop", sin_precio_f="I couldn't check the price today. See it at PadelPROShop.",
     con_cod="with BOLAPADEL", pvp_l="RRP", en_tienda="At PadelPROShop", con_codigo="with code BOLAPADEL (−10%)",
@@ -481,17 +485,32 @@ def tarjeta(p, lang, cur, camp="fichas"):
             f'<div><p class="br">{escape(p["marca"])}</p><h3>{escape(p["modelo"])}</h3><p class="mt">{FORMA[lang][p["forma"]]} · {peso_txt(p)} · {escape(tr(p["estilo"], lang))}{mat_mt(p, lang)}</p></div></a>'
             f'<div class="cf">{pz(p, lang)}<a class="buy sm" href="{escape(compra(p, lang, camp))}" target="_blank" rel="sponsored noopener">{t["ver"]}</a></div></article>')
 
-def resultado(p, lang, cur):
+def motivo(p, st, lang):
+    """«Te encaja porque…» (Luis, 9/12, idea de sweetspotpadel.es): solo con datos de la pala y las respuestas, sin inventar.
+    Nivel: lo que la tienda dice de la pala. Juego: forma y balance (pow). Si nada encaja de verdad, no dice nada.
+    Con jugador elegido, no hay motivo (salen todas sus palas). Lo mismo en js/sitio.js (motivo)."""
+    if not st or st.get("jug") or st.get("nivel_libre"): return ""
+    m = T[lang]["motivo"]; r = []
+    if st["nivel"] == "empiezo": r.append(m["ini"] if p["ini"] else m["suave"])
+    elif st["nivel"] == "intermedio" and not p["ini"] and not p["adv"]: r.append(m["inter"])
+    elif st["nivel"] == "avanzado" and p["adv"]: r.append(m["exp"] if p["exp"] else m["avz"])
+    if st["juego"] == "defiendo" and p["pow"] <= 35: r.append(m["control"])
+    elif st["juego"] == "ataco" and p["pow"] >= 70: r.append(m["pegada"])
+    elif st["juego"] == "todo" and 35 < p["pow"] < 70: r.append(m["equil"])
+    if not r: return ""
+    return f'<p class="mo"><b>{m["pre"]}</b> {escape(f" {m["y"]} ".join(r))}.</p>'
+
+def resultado(p, lang, cur, st=None):
     t = T[lang]; url = rel(cur, ruta(lang, "pala", p["slug"]))
     return (f'<article class="rc"><a class="draw" href="{url}" aria-label="{t["ficha"]} {escape(p["name"])}">{img_pala(p, lang, cur) or dibujo(p["forma"], p["balance_mm"], p["name"], lang, 1)}</a>'
             f'<div style="display:grid;gap:8px"><div><p class="br">{escape(p["marca"])}</p><h3><a href="{url}">{escape(p["modelo"])}</a></h3>'
             f'{f'<p class="jg">{escape(t["de_jug"].format(p["jugador"]))}</p>' if p.get("jugador") else ""}'
-            f'<p class="mt">{FORMA[lang][p["forma"]]} · {peso_txt(p)}{mat_mt(p, lang)}</p></div>{f'<p class="si">{escape(tr(p["si"], lang))}</p>' if p["si"] else ""}'
+            f'<p class="mt">{FORMA[lang][p["forma"]]} · {peso_txt(p)}{mat_mt(p, lang)}</p></div>{motivo(p, st, lang)}{f'<p class="si">{escape(tr(p["si"], lang))}</p>' if p["si"] else ""}'
             f'<div class="rb">{pz(p, lang)}<a class="buy sm" href="{escape(compra(p, lang))}" target="_blank" rel="sponsored noopener">{t["ver"]}</a></div></div></article>')
 
 def datos_js(lang, cur, extra=None):
     t = T[lang]
-    d = {"lang": lang, "txt": {"conCod": t["con_cod"], "ver": t["ver"], "ficha": t["ficha"], "ninguna": t["ninguna"], "silueta": t["silueta"], "formas": FORMA[lang], "deJug": t["de_jug"]},
+    d = {"lang": lang, "txt": {"conCod": t["con_cod"], "ver": t["ver"], "ficha": t["ficha"], "ninguna": t["ninguna"], "silueta": t["silueta"], "formas": FORMA[lang], "deJug": t["de_jug"], "motivo": t["motivo"]},
          "palas": [{"id": p["id"], "name": p["name"], "marca": p["marca"], "modelo": p["modelo"], "formaTxt": FORMA[lang][p["forma"]],
                     "pesoTxt": peso_txt(p), "mat": p["mat"] or "", "matTxt": MATERIAL[lang][p["mat"]] if p["mat"] else "", "avg": p["avg"], "pow": p["pow"], "forma": p["forma"], "bal": p["balance_mm"], "precio": p["precio"], "precioTxt": eur(p["precio"], lang), "pvpTxt": eur(p["pvp"], lang) if p["pvp"] else "", "hay": p["hay"], "prioN": round(p["prio_n"], 3),
                     "duro": p["duro"], "exp": p["exp"], "adv": p["adv"], "ini": p["ini"], "si": tr(p["si"], lang), "h": p.get("handle") or "", "jug": p.get("jugador") or "", "prio": p["prio"],
@@ -606,7 +625,7 @@ def p_home(lang):
 </div></div>
 <div class="band" id="resultados"><div class="in">
 <div class="rhead"><h2>{t['encajan']}</h2><p class="sub" id="rcuenta" data-plantilla="{escape(t['encajan_n'])}" data-uno="{escape(t['encajan_1'])}" data-cero="{escape(t['encajan_0'])}" data-aviso-nivel="{escape(t['aviso_nivel'])}" data-jug-n="{escape(t['jug_n'])}" data-jug-uno="{escape(t['jug_1'])}">{t['encajan_n'].format(len(todas))}</p></div>
-<div class="res" id="res" aria-live="polite">{''.join(resultado(p, lang, cur) for p in todas[:POR_TANDA])}</div>
+<div class="res" id="res" aria-live="polite">{''.join(resultado(p, lang, cur, st) for p in todas[:POR_TANDA])}</div>
 <p class="masp"><button type="button" class="ghost" id="mas"{'' if len(todas) > POR_TANDA else ' hidden'}>{t['mas']}</button></p>
 <p class="note">{t['nota_buscador']}</p>
 </div></div>

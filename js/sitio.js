@@ -88,7 +88,19 @@ if (res && D) {
     const l = ordena(st); if (l.length) return [l, ''];
     return [ordena(Object.assign({}, st, {nivelLibre: true})), 'nivel'];
   };
-  const tarjeta = p => `<article class="rc"><a class="draw" href="${esc(p.url)}" aria-label="${esc(D.txt.ficha)} ${esc(p.name)}">${imagen(p)}</a><div style="display:grid;gap:8px"><div><p class="br">${esc(p.marca)}</p><h3><a href="${esc(p.url)}">${esc(p.modelo)}</a></h3>${p.jug ? `<p class="jg">${esc(D.txt.deJug.replace('{}', p.jug))}</p>` : ''}<p class="mt">${esc(p.formaTxt)} · ${esc(p.pesoTxt)}${p.matTxt ? ' · ' + esc(p.matTxt) : ''}</p></div>${p.si ? `<p class="si">${esc(p.si)}</p>` : ''}<div class="rb">${precioH(p)}<a class="buy sm" href="${esc(p.buy)}" target="_blank" rel="sponsored noopener">${D.txt.ver}</a></div></div></article>`;
+  // «Te encaja porque…» (Luis, 9/12): como motivo() en construir.py. Solo datos de la pala y tus respuestas; si nada encaja de verdad, nada.
+  const motivo = p => {
+    const m = D.txt.motivo; if (!m || st.jug || aviso) return '';
+    const r = [];
+    if (st.nivel === 'empiezo') r.push(p.ini ? m.ini : m.suave);
+    else if (st.nivel === 'intermedio' && !p.ini && !p.adv) r.push(m.inter);
+    else if (st.nivel === 'avanzado' && p.adv) r.push(p.exp ? m.exp : m.avz);
+    if (st.juego === 'defiendo' && p.pow <= 35) r.push(m.control);
+    else if (st.juego === 'ataco' && p.pow >= 70) r.push(m.pegada);
+    else if (st.juego === 'todo' && p.pow > 35 && p.pow < 70) r.push(m.equil);
+    return r.length ? `<p class="mo"><b>${esc(m.pre)}</b> ${esc(r.join(' ' + m.y + ' '))}.</p>` : '';
+  };
+  const tarjeta = p => `<article class="rc"><a class="draw" href="${esc(p.url)}" aria-label="${esc(D.txt.ficha)} ${esc(p.name)}">${imagen(p)}</a><div style="display:grid;gap:8px"><div><p class="br">${esc(p.marca)}</p><h3><a href="${esc(p.url)}">${esc(p.modelo)}</a></h3>${p.jug ? `<p class="jg">${esc(D.txt.deJug.replace('{}', p.jug))}</p>` : ''}<p class="mt">${esc(p.formaTxt)} · ${esc(p.pesoTxt)}${p.matTxt ? ' · ' + esc(p.matTxt) : ''}</p></div>${motivo(p)}${p.si ? `<p class="si">${esc(p.si)}</p>` : ''}<div class="rb">${precioH(p)}<a class="buy sm" href="${esc(p.buy)}" target="_blank" rel="sponsored noopener">${D.txt.ver}</a></div></div></article>`;
   const pie = () => {
     if (mas) mas.hidden = vistas >= orden.length;
     if (!cuenta) return;

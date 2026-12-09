@@ -97,6 +97,7 @@ label.q{display:block}
 .rc .draw svg{height:100%;width:auto;max-width:100%}
 .rc h3 a{text-decoration:none}
 .jg{font-size:14px;font-weight:600;color:var(--draw);margin-top:2px}
+.mo{font-size:14px;line-height:1.4}.mo b{font-weight:700;color:var(--draw)}
 .rc .si{font-size:15px;line-height:1.4;flex:1;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .rb{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
 

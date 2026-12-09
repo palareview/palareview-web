@@ -96,6 +96,7 @@ T = {
     about_t="Quién soy · PalaReview", about_d="PalaReview es un proyecto de Bola Pádel. Cómo trabajo y de dónde salen los datos de cada pala.",
     ver="Comprar en<br>PadelPROShop", ver_tienda="Comprar en<br>PadelPROShop", buscar_tienda="Buscar en<br>PadelPROShop", ficha="Ver ficha de la",
     volver_palas="← Todas las palas", de_jug="La pala de {}",
+    lo_mejor=dict(pre="Lo mejor:", Potencia="el remate", Control="colocar la bola", Polivalente="vale para todo el partido", ligera="Ligera, se mueve rápido"),
     motivo=dict(pre="Te encaja porque", y="y", ini="es de iniciación", suave="no es de nivel avanzado ni de tacto duro", inter="es de nivel intermedio", avz="es de nivel avanzado", exp="es de nivel experto",
                 control="su forma y su balance dan control", pegada="su forma y su balance dan pegada", equil="su forma y su balance reparten control y pegada"), precio_nota="Precios de PadelPROShop<span class=\"ph\"></span>. Pueden cambiar: el que vale es el de la tienda.",
     hora_hoy=", comprobados hoy a las {}", hora_dia=", comprobados el {} a las {}",
@@ -173,6 +174,7 @@ T = {
     about_t="About me · PalaReview", about_d="PalaReview is a Bola Pádel project. How I work and where the data for each racket comes from.",
     ver="Buy at<br>PadelPROShop", ver_tienda="Buy at<br>PadelPROShop", buscar_tienda="Search at<br>PadelPROShop", ficha="See the specs of the",
     volver_palas="← All rackets", de_jug="{}'s racket",
+    lo_mejor=dict(pre="Best at:", Potencia="smashing", Control="placing the ball", Polivalente="a bit of everything", ligera="Light and quick in the hand"),
     motivo=dict(pre="It fits you because", y="and", ini="it's a beginner racket", suave="it isn't advanced or hard-feeling", inter="it's intermediate level", avz="it's advanced level", exp="it's expert level",
                 control="its shape and balance give control", pegada="its shape and balance give power", equil="its shape and balance split control and power"), precio_nota="PadelPROShop prices<span class=\"ph\"></span>. They may change: the shop's price is the one that counts.",
     hora_hoy=", checked today at {} (Madrid time)", hora_dia=", checked on {} at {} (Madrid time)",
@@ -485,6 +487,15 @@ def tarjeta(p, lang, cur, camp="fichas"):
             f'<div><p class="br">{escape(p["marca"])}</p><h3>{escape(p["modelo"])}</h3><p class="mt">{FORMA[lang][p["forma"]]} · {peso_txt(p)} · {escape(tr(p["estilo"], lang))}{mat_mt(p, lang)}</p></div></a>'
             f'<div class="cf">{pz(p, lang)}<a class="buy sm" href="{escape(compra(p, lang, camp))}" target="_blank" rel="sponsored noopener">{t["ver"]}</a></div></article>')
 
+def lo_mejor(p, lang):
+    """Etiqueta «Lo mejor: …» de la ficha (Luis, 9/12: «un pequeño comentario del principal beneficio de cada pala dependiendo del tipo de pala»;
+    eligió etiqueta y no frase, para no hacer texto de plantilla). Sale del estilo que da la tienda (potencia / control / polivalente)
+    y, si pesa 355 g o menos de media, añade que es ligera. Sin estilo, nada."""
+    m = T[lang]["lo_mejor"]; e = tr(p.get("estilo") or "", "es")
+    if e not in m: return ""
+    lig = f'<span class="lg">{escape(m["ligera"])}</span>' if p["avg"] <= 355 else ""
+    return f'<p class="lm"><span><b>{m["pre"]}</b> {escape(m[e])}</span>{lig}</p>'
+
 def motivo(p, st, lang):
     """«Te encaja porque…» (Luis, 9/12, idea de sweetspotpadel.es): solo con datos de la pala y las respuestas, sin inventar.
     Nivel: lo que la tienda dice de la pala. Juego: forma y balance (pow). Si nada encaja de verdad, no dice nada.
@@ -702,7 +713,7 @@ def p_pala(p, lang):
 <a class="back" href="{rel(cur, ruta(lang, 'palas'))}">{t['volver_palas']}</a>
 <div class="pg"><div class="plate">{plate}<p class="pc">{pc}</p></div>
 <div class="info"><p class="br">{escape(p['marca'])}</p><h1>{escape(p['modelo'])}</h1>{f'<p class="who">{escape(t["de_jug"].format(p["jugador"]))}</p>' if p.get('jugador') else ''}
-<div class="tags"><span>{FORMA[lang][p['forma']]}</span><span>{escape(tr(p['estilo'], lang))}</span><span>{escape(tr(p['nivel'], lang))}</span>{f"<span>{t['exclusiva']}</span>" if p.get('exclusiva') else ''}</div>
+{lo_mejor(p, lang)}<div class="tags"><span>{FORMA[lang][p['forma']]}</span><span>{escape(tr(p['estilo'], lang))}</span><span>{escape(tr(p['nivel'], lang))}</span>{f"<span>{t['exclusiva']}</span>" if p.get('exclusiva') else ''}</div>
 <div class="buyrow"><div class="precios" data-h="{escape(p.get('handle') or '')}">{f'<p class="pv">{t["pvp_l"]} <s>{eur(p["pvp"], lang)}</s> · {t["en_tienda"]} {eur(p["venta"], lang)}</p>' if p['pvp'] else f'<p class="pv">{t["en_tienda"]} {eur(p["venta"], lang)}</p>'}
 <p class="fin"><span class="pr big">{eur(p['precio'], lang)}</span> <span class="dc">{t['con_codigo']}</span></p>
 {f'<p class="ah">{t["ahorras"].format(eur(round(p["pvp"] - p["precio"], 2), lang))}</p>' if p['pvp'] else ''}{f'<p class="ago">{t["agotada"]}</p>' if not p['hay'] else ''}<p class="pn">{t['precio_nota']}</p></div>

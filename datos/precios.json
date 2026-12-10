@@ -1,8 +1,8 @@
 {
- "comprobado": "2026-12-09T23:31+01:00",
- "fecha": "2026-12-09",
+ "comprobado": "2026-12-10T11:51+01:00",
+ "fecha": "2026-12-10",
  "fuente": "padelproshop.com/products.json",
- "hora": "23:31",
+ "hora": "11:51",
  "palas": {
   "metalbone-3-3": {
    "hay": true,
@@ -895,7 +895,7 @@
    "venta": 129.0
   },
   "pala-head-speed-pro-x-2027-fran-guerrero": {
-   "hay": true,
+   "hay": false,
    "pvp": 320.0,
    "venta": 287.9
   },

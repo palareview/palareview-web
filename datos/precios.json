@@ -1,8 +1,8 @@
 {
- "comprobado": "2026-12-11T05:15+01:00",
+ "comprobado": "2026-12-11T22:04+01:00",
  "fecha": "2026-12-11",
  "fuente": "padelproshop.com/products.json",
- "hora": "05:15",
+ "hora": "22:04",
  "palas": {
   "metalbone-3-3": {
    "hay": true,
@@ -767,7 +767,7 @@
   "pala-head-evo-chrome-black-exclusiva-padelproshop": {
    "hay": true,
    "pvp": 90.0,
-   "venta": 59.95
+   "venta": 65.0
   },
   "pala-head-extreme": {
    "hay": true,
@@ -777,7 +777,7 @@
   "pala-head-extreme-chrome-exclusiva-padelproshop": {
    "hay": true,
    "pvp": 240.0,
-   "venta": 129.0
+   "venta": 149.0
   },
   "pala-head-extreme-motion-2023": {
    "hay": true,

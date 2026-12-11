@@ -1,8 +1,8 @@
 {
- "comprobado": "2026-12-10T11:51+01:00",
- "fecha": "2026-12-10",
+ "comprobado": "2026-12-11T05:15+01:00",
+ "fecha": "2026-12-11",
  "fuente": "padelproshop.com/products.json",
- "hora": "11:51",
+ "hora": "05:15",
  "palas": {
   "metalbone-3-3": {
    "hay": true,
@@ -612,7 +612,7 @@
   "pala-bullpadel-vertex-3-ctr-223": {
    "hay": true,
    "pvp": 349.95,
-   "venta": 144.95
+   "venta": 149.95
   },
   "pala-bullpadel-vertex-5-226": {
    "hay": true,
@@ -725,7 +725,7 @@
    "venta": 245.0
   },
   "pala-head-bolt-bk-pr": {
-   "hay": true,
+   "hay": false,
    "pvp": 99.9,
    "venta": 69.9
   },
@@ -745,7 +745,7 @@
    "venta": 169.95
   },
   "pala-head-coello-motion-2026": {
-   "hay": false,
+   "hay": true,
    "pvp": 349.95,
    "venta": 167.9
   },
@@ -760,7 +760,7 @@
    "venta": 199.0
   },
   "pala-head-coello-team-2026": {
-   "hay": false,
+   "hay": true,
    "pvp": 219.95,
    "venta": 109.95
   },
@@ -1645,7 +1645,7 @@
    "venta": 289.9
   },
   "pala-wilson-be-la-v3": {
-   "hay": true,
+   "hay": false,
    "pvp": 259.95,
    "venta": 179.9
   },
@@ -1705,7 +1705,7 @@
    "venta": 199.0
   },
   "pala-wilson-optix-v2-power-red-2026": {
-   "hay": true,
+   "hay": false,
    "pvp": 130.0,
    "venta": 84.9
   },

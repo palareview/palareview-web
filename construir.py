@@ -48,13 +48,13 @@ OTRO = {"es": "en", "en": "es"}
 RUTAS = {
     "es": {"home": "", "palas": "palas/", "pala": "palas/{}/", "comparar": "comparar/", "rankings": "rankings/", "ranking": "rankings/{}/",
            "guias": "guias/", "guia": "guias/{}/", "about": "quien-soy/", "aviso": "aviso-legal/", "priv": "privacidad/", "cook": "cookies/",
-           "chollo": "chollo-del-dia/", "codigo": "codigo-bolapadel/"},
+           "chollo": "chollo-del-dia/", "codigo": "codigo-bolapadel/", "regalo": "regalo/"},
     "en": {"home": "en/", "palas": "en/rackets/", "pala": "en/rackets/{}/", "comparar": "en/compare/", "rankings": "en/rankings/", "ranking": "en/rankings/{}/",
            "guias": "en/guides/", "guia": "en/guides/{}/", "about": "en/about/", "aviso": "en/legal-notice/", "priv": "en/privacy-policy/", "cook": "en/cookie-policy/",
-           "chollo": "en/deal-of-the-day/", "codigo": "en/bolapadel-code/"},
+           "chollo": "en/deal-of-the-day/", "codigo": "en/bolapadel-code/", "regalo": "en/gift-finder/"},
 }
 SALIDA = ["index.html", "404.html", "sitemap.xml", "robots.txt", "palas", "comparar", "rankings", "guias", "quien-soy", "quienes-somos", "aviso-legal", "privacidad", "cookies",
-          "chollo-del-dia", "codigo-bolapadel", "en"]
+          "chollo-del-dia", "codigo-bolapadel", "regalo", "en"]
 
 FORMA = {"es": {"redonda": "Redonda", "lágrima": "Lágrima", "híbrida": "Híbrida", "diamante": "Diamante"},
          "en": {"redonda": "Round", "lágrima": "Teardrop", "híbrida": "Hybrid", "diamante": "Diamond"}}
@@ -114,7 +114,7 @@ T = {
     volver_rankings="← Rankings", rankings_t="Rankings de palas de pádel · PalaReview", rankings_d="Rankings de palas de pádel ordenados con los datos oficiales de cada marca.",
     volver_guias="← Guías", guias_t="Guías para elegir pala de pádel · PalaReview", guias_d="Guías cortas para elegir pala: la forma, el peso y el balance, y qué mirar en tu primera pala.",
     upd="Última actualización: {}", trans="", toc="En esta página", legal="Legal",
-    pie=[("home#buscador", "Buscador"), ("palas", "Palas"), ("chollo", "Chollo del día"), ("rankings", "Rankings"), ("comparar", "Comparar"), ("guias", "Guías"), ("codigo", "Código BOLAPADEL"), ("about", "Quién soy")],
+    pie=[("home#buscador", "Buscador"), ("palas", "Palas"), ("chollo", "Chollo del día"), ("regalo", "Buscador de regalos"), ("rankings", "Rankings"), ("comparar", "Comparar"), ("guias", "Guías"), ("codigo", "Código BOLAPADEL"), ("about", "Quién soy")],
     pie_legal=[("aviso", "Aviso legal"), ("priv", "Privacidad"), ("cook", "Cookies")],
     pie_about="PalaReview es un proyecto de Bola Pádel.", pie_bp="Noticias de pádel en bolapadel.es",
     pie_aff="Algunos enlaces son de afiliado: si compras desde aquí, PalaReview gana una comisión que hace viable el proyecto, y a ti no te cuesta más. Con el código BOLAPADEL tienes un 10 % de descuento en PadelPROShop.",
@@ -189,7 +189,7 @@ T = {
     volver_rankings="← Rankings", rankings_t="Padel racket rankings · PalaReview", rankings_d="Padel racket rankings sorted by each brand's official specs.",
     volver_guias="← Guides", guias_t="Guides to choosing a padel racket · PalaReview", guias_d="Short guides to choosing a racket: shape, weight and balance, and what to look for in your first racket.",
     upd="Last updated: {}", trans="English translation. If it differs from the Spanish version, the Spanish version applies.", toc="On this page", legal="Legal",
-    pie=[("home#buscador", "Finder"), ("palas", "Rackets"), ("chollo", "Deal of the day"), ("rankings", "Rankings"), ("comparar", "Compare"), ("guias", "Guides"), ("codigo", "Code BOLAPADEL"), ("about", "About me")],
+    pie=[("home#buscador", "Finder"), ("palas", "Rackets"), ("chollo", "Deal of the day"), ("regalo", "Gift finder"), ("rankings", "Rankings"), ("comparar", "Compare"), ("guias", "Guides"), ("codigo", "Code BOLAPADEL"), ("about", "About me")],
     pie_legal=[("aviso", "Legal notice"), ("priv", "Privacy"), ("cook", "Cookies")],
     pie_about="PalaReview is a Bola Pádel project.", pie_bp="Padel news at bolapadel.es",
     pie_aff="Some links are affiliate links: if you buy through them, PalaReview earns a commission that keeps the project going, at no extra cost to you. With the code BOLAPADEL you get 10% off at PadelPROShop.",
@@ -601,7 +601,7 @@ def p_home(lang):
     rk = "".join(f'<a href="{rel(cur, ruta(lang, "ranking", r["slug"][lang]))}">{r["t"][lang]}</a>' for r in RANKINGS)
     gu = "".join(f'<a href="{rel(cur, ruta(lang, "guia", g["slug"][lang]))}">{g["titulo"][lang]}</a>' for g in GUIAS)
     cuerpo = f"""<div class="hero band" id="buscador"><div class="in">
-<div class="ttl"><h1>{t['h1']}</h1><p class="lead">{t['lead']}</p></div>
+<div class="ttl"><h1>{t['h1']}</h1><p class="lead">{t['lead']}</p><p class="rgl1"><a class="more" href="{rel(cur, ruta(lang, 'regalo'))}">{RG[lang]['home']}</a></p></div>
 <div class="qs">{qs}</div>
 </div></div>
 <div class="band" id="resultados"><div class="in">
@@ -963,6 +963,87 @@ def p_404():
     html = html.replace('<meta name="robots" content="noindex">\n', '').replace("<head>", '<head>\n<meta name="robots" content="noindex">', 1)
     return "404.html", html
 
+
+# ------------------------------------------------------- buscador de regalos
+# Luis, 11/12, al ver el recomendador de regalos de PadelPROShop: «Haz el 1 y el 2 tal y como acabas de decirme».
+# Cuatro preguntas: para quién, qué le regalas, cuánto juega y cuánto te quieres gastar. Al final, tres palas.
+# Lo que no es una pala (ropa, paleteros, palas junior) va al recomendador de PadelPROShop con BOLAPADEL ya puesto.
+# «Sorpréndeme»: las palas de los jugadores. Todo en js/regalo.js; aquí, los textos y los datos.
+JUGADORAS = {"Andrea Ustero", "Aranzazu Osoro", "Ari Sánchez", "Bea Caldera", "Bea González", "Carmen Goenaga", "Delfi Brea", "Gemma Triay",
+             "Marina Guinart", "Marta Ortega", "Sofía Araújo", "Tamara Icardo", "Vero Virseda"}
+
+def de_ella(p):
+    """Pala de mujer según su nombre en la tienda (W, Woman, Women) o la jugadora que la lleva."""
+    return bool(re.search(r"\b(w|woman|women|lady)\b", p["name"], re.I)) or p.get("jugador") in JUGADORAS
+
+def tienda_regalo(lang, que):
+    dest = ("/en" if lang == "en" else "") + "/pages/recomendador-regalos-navidad"
+    return (f"https://padelproshop.com/discount/BOLAPADEL?redirect={quote(dest, safe='')}"
+            f"&utm_source=palareview&utm_medium=web&utm_campaign=regalo&utm_content={que}")
+
+RG = {
+ "es": dict(
+    t="¿Qué pala regalo? Buscador de regalos · PalaReview",
+    d="Cuatro preguntas y te enseño tres palas para regalar: para él, para ella o para un peque, según cuánto juega y cuánto te quieres gastar.",
+    h="¿Qué le regalo?", lead="No hace falta que sepas de palas. Contéstame cuatro cosas y te enseño las que encajan.",
+    paso="Pregunta {} de 4", atras="Atrás", otra="Empezar otra vez",
+    qs=[("para", "¿Para quién es?", [("el", "Para él", "Tu pareja, tu padre, un amigo…"), ("ella", "Para ella", "Tu pareja, tu madre, una amiga…"), ("peque", "Para un peque", "Primeras palas y equipación")]),
+        ("que", "¿Qué le regalas?", [("pala", "Una pala", "Elegida para su juego"), ("ropa", "Ropa o zapatillas", "Camisetas, sudaderas, zapatillas…"), ("acc", "Un paletero o un accesorio", "Detalles que no fallan"), ("sorpresa", "Sorpréndeme", "Las palas de los mejores")]),
+        ("nivel", "¿Cuánto juega?", [("empiezo", "Está empezando", "O juega de vez en cuando"), ("intermedio", "Una o dos veces por semana", "Ya tiene su grupo"), ("avanzado", "Tres o más, o compite", "Torneos o ligas"), ("nose", "No lo sé", "Te enseño palas que valen para casi todos")]),
+        ("gasto", "¿Cuánto te quieres gastar?", [("100", "Hasta 100 €", "Con BOLAPADEL ya aplicado"), ("200", "De 100 a 200 €", "Donde hay más donde elegir"), ("mas", "Más de 200 €", "Gama alta"), ("igual", "Me da igual", "Te enseño las mejores")])],
+    res_h="Estas tres le van a encajar", res_sor="Las palas de los mejores", res_mas="Ver otras tres",
+    res_vacio="No me queda ninguna más con esas respuestas.", res_aviso="Con ese presupuesto no tengo ninguna que encaje del todo. Te enseño las que más se acercan.",
+    porque={"empiezo": "Cómodas y fáciles de manejar para quien empieza.", "intermedio": "Pensadas para quien ya juega con su grupo cada semana.", "avanzado": "Para quien juega mucho o compite.", "nose": "Equilibradas: valen para casi cualquier nivel."},
+    tienda_h={"peque": "Para un peque, mejor en PadelPROShop", "ropa": "La ropa y las zapatillas, en PadelPROShop", "acc": "Paleteros y accesorios, en PadelPROShop"},
+    tienda_x={"peque": "En PalaReview solo tengo palas de adulto. PadelPROShop tiene un recomendador de regalos con palas junior y equipación de niño. Te llevo con mi código BOLAPADEL ya puesto: un 10 % menos.",
+              "ropa": "Aquí solo comparo palas. PadelPROShop tiene un recomendador de regalos con ropa y zapatillas. Te llevo con mi código BOLAPADEL ya puesto: un 10 % menos.",
+              "acc": "Aquí solo comparo palas. PadelPROShop tiene un recomendador de regalos con paleteros, mochilas y accesorios. Te llevo con mi código BOLAPADEL ya puesto: un 10 % menos."},
+    tienda_b="Ir a PadelPROShop", o_pala="¿Al final mejor una pala?", devolver="Si no acierta, PadelPROShop te deja devolverla en 30 días.",
+    home="¿Es para regalar? Prueba el buscador de regalos →"),
+ "en": dict(
+    t="Which racket should I give? Gift finder · PalaReview",
+    d="Four questions and I'll show you three rackets to give: for him, for her or for a kid, depending on how much they play and how much you want to spend.",
+    h="What should I give?", lead="You don't need to know about rackets. Answer four questions and I'll show you the ones that fit.",
+    paso="Question {} of 4", atras="Back", otra="Start again",
+    qs=[("para", "Who is it for?", [("el", "For him", "Your partner, your dad, a friend…"), ("ella", "For her", "Your partner, your mum, a friend…"), ("peque", "For a kid", "First rackets and kit")]),
+        ("que", "What are you giving?", [("pala", "A racket", "Chosen for their game"), ("ropa", "Clothes or shoes", "Shirts, hoodies, shoes…"), ("acc", "A bag or an accessory", "Small things that always work"), ("sorpresa", "Surprise me", "The rackets of the best")]),
+        ("nivel", "How much do they play?", [("empiezo", "They're starting out", "Or play now and then"), ("intermedio", "Once or twice a week", "They have their group"), ("avanzado", "Three times or more, or compete", "Tournaments or leagues"), ("nose", "I don't know", "I'll show you rackets that suit almost anyone")]),
+        ("gasto", "How much do you want to spend?", [("100", "Up to €100", "With BOLAPADEL already applied"), ("200", "€100 to €200", "The widest choice"), ("mas", "Over €200", "High end"), ("igual", "I don't mind", "I'll show you the best")])],
+    res_h="These three will suit them", res_sor="The rackets of the best", res_mas="Show three more",
+    res_vacio="There are no more with those answers.", res_aviso="I don't have one that fully fits that budget. Here are the closest.",
+    porque={"empiezo": "Comfortable and easy to handle for a beginner.", "intermedio": "Made for someone who plays with their group every week.", "avanzado": "For someone who plays a lot or competes.", "nose": "Balanced: they suit almost any level."},
+    tienda_h={"peque": "For a kid, PadelPROShop is the place", "ropa": "Clothes and shoes, at PadelPROShop", "acc": "Bags and accessories, at PadelPROShop"},
+    tienda_x={"peque": "PalaReview only has adult rackets. PadelPROShop has a gift finder with junior rackets and kids' kit. I'll take you there with my code BOLAPADEL already applied: 10% off.",
+              "ropa": "Here I only compare rackets. PadelPROShop has a gift finder with clothes and shoes. I'll take you there with my code BOLAPADEL already applied: 10% off.",
+              "acc": "Here I only compare rackets. PadelPROShop has a gift finder with bags, backpacks and accessories. I'll take you there with my code BOLAPADEL already applied: 10% off."},
+    tienda_b="Go to PadelPROShop", o_pala="A racket after all?", devolver="If it's not right, PadelPROShop lets you return it within 30 days.",
+    home="Buying a gift? Try the gift finder →"),
+}
+
+def p_regalo(lang):
+    t = T[lang]; r = RG[lang]; cur = ruta(lang, "regalo")
+    pasos = "".join(
+        f'<section class="rgq" data-q="{k}"{"" if i == 0 else " hidden"}><p class="rgp">{r["paso"].format(i + 1)}</p><span class="rgb" style="--p:{(i + 1) * 25}%"></span>'
+        f'<h2>{q}</h2><div class="rgo">'
+        + "".join(f'<button type="button" data-v="{v}"><b>{n}</b><span>{x}</span></button>' for v, n, x in ops)
+        + f'</div>{"" if i == 0 else f"<button type=\"button\" class=\"rgat\">← {r['atras']}</button>"}</section>'
+        for i, (k, q, ops) in enumerate(r["qs"]))
+    tiendas = {k: tienda_regalo(lang, k) for k in ("peque", "ropa", "acc")}
+    txt = {k: r[k] for k in ("res_h", "res_sor", "res_mas", "res_vacio", "res_aviso", "porque", "tienda_h", "tienda_x", "tienda_b", "o_pala", "otra", "devolver")}
+    txt["tiendas"] = tiendas; txt["aff"] = t["aff"]
+    def extra(d):
+        for q in d["palas"]: q["ella"] = de_ella(BY_ID[q["id"]])
+    cuerpo = f"""<div class="band"><div class="in rgw">
+<h1>{r['h']}</h1><p class="sub">{r['lead']}</p>
+<div class="rgc" id="regalo">{pasos}
+<section class="rgr" id="rgfin" hidden aria-live="polite"></section>
+</div>
+<p class="note rgdev">{r['devolver']}</p>
+</div></div>
+<script type="application/json" id="rg-txt">{json.dumps(txt, ensure_ascii=False).replace("</", "<\\/")}</script>
+{datos_js(lang, cur, extra)}"""
+    return cur, pagina(lang, "regalo", None, cur, r["t"], r["d"], cuerpo, scripts=("regalo.js",))
+
 # ------------------------------------------------------------------- construir
 def construir():
     for n in SALIDA:
@@ -971,7 +1052,7 @@ def construir():
         elif x.exists(): x.unlink()
     paginas = []
     for lang in LANGS:
-        paginas += [p_home(lang), p_palas(lang), p_comparar(lang), p_rankings(lang), p_guias(lang), p_about(lang), p_chollo(lang), p_codigo(lang)]
+        paginas += [p_home(lang), p_palas(lang), p_comparar(lang), p_rankings(lang), p_guias(lang), p_about(lang), p_chollo(lang), p_codigo(lang), p_regalo(lang)]
         paginas += [p_pala(p, lang) for p in PALAS]
         paginas += [p_ranking(r, lang) for r in RANKINGS]
         paginas += [p_guia(g, lang) for g in GUIAS]

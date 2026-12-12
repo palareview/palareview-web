@@ -1003,7 +1003,7 @@ RG = {
         ("que", "¿Qué le regalas?", [("pala", "Una pala", "Elegida para su juego"), ("ropa", "Ropa o zapatillas", "Camisetas, sudaderas, zapatillas…"), ("acc", "Un paletero o un accesorio", "Detalles que no fallan"), ("sorpresa", "Sorpréndeme", "Las palas de los mejores")]),
         ("nivel", "¿Cuánto juega?", [("empiezo", "Está empezando", "O juega de vez en cuando"), ("intermedio", "Una o dos veces por semana", "Ya tiene su grupo"), ("avanzado", "Tres o más, o compite", "Torneos o ligas"), ("nose", "No lo sé", "Te enseño palas que valen para casi todos")]),
         ("gasto", "¿Cuánto te quieres gastar?", [("100", "Hasta 100 €", "Con BOLAPADEL ya aplicado"), ("200", "De 100 a 200 €", "Donde hay más donde elegir"), ("mas", "Más de 200 €", "Gama alta"), ("igual", "Me da igual", "Te enseño las mejores")])],
-    res_h="Estas le van a encajar", res_sor="Las palas de los mejores", res_n="{} palas.",  # sin explicar el orden (Luis, 12/12: «quita esto por dios!!») res_1="1 pala.",
+    res_h="Estas le van a encajar", res_sor="Las palas de los mejores", res_n="{} palas.", res_1="1 pala.",  # sin explicar el orden (Luis, 12/12: «quita esto por dios!!»)
     res_vacio="No me queda ninguna más con esas respuestas.", res_aviso="Con ese presupuesto no tengo ninguna que encaje del todo. Te enseño las que más se acercan.",
     porque={"empiezo": "Cómodas y fáciles de manejar para quien empieza.", "intermedio": "Pensadas para quien ya juega con su grupo cada semana.", "avanzado": "Para quien juega mucho o compite.", "nose": "Equilibradas: valen para casi cualquier nivel."},
     tienda_h={"peque": "Para un peque, mejor en PadelPROShop", "ropa": "La ropa y las zapatillas, en PadelPROShop", "acc": "Paleteros y accesorios, en PadelPROShop"},

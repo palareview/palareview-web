@@ -1,8 +1,8 @@
 {
- "comprobado": "2026-12-12T08:44+01:00",
+ "comprobado": "2026-12-12T09:45+01:00",
  "fecha": "2026-12-12",
  "fuente": "padelproshop.com/products.json",
- "hora": "08:44",
+ "hora": "09:45",
  "palas": {
   "metalbone-3-3": {
    "hay": true,
@@ -735,7 +735,7 @@
    "venta": 74.9
   },
   "pala-head-bolt-white-grey-2026": {
-   "hay": true,
+   "hay": false,
    "pvp": 100.0,
    "venta": 74.9
   },

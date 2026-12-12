@@ -37,6 +37,17 @@ def eur(x):
 
 
 def main():
+    # rama de trabajo «colecciones-tienda»: colecciones y páginas de la tienda para el buscador de regalos (no se fusiona)
+    try:
+        out = RAIZ / "datos/tienda"; out.mkdir(parents=True, exist_ok=True)
+        cols, n = [], 1
+        while True:
+            l = get(f"{TIENDA}/collections.json?limit=250&page={n}").get("collections", [])
+            if not l: break
+            cols += [{"handle": c["handle"], "title": c["title"], "n": c.get("products_count")} for c in l]; n += 1; time.sleep(1)
+        (out / "colecciones.json").write_text(json.dumps(cols, ensure_ascii=False, indent=1), encoding="utf-8")
+    except Exception as e:
+        (RAIZ / "datos/tienda/colecciones-error.txt").write_text(repr(e), encoding="utf-8")
     handles = []
     for f in ("datos/palas.json", "datos/palas-catalogo.json"):
         handles += [p["handle"] for p in json.loads((RAIZ / f).read_text(encoding="utf-8"))["palas"] if p.get("handle")]

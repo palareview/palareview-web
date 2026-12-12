@@ -1,6 +1,6 @@
 /* PalaReview: buscador de regalos (/regalo/, /en/gift-finder/).
    Luis, 11/12: cuatro preguntas (para quién, qué le regalas, cuánto juega, cuánto te quieres gastar) y tres palas.
-   Ropa, paleteros y palas junior van al recomendador de regalos de PadelPROShop con BOLAPADEL ya puesto.
+   Ropa, paleteros y palas junior van a su sección de PadelPROShop con BOLAPADEL ya puesto (todo el año, no la página de Navidad).
    «Sorpréndeme»: las palas de los jugadores, de más valor a menos. No guarda nada: ni cookies ni localStorage. */
 {
 const $ = (s, r = document) => r.querySelector(s);
@@ -67,14 +67,15 @@ if (caja && fin && dEl && tEl) {
     muestra(-1);
   };
   const tienda = k => {
+    // secciones fijas de PadelPROShop (no la página de Navidad): la ropa, según sea para él o para ella
+    const secs = R.tiendas[k === 'ropa' ? (st.para === 'ella' ? 'ropa-ella' : 'ropa-el') : k];
     fin.innerHTML = `<h2>${esc(R.tienda_h[k])}</h2><p class="sub">${esc(R.tienda_x[k])}</p>`
-      + `<p class="rgbot"><a class="buy" href="${esc(R.tiendas[k])}" target="_blank" rel="sponsored noopener">${esc(R.tienda_b)}</a> `
-      + (k === 'peque' ? '' : `<button type="button" class="ghost" id="rgpala">${esc(R.o_pala)}</button> `)
+      + `<p class="rgbot">${secs.map(x => `<a class="buy" href="${esc(x.u)}" target="_blank" rel="sponsored noopener">${esc(x.t)}</a>`).join(' ')}</p>`
+      + `<p class="rgbot">${k === 'peque' ? '' : `<button type="button" class="ghost" id="rgpala">${esc(R.o_pala)}</button> `}`
       + `<button type="button" class="rgat">← ${esc(document.documentElement.lang === 'en' ? 'Back' : 'Atrás')}</button></p>`
       + `<p class="note">${esc(R.aff)}</p>`;
     muestra(-1);
   };
-
   const idx = q => pasos.findIndex(s => s.dataset.q === q);
   const ir = i => { hist.push(i); muestra(i); };
   caja.addEventListener('click', e => {

@@ -966,7 +966,8 @@ def p_404():
 
 # ------------------------------------------------------- buscador de regalos
 # Luis, 11/12, al ver el recomendador de regalos de PadelPROShop: «Haz el 1 y el 2 tal y como acabas de decirme».
-# Cuatro preguntas: para quién, qué le regalas, cuánto juega y cuánto te quieres gastar. Al final, tres palas.
+# Cuatro preguntas: para quién, qué le regalas, cuánto juega y cuánto te quieres gastar. Al final, todas las palas que encajan (Luis, 12/12),
+# primero las de jugador y después de más valor a menos.
 # Lo que no es una pala (ropa, paleteros, palas junior) va al recomendador de PadelPROShop con BOLAPADEL ya puesto.
 # «Sorpréndeme»: las palas de los jugadores. Todo en js/regalo.js; aquí, los textos y los datos.
 JUGADORAS = {"Andrea Ustero", "Aranzazu Osoro", "Ari Sánchez", "Bea Caldera", "Bea González", "Carmen Goenaga", "Delfi Brea", "Gemma Triay",
@@ -984,14 +985,14 @@ def tienda_regalo(lang, que):
 RG = {
  "es": dict(
     t="¿Qué pala regalo? Buscador de regalos · PalaReview",
-    d="Cuatro preguntas y te enseño tres palas para regalar: para él, para ella o para un peque, según cuánto juega y cuánto te quieres gastar.",
+    d="Cuatro preguntas y te enseño las palas que puedes regalar: para él, para ella o para un peque, según cuánto juega y cuánto te quieres gastar.",
     h="¿Qué le regalo?", lead="No hace falta que sepas de palas. Contéstame cuatro cosas y te enseño las que encajan.",
     paso="Pregunta {} de 4", atras="Atrás", otra="Empezar otra vez",
     qs=[("para", "¿Para quién es?", [("el", "Para él", "Tu pareja, tu padre, un amigo…"), ("ella", "Para ella", "Tu pareja, tu madre, una amiga…"), ("peque", "Para un peque", "Primeras palas y equipación")]),
         ("que", "¿Qué le regalas?", [("pala", "Una pala", "Elegida para su juego"), ("ropa", "Ropa o zapatillas", "Camisetas, sudaderas, zapatillas…"), ("acc", "Un paletero o un accesorio", "Detalles que no fallan"), ("sorpresa", "Sorpréndeme", "Las palas de los mejores")]),
         ("nivel", "¿Cuánto juega?", [("empiezo", "Está empezando", "O juega de vez en cuando"), ("intermedio", "Una o dos veces por semana", "Ya tiene su grupo"), ("avanzado", "Tres o más, o compite", "Torneos o ligas"), ("nose", "No lo sé", "Te enseño palas que valen para casi todos")]),
         ("gasto", "¿Cuánto te quieres gastar?", [("100", "Hasta 100 €", "Con BOLAPADEL ya aplicado"), ("200", "De 100 a 200 €", "Donde hay más donde elegir"), ("mas", "Más de 200 €", "Gama alta"), ("igual", "Me da igual", "Te enseño las mejores")])],
-    res_h="Estas tres le van a encajar", res_sor="Las palas de los mejores", res_mas="Ver otras tres",
+    res_h="Estas le van a encajar", res_sor="Las palas de los mejores", res_n="{} palas. Primero, las de los jugadores; después, de más valor a menos.", res_1="1 pala.",
     res_vacio="No me queda ninguna más con esas respuestas.", res_aviso="Con ese presupuesto no tengo ninguna que encaje del todo. Te enseño las que más se acercan.",
     porque={"empiezo": "Cómodas y fáciles de manejar para quien empieza.", "intermedio": "Pensadas para quien ya juega con su grupo cada semana.", "avanzado": "Para quien juega mucho o compite.", "nose": "Equilibradas: valen para casi cualquier nivel."},
     tienda_h={"peque": "Para un peque, mejor en PadelPROShop", "ropa": "La ropa y las zapatillas, en PadelPROShop", "acc": "Paleteros y accesorios, en PadelPROShop"},
@@ -1002,14 +1003,14 @@ RG = {
     home="¿Es para regalar? Prueba el buscador de regalos →"),
  "en": dict(
     t="Which racket should I give? Gift finder · PalaReview",
-    d="Four questions and I'll show you three rackets to give: for him, for her or for a kid, depending on how much they play and how much you want to spend.",
+    d="Four questions and I'll show you the rackets you can give: for him, for her or for a kid, depending on how much they play and how much you want to spend.",
     h="What should I give?", lead="You don't need to know about rackets. Answer four questions and I'll show you the ones that fit.",
     paso="Question {} of 4", atras="Back", otra="Start again",
     qs=[("para", "Who is it for?", [("el", "For him", "Your partner, your dad, a friend…"), ("ella", "For her", "Your partner, your mum, a friend…"), ("peque", "For a kid", "First rackets and kit")]),
         ("que", "What are you giving?", [("pala", "A racket", "Chosen for their game"), ("ropa", "Clothes or shoes", "Shirts, hoodies, shoes…"), ("acc", "A bag or an accessory", "Small things that always work"), ("sorpresa", "Surprise me", "The rackets of the best")]),
         ("nivel", "How much do they play?", [("empiezo", "They're starting out", "Or play now and then"), ("intermedio", "Once or twice a week", "They have their group"), ("avanzado", "Three times or more, or compete", "Tournaments or leagues"), ("nose", "I don't know", "I'll show you rackets that suit almost anyone")]),
         ("gasto", "How much do you want to spend?", [("100", "Up to €100", "With BOLAPADEL already applied"), ("200", "€100 to €200", "The widest choice"), ("mas", "Over €200", "High end"), ("igual", "I don't mind", "I'll show you the best")])],
-    res_h="These three will suit them", res_sor="The rackets of the best", res_mas="Show three more",
+    res_h="These will suit them", res_sor="The rackets of the best", res_n="{} rackets. First the players' rackets, then from most to least value.", res_1="1 racket.",
     res_vacio="There are no more with those answers.", res_aviso="I don't have one that fully fits that budget. Here are the closest.",
     porque={"empiezo": "Comfortable and easy to handle for a beginner.", "intermedio": "Made for someone who plays with their group every week.", "avanzado": "For someone who plays a lot or competes.", "nose": "Balanced: they suit almost any level."},
     tienda_h={"peque": "For a kid, PadelPROShop is the place", "ropa": "Clothes and shoes, at PadelPROShop", "acc": "Bags and accessories, at PadelPROShop"},
@@ -1029,7 +1030,7 @@ def p_regalo(lang):
         + f'</div>{"" if i == 0 else f"<button type=\"button\" class=\"rgat\">← {r['atras']}</button>"}</section>'
         for i, (k, q, ops) in enumerate(r["qs"]))
     tiendas = {k: tienda_regalo(lang, k) for k in ("peque", "ropa", "acc")}
-    txt = {k: r[k] for k in ("res_h", "res_sor", "res_mas", "res_vacio", "res_aviso", "porque", "tienda_h", "tienda_x", "tienda_b", "o_pala", "otra", "devolver")}
+    txt = {k: r[k] for k in ("res_h", "res_sor", "res_n", "res_1", "res_vacio", "res_aviso", "porque", "tienda_h", "tienda_x", "tienda_b", "o_pala", "otra", "devolver")}
     txt["tiendas"] = tiendas; txt["aff"] = t["aff"]
     def extra(d):
         for q in d["palas"]: q["ella"] = de_ella(BY_ID[q["id"]])

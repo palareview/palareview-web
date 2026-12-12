@@ -69,7 +69,7 @@ MATERIALES = json.loads((RAIZ / "datos/materiales.json").read_text(encoding="utf
 
 T = {
  "es": dict(
-    nav=[("home#buscador", "Buscador"), ("regalo", "Regalos"), ("palas", "Palas"), ("rankings", "Rankings"), ("comparar", "Comparar"), ("guias", "Guías")],
+    nav=[("home#buscador", "Buscador"), ("regalo", "Regalos"), ("palas", "Palas"), ("rankings", "Rankings"), ("comparar", "Comparar")],  # Guías fuera del menú (Luis, 12/12); siguen en el pie
     endorse="de Bola Pádel", bp_url="https://bolapadel.es", otro="English", inicio="Portada de PalaReview",
     home_t="PalaReview · Encuentra la pala que va con tu juego",
     home_d="Buscador y comparador de palas de pádel con sus datos oficiales: forma, peso, balance y materiales, explicados para que elijas bien.",
@@ -144,7 +144,7 @@ T = {
               ("Qué gana PalaReview", ["Si compras con el código, PalaReview gana una comisión que hace viable el proyecto. A ti no te cuesta más: pagas un 10 % menos."], None)],
  ),
  "en": dict(
-    nav=[("home#buscador", "Finder"), ("regalo", "Gifts"), ("palas", "Rackets"), ("rankings", "Rankings"), ("comparar", "Compare"), ("guias", "Guides")],
+    nav=[("home#buscador", "Finder"), ("regalo", "Gifts"), ("palas", "Rackets"), ("rankings", "Rankings"), ("comparar", "Compare")],
     endorse="by Bola Pádel", bp_url="https://bolapadel.es/en/", otro="Español", inicio="PalaReview home",
     home_t="PalaReview · Find the padel racket that suits your game",
     home_d="Padel racket finder and comparison with official specs: shape, weight, balance and materials, explained so you can choose well.",

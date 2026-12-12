@@ -11,7 +11,7 @@ if (caja && fin && dEl && tEl) {
   const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const pasos = $$('.rgq', caja);
   const st = {};
-  let hist = [0], lista = [], vistas = 0, sorpresa = false;
+  let hist = [0], lista = [], sorpresa = false;
 
   const muestra = i => {
     pasos.forEach((s, k) => s.hidden = k !== i);
@@ -21,7 +21,9 @@ if (caja && fin && dEl && tEl) {
     caja.scrollIntoView({block: 'nearest', behavior: 'smooth'});
   };
 
-  // ---------- qué palas: las de más valor que encajan, una marca por cada tres
+  // ---------- qué palas: todas las que encajan (Luis, 12/12: «No quiero que se vean de 3 en 3. Las quiero mostrar todas»).
+  // Orden (Luis, 12/12: «con las de mayor valor o las asociadas a jugadores primero»): primero las palas de jugador y después
+  // el resto, cada grupo de más valor a menos. Para ella, primero las de jugadora, después las demás de jugador y luego el resto.
   const NIVEL = {
     empiezo: p => !p.adv && !p.duro,
     intermedio: p => !p.exp,
@@ -29,29 +31,10 @@ if (caja && fin && dEl && tEl) {
     nose: p => !p.duro && !p.exp && p.forma !== 'diamante',
   };
   const GASTO = {'100': x => x < 100, '200': x => x >= 100 && x < 200, mas: x => x >= 200, igual: () => true};
-  const puntos = p => {
-    let s = (p.prioN || 0) * 40;
-    if (st.nivel === 'empiezo') s -= p.pow * .2;
-    if ((st.nivel === 'intermedio' || st.nivel === 'nose') && !p.adv && !p.ini) s += 15;
-    if (st.nivel === 'avanzado' && p.adv) s += 15;
-    if (st.para === 'ella') { if (p.ella) s += 30; s += Math.max(0, 365 - p.avg) * .8; }   // las de mujer y las más ligeras, primero
-    return s;
-  };
-  const variadas = l => {   // en cada tanda de tres, sin repetir marca si se puede
-    const out = [], resto = l.slice();
-    while (resto.length) {
-      const usadas = new Set();
-      for (let k = 0; k < 3 && resto.length; k++) {
-        const i = resto.findIndex(p => !usadas.has(p.marca));
-        const p = resto.splice(i < 0 ? 0 : i, 1)[0];
-        out.push(p); usadas.add(p.marca);
-      }
-    }
-    return out;
-  };
+  const grupo = p => st.para === 'ella' ? (p.jug && p.ella ? 0 : p.jug ? 1 : p.ella ? 2 : 3) : (p.jug ? 0 : 1);
+  const ord = l => l.sort((a, b) => grupo(a) - grupo(b) || b.prio - a.prio);
   const palasRegalo = () => {
     const base = D.palas.filter(p => p.hay && (st.para !== 'el' || !p.ella));
-    const ord = l => variadas(l.sort((a, b) => puntos(b) - puntos(a) || b.prio - a.prio));
     const g = GASTO[st.gasto] || GASTO.igual, n = NIVEL[st.nivel] || NIVEL.nose;
     let l = base.filter(p => n(p) && g(p.precio));
     if (l.length) return [ord(l), ''];
@@ -62,10 +45,7 @@ if (caja && fin && dEl && tEl) {
     l = base.filter(n).sort((a, b) => Math.abs(a.precio - lim) - Math.abs(b.precio - lim)).slice(0, 12);
     return [ord(l), R.res_aviso];
   };
-  const palasSorpresa = () => {
-    const l = D.palas.filter(p => p.hay && p.jug && (st.para === 'ella' ? p.ella : !p.ella)).sort((a, b) => b.prio - a.prio);
-    return [variadas(l), ''];
-  };
+  const palasSorpresa = () => [ord(D.palas.filter(p => p.hay && p.jug && (st.para === 'ella' ? p.ella : !p.ella))), ''];
 
   // ---------- pintar
   const img = p => p.foto ? `<img src="${esc(p.foto)}" alt="${esc(p.alt)}" loading="lazy" decoding="async">` : '';
@@ -77,10 +57,12 @@ if (caja && fin && dEl && tEl) {
   const resultados = () => {
     let aviso;
     [lista, aviso] = sorpresa ? palasSorpresa() : palasRegalo();
-    vistas = 3;
+    const atras = `<button type="button" class="rgat">← ${esc(document.documentElement.lang === 'en' ? 'Back' : 'Atrás')}</button>`;
+    const n = (lista.length === 1 ? R.res_1 : R.res_n).replace('{}', lista.length);
     fin.innerHTML = `<h2>${esc(sorpresa ? R.res_sor : R.res_h)}</h2><p class="sub">${esc(aviso || (sorpresa ? '' : R.porque[st.nivel] || R.porque.nose))}</p>`
-      + `<div class="res rgres">${lista.slice(0, vistas).map(tarjeta).join('')}</div>`
-      + `<p class="rgbot"><button type="button" class="ghost" id="rgmas"${lista.length > vistas ? '' : ' hidden'}>${esc(R.res_mas)}</button> <button type="button" class="rgat">← ${esc(document.documentElement.lang === 'en' ? 'Back' : 'Atrás')}</button> ${otraVez}</p>`
+      + `<div class="rgtop"><p class="rgn">${esc(n)}</p><p class="rgbot">${atras} ${otraVez}</p></div>`
+      + `<div class="res rgres">${lista.map(tarjeta).join('')}</div>`
+      + `<p class="rgbot">${atras} ${otraVez}</p>`
       + `<p class="note">${esc(R.aff)}</p>`;
     muestra(-1);
   };
@@ -102,11 +84,6 @@ if (caja && fin && dEl && tEl) {
       muestra(i); return;
     }
     if (b.classList.contains('rgotra')) { hist = [0]; muestra(0); return; }
-    if (b.id === 'rgmas') {
-      const desde = vistas; vistas += 3;
-      $('.rgres', fin).insertAdjacentHTML('beforeend', lista.slice(desde, vistas).map(tarjeta).join(''));
-      b.hidden = vistas >= lista.length; return;
-    }
     if (b.id === 'rgpala') { st.que = 'pala'; sorpresa = false; ir(idx('nivel')); return; }
     const sec = b.closest('.rgq'); if (!sec || !b.dataset.v) return;
     const q = sec.dataset.q, v = b.dataset.v; st[q] = v;

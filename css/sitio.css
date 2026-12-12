@@ -349,14 +349,17 @@ table{font-size:13px}th,td{padding:6px 4px}
 .rgat{margin-top:14px;background:none;border:0;padding:6px 0;color:var(--draw);font-weight:600;cursor:pointer;text-decoration:underline}
 .rgr .res{margin-top:16px}
 /* las palas del resultado: tarjeta vertical, foto grande arriba y botón a lo ancho; tres en fila en el ordenador */
-.rgres{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px}
+.rgres{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px}
 .rgres .rc{display:flex!important;flex-direction:column;align-items:stretch;text-align:center;gap:10px;padding:16px}
-.rgres .rc .draw{height:200px!important}
 .rgres .rc>div{display:flex!important;flex-direction:column;flex:1;gap:8px}
 .rgres .rc .rb{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:10px}
 .rgres .rc .buy{width:100%}
 .rgres .pw{align-items:center}
-@media(max-width:700px){.rgres{grid-template-columns:minmax(0,1fr)!important}.rgres .rc .draw{height:240px!important}}
+.rgres .rc .draw{height:170px!important}
+@media(max-width:700px){.rgres .rc{padding:12px 10px;gap:8px}.rgres .rc h3{font-size:19px}.rgres .rc .mt{font-size:13px}.rgres .rc .buy.sm{font-size:14px;padding:6px 8px}}
+.rgtop{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;margin:6px 0 4px}
+.rgtop .rgbot{margin:0}
+.rgn{font-weight:700}
 .rgbot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:18px 0 12px}
 .rgbot .rgat{margin-top:0}
 .rgdev{margin-top:14px;text-align:center}
@@ -379,9 +382,10 @@ table{font-size:13px}th,td{padding:6px 4px}
 .rgq .rgat{align-self:flex-start;margin-top:22px}
 .rgres{gap:20px}
 .rgres .rc{padding:22px;border-radius:22px}
-.rgres .rc .draw{height:330px!important}
-.rgres .rc h3{font-size:28px}
-.rgres .pr{font-size:34px}
+.rgres{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))!important}
+.rgres .rc .draw{height:260px!important}
+.rgres .rc h3{font-size:24px}
+.rgres .pr{font-size:28px}
 .rgbot{justify-content:center;margin-top:26px}
 .rgr>.note{text-align:center}
 }

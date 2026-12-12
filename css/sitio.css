@@ -332,3 +332,56 @@ table{font-size:13px}th,td{padding:6px 4px}
 .pasos{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:12px;counter-reset:paso}
 .pasos li{counter-increment:paso;display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;align-items:start;font-size:17px}
 .pasos li::before{content:counter(paso);display:grid;place-items:center;width:32px;height:32px;border-radius:50%;border:2px solid var(--draw);color:var(--draw);font:700 18px/1 'Barlow Condensed',sans-serif}
+
+/* buscador de regalos (/regalo/): una pregunta cada vez. Fondo blanco; el azul, para la barra y la opción elegida */
+.rgw{max-width:760px}
+.rgc{margin-top:24px;border:1px solid var(--line);border-radius:24px;padding:clamp(18px,4vw,32px)}
+.rgp{font-weight:700;font-size:15px}
+.rgb{display:block;height:6px;border-radius:99px;background:var(--line);margin:8px 0 18px;position:relative;overflow:hidden}
+.rgb::after{content:"";position:absolute;inset:0 auto 0 0;width:var(--p);background:var(--court);border-radius:99px}
+.rgq h2,.rgr h2{margin-bottom:16px;outline:none}
+.rgo{display:grid;gap:10px}
+.rgo button{display:grid;gap:2px;text-align:left;padding:14px 20px;border-radius:18px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.rgo button b{font:700 20px/1.15 'Barlow Condensed',Barlow,sans-serif}
+.rgo button span{color:var(--mut);font-size:15px}
+.rgo button:hover{border-color:var(--draw)}
+.rgo button[aria-pressed=true]{border-color:var(--court);box-shadow:inset 0 0 0 1.5px var(--court)}
+.rgat{margin-top:14px;background:none;border:0;padding:6px 0;color:var(--draw);font-weight:600;cursor:pointer;text-decoration:underline}
+.rgr .res{margin-top:16px}
+/* las palas del resultado: tarjeta vertical, foto grande arriba y botón a lo ancho; tres en fila en el ordenador */
+.rgres{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px}
+.rgres .rc{display:flex!important;flex-direction:column;align-items:stretch;text-align:center;gap:10px;padding:16px}
+.rgres .rc .draw{height:200px!important}
+.rgres .rc>div{display:flex!important;flex-direction:column;flex:1;gap:8px}
+.rgres .rc .rb{margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:10px}
+.rgres .rc .buy{width:100%}
+.rgres .pw{align-items:center}
+@media(max-width:700px){.rgres{grid-template-columns:minmax(0,1fr)!important}.rgres .rc .draw{height:240px!important}}
+.rgbot{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:18px 0 12px}
+.rgbot .rgat{margin-top:0}
+.rgdev{margin-top:14px;text-align:center}
+.rgl1{margin-top:10px}
+
+/* buscador de regalos en el ordenador: a todo el ancho (Luis, 12/12: «que se vea bien ordenador y ocupando la pantalla») */
+@media(min-width:900px){
+.rgw{max-width:1240px}
+.rgw>h1{font-size:clamp(48px,5vw,68px)}
+.rgw>.sub{font-size:20px}
+.rgc{margin-top:28px;padding:36px 40px 32px}
+.rgq,.rgr{display:flex;flex-direction:column;flex:1}
+.rgq[hidden],.rgr[hidden]{display:none}
+.rgq h2,.rgr h2{font-size:clamp(36px,3.4vw,48px);margin-bottom:24px}
+.rgb{height:8px;margin:10px 0 28px}
+.rgo{grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.rgo button{min-height:220px;align-content:center;justify-items:center;text-align:center;padding:24px;gap:8px;border-radius:22px}
+.rgo button b{font-size:30px}
+.rgo button span{font-size:17px;max-width:24ch}
+.rgq .rgat{align-self:flex-start;margin-top:22px}
+.rgres{gap:20px}
+.rgres .rc{padding:22px;border-radius:22px}
+.rgres .rc .draw{height:330px!important}
+.rgres .rc h3{font-size:28px}
+.rgres .pr{font-size:34px}
+.rgbot{justify-content:center;margin-top:26px}
+.rgr>.note{text-align:center}
+}

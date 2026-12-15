@@ -389,3 +389,13 @@ table{font-size:13px}th,td{padding:6px 4px}
 .rgbot{justify-content:center;margin-top:26px}
 .rgr>.note{text-align:center}
 }
+/* overgrips SAMO en la ficha (venta cruzada) */
+.samo{margin:28px 0 8px;padding-top:20px;border-top:1px solid var(--line,#e3e6ec)}
+.samo h2{margin:0 0 4px}
+.samo .sub{margin:0 0 12px}
+.ogs{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.og{display:flex;flex-direction:column;gap:2px;padding:12px 14px;border:2px solid var(--ballink);border-radius:14px;text-decoration:none;color:inherit;background:#fff}
+.og:hover{background:var(--ball)}
+.og span{font-size:14px;color:var(--mut)}
+.og:hover span{color:inherit}
+.ogc{margin:12px 0 4px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px}

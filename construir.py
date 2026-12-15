@@ -103,7 +103,8 @@ T = {
     codigo="Código BOLAPADEL: 10 % de descuento", comparar_btn="Comparar",
     aff="Enlace de afiliado: si compras, PalaReview gana una comisión que hace viable el proyecto. A ti no te cuesta más.",
     og_h="Ponle un overgrip", og_sub="Una pala nueva pide un overgrip nuevo. Con mi código bolapadel10 tienes un 10 % menos en los de SAMO.",
-    og_cod="Si no sale el descuento al pagar, escribe:", og_aff="Enlace de afiliado: si compras en SAMO desde aquí, PalaReview gana una comisión. A ti no te cuesta más.",
+    og_cod="Si no sale el descuento al pagar, escribe:", og_aff="Enlaces de afiliado: si compras en SAMO o en ACE PRO GRIP desde aquí, PalaReview gana una comisión. A ti no te cuesta más.",
+    ace_h="¿Te resbala la mano?", ace_t="Spray antideslizante ACE PRO GRIP, hecho en España. Con mi código bolapadel, un 10 % menos.", ace_cod="Código para ACE PRO GRIP:",
     ejes=(("Control", "Potencia"), ("Ligera", "Pesada")), ejes_nota="Calculado con la forma, el balance y el peso que da la marca.",
     entre="Entre {} y {}: {} de 100",
     asi="Así juega", si="Para ti si…", no="Mejor otra si…", tecnica="Ficha técnica", datos="Datos: {}.", parecidas="Parecidas",
@@ -119,7 +120,7 @@ T = {
     pie=[("home#buscador", "Buscador"), ("palas", "Palas"), ("chollo", "Chollo del día"), ("regalo", "Buscador de regalos"), ("rankings", "Rankings"), ("comparar", "Comparar"), ("guias", "Guías"), ("codigo", "Código BOLAPADEL"), ("about", "Quién soy")],
     pie_legal=[("aviso", "Aviso legal"), ("priv", "Privacidad"), ("cook", "Cookies")],
     pie_about="PalaReview es un proyecto de Bola Pádel.", pie_bp="Noticias de pádel en bolapadel.es",
-    pie_aff="Algunos enlaces son de afiliado: si compras desde aquí, PalaReview gana una comisión que hace viable el proyecto, y a ti no te cuesta más. Con el código BOLAPADEL tienes un 10 % de descuento en PadelPROShop, y con bolapadel10, un 10 % en los overgrips de SAMO.",
+    pie_aff="Algunos enlaces son de afiliado: si compras desde aquí, PalaReview gana una comisión que hace viable el proyecto, y a ti no te cuesta más. Con el código BOLAPADEL tienes un 10 % de descuento en PadelPROShop, con bolapadel10, un 10 % en los overgrips de SAMO, y con bolapadel, un 10 % en el spray de ACE PRO GRIP.",
     no_t="Página no encontrada · PalaReview", no_h="Esta página no existe", no_p="Puede que la haya movido. Empieza por el buscador o mira todas las palas.",
     silueta="Silueta de la {}, forma {}",
     foto_alt="Pala {}", perfil="Forma y balance",
@@ -180,7 +181,8 @@ T = {
     codigo="Code BOLAPADEL: 10% off", comparar_btn="Compare",
     aff="Affiliate link: if you buy, PalaReview earns a commission that keeps the project going. It costs you nothing extra.",
     og_h="Add an overgrip", og_sub="A new racket needs a new overgrip. With my code bolapadel10 you get 10% off SAMO's.",
-    og_cod="If the discount doesn't show at checkout, type:", og_aff="Affiliate link: if you buy at SAMO from here, PalaReview earns a commission. It costs you nothing extra.",
+    og_cod="If the discount doesn't show at checkout, type:", og_aff="Affiliate links: if you buy at SAMO or ACE PRO GRIP from here, PalaReview earns a commission. It costs you nothing extra.",
+    ace_h="Does your hand slip?", ace_t="ACE PRO GRIP anti-slip spray, made in Spain. 10% off with my code bolapadel.", ace_cod="Code for ACE PRO GRIP:",
     ejes=(("Control", "Power"), ("Light", "Heavy")), ejes_nota="Calculated from the shape, balance and weight the brand gives.",
     entre="Between {} and {}: {} out of 100",
     asi="How it plays", si="For you if…", no="Pick another if…", tecnica="Specs", datos="Data: {}.", parecidas="Similar rackets",
@@ -196,7 +198,7 @@ T = {
     pie=[("home#buscador", "Finder"), ("palas", "Rackets"), ("chollo", "Deal of the day"), ("regalo", "Gift finder"), ("rankings", "Rankings"), ("comparar", "Compare"), ("guias", "Guides"), ("codigo", "Code BOLAPADEL"), ("about", "About me")],
     pie_legal=[("aviso", "Legal notice"), ("priv", "Privacy"), ("cook", "Cookies")],
     pie_about="PalaReview is a Bola Pádel project.", pie_bp="Padel news at bolapadel.es",
-    pie_aff="Some links are affiliate links: if you buy through them, PalaReview earns a commission that keeps the project going, at no extra cost to you. With the code BOLAPADEL you get 10% off at PadelPROShop, and with bolapadel10, 10% off SAMO overgrips.",
+    pie_aff="Some links are affiliate links: if you buy through them, PalaReview earns a commission that keeps the project going, at no extra cost to you. With the code BOLAPADEL you get 10% off at PadelPROShop, with bolapadel10, 10% off SAMO overgrips, and with bolapadel, 10% off ACE PRO GRIP spray.",
     no_t="Page not found · PalaReview", no_h="This page doesn't exist", no_p="I may have moved it. Start with the finder or browse all the rackets.",
     silueta="Outline of the {}, {} shape",
     foto_alt="{} padel racket", perfil="Shape and balance",
@@ -295,6 +297,12 @@ def samo_url(handle, pala_id):
     return (f"https://www.samogrip.com/discount/{SAMO_COD}?redirect={quote('/products/' + handle, safe='')}"
             f"&utm_source=palareview&utm_medium=web&utm_campaign=overgrip&utm_content={pala_id}")
 
+# Spray antideslizante ACE PRO GRIP (Luis, 15/12): código bolapadel, 10 % en aceprogrip.es (Shopify). Sin precio.
+ACE_COD = "bolapadel"
+def ace_url(pala_id):
+    return (f"https://www.aceprogrip.es/discount/{ACE_COD}?redirect={quote('/products/spray-antideslizante-padel', safe='')}"
+            f"&utm_source=palareview&utm_medium=web&utm_campaign=spray&utm_content={pala_id}")
+
 def bloque_samo(p, lang):
     t = T[lang]
     items = "".join(f'<a class="og" href="{escape(samo_url(h, p["id"]))}" target="_blank" rel="sponsored noopener" data-og="{k}">'
@@ -302,6 +310,10 @@ def bloque_samo(p, lang):
     return (f'<div class="samo"><h2>{t["og_h"]}</h2><p class="sub">{t["og_sub"]}</p><div class="ogs">{items}</div>'
             f'<p class="ogc">{t["og_cod"]} <button type="button" class="cod sm" data-copia="{SAMO_COD}" data-ok="{t["copiado"]}">'
             f'<b>{SAMO_COD}</b><span class="cp" aria-live="polite">{t["copiar"]}</span></button></p>'
+            f'<a class="og ace" href="{escape(ace_url(p["id"]))}" target="_blank" rel="sponsored noopener">'
+            f'<b>{t["ace_h"]}</b><span>{t["ace_t"]}</span></a>'
+            f'<p class="ogc">{t["ace_cod"]} <button type="button" class="cod sm" data-copia="{ACE_COD}" data-ok="{t["copiado"]}">'
+            f'<b>{ACE_COD}</b><span class="cp" aria-live="polite">{t["copiar"]}</span></button></p>'
             f'<p class="aff">{t["og_aff"]}</p></div>')
 
 # ------------------------------------------------------------ fotos de las palas

@@ -399,3 +399,4 @@ table{font-size:13px}th,td{padding:6px 4px}
 .og span{font-size:14px;color:var(--mut)}
 .og:hover span{color:inherit}
 .ogc{margin:12px 0 4px;display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:15px}
+.og.ace{margin-top:14px}

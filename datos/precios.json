@@ -1,8 +1,8 @@
 {
- "comprobado": "2026-12-16T12:24+01:00",
+ "comprobado": "2026-12-16T21:24+01:00",
  "fecha": "2026-12-16",
  "fuente": "padelproshop.com/products.json",
- "hora": "12:24",
+ "hora": "21:24",
  "palas": {
   "metalbone-3-3": {
    "hay": true,
@@ -180,7 +180,7 @@
    "venta": 68.9
   },
   "pala-adidas-drive-light-2026": {
-   "hay": true,
+   "hay": false,
    "pvp": 79.95,
    "venta": 58.95
   },

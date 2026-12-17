@@ -1,8 +1,8 @@
 {
- "comprobado": "2026-12-17T15:57+01:00",
+ "comprobado": "2026-12-17T20:39+01:00",
  "fecha": "2026-12-17",
  "fuente": "padelproshop.com/products.json",
- "hora": "15:57",
+ "hora": "20:39",
  "palas": {
   "metalbone-3-3": {
    "hay": true,
@@ -260,7 +260,7 @@
    "venta": 174.9
   },
   "pala-adidas-metalbone-ctrl-2027": {
-   "hay": true,
+   "hay": false,
    "pvp": 389.9,
    "venta": 387.9
   },

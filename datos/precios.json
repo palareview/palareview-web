@@ -1,8 +1,8 @@
 {
- "comprobado": "2026-12-18T03:22+01:00",
+ "comprobado": "2026-12-18T09:40+01:00",
  "fecha": "2026-12-18",
  "fuente": "padelproshop.com/products.json",
- "hora": "03:22",
+ "hora": "09:40",
  "palas": {
   "metalbone-3-3": {
    "hay": true,
@@ -217,7 +217,7 @@
   "pala-adidas-metalbone-2026": {
    "hay": true,
    "pvp": 389.95,
-   "venta": 199.0
+   "venta": 179.9
   },
   "pala-adidas-metalbone-2027-ale-galan": {
    "hay": true,
@@ -277,7 +277,7 @@
   "pala-adidas-metalbone-hrd-2026": {
    "hay": true,
    "pvp": 389.95,
-   "venta": 204.0
+   "venta": 179.9
   },
   "pala-adidas-metalbone-hrd-2027-ale-galan": {
    "hay": true,
@@ -742,7 +742,7 @@
   "pala-head-coello-motion": {
    "hay": true,
    "pvp": 350.0,
-   "venta": 169.95
+   "venta": 138.9
   },
   "pala-head-coello-motion-2026": {
    "hay": true,
@@ -817,12 +817,12 @@
   "pala-head-gravity-evo-2027": {
    "hay": true,
    "pvp": 120.0,
-   "venta": 108.0
+   "venta": 107.9
   },
   "pala-head-gravity-motion-2027": {
    "hay": true,
    "pvp": 220.0,
-   "venta": 198.0
+   "venta": 197.9
   },
   "pala-head-gravity-pro-2025": {
    "hay": true,
@@ -832,17 +832,17 @@
   "pala-head-gravity-pro-2027-andrea-ustero": {
    "hay": true,
    "pvp": 260.0,
-   "venta": 234.0
+   "venta": 233.9
   },
   "pala-head-gravity-pro-x-2027": {
    "hay": true,
    "pvp": 300.0,
-   "venta": 270.0
+   "venta": 269.9
   },
   "pala-head-gravity-team-2027": {
    "hay": true,
    "pvp": 160.0,
-   "venta": 144.0
+   "venta": 143.9
   },
   "pala-head-radical-pro-224": {
    "hay": true,
@@ -867,7 +867,7 @@
   "pala-head-speed-motion-2027": {
    "hay": true,
    "pvp": 240.0,
-   "venta": 216.0
+   "venta": 215.9
   },
   "pala-head-speed-one": {
    "hay": true,
@@ -887,7 +887,7 @@
   "pala-head-speed-pro-2027-carmen-goenaga": {
    "hay": true,
    "pvp": 280.0,
-   "venta": 252.0
+   "venta": 249.9
   },
   "pala-head-speed-pro-x": {
    "hay": true,
@@ -897,12 +897,12 @@
   "pala-head-speed-pro-x-2027-fran-guerrero": {
    "hay": false,
    "pvp": 320.0,
-   "venta": 288.0
+   "venta": 287.9
   },
   "pala-head-speed-team-2027": {
    "hay": true,
    "pvp": 180.0,
-   "venta": 162.0
+   "venta": 161.9
   },
   "pala-joma-blast-pro-hard-beige-2027": {
    "hay": true,
@@ -980,7 +980,7 @@
    "venta": 248.9
   },
   "pala-lacoste-l-soft-2026": {
-   "hay": true,
+   "hay": false,
    "pvp": 249.9,
    "venta": 206.9
   },
@@ -1147,7 +1147,7 @@
   "pala-nox-at10-genius-attack-18k-alum-by-agustin-tapia": {
    "hay": true,
    "pvp": 359.95,
-   "venta": 139.0
+   "venta": 130.9
   },
   "pala-nox-at10-genius-attack-18k-by-agustin-tapia-2027": {
    "hay": true,
@@ -1182,7 +1182,7 @@
   "pala-nox-ea10-ventus-hybrid-12k-xtrem-by-edu-alonso-2027": {
    "hay": true,
    "pvp": 349.95,
-   "venta": 281.9
+   "venta": 280.9
   },
   "pala-nox-equation-hard-advanced-2026": {
    "hay": false,
@@ -1417,7 +1417,7 @@
   "pala-siux-electra-pro-st4-2025-f-stupaczuk": {
    "hay": true,
    "pvp": 325.0,
-   "venta": 134.9
+   "venta": 129.9
   },
   "pala-siux-electra-st2-flex-exclusiva-padelproshop-2026": {
    "hay": true,
@@ -1452,7 +1452,7 @@
   "pala-siux-fenix-pro-5-black": {
    "hay": true,
    "pvp": 325.0,
-   "venta": 129.0
+   "venta": 116.9
   },
   "pala-siux-fenix-pro-black-2026": {
    "hay": true,

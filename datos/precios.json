@@ -1,13 +1,13 @@
 {
- "comprobado": "2026-12-18T16:23+01:00",
- "fecha": "2026-12-18",
+ "comprobado": "2026-12-19T00:33+01:00",
+ "fecha": "2026-12-19",
  "fuente": "padelproshop.com/products.json",
- "hora": "16:23",
+ "hora": "00:33",
  "palas": {
   "metalbone-3-3": {
    "hay": true,
    "pvp": 379.9,
-   "venta": 163.9
+   "venta": 164.9
   },
   "pala-adidas-adipower-legend-2025": {
    "hay": true,
@@ -305,7 +305,7 @@
    "venta": 269.9
   },
   "pala-adidas-metalbone-superlight-2026": {
-   "hay": true,
+   "hay": false,
    "pvp": 149.95,
    "venta": 88.9
   },
@@ -720,7 +720,7 @@
    "venta": 125.9
   },
   "pala-drop-shot-yukon-pro-1": {
-   "hay": true,
+   "hay": false,
    "pvp": 250.0,
    "venta": 245.0
   },

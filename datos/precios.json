@@ -1,8 +1,8 @@
 {
- "comprobado": "2026-12-19T09:40+01:00",
+ "comprobado": "2026-12-19T15:43+01:00",
  "fecha": "2026-12-19",
  "fuente": "padelproshop.com/products.json",
- "hora": "09:40",
+ "hora": "15:43",
  "palas": {
   "metalbone-3-3": {
    "hay": true,
@@ -1090,7 +1090,7 @@
    "venta": 349.95
   },
   "pala-nox-advenced-series-exclusiva-padelproshop": {
-   "hay": true,
+   "hay": false,
    "pvp": 199.0,
    "venta": 119.0
   },
@@ -1137,7 +1137,7 @@
   "pala-nox-at10-genius-attack-12k-alum-xtrem-by-agustin-tapia-2026": {
    "hay": true,
    "pvp": 359.95,
-   "venta": 132.9
+   "venta": 149.9
   },
   "pala-nox-at10-genius-attack-12k-xtrem-by-agustin-tapia-2027": {
    "hay": true,
@@ -1147,7 +1147,7 @@
   "pala-nox-at10-genius-attack-18k-alum-by-agustin-tapia": {
    "hay": true,
    "pvp": 359.95,
-   "venta": 130.9
+   "venta": 139.9
   },
   "pala-nox-at10-genius-attack-18k-by-agustin-tapia-2027": {
    "hay": true,
@@ -1205,7 +1205,7 @@
    "venta": 137.9
   },
   "pala-nox-ml10-pro-cup-rough-by-miguel-lamperti-2027": {
-   "hay": true,
+   "hay": false,
    "pvp": 149.95,
    "venta": 137.9
   },

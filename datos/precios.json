@@ -1,8 +1,8 @@
 {
- "comprobado": "2026-12-20T17:13+01:00",
+ "comprobado": "2026-12-20T21:09+01:00",
  "fecha": "2026-12-20",
  "fuente": "padelproshop.com/products.json",
- "hora": "17:13",
+ "hora": "21:09",
  "palas": {
   "metalbone-3-3": {
    "hay": true,
@@ -297,7 +297,7 @@
   "pala-adidas-metalbone-pro-edt-2026": {
    "hay": true,
    "pvp": 425.0,
-   "venta": 199.9
+   "venta": 224.95
   },
   "pala-adidas-metalbone-reserve-edt-2026": {
    "hay": false,
@@ -1135,9 +1135,9 @@
    "venta": 179.0
   },
   "pala-nox-at10-genius-attack-12k-alum-xtrem-by-agustin-tapia-2026": {
-   "hay": true,
+   "hay": false,
    "pvp": 359.95,
-   "venta": 149.9
+   "venta": 139.9
   },
   "pala-nox-at10-genius-attack-12k-xtrem-by-agustin-tapia-2027": {
    "hay": true,
@@ -1147,7 +1147,7 @@
   "pala-nox-at10-genius-attack-18k-alum-by-agustin-tapia": {
    "hay": true,
    "pvp": 359.95,
-   "venta": 142.9
+   "venta": 144.95
   },
   "pala-nox-at10-genius-attack-18k-by-agustin-tapia-2027": {
    "hay": true,

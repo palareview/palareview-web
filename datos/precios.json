@@ -1,13 +1,13 @@
 {
- "comprobado": "2026-12-20T21:09+01:00",
- "fecha": "2026-12-20",
+ "comprobado": "2026-12-21T00:36+01:00",
+ "fecha": "2026-12-21",
  "fuente": "padelproshop.com/products.json",
- "hora": "21:09",
+ "hora": "00:36",
  "palas": {
   "metalbone-3-3": {
    "hay": true,
    "pvp": 379.9,
-   "venta": 164.9
+   "venta": 163.9
   },
   "pala-adidas-adipower-legend-2025": {
    "hay": true,
@@ -27,12 +27,12 @@
   "pala-adidas-arrow-hit-2026-ctrl": {
    "hay": true,
    "pvp": 399.95,
-   "venta": 189.9
+   "venta": 183.9
   },
   "pala-adidas-arrow-hit-2027": {
    "hay": true,
    "pvp": 399.9,
-   "venta": 397.9
+   "venta": 370.9
   },
   "pala-adidas-arrow-hit-carbon-2026": {
    "hay": true,
@@ -42,7 +42,7 @@
   "pala-adidas-arrow-hit-carbon-2027": {
    "hay": true,
    "pvp": 269.9,
-   "venta": 267.9
+   "venta": 250.9
   },
   "pala-adidas-arrow-hit-carbon-ctrl-2026": {
    "hay": true,
@@ -52,17 +52,17 @@
   "pala-adidas-arrow-hit-carbon-ctrl-2027": {
    "hay": true,
    "pvp": 269.9,
-   "venta": 267.9
+   "venta": 250.9
   },
   "pala-adidas-arrow-hit-carbon-light-2027": {
    "hay": true,
    "pvp": 269.9,
-   "venta": 267.9
+   "venta": 250.9
   },
   "pala-adidas-arrow-hit-ctrl-2027": {
    "hay": true,
    "pvp": 399.9,
-   "venta": 397.9
+   "venta": 370.9
   },
   "pala-adidas-arrow-hit-light-2026-a-sanchez": {
    "hay": true,
@@ -82,12 +82,12 @@
   "pala-adidas-arrow-hit-team-2027": {
    "hay": true,
    "pvp": 179.9,
-   "venta": 177.9
+   "venta": 169.9
   },
   "pala-adidas-arrow-hit-team-ctrl-light-2027": {
    "hay": true,
    "pvp": 179.9,
-   "venta": 177.9
+   "venta": 169.9
   },
   "pala-adidas-cross-it-3-4": {
    "hay": true,
@@ -97,22 +97,22 @@
   "pala-adidas-cross-it-carbon-2027-maxi-arce": {
    "hay": true,
    "pvp": 279.9,
-   "venta": 277.9
+   "venta": 259.9
   },
   "pala-adidas-cross-it-carbon-ctrl-2027": {
    "hay": true,
    "pvp": 279.9,
-   "venta": 277.9
+   "venta": 259.9
   },
   "pala-adidas-cross-it-ctrl-2027": {
    "hay": true,
-   "pvp": null,
-   "venta": 349.9
+   "pvp": 349.9,
+   "venta": 324.9
   },
   "pala-adidas-cross-it-light-2027-martita-ortega": {
    "hay": false,
    "pvp": 299.9,
-   "venta": 298.9
+   "venta": 277.9
   },
   "pala-adidas-cross-it-light-224": {
    "hay": true,
@@ -132,12 +132,12 @@
   "pala-adidas-cross-it-team-ctrl-2027": {
    "hay": true,
    "pvp": 149.9,
-   "venta": 147.9
+   "venta": 144.9
   },
   "pala-adidas-cross-it-team-light-2027": {
    "hay": true,
    "pvp": 149.9,
-   "venta": 147.9
+   "venta": 144.9
   },
   "pala-adidas-crossit-carbon-ctrl-2026": {
    "hay": true,
@@ -162,7 +162,7 @@
   "pala-adidas-crossit-team-ctrl-2026": {
    "hay": true,
    "pvp": 179.95,
-   "venta": 108.9
+   "venta": 97.9
   },
   "pala-adidas-crossit-team-light-2026": {
    "hay": false,
@@ -222,7 +222,7 @@
   "pala-adidas-metalbone-2027-ale-galan": {
    "hay": true,
    "pvp": 389.9,
-   "venta": 387.9
+   "venta": 361.9
   },
   "pala-adidas-metalbone-3-4-ale-galan": {
    "hay": true,
@@ -237,7 +237,7 @@
   "pala-adidas-metalbone-carbon-2027": {
    "hay": true,
    "pvp": 259.9,
-   "venta": 257.9
+   "venta": 240.9
   },
   "pala-adidas-metalbone-carbon-3-3-224": {
    "hay": true,
@@ -252,7 +252,7 @@
   "pala-adidas-metalbone-carbon-ctrl-2027": {
    "hay": true,
    "pvp": 259.9,
-   "venta": 257.9
+   "venta": 240.9
   },
   "pala-adidas-metalbone-ctrl-2026": {
    "hay": false,
@@ -262,7 +262,7 @@
   "pala-adidas-metalbone-ctrl-2027": {
    "hay": false,
    "pvp": 389.9,
-   "venta": 387.9
+   "venta": 361.9
   },
   "pala-adidas-metalbone-ctrl-3-3-224": {
    "hay": true,
@@ -282,7 +282,7 @@
   "pala-adidas-metalbone-hrd-2027-ale-galan": {
    "hay": true,
    "pvp": 389.9,
-   "venta": 387.9
+   "venta": 361.9
   },
   "pala-adidas-metalbone-hrd-224": {
    "hay": true,
@@ -322,12 +322,12 @@
   "pala-adidas-metalbone-team-2027": {
    "hay": true,
    "pvp": 199.9,
-   "venta": 197.9
+   "venta": 185.9
   },
   "pala-adidas-metalbone-team-light-2027": {
    "hay": true,
    "pvp": 199.9,
-   "venta": 197.9
+   "venta": 185.9
   },
   "pala-adidas-metalbone-zz-carbon-2026": {
    "hay": true,
@@ -431,8 +431,8 @@
   },
   "pala-bullpadel-elite-02-2027": {
    "hay": true,
-   "pvp": null,
-   "venta": 294.95
+   "pvp": 294.95,
+   "venta": 273.9
   },
   "pala-bullpadel-elite-02-fip-world-cup-espana-2026-gemma-triay": {
    "hay": true,
@@ -446,18 +446,18 @@
   },
   "pala-bullpadel-flow-2027": {
    "hay": true,
-   "pvp": null,
-   "venta": 269.95
+   "pvp": 269.95,
+   "venta": 250.9
   },
   "pala-bullpadel-flow-legend-226": {
    "hay": true,
    "pvp": 249.95,
-   "venta": 149.9
+   "venta": 148.9
   },
   "pala-bullpadel-hack-04-hybrid-cloud-paquito-navarro-2026": {
    "hay": true,
    "pvp": 269.95,
-   "venta": 189.95
+   "venta": 189.9
   },
   "pala-bullpadel-hack-04-premier-padel-2026": {
    "hay": true,
@@ -466,13 +466,13 @@
   },
   "pala-bullpadel-hack-05-2027": {
    "hay": true,
-   "pvp": null,
-   "venta": 349.9
+   "pvp": 349.9,
+   "venta": 324.9
   },
   "pala-bullpadel-hack-05-comfort-2027": {
    "hay": true,
-   "pvp": null,
-   "venta": 259.95
+   "pvp": 259.95,
+   "venta": 240.9
   },
   "pala-bullpadel-hack-05-fip-world-cup-espana-2026-paquito-navarro": {
    "hay": true,
@@ -481,13 +481,13 @@
   },
   "pala-bullpadel-hack-05-hybrid-2027": {
    "hay": true,
-   "pvp": null,
-   "venta": 349.95
+   "pvp": 349.95,
+   "venta": 324.9
   },
   "pala-bullpadel-hack-4-226": {
    "hay": true,
    "pvp": 319.95,
-   "venta": 189.95
+   "venta": 189.9
   },
   "pala-bullpadel-hack-4-comfort-226": {
    "hay": true,
@@ -497,12 +497,12 @@
   "pala-bullpadel-hack-4-hybrid-226": {
    "hay": true,
    "pvp": 319.95,
-   "venta": 189.95
+   "venta": 189.9
   },
   "pala-bullpadel-icon-2027": {
    "hay": true,
-   "pvp": null,
-   "venta": 274.95
+   "pvp": 274.95,
+   "venta": 254.9
   },
   "pala-bullpadel-icon-226": {
    "hay": true,
@@ -536,18 +536,18 @@
   },
   "pala-bullpadel-neuron-02-2027": {
    "hay": true,
-   "pvp": null,
-   "venta": 339.95
+   "pvp": 339.95,
+   "venta": 314.9
   },
   "pala-bullpadel-neuron-02-edge-2027": {
    "hay": true,
-   "pvp": null,
-   "venta": 339.95
+   "pvp": 339.95,
+   "venta": 314.9
   },
   "pala-bullpadel-neuron-02-edge-comfort-2027": {
    "hay": true,
-   "pvp": null,
-   "venta": 259.95
+   "pvp": 259.95,
+   "venta": 240.9
   },
   "pala-bullpadel-neuron-02-premiere-padel-2026": {
    "hay": true,
@@ -571,13 +571,13 @@
   },
   "pala-bullpadel-pearl-bea-gonzalez-2027": {
    "hay": true,
-   "pvp": null,
-   "venta": 294.95
+   "pvp": 294.95,
+   "venta": 273.9
   },
   "pala-bullpadel-vertex-05-2027": {
    "hay": true,
-   "pvp": null,
-   "venta": 349.95
+   "pvp": 349.95,
+   "venta": 324.9
   },
   "pala-bullpadel-vertex-05-geo-2026-premier-padel": {
    "hay": true,
@@ -586,13 +586,13 @@
   },
   "pala-bullpadel-vertex-05-geo-2027": {
    "hay": true,
-   "pvp": null,
-   "venta": 349.95
+   "pvp": 349.95,
+   "venta": 324.9
   },
   "pala-bullpadel-vertex-05-hybrid-2027": {
    "hay": true,
-   "pvp": null,
-   "venta": 349.95
+   "pvp": 349.95,
+   "venta": 324.9
   },
   "pala-bullpadel-vertex-05-light-2026-premier-padel": {
    "hay": true,
@@ -601,13 +601,13 @@
   },
   "pala-bullpadel-vertex-05-w-2027": {
    "hay": true,
-   "pvp": null,
-   "venta": 294.95
+   "pvp": 294.95,
+   "venta": 273.9
   },
   "pala-bullpadel-vertex-05-w-cloud-delfi-brea2026": {
    "hay": true,
    "pvp": 269.95,
-   "venta": 189.95
+   "venta": 189.9
   },
   "pala-bullpadel-vertex-3-ctr-223": {
    "hay": true,
@@ -631,18 +631,18 @@
   },
   "pala-bullpadel-wonder-2027": {
    "hay": true,
-   "pvp": null,
-   "venta": 284.95
+   "pvp": 284.95,
+   "venta": 264.9
   },
   "pala-bullpadel-xplo-02-2027": {
    "hay": true,
-   "pvp": null,
-   "venta": 329.95
+   "pvp": 329.95,
+   "venta": 305.9
   },
   "pala-bullpadel-xplo-02-comfort-2027": {
    "hay": true,
-   "pvp": null,
-   "venta": 249.95
+   "pvp": 249.95,
+   "venta": 231.9
   },
   "pala-bullpadel-xplo-226": {
    "hay": true,
@@ -1007,7 +1007,7 @@
   "pala-lok-carb-on-flow-gen-3-2027": {
    "hay": true,
    "pvp": 250.0,
-   "venta": 249.9
+   "venta": 238.9
   },
   "pala-lok-carb-on-hype-fdb": {
    "hay": true,
@@ -1022,7 +1022,7 @@
   "pala-lok-carb-on-hype-gen-3-2027": {
    "hay": true,
    "pvp": 250.0,
-   "venta": 249.9
+   "venta": 238.9
   },
   "pala-lok-easy-flow-gen-2-2026": {
    "hay": true,
@@ -1032,7 +1032,7 @@
   "pala-lok-easy-flow-gen-3-2027": {
    "hay": true,
    "pvp": 180.0,
-   "venta": 179.9
+   "venta": 174.9
   },
   "pala-lok-easy-hype-gen-2-2026": {
    "hay": true,
@@ -1041,8 +1041,8 @@
   },
   "pala-lok-easy-hype-gen-3-2027": {
    "hay": true,
-   "pvp": null,
-   "venta": 180.0
+   "pvp": 180.0,
+   "venta": 174.9
   },
   "pala-lok-jungle-2026": {
    "hay": true,
@@ -1052,12 +1052,12 @@
   "pala-lok-jungle-evolution-2027": {
    "hay": true,
    "pvp": 300.0,
-   "venta": 299.9
+   "venta": 286.9
   },
   "pala-lok-jungle-lite-2-2027": {
    "hay": true,
-   "pvp": null,
-   "venta": 180.0
+   "pvp": 180.0,
+   "venta": 174.9
   },
   "pala-lok-jungle-lite-2026": {
    "hay": true,
@@ -1072,7 +1072,7 @@
   "pala-lok-maxx-flow-gen-3-2027-bea-caldera": {
    "hay": true,
    "pvp": 300.0,
-   "venta": 299.9
+   "venta": 286.9
   },
   "pala-lok-maxx-hype-gen-2-2026-mike-yanguas": {
    "hay": true,
@@ -1082,12 +1082,12 @@
   "pala-lok-maxx-hype-gen-3-2027-mike-yanguas": {
    "hay": true,
    "pvp": 300.0,
-   "venta": 299.9
+   "venta": 286.9
   },
   "pala-lok-maxx-hype-yanguas-world-2027": {
    "hay": true,
-   "pvp": null,
-   "venta": 349.95
+   "pvp": 349.95,
+   "venta": 333.9
   },
   "pala-nox-advenced-series-exclusiva-padelproshop": {
    "hay": true,
@@ -1117,7 +1117,7 @@
   "pala-nox-at10-genius-12k-xtrem-lite-by-agustin-tapia-2027": {
    "hay": false,
    "pvp": 349.9,
-   "venta": 277.9
+   "venta": 275.9
   },
   "pala-nox-at10-genius-18k-agustin-tapia-2024": {
    "hay": true,
@@ -1127,7 +1127,7 @@
   "pala-nox-at10-genius-18k-alum-by-agustin-tapia-2027": {
    "hay": true,
    "pvp": 389.95,
-   "venta": 326.9
+   "venta": 304.9
   },
   "pala-nox-at10-genius-18k-negro-oro": {
    "hay": true,
@@ -1142,17 +1142,17 @@
   "pala-nox-at10-genius-attack-12k-xtrem-by-agustin-tapia-2027": {
    "hay": true,
    "pvp": 389.95,
-   "venta": 296.9
+   "venta": 286.9
   },
   "pala-nox-at10-genius-attack-18k-alum-by-agustin-tapia": {
-   "hay": true,
+   "hay": false,
    "pvp": 359.95,
    "venta": 144.95
   },
   "pala-nox-at10-genius-attack-18k-by-agustin-tapia-2027": {
    "hay": true,
    "pvp": 389.95,
-   "venta": 286.9
+   "venta": 268.9
   },
   "pala-nox-at10-genuis-18k-alum-by-agustin-tapia": {
    "hay": false,
@@ -1162,7 +1162,7 @@
   "pala-nox-at10-pro-cup-hard-by-agustin-tapia-2027": {
    "hay": true,
    "pvp": 199.95,
-   "venta": 176.9
+   "venta": 169.9
   },
   "pala-nox-at10-pro-cup-soft-by-agustin-tapia-2027": {
    "hay": false,
@@ -1182,7 +1182,7 @@
   "pala-nox-ea10-ventus-hybrid-12k-xtrem-by-edu-alonso-2027": {
    "hay": true,
    "pvp": 349.95,
-   "venta": 280.9
+   "venta": 275.9
   },
   "pala-nox-equation-hard-advanced-2026": {
    "hay": false,
@@ -1222,12 +1222,12 @@
   "pala-nox-ml10-ventus-control-3k-by-miguel-lamperti-2027": {
    "hay": true,
    "pvp": 349.95,
-   "venta": 280.9
+   "venta": 277.9
   },
   "pala-nox-ventus-attack-12k-xtrem-by-aimar-goni-2027": {
    "hay": false,
    "pvp": 349.9,
-   "venta": 279.9
+   "venta": 275.9
   },
   "pala-nox-ventus-hybrid-12k-lite-2026": {
    "hay": true,
@@ -1247,7 +1247,7 @@
   "pala-nox-vk10-ventus-control-12k-by-aranzazu-osoro-2027": {
    "hay": true,
    "pvp": 299.95,
-   "venta": 243.9
+   "venta": 240.9
   },
   "pala-nox-x-zero-negro-oro": {
    "hay": true,
@@ -1502,7 +1502,7 @@
   "pala-siux-pegasus-pro-2026-lava-orange": {
    "hay": true,
    "pvp": 349.95,
-   "venta": 159.9
+   "venta": 146.9
   },
   "pala-siux-pegasus-pro-black-2027": {
    "hay": true,
@@ -1557,7 +1557,7 @@
   "pala-starvie-astrum-black-2027": {
    "hay": true,
    "pvp": 280.0,
-   "venta": 222.9
+   "venta": 219.9
   },
   "pala-starvie-black-titan-2026": {
    "hay": true,
@@ -1572,12 +1572,12 @@
   "pala-starvie-drax-2027": {
    "hay": true,
    "pvp": 220.0,
-   "venta": 174.9
+   "venta": 166.9
   },
   "pala-starvie-eternal-2027": {
    "hay": true,
    "pvp": 330.0,
-   "venta": 263.9
+   "venta": 247.9
   },
   "pala-starvie-exodus-black": {
    "hay": true,
@@ -1585,24 +1585,24 @@
    "venta": 183.15
   },
   "pala-starvie-kyra-2027": {
-   "hay": true,
+   "hay": false,
    "pvp": 110.0,
    "venta": 88.9
   },
   "pala-starvie-metheora-2027": {
    "hay": true,
    "pvp": 270.0,
-   "venta": 213.9
+   "venta": 211.9
   },
   "pala-starvie-phantom-2027": {
    "hay": true,
    "pvp": 255.0,
-   "venta": 202.9
+   "venta": 198.9
   },
   "pala-starvie-raptor-red-2027": {
    "hay": true,
    "pvp": 320.0,
-   "venta": 253.9
+   "venta": 238.9
   },
   "pala-starvie-shade-2027": {
    "hay": true,
@@ -1612,7 +1612,7 @@
   "pala-starvie-triton-balance-2027": {
    "hay": true,
    "pvp": 295.0,
-   "venta": 233.9
+   "venta": 229.9
   },
   "pala-starvie-triton-power-2027": {
    "hay": true,
@@ -1652,22 +1652,22 @@
   "pala-wilson-bela-pro-v3": {
    "hay": true,
    "pvp": 310.0,
-   "venta": 239.0
+   "venta": 229.9
   },
   "pala-wilson-defy-ls-v1-se-2-2026": {
    "hay": true,
    "pvp": 239.95,
-   "venta": 199.0
+   "venta": 190.9
   },
   "pala-wilson-defy-ls-v2": {
    "hay": true,
    "pvp": 249.0,
-   "venta": 234.9
+   "venta": 230.9
   },
   "pala-wilson-defy-pro-v1-javi-garrido": {
    "hay": true,
    "pvp": 330.0,
-   "venta": 229.0
+   "venta": 219.9
   },
   "pala-wilson-defy-pro-v1-se-2-2026": {
    "hay": true,
@@ -1677,17 +1677,17 @@
   "pala-wilson-defy-pro-v2-go-2-2027": {
    "hay": true,
    "pvp": 349.0,
-   "venta": 328.9
+   "venta": 323.9
   },
   "pala-wilson-defy-v1": {
    "hay": true,
    "pvp": 280.0,
-   "venta": 189.0
+   "venta": 174.9
   },
   "pala-wilson-defy-v2-go-2-2027": {
    "hay": true,
    "pvp": 299.0,
-   "venta": 281.9
+   "venta": 277.9
   },
   "pala-wilson-endure-ls-v1-2026": {
    "hay": true,
@@ -1702,7 +1702,7 @@
   "pala-wilson-endure-v1-2026": {
    "hay": true,
    "pvp": 270.0,
-   "venta": 199.0
+   "venta": 190.9
   },
   "pala-wilson-optix-v2-power-red-2026": {
    "hay": false,

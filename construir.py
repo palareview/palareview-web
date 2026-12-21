@@ -7,7 +7,7 @@
 Datos: datos/palas.json y datos/guias.json. Textos legales: contenido/legales.py.
 Solo usa la biblioteca estándar de Python.
 """
-import datetime, json, pathlib, re, shutil, sys
+import hashlib, datetime, json, pathlib, re, shutil, sys
 from html import escape
 from urllib.parse import quote
 
@@ -1111,6 +1111,14 @@ def p_regalo(lang):
     return cur, pagina(lang, "regalo", None, cur, r["t"], r["d"], cuerpo, nav_key="regalo", scripts=("regalo.js",))
 
 # ------------------------------------------------------------------- construir
+def con_version(html):
+    """Añade ?v=<huella> a cada CSS y JS propio: si el archivo cambia, cambia la dirección y el navegador
+    no mezcla la página nueva con los estilos viejos que tenía guardados (Luis, 21/12, en su iPhone)."""
+    def v(m):
+        x = RAIZ / m.group(2)
+        return f'{m.group(1)}{m.group(2)}?v={hashlib.md5(x.read_bytes()).hexdigest()[:8]}"' if x.exists() else m.group(0)
+    return re.sub(r'((?:href|src)="(?:\.\./|\./|/)*)((?:css|js)/[a-z]+\.(?:css|js))"', v, html)
+
 def construir():
     for n in SALIDA:
         x = RAIZ / n
@@ -1123,6 +1131,7 @@ def construir():
         paginas += [p_ranking(r, lang) for r in RANKINGS]
         paginas += [p_guia(g, lang) for g in GUIAS]
         paginas += [p_legal(k, lang) for k in ("aviso", "priv", "cook")]
+    paginas = [(cur, con_version(html)) for cur, html in paginas]
     for cur, html in paginas:
         dest = RAIZ / cur / "index.html"
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -1133,7 +1142,7 @@ def construir():
                 "f": foto(p, "") or "", "p": p["prio"], "s": 1 if p["hay"] else 0} for p in PALAS]
         (RAIZ / f"datos/buscar-{lang}.json").write_text(json.dumps(idx, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     nombre, html = p_404()
-    (RAIZ / nombre).write_text(html, encoding="utf-8")
+    (RAIZ / nombre).write_text(con_version(html), encoding="utf-8")
     # «Quiénes somos» pasó a «Quién soy» (Luis, 1/12: trabaja solo): la dirección vieja lleva a la nueva
     nueva = DOMINIO + "/" + ruta("es", "about")
     (RAIZ / "quienes-somos").mkdir(exist_ok=True)

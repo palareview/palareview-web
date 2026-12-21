@@ -70,6 +70,7 @@ MATERIALES = json.loads((RAIZ / "datos/materiales.json").read_text(encoding="utf
 T = {
  "es": dict(
     nav=[("home#buscador", "Buscador"), ("regalo", "Regalos"), ("palas", "Palas"), ("rankings", "Rankings"), ("comparar", "Comparar")],  # Guías fuera del menú (Luis, 12/12); siguen en el pie
+    bus_lbl="Buscar una pala", bus_ph="Marca, modelo o jugador", bus_nada="No encuentro ninguna pala con «{}».", bus_todas="Ver todas las palas", bus_cerrar="Cerrar",
     endorse="de Bola Pádel", bp_url="https://bolapadel.es", otro="English", inicio="Portada de PalaReview",
     home_t="PalaReview · Encuentra la pala que va con tu juego",
     home_d="Buscador y comparador de palas de pádel con sus datos oficiales: forma, peso, balance y materiales, explicados para que elijas bien.",
@@ -148,6 +149,7 @@ T = {
  ),
  "en": dict(
     nav=[("home#buscador", "Finder"), ("regalo", "Gifts"), ("palas", "Rackets"), ("rankings", "Rankings"), ("comparar", "Compare")],
+    bus_lbl="Search for a racket", bus_ph="Brand, model or player", bus_nada="I can't find any racket matching «{}».", bus_todas="See all rackets", bus_cerrar="Close",
     endorse="by Bola Pádel", bp_url="https://bolapadel.es/en/", otro="Español", inicio="PalaReview home",
     home_t="PalaReview · Find the padel racket that suits your game",
     home_d="Padel racket finder and comparison with official specs: shape, weight, balance and materials, explained so you can choose well.",
@@ -596,8 +598,15 @@ def pagina(lang, key, arg, cur, titulo, desc, cuerpo, nav_key=None, jsonld=None,
 <a class="logo" href="{rel(cur, ruta(lang, 'home'))}" aria-label="{t['inicio']}">{LOGO.format(up=up, w=178, h=34)}</a>
 <a class="endorse" href="{t['bp_url']}">{t['endorse']}</a>
 <nav aria-label="{'Principal' if lang == 'es' else 'Main'}">{nav}</nav>
+<button type="button" class="bus-ab" aria-expanded="false" aria-controls="bus" aria-label="{t['bus_lbl']}" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
 <a class="lang" href="{otro_rel}" hreflang="{o}" lang="{o}">{t['otro']}</a>
-</div></header>
+</div>
+<div class="bus" id="bus" role="search" hidden data-src="{up}datos/buscar-{lang}.json" data-nada="{escape(t['bus_nada'])}" data-todas="{t['bus_todas']}" data-todas-url="{rel(cur, ruta(lang, 'palas'))}"><div class="in">
+<label class="vh" for="bus-q">{t['bus_lbl']}</label>
+<input id="bus-q" type="search" placeholder="{t['bus_ph']}" autocomplete="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="bus-r" aria-autocomplete="list">
+<button type="button" class="bus-x" aria-label="{t['bus_cerrar']}">×</button>
+<ul id="bus-r" role="listbox" aria-label="{t['bus_lbl']}"></ul>
+</div></div></header>
 <div class="cint"><div class="in">
 <p>{cod_btn(lang)} <span class="ctx">{t['cint_tx'][0]}<span class="cl">{t['cint_tx'][1]}</span></span> <a class="cc" href="{rel(cur, ruta(lang, 'codigo'))}">{t['cint_como']}</a></p>
 <a class="chl" href="{rel(cur, ruta(lang, 'chollo'))}"{' aria-current="page"' if key == 'chollo' else ''}>{t['cint_cho']}</a>
@@ -620,6 +629,7 @@ def pagina(lang, key, arg, cur, titulo, desc, cuerpo, nav_key=None, jsonld=None,
 <script src="{up}js/precios.js" defer></script>
 {f'<script src="{up}js/sitio.js" defer></script>' if js else ''}{''.join(f'{chr(10)}<script src="{up}js/{s}" defer></script>' for s in scripts)}
 <script src="{up}js/codigo.js" defer></script>
+<script src="{up}js/buscar.js" defer></script>
 <script src="{up}js/visitas.js" defer></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="{UMAMI_ID}" data-domains="palareview.com" data-do-not-track="true"></script>
 </body>
@@ -1116,6 +1126,11 @@ def construir():
         dest = RAIZ / cur / "index.html"
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_text(html, encoding="utf-8")
+    # buscador por nombre de la cabecera (Luis, 21/12): un índice ligero por idioma, que js/buscar.js lee al abrirlo
+    for lang in LANGS:
+        idx = [{"n": p["name"], "m": p["marca"], "j": p.get("jugador") or "", "u": ruta(lang, "pala", p["slug"]),
+                "f": foto(p, "") or "", "p": p["prio"], "s": 1 if p["hay"] else 0} for p in PALAS]
+        (RAIZ / f"datos/buscar-{lang}.json").write_text(json.dumps(idx, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     nombre, html = p_404()
     (RAIZ / nombre).write_text(html, encoding="utf-8")
     # «Quiénes somos» pasó a «Quién soy» (Luis, 1/12: trabaja solo): la dirección vieja lleva a la nueva

@@ -1,8 +1,8 @@
 {
- "comprobado": "2026-12-21T17:33+01:00",
+ "comprobado": "2026-12-21T20:43+01:00",
  "fecha": "2026-12-21",
  "fuente": "padelproshop.com/products.json",
- "hora": "17:33",
+ "hora": "20:43",
  "palas": {
   "metalbone-3-3": {
    "hay": true,
@@ -1105,7 +1105,7 @@
    "venta": 165.0
   },
   "pala-nox-at10-genius-12k-alum-xtrem-lite-by-agustin-tapia-2026": {
-   "hay": false,
+   "hay": true,
    "pvp": 339.95,
    "venta": 163.95
   },
@@ -1135,7 +1135,7 @@
    "venta": 179.0
   },
   "pala-nox-at10-genius-attack-12k-alum-xtrem-by-agustin-tapia-2026": {
-   "hay": false,
+   "hay": true,
    "pvp": 359.95,
    "venta": 139.9
   },
@@ -1145,7 +1145,7 @@
    "venta": 286.9
   },
   "pala-nox-at10-genius-attack-18k-alum-by-agustin-tapia": {
-   "hay": false,
+   "hay": true,
    "pvp": 359.95,
    "venta": 144.95
   },
@@ -1157,7 +1157,7 @@
   "pala-nox-at10-genuis-18k-alum-by-agustin-tapia": {
    "hay": true,
    "pvp": 390.0,
-   "venta": 199.9
+   "venta": 204.0
   },
   "pala-nox-at10-pro-cup-hard-by-agustin-tapia-2027": {
    "hay": true,
@@ -1170,7 +1170,7 @@
    "venta": 168.9
   },
   "pala-nox-ea10-ventus-hybrid-12k-xtrem-by-edu-alonso-2026": {
-   "hay": false,
+   "hay": true,
    "pvp": 339.95,
    "venta": 126.9
   },
@@ -1215,7 +1215,7 @@
    "venta": 137.9
   },
   "pala-nox-ml10-ventus-control-3k-by-miguel-lamperti-2026": {
-   "hay": false,
+   "hay": true,
    "pvp": 339.95,
    "venta": 117.9
   },

@@ -30,8 +30,15 @@
 <a class="logo" href="../../../en/" aria-label="PalaReview home"><picture><source srcset="../../../img/palareview-logo-oscuro.svg" media="(prefers-color-scheme: dark)"><img src="../../../img/palareview-logo.svg" alt="PalaReview" width="178" height="34"></picture></a>
 <a class="endorse" href="https://bolapadel.es/en/">by Bola Pádel</a>
 <nav aria-label="Main"><a href="../../../en/#buscador">Finder</a><a href="../../../en/gift-finder/">Gifts</a><a href="../../../en/rackets/" aria-current="page">Rackets</a><a href="../../../en/rankings/">Rankings</a><a href="../../../en/compare/">Compare</a></nav>
+<button type="button" class="bus-ab" aria-expanded="false" aria-controls="bus" aria-label="Search for a racket" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
 <a class="lang" href="../../../palas/nox-at10-genius-18k-alum-2026/" hreflang="es" lang="es">Español</a>
-</div></header>
+</div>
+<div class="bus" id="bus" role="search" hidden data-src="../../../datos/buscar-en.json" data-nada="I can&#x27;t find any racket matching «{}»." data-todas="See all rackets" data-todas-url="../../../en/rackets/"><div class="in">
+<label class="vh" for="bus-q">Search for a racket</label>
+<input id="bus-q" type="search" placeholder="Brand, model or player" autocomplete="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="bus-r" aria-autocomplete="list">
+<button type="button" class="bus-x" aria-label="Close">×</button>
+<ul id="bus-r" role="listbox" aria-label="Search for a racket"></ul>
+</div></div></header>
 <div class="cint"><div class="in">
 <p><button type="button" class="cod" data-copia="BOLAPADEL" data-ok="Copied"><b>BOLAPADEL</b><span class="cp" aria-live="polite">Copy</span></button> <span class="ctx">10% off<span class="cl"> at PadelPROShop</span></span> <a class="cc" href="../../../en/bolapadel-code/">How to use it</a></p>
 <a class="chl" href="../../../en/deal-of-the-day/">Deal of the day →</a>
@@ -44,7 +51,7 @@
 <div class="tags"><span>Teardrop</span><span>All-round</span><span>Advanced</span></div>
 <div class="buyrow"><div class="precios" data-h="pala-nox-at10-genuis-18k-alum-by-agustin-tapia"><p class="pv">RRP <s>€390</s> · At PadelPROShop €199.90</p>
 <p class="fin"><span class="pr big">€179.91</span> <span class="dc">with code BOLAPADEL (−10%)</span></p>
-<p class="ah">You save €210.09 on the RRP.</p><p class="ago">Out of stock in the shop right now.</p><p class="pn">PadelPROShop prices<span class="ph"></span>. They may change: the shop's price is the one that counts.</p></div>
+<p class="ah">You save €210.09 on the RRP.</p><p class="pn">PadelPROShop prices<span class="ph"></span>. They may change: the shop's price is the one that counts.</p></div>
 <a class="buy" href="https://padelproshop.com/discount/BOLAPADEL?redirect=%2Fen%2Fproducts%2Fpala-nox-at10-genuis-18k-alum-by-agustin-tapia&amp;utm_source=palareview&amp;utm_medium=web&amp;utm_campaign=fichas&amp;utm_content=at10-genius" target="_blank" rel="sponsored noopener">Buy at<br>PadelPROShop</a>
 <a class="ghost" href="../../../en/compare/#at10-genius">Compare</a>
 <p class="aff">Affiliate link: if you buy, PalaReview earns a commission that keeps the project going. It costs you nothing extra.</p></div>
@@ -72,6 +79,7 @@
 <script src="../../../js/precios.js" defer></script>
 
 <script src="../../../js/codigo.js" defer></script>
+<script src="../../../js/buscar.js" defer></script>
 <script src="../../../js/visitas.js" defer></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="7a0e7b7c-2429-4d78-9398-c76fee5f1a69" data-domains="palareview.com" data-do-not-track="true"></script>
 </body>

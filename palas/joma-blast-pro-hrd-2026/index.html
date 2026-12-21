@@ -30,8 +30,15 @@
 <a class="logo" href="../../" aria-label="Portada de PalaReview"><picture><source srcset="../../img/palareview-logo-oscuro.svg" media="(prefers-color-scheme: dark)"><img src="../../img/palareview-logo.svg" alt="PalaReview" width="178" height="34"></picture></a>
 <a class="endorse" href="https://bolapadel.es">de Bola Pádel</a>
 <nav aria-label="Principal"><a href="../../#buscador">Buscador</a><a href="../../regalo/">Regalos</a><a href="../../palas/" aria-current="page">Palas</a><a href="../../rankings/">Rankings</a><a href="../../comparar/">Comparar</a></nav>
+<button type="button" class="bus-ab" aria-expanded="false" aria-controls="bus" aria-label="Buscar una pala" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
 <a class="lang" href="../../en/rackets/joma-blast-pro-hrd-2026/" hreflang="en" lang="en">English</a>
-</div></header>
+</div>
+<div class="bus" id="bus" role="search" hidden data-src="../../datos/buscar-es.json" data-nada="No encuentro ninguna pala con «{}»." data-todas="Ver todas las palas" data-todas-url="../../palas/"><div class="in">
+<label class="vh" for="bus-q">Buscar una pala</label>
+<input id="bus-q" type="search" placeholder="Marca, modelo o jugador" autocomplete="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="bus-r" aria-autocomplete="list">
+<button type="button" class="bus-x" aria-label="Cerrar">×</button>
+<ul id="bus-r" role="listbox" aria-label="Buscar una pala"></ul>
+</div></div></header>
 <div class="cint"><div class="in">
 <p><button type="button" class="cod" data-copia="BOLAPADEL" data-ok="Copiado"><b>BOLAPADEL</b><span class="cp" aria-live="polite">Copiar</span></button> <span class="ctx">−10 %<span class="cl"> en PadelPROShop</span></span> <a class="cc" href="../../codigo-bolapadel/">Cómo se usa</a></p>
 <a class="chl" href="../../chollo-del-dia/">Chollo del día →</a>
@@ -72,6 +79,7 @@
 <script src="../../js/precios.js" defer></script>
 
 <script src="../../js/codigo.js" defer></script>
+<script src="../../js/buscar.js" defer></script>
 <script src="../../js/visitas.js" defer></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="7a0e7b7c-2429-4d78-9398-c76fee5f1a69" data-domains="palareview.com" data-do-not-track="true"></script>
 </body>

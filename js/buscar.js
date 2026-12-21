@@ -13,8 +13,10 @@
     palas = d.map(p => Object.assign(p, {k: norm(p.n + ' ' + p.m + ' ' + p.j), kn: norm(p.n)}));
     pinta();
   }).catch(() => { cargando = null; }));
-  const abre = () => { caja.hidden = false; ab.setAttribute('aria-expanded', 'true'); carga(); q.focus(); };
-  const cierra = () => { caja.hidden = true; ab.setAttribute('aria-expanded', 'false'); q.value = ''; pinta(); ab.focus(); };
+  // en el móvil la barra está siempre a la vista (Luis, 21/12); en el ordenador se abre con la lupa
+  const fija = () => getComputedStyle(ab).display === 'none';
+  const abre = () => { caja.classList.add('on'); ab.setAttribute('aria-expanded', 'true'); carga(); q.focus(); };
+  const cierra = () => { caja.classList.remove('on'); ab.setAttribute('aria-expanded', 'false'); q.value = ''; pinta(); if (fija()) q.focus(); else ab.focus(); };
   function busca(t) {
     const w = norm(t).split(' ').filter(Boolean);
     if (!w.length || !palas) return [];
@@ -24,7 +26,7 @@
     return r.sort((a, b) => (b.s - a.s) || (ini(b) - ini(a)) || (b.p - a.p));
   }
   function pinta() {
-    const t = q.value.trim(); sel = -1;
+    const t = q.value.trim(); sel = -1; q.removeAttribute('aria-activedescendant'); caja.classList.toggle('lleno', !!q.value);
     if (!t) { lista.innerHTML = ''; q.setAttribute('aria-expanded', 'false'); return; }
     if (!palas) return;
     const r = busca(t), max = 8;
@@ -41,9 +43,12 @@
     o.forEach((e, i) => e.classList.toggle('on', i === sel));
     q.setAttribute('aria-activedescendant', o[sel].id);
   }
-  ab.addEventListener('click', () => caja.hidden ? abre() : cierra());
+  ab.addEventListener('click', () => caja.classList.contains('on') ? cierra() : abre());
   x.addEventListener('click', cierra);
-  q.addEventListener('input', pinta);
+  q.addEventListener('focus', carga);
+  q.addEventListener('input', () => { carga(); pinta(); });
+  document.addEventListener('click', e => { if (!caja.contains(e.target) && !ab.contains(e.target)) lista.innerHTML = ''; });
+  q.addEventListener('click', () => { if (q.value && !lista.innerHTML) pinta(); });
   q.addEventListener('keydown', e => {
     if (e.key === 'ArrowDown') { e.preventDefault(); mueve(1); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); mueve(-1); }
@@ -54,6 +59,6 @@
     }
   });
   document.addEventListener('keydown', e => {
-    if (e.key === '/' && caja.hidden && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); abre(); }
+    if (e.key === '/' && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); abre(); }
   });
 })();

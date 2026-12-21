@@ -600,13 +600,14 @@ def pagina(lang, key, arg, cur, titulo, desc, cuerpo, nav_key=None, jsonld=None,
 <nav aria-label="{'Principal' if lang == 'es' else 'Main'}">{nav}</nav>
 <button type="button" class="bus-ab" aria-expanded="false" aria-controls="bus" aria-label="{t['bus_lbl']}" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
 <a class="lang" href="{otro_rel}" hreflang="{o}" lang="{o}">{t['otro']}</a>
-</div>
-<div class="bus" id="bus" role="search" hidden data-src="{up}datos/buscar-{lang}.json" data-nada="{escape(t['bus_nada'])}" data-todas="{t['bus_todas']}" data-todas-url="{rel(cur, ruta(lang, 'palas'))}"><div class="in">
+<div class="bus" id="bus" role="search" data-src="{up}datos/buscar-{lang}.json" data-nada="{escape(t['bus_nada'])}" data-todas="{t['bus_todas']}" data-todas-url="{rel(cur, ruta(lang, 'palas'))}"><div class="bi">
 <label class="vh" for="bus-q">{t['bus_lbl']}</label>
 <input id="bus-q" type="search" placeholder="{t['bus_ph']}" autocomplete="off" spellcheck="false" enterkeyhint="search" role="combobox" aria-expanded="false" aria-controls="bus-r" aria-autocomplete="list">
+<svg class="bus-l" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>
 <button type="button" class="bus-x" aria-label="{t['bus_cerrar']}">×</button>
 <ul id="bus-r" role="listbox" aria-label="{t['bus_lbl']}"></ul>
-</div></div></header>
+</div></div>
+</div></header>
 <div class="cint"><div class="in">
 <p>{cod_btn(lang)} <span class="ctx">{t['cint_tx'][0]}<span class="cl">{t['cint_tx'][1]}</span></span> <a class="cc" href="{rel(cur, ruta(lang, 'codigo'))}">{t['cint_como']}</a></p>
 <a class="chl" href="{rel(cur, ruta(lang, 'chollo'))}"{' aria-current="page"' if key == 'chollo' else ''}>{t['cint_cho']}</a>

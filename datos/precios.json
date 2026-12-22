@@ -1,8 +1,8 @@
 {
- "comprobado": "2026-12-22T02:54+01:00",
+ "comprobado": "2026-12-22T09:37+01:00",
  "fecha": "2026-12-22",
  "fuente": "padelproshop.com/products.json",
- "hora": "02:54",
+ "hora": "09:37",
  "palas": {
   "metalbone-3-3": {
    "hay": true,
@@ -31,8 +31,8 @@
   },
   "pala-adidas-arrow-hit-2027": {
    "hay": true,
-   "pvp": null,
-   "venta": 399.9
+   "pvp": 399.9,
+   "venta": 370.9
   },
   "pala-adidas-arrow-hit-carbon-2026": {
    "hay": true,
@@ -41,8 +41,8 @@
   },
   "pala-adidas-arrow-hit-carbon-2027": {
    "hay": true,
-   "pvp": null,
-   "venta": 269.9
+   "pvp": 269.9,
+   "venta": 250.9
   },
   "pala-adidas-arrow-hit-carbon-ctrl-2026": {
    "hay": true,
@@ -51,18 +51,18 @@
   },
   "pala-adidas-arrow-hit-carbon-ctrl-2027": {
    "hay": true,
-   "pvp": null,
-   "venta": 269.9
+   "pvp": 269.9,
+   "venta": 250.9
   },
   "pala-adidas-arrow-hit-carbon-light-2027": {
    "hay": true,
-   "pvp": null,
-   "venta": 269.9
+   "pvp": 269.9,
+   "venta": 250.9
   },
   "pala-adidas-arrow-hit-ctrl-2027": {
    "hay": true,
-   "pvp": null,
-   "venta": 399.9
+   "pvp": 399.9,
+   "venta": 370.9
   },
   "pala-adidas-arrow-hit-light-2026-a-sanchez": {
    "hay": true,
@@ -71,8 +71,8 @@
   },
   "pala-adidas-arrow-hit-light-2027-ari-sanchez": {
    "hay": true,
-   "pvp": null,
-   "venta": 299.9
+   "pvp": 299.9,
+   "venta": 277.9
   },
   "pala-adidas-arrow-hit-pro-edt-2026": {
    "hay": true,
@@ -81,13 +81,13 @@
   },
   "pala-adidas-arrow-hit-team-2027": {
    "hay": true,
-   "pvp": null,
-   "venta": 179.9
+   "pvp": 179.9,
+   "venta": 169.9
   },
   "pala-adidas-arrow-hit-team-ctrl-light-2027": {
    "hay": true,
-   "pvp": null,
-   "venta": 179.9
+   "pvp": 179.9,
+   "venta": 169.9
   },
   "pala-adidas-cross-it-3-4": {
    "hay": true,
@@ -96,23 +96,23 @@
   },
   "pala-adidas-cross-it-carbon-2027-maxi-arce": {
    "hay": true,
-   "pvp": null,
-   "venta": 279.9
+   "pvp": 279.9,
+   "venta": 259.9
   },
   "pala-adidas-cross-it-carbon-ctrl-2027": {
    "hay": true,
-   "pvp": null,
-   "venta": 279.9
+   "pvp": 279.9,
+   "venta": 259.9
   },
   "pala-adidas-cross-it-ctrl-2027": {
    "hay": true,
-   "pvp": null,
-   "venta": 349.9
+   "pvp": 349.9,
+   "venta": 324.9
   },
   "pala-adidas-cross-it-light-2027-martita-ortega": {
    "hay": false,
-   "pvp": null,
-   "venta": 299.9
+   "pvp": 299.9,
+   "venta": 277.9
   },
   "pala-adidas-cross-it-light-224": {
    "hay": true,
@@ -131,13 +131,13 @@
   },
   "pala-adidas-cross-it-team-ctrl-2027": {
    "hay": true,
-   "pvp": null,
-   "venta": 149.9
+   "pvp": 149.9,
+   "venta": 144.9
   },
   "pala-adidas-cross-it-team-light-2027": {
    "hay": true,
-   "pvp": null,
-   "venta": 149.9
+   "pvp": 149.9,
+   "venta": 144.9
   },
   "pala-adidas-crossit-carbon-ctrl-2026": {
    "hay": true,
@@ -221,8 +221,8 @@
   },
   "pala-adidas-metalbone-2027-ale-galan": {
    "hay": true,
-   "pvp": null,
-   "venta": 389.9
+   "pvp": 389.9,
+   "venta": 361.9
   },
   "pala-adidas-metalbone-3-4-ale-galan": {
    "hay": true,
@@ -236,8 +236,8 @@
   },
   "pala-adidas-metalbone-carbon-2027": {
    "hay": true,
-   "pvp": null,
-   "venta": 259.9
+   "pvp": 259.9,
+   "venta": 240.9
   },
   "pala-adidas-metalbone-carbon-3-3-224": {
    "hay": true,
@@ -251,8 +251,8 @@
   },
   "pala-adidas-metalbone-carbon-ctrl-2027": {
    "hay": true,
-   "pvp": null,
-   "venta": 259.9
+   "pvp": 259.9,
+   "venta": 240.9
   },
   "pala-adidas-metalbone-ctrl-2026": {
    "hay": false,
@@ -261,8 +261,8 @@
   },
   "pala-adidas-metalbone-ctrl-2027": {
    "hay": false,
-   "pvp": null,
-   "venta": 389.9
+   "pvp": 389.9,
+   "venta": 361.9
   },
   "pala-adidas-metalbone-ctrl-3-3-224": {
    "hay": true,
@@ -281,13 +281,13 @@
   },
   "pala-adidas-metalbone-hrd-2027-ale-galan": {
    "hay": true,
-   "pvp": null,
-   "venta": 389.9
+   "pvp": 389.9,
+   "venta": 361.9
   },
   "pala-adidas-metalbone-hrd-224": {
    "hay": true,
    "pvp": 389.9,
-   "venta": 182.9
+   "venta": 181.95
   },
   "pala-adidas-metalbone-hrd-3-4-ale-galan": {
    "hay": true,
@@ -311,8 +311,8 @@
   },
   "pala-adidas-metalbone-superlight-2027": {
    "hay": true,
-   "pvp": null,
-   "venta": 149.9
+   "pvp": 149.9,
+   "venta": 144.9
   },
   "pala-adidas-metalbone-team-2026": {
    "hay": true,
@@ -321,13 +321,13 @@
   },
   "pala-adidas-metalbone-team-2027": {
    "hay": true,
-   "pvp": null,
-   "venta": 199.9
+   "pvp": 199.9,
+   "venta": 185.9
   },
   "pala-adidas-metalbone-team-light-2027": {
    "hay": true,
-   "pvp": null,
-   "venta": 199.9
+   "pvp": 199.9,
+   "venta": 185.9
   },
   "pala-adidas-metalbone-zz-carbon-2026": {
    "hay": true,
@@ -1157,7 +1157,7 @@
   "pala-nox-at10-genuis-18k-alum-by-agustin-tapia": {
    "hay": true,
    "pvp": 390.0,
-   "venta": 204.0
+   "venta": 199.9
   },
   "pala-nox-at10-pro-cup-hard-by-agustin-tapia-2027": {
    "hay": true,
@@ -1182,7 +1182,7 @@
   "pala-nox-ea10-ventus-hybrid-12k-xtrem-by-edu-alonso-2027": {
    "hay": true,
    "pvp": 349.95,
-   "venta": 275.9
+   "venta": 274.9
   },
   "pala-nox-equation-hard-advanced-2026": {
    "hay": false,
@@ -1572,7 +1572,7 @@
   "pala-starvie-drax-2027": {
    "hay": true,
    "pvp": 220.0,
-   "venta": 166.9
+   "venta": 165.9
   },
   "pala-starvie-eternal-2027": {
    "hay": true,

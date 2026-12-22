@@ -403,17 +403,14 @@ table{font-size:13px}th,td{padding:6px 4px}
 
 /* buscador por nombre de la cabecera (21/12) */
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.bus-ab{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border-radius:999px;border:1.5px solid var(--line);background:none;color:var(--ink);cursor:pointer;padding:0}
-.bus-ab:hover,.bus-ab[aria-expanded=true]{border-color:var(--draw);color:var(--draw)}
-.bus{display:none;order:6;width:100%;border-top:1px solid var(--line);padding-block:12px 6px}
-.bus.on{display:block}
-.bus-l{display:none}
-.bus .bi{position:relative;display:flex;gap:8px;align-items:center}
-.bus input{flex:1;font:inherit;font-size:17px;min-height:46px;padding:8px 14px;border:1.5px solid var(--draw);border-radius:12px;background:var(--bg);color:var(--ink)}
+.bus{order:6;width:100%;padding-block:2px 8px}
+.bus-l{position:absolute;right:18px;pointer-events:none}
+.bus .bi{position:relative;display:flex;align-items:center}
+.bus input{flex:1;font:inherit;font-size:17px;min-height:50px;padding:8px 52px 8px 20px;border:1.5px solid var(--ink);border-radius:999px;-webkit-appearance:none;appearance:none;background:var(--bg);color:var(--ink)}
 .bus input:focus{outline:3px solid var(--soft)}
-.bus-x{width:44px;height:44px;border:0;background:none;color:var(--mut);font-size:28px;line-height:1;cursor:pointer;border-radius:10px}
+.bus-x{display:none;position:absolute;right:5px;width:44px;height:44px;border:0;background:none;color:var(--mut);font-size:28px;line-height:1;cursor:pointer;border-radius:10px}
 .bus-x:hover{background:var(--soft);color:var(--ink)}
-#bus-r{position:absolute;z-index:20;top:calc(100% + 6px);left:0;right:52px;margin:0;padding:6px;list-style:none;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(12,22,38,.14);max-height:70vh;overflow-y:auto}
+#bus-r{position:absolute;z-index:20;top:calc(100% + 6px);left:0;right:0;margin:0;padding:6px;list-style:none;background:var(--bg);border:1px solid var(--line);border-radius:12px;box-shadow:0 12px 32px rgba(12,22,38,.14);max-height:70vh;overflow-y:auto}
 #bus-r:empty{display:none}
 #bus-r a{display:flex;align-items:center;gap:12px;padding:8px 10px;border-radius:10px;text-decoration:none}
 #bus-r [role=option] a:hover,#bus-r .on a{background:var(--soft)}
@@ -422,9 +419,7 @@ table{font-size:13px}th,td{padding:6px 4px}
 #bus-r small{display:block;color:var(--mut);font-size:13px}
 .bus-mas,.bus-no{padding:10px;color:var(--mut);font-size:15px}
 .bus-mas a,.bus-no a{display:inline!important;padding:0!important;color:var(--draw);font-weight:700}
-/* en el móvil, barra siempre a la vista bajo el logo (Luis, 21/12) */
-@media(max-width:600px){.bus-ab{display:none}.bus{display:block;order:4;border-top:0;padding-block:2px 4px}#bus-r{right:0}
-.bus input{min-height:50px;padding:8px 52px 8px 20px;border:1.5px solid var(--ink);border-radius:999px;-webkit-appearance:none;appearance:none}
-.bus-l{display:block;position:absolute;right:18px;pointer-events:none}.bus-x{display:none;position:absolute;right:5px}
-.bus.lleno .bus-x{display:block}.bus.lleno .bus-l{display:none}}
+.bus.lleno .bus-x{display:block}.bus.lleno .bus-l{display:none}
+/* siempre a la vista: en el móvil, entre el logo y el menú (Luis, 21/12); en el ordenador, debajo de los dos (22/12) */
+@media(max-width:600px){.bus{order:4;padding-block:2px 4px}}
 .bus input::-webkit-search-cancel-button{display:none}

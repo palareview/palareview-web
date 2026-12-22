@@ -1,22 +1,19 @@
 // Buscador por nombre de la cabecera (Luis, 21/12): marca, modelo o jugador.
 // Lee datos/buscar-<idioma>.json al abrirlo. No guarda nada ni manda nada: busca en tu navegador.
 (() => {
-  const ab = document.querySelector('.bus-ab'), caja = document.getElementById('bus');
-  if (!ab || !caja) return;
+  const caja = document.getElementById('bus');
+  if (!caja) return;
   const q = document.getElementById('bus-q'), lista = document.getElementById('bus-r'), x = caja.querySelector('.bus-x');
   const src = caja.dataset.src, up = src.replace(/datos\/buscar-[a-z]+\.json$/, '');
   let palas = null, cargando = null, sel = -1;
-  ab.hidden = false;
   const norm = s => (s || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9]+/g, ' ').trim();
   const esc = s => s.replace(/[&<>"]/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'}[c]));
   const carga = () => cargando || (cargando = fetch(src).then(r => r.json()).then(d => {
     palas = d.map(p => Object.assign(p, {k: norm(p.n + ' ' + p.m + ' ' + p.j), kn: norm(p.n)}));
     pinta();
   }).catch(() => { cargando = null; }));
-  // en el móvil la barra está siempre a la vista (Luis, 21/12); en el ordenador se abre con la lupa
-  const fija = () => getComputedStyle(ab).display === 'none';
-  const abre = () => { caja.classList.add('on'); ab.setAttribute('aria-expanded', 'true'); carga(); q.focus(); };
-  const cierra = () => { caja.classList.remove('on'); ab.setAttribute('aria-expanded', 'false'); q.value = ''; pinta(); if (fija()) q.focus(); else ab.focus(); };
+  // la barra está siempre a la vista, en el móvil y en el ordenador (Luis, 21 y 22/12)
+  const borra = () => { q.value = ''; pinta(); q.focus(); };
   function busca(t) {
     const w = norm(t).split(' ').filter(Boolean);
     if (!w.length || !palas) return [];
@@ -43,22 +40,21 @@
     o.forEach((e, i) => e.classList.toggle('on', i === sel));
     q.setAttribute('aria-activedescendant', o[sel].id);
   }
-  ab.addEventListener('click', () => caja.classList.contains('on') ? cierra() : abre());
-  x.addEventListener('click', cierra);
+  x.addEventListener('click', borra);
   q.addEventListener('focus', carga);
   q.addEventListener('input', () => { carga(); pinta(); });
-  document.addEventListener('click', e => { if (!caja.contains(e.target) && !ab.contains(e.target)) lista.innerHTML = ''; });
+  document.addEventListener('click', e => { if (!caja.contains(e.target)) lista.innerHTML = ''; });
   q.addEventListener('click', () => { if (q.value && !lista.innerHTML) pinta(); });
   q.addEventListener('keydown', e => {
     if (e.key === 'ArrowDown') { e.preventDefault(); mueve(1); }
     else if (e.key === 'ArrowUp') { e.preventDefault(); mueve(-1); }
-    else if (e.key === 'Escape') cierra();
+    else if (e.key === 'Escape') borra();
     else if (e.key === 'Enter') {
       const a = lista.querySelectorAll('[role=option] a')[sel < 0 ? 0 : sel];
       if (a) { e.preventDefault(); location.href = a.href; }
     }
   });
   document.addEventListener('keydown', e => {
-    if (e.key === '/' && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); abre(); }
+    if (e.key === '/' && !/input|textarea|select/i.test(document.activeElement.tagName)) { e.preventDefault(); q.focus(); }
   });
 })();

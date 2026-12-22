@@ -70,7 +70,7 @@ MATERIALES = json.loads((RAIZ / "datos/materiales.json").read_text(encoding="utf
 T = {
  "es": dict(
     nav=[("home#buscador", "Buscador"), ("regalo", "Regalos"), ("palas", "Palas"), ("rankings", "Rankings"), ("comparar", "Comparar")],  # Guías fuera del menú (Luis, 12/12); siguen en el pie
-    bus_lbl="Buscar una pala", bus_ph="Marca, modelo o jugador", bus_nada="No encuentro ninguna pala con «{}».", bus_todas="Ver todas las palas", bus_cerrar="Cerrar",
+    bus_lbl="Buscar una pala", bus_ph="Marca, modelo o jugador", bus_nada="No encuentro ninguna pala con «{}».", bus_todas="Ver todas las palas", bus_cerrar="Borrar",
     endorse="de Bola Pádel", bp_url="https://bolapadel.es", otro="English", inicio="Portada de PalaReview",
     home_t="PalaReview · Encuentra la pala que va con tu juego",
     home_d="Buscador y comparador de palas de pádel con sus datos oficiales: forma, peso, balance y materiales, explicados para que elijas bien.",
@@ -149,7 +149,7 @@ T = {
  ),
  "en": dict(
     nav=[("home#buscador", "Finder"), ("regalo", "Gifts"), ("palas", "Rackets"), ("rankings", "Rankings"), ("comparar", "Compare")],
-    bus_lbl="Search for a racket", bus_ph="Brand, model or player", bus_nada="I can't find any racket matching «{}».", bus_todas="See all rackets", bus_cerrar="Close",
+    bus_lbl="Search for a racket", bus_ph="Brand, model or player", bus_nada="I can't find any racket matching «{}».", bus_todas="See all rackets", bus_cerrar="Clear",
     endorse="by Bola Pádel", bp_url="https://bolapadel.es/en/", otro="Español", inicio="PalaReview home",
     home_t="PalaReview · Find the padel racket that suits your game",
     home_d="Padel racket finder and comparison with official specs: shape, weight, balance and materials, explained so you can choose well.",
@@ -598,7 +598,6 @@ def pagina(lang, key, arg, cur, titulo, desc, cuerpo, nav_key=None, jsonld=None,
 <a class="logo" href="{rel(cur, ruta(lang, 'home'))}" aria-label="{t['inicio']}">{LOGO.format(up=up, w=178, h=34)}</a>
 <a class="endorse" href="{t['bp_url']}">{t['endorse']}</a>
 <nav aria-label="{'Principal' if lang == 'es' else 'Main'}">{nav}</nav>
-<button type="button" class="bus-ab" aria-expanded="false" aria-controls="bus" aria-label="{t['bus_lbl']}" hidden><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M15.5 15.5L21 21" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
 <a class="lang" href="{otro_rel}" hreflang="{o}" lang="{o}">{t['otro']}</a>
 <div class="bus" id="bus" role="search" data-src="{up}datos/buscar-{lang}.json" data-nada="{escape(t['bus_nada'])}" data-todas="{t['bus_todas']}" data-todas-url="{rel(cur, ruta(lang, 'palas'))}"><div class="bi">
 <label class="vh" for="bus-q">{t['bus_lbl']}</label>

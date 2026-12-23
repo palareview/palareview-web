@@ -1,8 +1,8 @@
 {
- "comprobado": "2026-12-23T09:30+01:00",
+ "comprobado": "2026-12-23T17:00+01:00",
  "fecha": "2026-12-23",
  "fuente": "padelproshop.com/products.json",
- "hora": "09:30",
+ "hora": "17:00",
  "palas": {
   "metalbone-3-3": {
    "hay": true,
@@ -170,7 +170,7 @@
    "venta": 88.9
   },
   "pala-adidas-drive-black-2026": {
-   "hay": false,
+   "hay": true,
    "pvp": 79.95,
    "venta": 51.9
   },
@@ -895,7 +895,7 @@
    "venta": 124.9
   },
   "pala-head-speed-pro-x-2027-fran-guerrero": {
-   "hay": false,
+   "hay": true,
    "pvp": 320.0,
    "venta": 287.9
   },
@@ -1265,7 +1265,7 @@
    "venta": 309.0
   },
   "pala-oxdog-hyper-woman-air-2-0": {
-   "hay": false,
+   "hay": true,
    "pvp": null,
    "venta": 239.0
   },
@@ -1285,7 +1285,7 @@
    "venta": 229.0
   },
   "pala-oxdog-ultimate-court-224": {
-   "hay": true,
+   "hay": false,
    "pvp": null,
    "venta": 129.9
   },
@@ -1390,7 +1390,7 @@
    "venta": 220.95
   },
   "pala-siux-electra-pro-fire-red-2026": {
-   "hay": false,
+   "hay": true,
    "pvp": 349.95,
    "venta": 149.9
   },
@@ -1520,7 +1520,7 @@
    "venta": 139.95
   },
   "pala-siux-trilogy-go-5": {
-   "hay": true,
+   "hay": false,
    "pvp": 140.0,
    "venta": 89.95
   },

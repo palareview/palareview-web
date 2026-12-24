@@ -1,8 +1,8 @@
 {
- "comprobado": "2026-12-23T22:21+01:00",
- "fecha": "2026-12-23",
+ "comprobado": "2026-12-24T02:44+01:00",
+ "fecha": "2026-12-24",
  "fuente": "padelproshop.com/products.json",
- "hora": "22:21",
+ "hora": "02:44",
  "palas": {
   "metalbone-3-3": {
    "hay": true,
@@ -1390,7 +1390,7 @@
    "venta": 212.9
   },
   "pala-siux-electra-pro-fire-red-2026": {
-   "hay": true,
+   "hay": false,
    "pvp": 349.95,
    "venta": 144.9
   },

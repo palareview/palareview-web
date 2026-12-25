@@ -1,8 +1,8 @@
 {
- "comprobado": "2026-12-25T02:09+01:00",
+ "comprobado": "2026-12-25T08:41+01:00",
  "fecha": "2026-12-25",
  "fuente": "padelproshop.com/products.json",
- "hora": "02:09",
+ "hora": "08:41",
  "palas": {
   "metalbone-3-3": {
    "hay": true,
@@ -1125,7 +1125,7 @@
    "venta": 149.9
   },
   "pala-nox-at10-genius-18k-alum-by-agustin-tapia-2027": {
-   "hay": true,
+   "hay": false,
    "pvp": 389.95,
    "venta": 304.9
   },

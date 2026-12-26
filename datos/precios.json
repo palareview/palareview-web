@@ -1,8 +1,8 @@
 {
- "comprobado": "2026-12-25T21:39+01:00",
- "fecha": "2026-12-25",
+ "comprobado": "2026-12-26T01:38+01:00",
+ "fecha": "2026-12-26",
  "fuente": "padelproshop.com/products.json",
- "hora": "21:39",
+ "hora": "01:38",
  "palas": {
   "metalbone-3-3": {
    "hay": true,
@@ -1200,7 +1200,7 @@
    "venta": 122.9
   },
   "pala-nox-ml10-pro-cup-coorp-by-miguel-lamperti-2027": {
-   "hay": true,
+   "hay": false,
    "pvp": 149.95,
    "venta": 137.9
   },

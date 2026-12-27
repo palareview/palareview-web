@@ -1,8 +1,8 @@
 {
- "comprobado": "2026-12-27T16:36+01:00",
+ "comprobado": "2026-12-27T21:07+01:00",
  "fecha": "2026-12-27",
  "fuente": "padelproshop.com/products.json",
- "hora": "16:36",
+ "hora": "21:07",
  "palas": {
   "metalbone-3-3": {
    "hay": true,
@@ -605,7 +605,7 @@
    "venta": 273.9
   },
   "pala-bullpadel-vertex-05-w-cloud-delfi-brea2026": {
-   "hay": true,
+   "hay": false,
    "pvp": 269.95,
    "venta": 169.9
   },
@@ -1250,7 +1250,7 @@
    "venta": 239.9
   },
   "pala-nox-x-zero-negro-oro": {
-   "hay": true,
+   "hay": false,
    "pvp": 129.0,
    "venta": 79.0
   },

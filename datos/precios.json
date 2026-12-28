@@ -1,8 +1,8 @@
 {
- "comprobado": "2026-12-28T06:57+01:00",
+ "comprobado": "2026-12-28T17:15+01:00",
  "fecha": "2026-12-28",
  "fuente": "padelproshop.com/products.json",
- "hora": "06:57",
+ "hora": "17:15",
  "palas": {
   "metalbone-3-3": {
    "hay": true,
@@ -27,7 +27,7 @@
   "pala-adidas-arrow-hit-2026-ctrl": {
    "hay": true,
    "pvp": 399.95,
-   "venta": 239.95
+   "venta": 199.9
   },
   "pala-adidas-arrow-hit-2027": {
    "hay": true,
@@ -37,7 +37,7 @@
   "pala-adidas-arrow-hit-carbon-2026": {
    "hay": true,
    "pvp": 269.95,
-   "venta": 161.95
+   "venta": 144.9
   },
   "pala-adidas-arrow-hit-carbon-2027": {
    "hay": true,
@@ -157,7 +157,7 @@
   "pala-adidas-crossit-light-2026": {
    "hay": true,
    "pvp": 300.0,
-   "venta": 179.95
+   "venta": 159.9
   },
   "pala-adidas-crossit-team-ctrl-2026": {
    "hay": true,
@@ -257,7 +257,7 @@
   "pala-adidas-metalbone-ctrl-2026": {
    "hay": false,
    "pvp": 390.0,
-   "venta": 233.95
+   "venta": 184.9
   },
   "pala-adidas-metalbone-ctrl-2027": {
    "hay": false,
@@ -272,7 +272,7 @@
   "pala-adidas-metalbone-ctrl-3-4": {
    "hay": true,
    "pvp": 389.95,
-   "venta": 175.9
+   "venta": 184.95
   },
   "pala-adidas-metalbone-hrd-2026": {
    "hay": true,
@@ -302,7 +302,7 @@
   "pala-adidas-metalbone-reserve-edt-2026": {
    "hay": false,
    "pvp": 325.0,
-   "venta": 269.9
+   "venta": 257.9
   },
   "pala-adidas-metalbone-superlight-2026": {
    "hay": false,
@@ -622,7 +622,7 @@
   "pala-bullpadel-vertex-5-hybrid": {
    "hay": true,
    "pvp": 339.95,
-   "venta": 219.0
+   "venta": 249.0
   },
   "pala-bullpadel-vertex-5-women-226": {
    "hay": true,
@@ -752,7 +752,7 @@
   "pala-head-coello-pro": {
    "hay": true,
    "pvp": 350.0,
-   "venta": 139.9
+   "venta": 142.0
   },
   "pala-head-coello-pro-2026": {
    "hay": true,
@@ -895,7 +895,7 @@
    "venta": 124.9
   },
   "pala-head-speed-pro-x-2027-fran-guerrero": {
-   "hay": false,
+   "hay": true,
    "pvp": 320.0,
    "venta": 287.9
   },
@@ -952,7 +952,7 @@
   "pala-joma-tournament-evo-negro-gris-claro-2027": {
    "hay": true,
    "pvp": 189.99,
-   "venta": 136.9
+   "venta": 159.95
   },
   "pala-joma-valkiria-flex-blue-white-2026": {
    "hay": true,
@@ -1122,7 +1122,7 @@
   "pala-nox-at10-genius-18k-agustin-tapia-2024": {
    "hay": true,
    "pvp": 324.95,
-   "venta": 149.9
+   "venta": 159.0
   },
   "pala-nox-at10-genius-18k-alum-by-agustin-tapia-2027": {
    "hay": false,
@@ -1152,12 +1152,12 @@
   "pala-nox-at10-genius-attack-18k-by-agustin-tapia-2027": {
    "hay": true,
    "pvp": 389.95,
-   "venta": 267.9
+   "venta": 279.0
   },
   "pala-nox-at10-genuis-18k-alum-by-agustin-tapia": {
    "hay": true,
    "pvp": 390.0,
-   "venta": 199.9
+   "venta": 209.0
   },
   "pala-nox-at10-pro-cup-hard-by-agustin-tapia-2027": {
    "hay": true,
@@ -1230,7 +1230,7 @@
    "venta": 275.9
   },
   "pala-nox-ventus-hybrid-12k-lite-2026": {
-   "hay": true,
+   "hay": false,
    "pvp": 299.95,
    "venta": 137.9
   },
@@ -1250,7 +1250,7 @@
    "venta": 239.9
   },
   "pala-nox-x-zero-negro-oro": {
-   "hay": false,
+   "hay": true,
    "pvp": 129.0,
    "venta": 79.0
   },
@@ -1412,7 +1412,7 @@
   "pala-siux-electra-pro-shadow-red-2026": {
    "hay": true,
    "pvp": 349.95,
-   "venta": 144.9
+   "venta": 149.95
   },
   "pala-siux-electra-pro-st4-2025-f-stupaczuk": {
    "hay": true,
@@ -1432,7 +1432,7 @@
   "pala-siux-electra-st3-stupa-pro": {
    "hay": true,
    "pvp": 279.95,
-   "venta": 104.9
+   "venta": 119.95
   },
   "pala-siux-electra-st4-rulo": {
    "hay": true,
@@ -1452,17 +1452,17 @@
   "pala-siux-fenix-pro-5-black": {
    "hay": false,
    "pvp": 325.0,
-   "venta": 116.9
+   "venta": 129.95
   },
   "pala-siux-fenix-pro-black-2026": {
    "hay": true,
    "pvp": 349.95,
-   "venta": 154.0
+   "venta": 159.95
   },
   "pala-siux-fenix-pro-black-2027-leo-augsburger": {
    "hay": true,
    "pvp": 359.9,
-   "venta": 265.9
+   "venta": 272.0
   },
   "pala-siux-fenix-pro-mad-special-edition": {
    "hay": true,

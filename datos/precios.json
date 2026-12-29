@@ -1,8 +1,8 @@
 {
- "comprobado": "2026-12-29T16:59+01:00",
+ "comprobado": "2026-12-29T23:08+01:00",
  "fecha": "2026-12-29",
  "fuente": "padelproshop.com/products.json",
- "hora": "16:59",
+ "hora": "23:08",
  "palas": {
   "metalbone-3-3": {
    "hay": true,
@@ -345,7 +345,7 @@
    "venta": 109.0
   },
   "pala-at10-genius-18k-alum-buenos-aires-exclusive-edition-2026": {
-   "hay": true,
+   "hay": false,
    "pvp": 390.0,
    "venta": 299.0
   },
@@ -1122,7 +1122,7 @@
   "pala-nox-at10-genius-18k-agustin-tapia-2024": {
    "hay": true,
    "pvp": 324.95,
-   "venta": 169.0
+   "venta": 159.0
   },
   "pala-nox-at10-genius-18k-alum-by-agustin-tapia-2027": {
    "hay": false,
@@ -1240,7 +1240,7 @@
    "venta": 234.9
   },
   "pala-nox-vk10-ventus-control-12k-by-aranzazu-osoro-2026": {
-   "hay": true,
+   "hay": false,
    "pvp": 299.95,
    "venta": 117.9
   },
@@ -1315,7 +1315,7 @@
    "venta": 319.0
   },
   "pala-oxdog-ultimate-pro-smash": {
-   "hay": true,
+   "hay": false,
    "pvp": 319.0,
    "venta": 250.0
   },

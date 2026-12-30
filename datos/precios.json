@@ -1,8 +1,8 @@
 {
- "comprobado": "2026-12-30T18:34+01:00",
+ "comprobado": "2026-12-30T23:58+01:00",
  "fecha": "2026-12-30",
  "fuente": "padelproshop.com/products.json",
- "hora": "18:34",
+ "hora": "23:58",
  "palas": {
   "metalbone-3-3": {
    "hay": true,
@@ -71,8 +71,8 @@
   },
   "pala-adidas-arrow-hit-light-2027-ari-sanchez": {
    "hay": true,
-   "pvp": null,
-   "venta": 299.9
+   "pvp": 299.9,
+   "venta": 239.0
   },
   "pala-adidas-arrow-hit-pro-edt-2026": {
    "hay": true,
@@ -221,8 +221,8 @@
   },
   "pala-adidas-metalbone-2027-ale-galan": {
    "hay": true,
-   "pvp": null,
-   "venta": 389.9
+   "pvp": 389.9,
+   "venta": 299.0
   },
   "pala-adidas-metalbone-3-4-ale-galan": {
    "hay": true,
@@ -1082,7 +1082,7 @@
   "pala-lok-maxx-hype-gen-3-2027-mike-yanguas": {
    "hay": true,
    "pvp": 300.0,
-   "venta": 286.9
+   "venta": 225.0
   },
   "pala-lok-maxx-hype-yanguas-world-2027": {
    "hay": true,
@@ -1122,12 +1122,12 @@
   "pala-nox-at10-genius-18k-agustin-tapia-2024": {
    "hay": false,
    "pvp": 324.95,
-   "venta": 159.0
+   "venta": 169.95
   },
   "pala-nox-at10-genius-18k-alum-by-agustin-tapia-2027": {
    "hay": true,
-   "pvp": 389.95,
-   "venta": 301.9
+   "pvp": null,
+   "venta": 389.95
   },
   "pala-nox-at10-genius-18k-negro-oro": {
    "hay": true,
@@ -1152,12 +1152,12 @@
   "pala-nox-at10-genius-attack-18k-by-agustin-tapia-2027": {
    "hay": true,
    "pvp": 389.95,
-   "venta": 267.9
+   "venta": 267.0
   },
   "pala-nox-at10-genuis-18k-alum-by-agustin-tapia": {
    "hay": true,
    "pvp": 390.0,
-   "venta": 209.0
+   "venta": 229.95
   },
   "pala-nox-at10-pro-cup-hard-by-agustin-tapia-2027": {
    "hay": true,
@@ -1230,7 +1230,7 @@
    "venta": 275.9
   },
   "pala-nox-ventus-hybrid-12k-lite-2026": {
-   "hay": true,
+   "hay": false,
    "pvp": 299.95,
    "venta": 137.9
   },
@@ -1462,7 +1462,7 @@
   "pala-siux-fenix-pro-black-2027-leo-augsburger": {
    "hay": true,
    "pvp": 359.9,
-   "venta": 272.0
+   "venta": 269.0
   },
   "pala-siux-fenix-pro-mad-special-edition": {
    "hay": true,

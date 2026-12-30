@@ -89,6 +89,20 @@ if (res && D) {
     return [ordena(Object.assign({}, st, {nivelLibre: true})), 'nivel'];
   };
   const tarjeta = p => `<article class="rc"><a class="draw" href="${esc(p.url)}" aria-label="${esc(D.txt.ficha)} ${esc(p.name)}">${imagen(p)}</a><div style="display:grid;gap:8px"><div><p class="br">${esc(p.marca)}</p><h3><a href="${esc(p.url)}">${esc(p.modelo)}</a></h3>${p.jug ? `<p class="jg">${esc(D.txt.deJug.replace('{}', p.jug))}</p>` : ''}<p class="mt">${esc(p.formaTxt)} · ${esc(p.pesoTxt)}${p.matTxt ? ' · ' + esc(p.matTxt) : ''}</p></div>${p.si ? `<p class="si">${esc(p.si)}</p>` : ''}<div class="rb">${precioH(p)}<a class="buy sm" href="${esc(p.buy)}" target="_blank" rel="sponsored noopener">${D.txt.ver}</a></div></div></article>`;
+  /* las tres de la portada (Luis, 30/12: «dentro encuentran mucho lío»): las elige tres() en construir.py; aquí solo se pintan.
+     Con un jugador elegido no hay tres: salen todas sus palas. La lista larga se abre con «Ver más palas». */
+  const b3 = $('#b3'), tres = $('#tres'), abre = $('#abre'), larga = $('#resultados');
+  let abierta = false;
+  const porId = new Map(D.palas.map(p => [p.id, p]));
+  const minus = x => D.lang === 'en' && /^I[ ']/.test(x) ? x : x.charAt(0).toLowerCase() + x.slice(1);
+  const tarjetaTres = ([papel, id]) => { const p = porId.get(id); return `<article class="rc t3"><p class="papel">${esc(D.txt.tresN[papel])}</p><a class="draw" href="${esc(p.url)}" aria-label="${esc(D.txt.ficha)} ${esc(p.name)}">${imagen(p)}</a><div class="tx"><p class="br">${esc(p.marca)}</p><h3><a href="${esc(p.url)}">${esc(p.modelo)}</a></h3>${p.jug ? `<p class="jg">${esc(D.txt.deJug.replace('{}', p.jug))}</p>` : ''}${p.si ? `<p class="si"><b>${esc(D.txt.si)}</b> ${esc(minus(p.si))}</p>` : ''}</div><div class="rb">${precioH(p)}<a class="buy" href="${esc(p.buy.replace('utm_campaign=fichas', 'utm_campaign=tres'))}" target="_blank" rel="sponsored noopener">${esc(D.txt.tresBtn)}</a></div></article>`; };
+  const muestra = () => {
+    const l = st.jug ? [] : (D.tres && D.tres[`${st.nivel}|${st.juego}|${st.marca}`]) || [];
+    b3.hidden = !l.length; { const h = $('h2', b3); h.textContent = l.length < 3 ? h.dataset.menos : h.dataset.tres; } larga.hidden = !!l.length && !abierta;
+    abre.parentNode.hidden = abierta; abre.setAttribute('aria-expanded', String(abierta));
+    return l;
+  };
+  if (abre) abre.addEventListener('click', () => { abierta = true; muestra(); const h = $('h2', larga); h.tabIndex = -1; h.focus({preventScroll: true}); h.scrollIntoView({block: 'start', behavior: matchMedia('(prefers-reduced-motion:reduce)').matches ? 'auto' : 'smooth'}); });
   const pie = () => {
     if (mas) mas.hidden = vistas >= orden.length;
     if (!cuenta) return;
@@ -103,6 +117,7 @@ if (res && D) {
     if (bmarca) { if (st.marca && ![...bmarca.options].some(o => o.value === st.marca)) st.marca = ''; bmarca.value = st.marca; }
     if (bjug) { if (st.jug && ![...bjug.options].some(o => o.value === st.jug)) st.jug = ''; bjug.value = st.jug; }
     [orden, aviso] = busca(); vistas = TANDA;
+    tres.innerHTML = muestra().map(tarjetaTres).join('');
     res.innerHTML = orden.slice(0, vistas).map(tarjeta).join('');
     pie();
   };

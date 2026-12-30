@@ -1,116 +1,467 @@
 {
   "guias": [
     {
-      "id": "regalar",
-      "slug": {"es": "que-pala-regalar", "en": "padel-racket-gift-guide"},
-      "formas": ["redonda", "diamante"], "balance": 0,
-      "titulo": {"es": "Qué pala de pádel regalar en Navidad y Reyes", "en": "Which padel racket to give as a gift"},
-      "intro": {"es": "La de Galán, la de Tapia, la de Lebrón. Y, si todavía no juega a ese nivel, las mejores para cada presupuesto.", "en": "Galán's, Tapia's, Lebrón's. And if they don't play at that level yet, the best ones for every budget."},
-      "estrellas": {
-        "ids": ["adidas-metalbone-hrd-plus-2027", "adidas-metalbone-2027", "nox-at10-genius-18k-alum-2027", "babolat-viper-3-1-2027", "nox-at10-genius-attack-12k-xtrem-2027", "bullpadel-elite-02-fip-world-cup-espana-2026", "bullpadel-hack-05-fip-world-cup-espana-2026", "siux-fenix-pro-2027", "babolat-viper-soft-3-1-2027", "adidas-arrow-hit-light-2027", "vertex-05-w", "head-gravity-pro-2027"],
-        "t": {"es": "Las palas de los mejores", "en": "The pros' rackets"},
-        "x": {"es": "Las que llevan su nombre. Son de nivel avanzado: aciertas si quien la recibe ya juega bien.", "en": "The ones with their name on them. They're advanced rackets: a great gift if the person already plays well."}
+      "id": "comprar",
+      "slug": {
+        "es": "que-pala-de-padel-comprar",
+        "en": "which-padel-racket-to-buy"
+      },
+      "formas": [],
+      "balance": 0,
+      "comprar": true,
+      "titulo": {
+        "es": "Qué pala de pádel comprar según tu nivel",
+        "en": "Which padel racket to buy for your level"
+      },
+      "intro": {
+        "es": "Busca tu nivel, mira cómo juegas y ahí tienes tu pala. Si dudas entre dos niveles, quédate con el de abajo: se disfruta más.",
+        "en": "Find your level, look at how you play, and there's your racket. If you're between two levels, go with the lower one: you'll enjoy it more."
       },
       "bloques": {
-        "es": [
-          ["Primero, cómo juega", "Una pala avanzada en manos de quien empieza acaba en el armario. Y al revés: quien ya juega bien no quiere una pala de iniciación. Si no lo sabes, pregúntale con disimulo cuántas veces juega a la semana."],
-          ["Si no lo tienes claro", "Ve a lo seguro: redonda o lágrima, y de tacto cómodo. Perdona más los golpes que no salen limpios. Y si quieres afinar, ponte en su lugar y contesta las preguntas del [buscador](buscador)."]
-        ],
-        "en": [
-          ["First, how they play", "An advanced racket in the hands of a beginner ends up in the cupboard. And the other way round: someone who already plays well doesn't want a beginner's racket. If you don't know, casually ask how many times a week they play."],
-          ["If you're not sure", "Play it safe: round or teardrop, with a comfortable feel. It's more forgiving on shots that don't come off clean. And if you want to fine-tune it, put yourself in their shoes and answer the questions in the [finder](buscador)."]
-        ]
-      },
-      "tramos": [
-        {"min": 200, "max": null, "t": {"es": "Más de 200 €", "en": "Over €200"}},
-        {"min": 150, "max": 200, "t": {"es": "De 150 a 200 €", "en": "€150 to €200"}},
-        {"min": 100, "max": 150, "t": {"es": "De 100 a 150 €", "en": "€100 to €150"}},
-        {"min": 0, "max": 100, "t": {"es": "Menos de 100 €", "en": "Under €100"}}
-      ],
-      "para": {
-        "es": {"empieza": "Si empieza", "regular": "Si juega con regularidad", "avanzado": "Si tiene nivel avanzado"},
-        "en": {"empieza": "If they're just starting", "regular": "If they play regularly", "avanzado": "If they're advanced"}
+        "es": [],
+        "en": []
       },
       "despues": {
         "es": [
-          ["Los precios", "Son los de PadelPROShop con mi código BOLAPADEL, que te descuenta un 10 %. Los compruebo a menudo y, si una pala pasa a otro tramo, la guía se pone al día sola."],
-          ["Antes de Reyes", "Mira en la tienda los plazos de envío y cómo van los cambios, por si prefiere otra. No lo dejes para el último día."]
+          [
+            "¿Redonda, lágrima o diamante?",
+            "La redonda es la que más perdona. La diamante da más potencia en el remate y pide técnica. La lágrima se queda en medio. Si no sabes cuál, lágrima; si empiezas, redonda."
+          ],
+          [
+            "¿Cuánto hay que gastar?",
+            "Lo que pida tu nivel. Una pala cara suele ser más dura y más exigente. Si empiezas, no te va a hacer jugar mejor: te va a costar más."
+          ],
+          [
+            "¿Me compro la de mi jugador favorito?",
+            "Si te hace ilusión, adelante. Solo ten claro que está pensada para alguien que juega mucho. Mira antes para qué nivel es, y elige."
+          ],
+          [
+            "¿Pesa mucho o pesa poco?",
+            "Más peso empuja más y cansa más. Menos peso se mueve mejor en la red. Si te molesta el brazo, pregúntale a un fisio antes que a una pala."
+          ],
+          [
+            "¿Sigues dudando?",
+            "Contesta dos preguntas en [el buscador](buscador) y te quedas con tres palas."
+          ]
         ],
         "en": [
-          ["Prices", "They're PadelPROShop's prices with my code BOLAPADEL, which takes 10% off. I check them regularly, and if a racket moves into another price range, this guide updates itself."],
-          ["Before the big day", "Check the shop's delivery times and how exchanges work, in case they'd prefer another one. Don't leave it until the last day."]
+          [
+            "Round, teardrop or diamond?",
+            "Round is the most forgiving. Diamond gives more power on the smash and asks for technique. Teardrop sits in the middle. If you're not sure, teardrop; if you're starting out, round."
+          ],
+          [
+            "How much should I spend?",
+            "Whatever your level asks for. An expensive racket is often harder and more demanding. If you're starting out, it won't make you play better: it'll be harder to use."
+          ],
+          [
+            "Should I buy my favourite player's racket?",
+            "If it makes you happy, go for it. Just know it's made for someone who plays a lot. Check what level it's for first, then choose."
+          ],
+          [
+            "Heavy or light?",
+            "More weight pushes the ball more and tires you more. Less weight moves better at the net. If your arm hurts, ask a physio before you ask a racket."
+          ],
+          [
+            "Still not sure?",
+            "Answer two questions in [the finder](buscador) and you're down to three rackets."
+          ]
         ]
       },
-      "enlaces": [["buscador", ""], ["guia", "primera-pala"], ["ranking", "control"]],
-      "pdf": {"es": {"archivo": "descargas/que-pala-regalar.pdf", "t": "Descárgala en PDF para mandarla por WhatsApp"}}
+      "enlaces": [
+        [
+          "buscador",
+          ""
+        ],
+        [
+          "guia",
+          "primera-pala"
+        ],
+        [
+          "guia",
+          "forma"
+        ],
+        [
+          "guia",
+          "peso-balance"
+        ]
+      ]
+    },
+    {
+      "id": "regalar",
+      "slug": {
+        "es": "que-pala-regalar",
+        "en": "padel-racket-gift-guide"
+      },
+      "formas": [
+        "redonda",
+        "diamante"
+      ],
+      "balance": 0,
+      "titulo": {
+        "es": "Qué pala de pádel regalar en Navidad y Reyes",
+        "en": "Which padel racket to give as a gift"
+      },
+      "intro": {
+        "es": "La de Galán, la de Tapia, la de Lebrón. Y, si todavía no juega a ese nivel, las mejores para cada presupuesto.",
+        "en": "Galán's, Tapia's, Lebrón's. And if they don't play at that level yet, the best ones for every budget."
+      },
+      "estrellas": {
+        "ids": [
+          "adidas-metalbone-hrd-plus-2027",
+          "adidas-metalbone-2027",
+          "nox-at10-genius-18k-alum-2027",
+          "babolat-viper-3-1-2027",
+          "nox-at10-genius-attack-12k-xtrem-2027",
+          "bullpadel-elite-02-fip-world-cup-espana-2026",
+          "bullpadel-hack-05-fip-world-cup-espana-2026",
+          "siux-fenix-pro-2027",
+          "babolat-viper-soft-3-1-2027",
+          "adidas-arrow-hit-light-2027",
+          "vertex-05-w",
+          "head-gravity-pro-2027"
+        ],
+        "t": {
+          "es": "Las palas de los mejores",
+          "en": "The pros' rackets"
+        },
+        "x": {
+          "es": "Las que llevan su nombre. Son de nivel avanzado: aciertas si quien la recibe ya juega bien.",
+          "en": "The ones with their name on them. They're advanced rackets: a great gift if the person already plays well."
+        }
+      },
+      "bloques": {
+        "es": [
+          [
+            "Primero, cómo juega",
+            "Una pala avanzada en manos de quien empieza acaba en el armario. Y al revés: quien ya juega bien no quiere una pala de iniciación. Si no lo sabes, pregúntale con disimulo cuántas veces juega a la semana."
+          ],
+          [
+            "Si no lo tienes claro",
+            "Ve a lo seguro: redonda o lágrima, y de tacto cómodo. Perdona más los golpes que no salen limpios. Y si quieres afinar, ponte en su lugar y contesta las preguntas del [buscador](buscador)."
+          ]
+        ],
+        "en": [
+          [
+            "First, how they play",
+            "An advanced racket in the hands of a beginner ends up in the cupboard. And the other way round: someone who already plays well doesn't want a beginner's racket. If you don't know, casually ask how many times a week they play."
+          ],
+          [
+            "If you're not sure",
+            "Play it safe: round or teardrop, with a comfortable feel. It's more forgiving on shots that don't come off clean. And if you want to fine-tune it, put yourself in their shoes and answer the questions in the [finder](buscador)."
+          ]
+        ]
+      },
+      "tramos": [
+        {
+          "min": 200,
+          "max": null,
+          "t": {
+            "es": "Más de 200 €",
+            "en": "Over €200"
+          }
+        },
+        {
+          "min": 150,
+          "max": 200,
+          "t": {
+            "es": "De 150 a 200 €",
+            "en": "€150 to €200"
+          }
+        },
+        {
+          "min": 100,
+          "max": 150,
+          "t": {
+            "es": "De 100 a 150 €",
+            "en": "€100 to €150"
+          }
+        },
+        {
+          "min": 0,
+          "max": 100,
+          "t": {
+            "es": "Menos de 100 €",
+            "en": "Under €100"
+          }
+        }
+      ],
+      "para": {
+        "es": {
+          "empieza": "Si empieza",
+          "regular": "Si juega con regularidad",
+          "avanzado": "Si tiene nivel avanzado"
+        },
+        "en": {
+          "empieza": "If they're just starting",
+          "regular": "If they play regularly",
+          "avanzado": "If they're advanced"
+        }
+      },
+      "despues": {
+        "es": [
+          [
+            "Los precios",
+            "Son los de PadelPROShop con mi código BOLAPADEL, que te descuenta un 10 %. Los compruebo a menudo y, si una pala pasa a otro tramo, la guía se pone al día sola."
+          ],
+          [
+            "Antes de Reyes",
+            "Mira en la tienda los plazos de envío y cómo van los cambios, por si prefiere otra. No lo dejes para el último día."
+          ]
+        ],
+        "en": [
+          [
+            "Prices",
+            "They're PadelPROShop's prices with my code BOLAPADEL, which takes 10% off. I check them regularly, and if a racket moves into another price range, this guide updates itself."
+          ],
+          [
+            "Before the big day",
+            "Check the shop's delivery times and how exchanges work, in case they'd prefer another one. Don't leave it until the last day."
+          ]
+        ]
+      },
+      "enlaces": [
+        [
+          "buscador",
+          ""
+        ],
+        [
+          "guia",
+          "primera-pala"
+        ],
+        [
+          "ranking",
+          "control"
+        ]
+      ],
+      "pdf": {
+        "es": {
+          "archivo": "descargas/que-pala-regalar.pdf",
+          "t": "Descárgala en PDF para mandarla por WhatsApp"
+        }
+      }
     },
     {
       "id": "forma",
-      "slug": {"es": "redonda-lagrima-o-diamante", "en": "round-teardrop-or-diamond"},
-      "formas": ["redonda", "lágrima", "diamante"], "balance": 0,
-      "titulo": {"es": "Redonda, lágrima o diamante: cuál te va", "en": "Round, teardrop or diamond: which one suits you"},
-      "intro": {"es": "La forma decide dónde está el punto dulce. Y eso decide casi todo.", "en": "Shape decides where the sweet spot is. And that decides almost everything."},
+      "slug": {
+        "es": "redonda-lagrima-o-diamante",
+        "en": "round-teardrop-or-diamond"
+      },
+      "formas": [
+        "redonda",
+        "lágrima",
+        "diamante"
+      ],
+      "balance": 0,
+      "titulo": {
+        "es": "Redonda, lágrima o diamante: cuál te va",
+        "en": "Round, teardrop or diamond: which one suits you"
+      },
+      "intro": {
+        "es": "La forma decide dónde está el punto dulce. Y eso decide casi todo.",
+        "en": "Shape decides where the sweet spot is. And that decides almost everything."
+      },
       "bloques": {
         "es": [
-          ["Redonda", "El punto dulce está en el centro y es grande. Perdona los golpes que no salen limpios. Es la pala de control: si empiezas, o si tu juego es defender y construir, empieza por aquí."],
-          ["Lágrima", "El punto medio. Algo más de pegada arriba sin perder del todo el control. Para el que hace un poco de todo."],
-          ["Diamante", "El peso y el punto dulce se van hacia arriba. Más potencia en el remate y menos margen cuando la bola te pilla abajo. Para quien tiene técnica y ataca mucho."],
-          ["Híbrida", "Así llaman las marcas a las que se quedan entre dos formas. Mira el balance para saber hacia qué lado tiran."]
+          [
+            "Redonda",
+            "El punto dulce está en el centro y es grande. Perdona los golpes que no salen limpios. Es la pala de control: si empiezas, o si tu juego es defender y construir, empieza por aquí."
+          ],
+          [
+            "Lágrima",
+            "El punto medio. Algo más de pegada arriba sin perder del todo el control. Para el que hace un poco de todo."
+          ],
+          [
+            "Diamante",
+            "El peso y el punto dulce se van hacia arriba. Más potencia en el remate y menos margen cuando la bola te pilla abajo. Para quien tiene técnica y ataca mucho."
+          ],
+          [
+            "Híbrida",
+            "Así llaman las marcas a las que se quedan entre dos formas. Mira el balance para saber hacia qué lado tiran."
+          ]
         ],
         "en": [
-          ["Round", "The sweet spot sits in the centre and it's big. It forgives shots that don't come off clean. It's the control racket: if you're starting out, or your game is defending and building, start here."],
-          ["Teardrop", "The middle ground. A bit more punch up top without giving up all the control. For players who do a bit of everything."],
-          ["Diamond", "Weight and sweet spot move up the head. More power on the smash and less margin when the ball catches you low. For players with technique who attack a lot."],
-          ["Hybrid", "What brands call rackets that sit between two shapes. Check the balance to see which way they lean."]
+          [
+            "Round",
+            "The sweet spot sits in the centre and it's big. It forgives shots that don't come off clean. It's the control racket: if you're starting out, or your game is defending and building, start here."
+          ],
+          [
+            "Teardrop",
+            "The middle ground. A bit more punch up top without giving up all the control. For players who do a bit of everything."
+          ],
+          [
+            "Diamond",
+            "Weight and sweet spot move up the head. More power on the smash and less margin when the ball catches you low. For players with technique who attack a lot."
+          ],
+          [
+            "Hybrid",
+            "What brands call rackets that sit between two shapes. Check the balance to see which way they lean."
+          ]
         ]
       },
-      "enlaces": [["forma", "redonda"], ["forma", "lágrima"], ["forma", "diamante"]]
+      "enlaces": [
+        [
+          "forma",
+          "redonda"
+        ],
+        [
+          "forma",
+          "lágrima"
+        ],
+        [
+          "forma",
+          "diamante"
+        ]
+      ]
     },
     {
       "id": "peso-balance",
-      "slug": {"es": "peso-y-balance", "en": "weight-and-balance"},
-      "formas": ["lágrima"], "balance": 255,
-      "titulo": {"es": "Peso y balance, sin líos", "en": "Weight and balance, made simple"},
-      "intro": {"es": "Dos palas que pesan lo mismo pueden sentirse muy distintas. La culpa es del balance.", "en": "Two rackets of the same weight can feel very different. Blame the balance."},
+      "slug": {
+        "es": "peso-y-balance",
+        "en": "weight-and-balance"
+      },
+      "formas": [
+        "lágrima"
+      ],
+      "balance": 255,
+      "titulo": {
+        "es": "Peso y balance, sin líos",
+        "en": "Weight and balance, made simple"
+      },
+      "intro": {
+        "es": "Dos palas que pesan lo mismo pueden sentirse muy distintas. La culpa es del balance.",
+        "en": "Two rackets of the same weight can feel very different. Blame the balance."
+      },
       "bloques": {
         "es": [
-          ["Peso", "Más peso da estabilidad y pegada, pero cansa más y llega más tarde a la bola rápida. Menos peso da manejo en la red y menos cansancio, pero la pala empuja menos sola."],
-          ["Balance", "Dice dónde se concentra el peso. Se mide en centímetros desde el final del mango: cuanto más alto, más peso en la cabeza."],
-          ["Balance alto", "Más inercia arriba y más pegada en el remate. A cambio, cuesta más mover la pala abajo y en la red."],
-          ["Balance bajo", "El peso cerca de la mano. Más manejo y más control."],
-          ["Pesos que se cambian", "Algunas palas traen contrapesos para mover el balance a tu gusto, como la Nox AT10 Genius o la Adidas Metalbone 3.5."]
+          [
+            "Peso",
+            "Más peso da estabilidad y pegada, pero cansa más y llega más tarde a la bola rápida. Menos peso da manejo en la red y menos cansancio, pero la pala empuja menos sola."
+          ],
+          [
+            "Balance",
+            "Dice dónde se concentra el peso. Se mide en centímetros desde el final del mango: cuanto más alto, más peso en la cabeza."
+          ],
+          [
+            "Balance alto",
+            "Más inercia arriba y más pegada en el remate. A cambio, cuesta más mover la pala abajo y en la red."
+          ],
+          [
+            "Balance bajo",
+            "El peso cerca de la mano. Más manejo y más control."
+          ],
+          [
+            "Pesos que se cambian",
+            "Algunas palas traen contrapesos para mover el balance a tu gusto, como la Nox AT10 Genius o la Adidas Metalbone 3.5."
+          ]
         ],
         "en": [
-          ["Weight", "More weight gives stability and punch, but it tires you more and gets to fast balls later. Less weight gives you speed at the net and less fatigue, but the racket drives the ball less on its own."],
-          ["Balance", "It tells you where the weight sits. It's measured in centimetres from the end of the handle: the higher it is, the more weight in the head."],
-          ["High balance", "More inertia up top and more punch on the smash. In return, the racket is harder to move low and at the net."],
-          ["Low balance", "Weight close to the hand. More manoeuvrability and more control."],
-          ["Swappable weights", "Some rackets come with weights to shift the balance to your liking, like the Nox AT10 Genius or the Adidas Metalbone 3.5."]
+          [
+            "Weight",
+            "More weight gives stability and punch, but it tires you more and gets to fast balls later. Less weight gives you speed at the net and less fatigue, but the racket drives the ball less on its own."
+          ],
+          [
+            "Balance",
+            "It tells you where the weight sits. It's measured in centimetres from the end of the handle: the higher it is, the more weight in the head."
+          ],
+          [
+            "High balance",
+            "More inertia up top and more punch on the smash. In return, the racket is harder to move low and at the net."
+          ],
+          [
+            "Low balance",
+            "Weight close to the hand. More manoeuvrability and more control."
+          ],
+          [
+            "Swappable weights",
+            "Some rackets come with weights to shift the balance to your liking, like the Nox AT10 Genius or the Adidas Metalbone 3.5."
+          ]
         ]
       },
-      "enlaces": [["ranking", "ligeras"], ["pala", "at10-genius"], ["pala", "metalbone-35"]]
+      "enlaces": [
+        [
+          "ranking",
+          "ligeras"
+        ],
+        [
+          "pala",
+          "at10-genius"
+        ],
+        [
+          "pala",
+          "metalbone-35"
+        ]
+      ]
     },
     {
       "id": "primera-pala",
-      "slug": {"es": "tu-primera-pala", "en": "your-first-racket"},
-      "formas": ["redonda"], "balance": 0,
-      "titulo": {"es": "Tu primera pala: qué mirar", "en": "Your first racket: what to look for"},
-      "intro": {"es": "La pala de un profesional está hecha para su nivel. No para el tuyo.", "en": "A pro's racket is made for their level. Not yours."},
+      "slug": {
+        "es": "tu-primera-pala",
+        "en": "your-first-racket"
+      },
+      "formas": [
+        "redonda"
+      ],
+      "balance": 0,
+      "titulo": {
+        "es": "Tu primera pala: qué mirar",
+        "en": "Your first racket: what to look for"
+      },
+      "intro": {
+        "es": "La pala de un profesional está hecha para su nivel. No para el tuyo.",
+        "en": "A pro's racket is made for their level. Not yours."
+      },
       "bloques": {
         "es": [
-          ["La forma", "Redonda o, como mucho, lágrima. Punto dulce amplio y centrado: es lo que más perdona."],
-          ["El tacto", "Mejor cómodo que duro. Vas a dar muchas bolas descentradas y el brazo lo agradece."],
-          ["El peso", "Una pala manejable te deja aprender el golpe sin pelearte con ella."],
-          ["El precio", "No hace falta gastar 350 €. En esta lista, la ML10 Pro Cup Light cuesta menos de 150 € y la Counter Veron, 240 €. Ojo: las tiendas las ponen para nivel intermedio o avanzado; cuando entre el catálogo completo, aquí irán también palas de iniciación."]
+          [
+            "La forma",
+            "Redonda o, como mucho, lágrima. Punto dulce amplio y centrado: es lo que más perdona."
+          ],
+          [
+            "El tacto",
+            "Mejor cómodo que duro. Vas a dar muchas bolas descentradas y el brazo lo agradece."
+          ],
+          [
+            "El peso",
+            "Una pala manejable te deja aprender el golpe sin pelearte con ella."
+          ],
+          [
+            "El precio",
+            "No hace falta gastar 350 €. En esta lista, la ML10 Pro Cup Light cuesta menos de 150 € y la Counter Veron, 240 €. Ojo: las tiendas las ponen para nivel intermedio o avanzado; cuando entre el catálogo completo, aquí irán también palas de iniciación."
+          ]
         ],
         "en": [
-          ["Shape", "Round or, at most, teardrop. A wide, central sweet spot: it's the most forgiving."],
-          ["Feel", "Comfortable beats hard. You'll hit plenty of balls off-centre and your arm will thank you."],
-          ["Weight", "A manageable racket lets you learn the stroke without fighting it."],
-          ["Price", "You don't need to spend €350. On this list, the ML10 Pro Cup Light costs under €150 and the Counter Veron €240. Note: shops rate both for intermediate or advanced players; once the full catalogue is in, beginner rackets will be here too."]
+          [
+            "Shape",
+            "Round or, at most, teardrop. A wide, central sweet spot: it's the most forgiving."
+          ],
+          [
+            "Feel",
+            "Comfortable beats hard. You'll hit plenty of balls off-centre and your arm will thank you."
+          ],
+          [
+            "Weight",
+            "A manageable racket lets you learn the stroke without fighting it."
+          ],
+          [
+            "Price",
+            "You don't need to spend €350. On this list, the ML10 Pro Cup Light costs under €150 and the Counter Veron €240. Note: shops rate both for intermediate or advanced players; once the full catalogue is in, beginner rackets will be here too."
+          ]
         ]
       },
-      "enlaces": [["pala", "ml10-light"], ["pala", "counter-veron"], ["ranking", "control"]]
+      "enlaces": [
+        [
+          "pala",
+          "ml10-light"
+        ],
+        [
+          "pala",
+          "counter-veron"
+        ],
+        [
+          "ranking",
+          "control"
+        ]
+      ]
     }
   ]
 }

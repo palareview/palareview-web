@@ -72,9 +72,10 @@ T = {
     nav=[("home#buscador", "Buscador"), ("regalo", "Regalos"), ("palas", "Palas"), ("rankings", "Rankings"), ("comparar", "Comparar")],  # Guías fuera del menú (Luis, 12/12); siguen en el pie
     bus_lbl="Buscar una pala", bus_ph="Marca, modelo o jugador", bus_nada="No encuentro ninguna pala con «{}».", bus_todas="Ver todas las palas", bus_cerrar="Borrar",
     endorse="de Bola Pádel", bp_url="https://bolapadel.es", otro="English", inicio="Portada de PalaReview",
-    home_t="PalaReview · Encuentra la pala que va con tu juego",
-    home_d="Buscador y comparador de palas de pádel con sus datos oficiales: forma, peso, balance y materiales, explicados para que elijas bien.",
-    h1="Encuentra la pala que va con tu juego", lead="Dos preguntas y, si quieres, una marca o un jugador. Te enseño las palas que encajan contigo, con sus datos oficiales explicados para que se entiendan.",
+    home_t="Qué pala de pádel comprar según tu juego · PalaReview",
+    home_d="Contesta dos preguntas y te enseño tres palas de pádel que encajan contigo: para quién es cada una, su precio de hoy y sus datos oficiales.",
+    h1="Dos preguntas y te quedas con tres palas", lead="Dime tu nivel y cómo juegas. Yo te digo qué tres miraría y para quién es cada una.",
+    tres_h="Tus tres palas", tres_n=dict(capricho="El capricho", encaja="La que mejor encaja", facil="La más fácil de jugar", otra="También te puede ir"), tres_h0="Las que yo miraría", tres_btn="Comprar con −10 %", tres_mas="Ver más palas que encajan",
     preguntas=[("nivel", "Tu nivel", [("empiezo", "Empiezo"), ("intermedio", "Intermedio"), ("avanzado", "Avanzado")]),
                ("juego", "Cómo juegas", [("defiendo", "Defiendo y construyo"), ("todo", "Un poco de todo"), ("ataco", "Ataco y remato")]),
 ],
@@ -153,7 +154,8 @@ T = {
     endorse="by Bola Pádel", bp_url="https://bolapadel.es/en/", otro="Español", inicio="PalaReview home",
     home_t="PalaReview · Find the padel racket that suits your game",
     home_d="Padel racket finder and comparison with official specs: shape, weight, balance and materials, explained so you can choose well.",
-    h1="Find the racket that suits your game", lead="Two questions and, if you like, a brand or a player. I'll show you the rackets that fit, with their official specs explained so they make sense.",
+    h1="Two questions and you're down to three rackets", lead="Tell me your level and how you play. I'll tell you which three I'd look at and who each one is for.",
+    tres_h="Your three rackets", tres_n=dict(capricho="The treat", encaja="The best fit", facil="The easiest to play with", otra="This one could suit you too"), tres_h0="The ones I'd look at", tres_btn="Buy with 10% off", tres_mas="See more rackets that fit",
     preguntas=[("nivel", "Your level", [("empiezo", "Beginner"), ("intermedio", "Intermediate"), ("avanzado", "Advanced")]),
                ("juego", "How you play", [("defiendo", "I defend and build"), ("todo", "A bit of everything"), ("ataco", "I attack and smash")]),
 ],
@@ -501,6 +503,45 @@ def busca(st):
     if l: return l, ""
     return lista(dict(st, nivel_libre=True)), "nivel"
 
+def tres(st):
+    """Las tres palas de la portada (Luis, 30/12: «dentro encuentran mucho lío»). [(papel, pala)]
+    capricho: la de más valor que va con su juego, de jugador si la hay · encaja: la que más se ajusta a nivel y juego ·
+    facil: un escalón menos de potencia (forma y balance más bajos), sin tacto duro ni nivel experto.
+    Con stock, con texto propio y de marcas distintas; si no hay bastantes (una marca con pocas), se va aflojando.
+    Se calcula aquí para todas las respuestas y va en los datos de la portada: js/sitio.js solo lo lee."""
+    t = {"defiendo": 10, "todo": 50, "ataco": 92}[st["juego"]]
+    def de_nivel(p):
+        niv = tr(p["nivel"], "es")
+        return {"empiezo": not p["adv"] and not p["duro"], "intermedio": "Intermedio" in niv, "avanzado": p["adv"]}[st["nivel"]]
+    base = [p for p in PALAS if p["hay"] and (not st.get("marca") or p["marca"] == st["marca"])]
+    def ajuste(p):
+        return 100 - abs(p["pow"] - t) + p["prio_n"] * 20 + (25 if st["nivel"] == "empiezo" and p["ini"] else 0)
+    reglas = [lambda p: de_nivel(p) and p["si"], lambda p: encaja(p, st) and p["si"], lambda p: encaja(p, st), lambda p: True]
+    out, marcas = {}, set()
+    def elige(papel, orden, *filtros, reglas=reglas):
+        # de lo más exigente a lo menos: primero cede la marca repetida, luego el tipo de juego, luego el nivel
+        for r in reglas:
+            for fil in filtros:
+                for distinta in ((True, False) if not st.get("marca") else (False,)):
+                    c = [p for p in base if r(p) and fil(p) and p not in out.values() and not (distinta and p["marca"] in marcas)]
+                    if c:
+                        out[papel] = min(c, key=orden); marcas.add(out[papel]["marca"]); return
+    cerca = lambda p: abs(p["pow"] - t) <= 15
+    medio = lambda p: abs(p["pow"] - t) <= 45
+    # el capricho: palas de jugador también para nivel intermedio (Luis, 4/12: «esas palas deben estar visibles»), sin las de experto
+    capr = [lambda p: encaja(p, st) and p["si"] and p.get("jugador") and not (st["nivel"] == "intermedio" and p["exp"])] + reglas
+    elige("capricho", lambda p: -p["prio"], cerca, medio, lambda p: True, reglas=capr if st["nivel"] != "empiezo" else reglas)
+    if "capricho" in out:
+        tope = out["capricho"]["precio"]
+        elige("encaja", lambda p: (-ajuste(p), -p["prio"]), lambda p: cerca(p) and p["precio"] <= tope, lambda p: medio(p) and p["precio"] <= tope)
+        suave = lambda p: p["pow"] <= max(15, t - 30) and not p["duro"] and not p["exp"] and p["precio"] <= tope
+        elige("facil", lambda p: (abs(p["pow"] - max(10, t - 42)), -ajuste(p)), lambda p: suave(p) and p["pow"] >= t - 45, suave)
+    while len(out) < 3:   # una marca con pocas palas: se completa con las suyas que más se acercan
+        c = [p for p in base if p not in out.values() and encaja(p, st)]
+        if not c: break
+        out[f"otra{len(out)}"] = min(c, key=lambda p: -ajuste(p))
+    return sorted(((k[:4] if k.startswith("otra") else k, p) for k, p in out.items()), key=lambda x: -x[1]["precio"])   # de más a menos precio, siempre
+
 def wpos(p):
     return max(0, min(100, (p["avg"] - 340) / 40 * 100))
 
@@ -532,6 +573,19 @@ def resultado(p, lang, cur):
             f'{f'<p class="jg">{escape(t["de_jug"].format(p["jugador"]))}</p>' if p.get("jugador") else ""}'
             f'<p class="mt">{FORMA[lang][p["forma"]]} · {peso_txt(p)}{mat_mt(p, lang)}</p></div>{f'<p class="si">{escape(tr(p["si"], lang))}</p>' if p["si"] else ""}'
             f'<div class="rb">{pz(p, lang)}<a class="buy sm" href="{escape(compra(p, lang))}" target="_blank" rel="sponsored noopener">{t["ver"]}</a></div></div></article>')
+
+def tarjeta_tres(papel, p, lang, cur, camp="tres"):
+    """Una de las tres de la portada: papel, foto, para quién es, precio y comprar. Lo mismo en js/sitio.js (tarjetaTres)."""
+    t = T[lang]; url = rel(cur, ruta(lang, "pala", p["slug"]))
+    return (f'<article class="rc t3"><p class="papel">{t["tres_n"].get(papel, papel)}</p><a class="draw" href="{url}" aria-label="{t["ficha"]} {escape(p["name"])}">{img_pala(p, lang, cur) or dibujo(p["forma"], p["balance_mm"], p["name"], lang, 1)}</a>'
+            f'<div class="tx"><p class="br">{escape(p["marca"])}</p><h3><a href="{url}">{escape(p["modelo"])}</a></h3>'
+            f'{f'<p class="jg">{escape(t["de_jug"].format(p["jugador"]))}</p>' if p.get("jugador") else ""}'
+            f'{f'<p class="si"><b>{t["si"]}</b> {escape(minus(tr(p["si"], lang), lang))}</p>' if p["si"] else ""}</div>'
+            f'<div class="rb">{pz(p, lang)}<a class="buy" href="{escape(compra(p, lang, camp))}" target="_blank" rel="sponsored noopener">{t["tres_btn"]}</a></div></article>')
+
+def minus(x, lang):
+    """Primera letra en minúscula, para seguir a «Para ti si…» (en inglés, «I» y «You're» no se rompen)."""
+    return x[:1].lower() + x[1:] if x and not (lang == "en" and x[:2] in ("I ", "I'")) else x
 
 def datos_js(lang, cur, extra=None):
     t = T[lang]
@@ -628,7 +682,7 @@ def pagina(lang, key, arg, cur, titulo, desc, cuerpo, nav_key=None, jsonld=None,
 <script type="application/json" id="pr-ptxt">{json.dumps({k: t[k] for k in ("con_cod", "pvp_l", "en_tienda", "con_codigo", "ahorras", "agotada", "precio_nota", "hora_hoy", "hora_dia", "sin_precio", "sin_precio_f")}, ensure_ascii=False).replace("</", "<\\/")}</script>
 <script src="{up}js/precios.js" defer></script>
 {f'<script src="{up}js/sitio.js" defer></script>' if js else ''}{''.join(f'{chr(10)}<script src="{up}js/{s}" defer></script>' for s in scripts)}
-<script src="{up}js/codigo.js" defer></script>
+{f'<script src="{up}js/idioma.js" defer></script>{chr(10)}' if lang == 'en' else ''}<script src="{up}js/codigo.js" defer></script>
 <script src="{up}js/buscar.js" defer></script>
 <script src="{up}js/visitas.js" defer></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="{UMAMI_ID}" data-domains="palareview.com" data-do-not-track="true"></script>
@@ -643,6 +697,11 @@ def p_home(lang):
     t = T[lang]; cur = ruta(lang, "home")
     st = {"nivel": "intermedio", "juego": "todo", "marca": ""}
     todas, _ = busca(st)
+    tr3 = tres(st)
+    def con_tres(d):
+        d["txt"].update(tresN=t["tres_n"], tresBtn=t["tres_btn"], si=t["si"])
+        d["tres"] = {f"{n}|{j}|{m}": [[k, p["id"]] for k, p in tres({"nivel": n, "juego": j, "marca": m})]
+                     for n in ("empiezo", "intermedio", "avanzado") for j in ("defiendo", "todo", "ataco") for m in [""] + sorted({p["marca"] for p in PALAS})}
     qs = "".join(f'<div class="q-{k}"><h2 class="q">{q}</h2><div class="seg" data-q="{k}" role="group" aria-label="{q}">'
                  + "".join(f'<button type="button" data-v="{v}" aria-pressed="{str(st[k] == v).lower()}">{n}</button>' for v, n in ops)
                  + "</div></div>" for k, q, ops in t["preguntas"])
@@ -656,7 +715,13 @@ def p_home(lang):
 <div class="ttl"><h1>{t['h1']}</h1><p class="lead">{t['lead']}</p><p class="rgl1"><a class="more" href="{rel(cur, ruta(lang, 'regalo'))}">{RG[lang]['home']}</a></p></div>
 <div class="qs">{qs}</div>
 </div></div>
-<div class="band" id="resultados"><div class="in">
+<div class="band" id="b3"><div class="in">
+<h2 class="h3t" data-tres="{escape(t['tres_h'])}" data-menos="{escape(t['tres_h0'])}">{t['tres_h']}</h2>
+<div class="tres" id="tres" aria-live="polite">{''.join(tarjeta_tres(k, p, lang, cur) for k, p in tr3)}</div>
+<p class="masp"><button type="button" class="ghost" id="abre" aria-expanded="false" aria-controls="resultados">{t['tres_mas']}</button></p>
+</div></div>
+<noscript><style>#resultados[hidden]{{display:block!important}}#abre{{display:none}}</style></noscript>
+<div class="band" id="resultados" hidden><div class="in">
 <div class="rhead"><h2>{t['encajan']}</h2><p class="sub" id="rcuenta" data-plantilla="{escape(t['encajan_n'])}" data-uno="{escape(t['encajan_1'])}" data-cero="{escape(t['encajan_0'])}" data-aviso-nivel="{escape(t['aviso_nivel'])}" data-jug-n="{escape(t['jug_n'])}" data-jug-uno="{escape(t['jug_1'])}">{t['encajan_n'].format(len(todas))}</p></div>
 <div class="res" id="res" aria-live="polite">{''.join(resultado(p, lang, cur) for p in todas[:POR_TANDA])}</div>
 <p class="masp"><button type="button" class="ghost" id="mas"{'' if len(todas) > POR_TANDA else ' hidden'}>{t['mas']}</button></p>
@@ -666,7 +731,7 @@ def p_home(lang):
 <div><h2 class="q">{t['atajos_rk']}</h2><div class="links">{rk}</div></div>
 <div><h2 class="q">{t['atajos_gu']}</h2><div class="links">{gu}</div></div>
 </div></div>
-{datos_js(lang, cur)}"""
+{datos_js(lang, cur, con_tres)}"""
     ld = {"@context": "https://schema.org", "@type": "WebSite", "name": "PalaReview", "url": DOMINIO + "/" + cur, "inLanguage": lang,
           "publisher": {"@type": "Organization", "name": "Bola Pádel", "url": "https://bolapadel.es"}}
     return cur, pagina(lang, "home", None, cur, t["home_t"], t["home_d"], cuerpo, jsonld=ld, js=True)
@@ -881,6 +946,26 @@ def bloque_estrellas(g, lang, cur):
     return (f'<div class="in rgl"><h2>{e["t"][lang]}</h2><p style="margin-bottom:20px">{e["x"][lang]}</p><div class="grid">'
             + "".join(f'<div class="rg"><p class="para">{escape(t["de_jug"].format(p["jugador"]))}</p>{tarjeta(p, lang, cur)}</div>' for p in ps) + "</div></div>")
 
+QUE_COMPRAR = {
+ "es": dict(h={"empiezo": "Si empiezas", "intermedio": "Si ya juegas cada semana", "avanzado": "Si tienes nivel o compites"},
+            j={"defiendo": "Defiendes y construyes", "todo": "Un poco de todo", "ataco": "Atacas y rematas"}),
+ "en": dict(h={"empiezo": "If you're starting out", "intermedio": "If you already play every week", "avanzado": "If you're advanced or compete"},
+            j={"defiendo": "You defend and build", "todo": "A bit of everything", "ataco": "You attack and smash"})}
+
+def bloque_comprar(lang, cur):
+    """Guía «Qué pala comprar» (Luis, 30/12: «que PalaReview aparezca cuando una persona tenga dudas de qué pala comprar»):
+    por nivel, la que mejor encaja (tres()) con cada forma de jugar. De más a menos precio: nunca la más barata primero."""
+    q = QUE_COMPRAR[lang]; out = ""
+    for n, h in q["h"].items():
+        usadas, l = set(), []
+        for j, nj in q["j"].items():
+            op = dict(tres({"nivel": n, "juego": j, "marca": ""}))
+            p = next(op[k] for k in ("encaja", "capricho", "facil") if k in op and op[k]["id"] not in usadas)
+            usadas.add(p["id"]); l.append((nj, p))
+        l.sort(key=lambda x: -x[1]["precio"])
+        out += f'<div class="in qc"><h2>{h}</h2><div class="tres">{"".join(tarjeta_tres(nj, p, lang, cur, "comprar") for nj, p in l)}</div></div>'
+    return out
+
 def p_guia(g, lang):
     t = T[lang]; cur = ruta(lang, "guia", g["slug"][lang])
     figs = "".join(f'<figure>{dibujo(f, g["balance"], FORMA[lang][f], lang)}<figcaption>{FORMA[lang][f]}</figcaption></figure>' for f in g["formas"])
@@ -888,13 +973,14 @@ def p_guia(g, lang):
     despues = "".join(f"<h2>{h}</h2><p>{enlaza(x, lang, cur)}</p>" for h, x in g.get("despues", {}).get(lang, []))
     regs = f'</div>\n{bloque_regalos(g, lang, cur)}\n<div class="in art">' if g.get("tramos") else ""
     ests = f'</div>\n{bloque_estrellas(g, lang, cur)}\n<div class="in art">' if g.get("estrellas") else ""
+    if g.get("comprar"): ests = f'</div>\n{bloque_comprar(lang, cur)}\n<div class="in art">'
     links = "".join(f'<a href="{u}">{escape(n)}</a>' for u, n in (enlace_guia(e, lang, cur) for e in g["enlaces"]))
     pdf = g.get("pdf", {}).get(lang)   # versión en PDF para descargar o mandar por WhatsApp (solo en el idioma que la tenga)
     pdf = f'<div class="links"><a href="{rel(cur, pdf["archivo"])}" download>{escape(pdf["t"])}</a></div>' if pdf else ""
     cuerpo = f"""<div class="band"><div class="in art">
 <a class="back" href="{rel(cur, ruta(lang, 'guias'))}">{t['volver_guias']}</a>
 <h1>{g['titulo'][lang]}</h1><p class="lead2">{g['intro'][lang]}</p>{pdf}{ests}
-<div class="shp">{figs}</div>{bloques}{regs}{despues}
+{f'<div class="shp">{figs}</div>' if figs else ''}{bloques}{regs}{despues}
 <div class="links">{links}</div>
 </div></div>"""
     ld = {"@context": "https://schema.org", "@type": "Article", "headline": g["titulo"][lang], "inLanguage": lang,
@@ -1155,7 +1241,7 @@ def construir():
     for cur, html in paginas:
         m = re.search(r'hreflang="es" href="([^"]+)".*?hreflang="en" href="([^"]+)"', html, re.S)
         pares[DOMINIO + "/" + cur] = m.groups()
-    urls = "".join(f'<url><loc>{loc}</loc><xhtml:link rel="alternate" hreflang="es" href="{es}"/><xhtml:link rel="alternate" hreflang="en" href="{en}"/></url>\n'
+    urls = "".join(f'<url><loc>{loc}</loc><xhtml:link rel="alternate" hreflang="es" href="{es}"/><xhtml:link rel="alternate" hreflang="en" href="{en}"/><xhtml:link rel="alternate" hreflang="x-default" href="{es}"/></url>\n'
                    for loc, (es, en) in pares.items())
     (RAIZ / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
                                       'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + urls + "</urlset>\n", encoding="utf-8")

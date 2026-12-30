@@ -1,8 +1,8 @@
 {
- "comprobado": "2026-12-29T23:08+01:00",
- "fecha": "2026-12-29",
+ "comprobado": "2026-12-30T03:43+01:00",
+ "fecha": "2026-12-30",
  "fuente": "padelproshop.com/products.json",
- "hora": "23:08",
+ "hora": "03:43",
  "palas": {
   "metalbone-3-3": {
    "hay": true,
@@ -122,7 +122,7 @@
   "pala-adidas-cross-it-light-3-4": {
    "hay": true,
    "pvp": 300.0,
-   "venta": 159.9
+   "venta": 169.9
   },
   "pala-adidas-cross-it-light-pro-edt-2026": {
    "hay": true,

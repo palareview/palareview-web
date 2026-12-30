@@ -101,7 +101,7 @@ T = {
     hora_hoy=", comprobados hoy a las {}", hora_dia=", comprobados el {} a las {}",
     sin_precio="Mira el precio en la tienda", sin_precio_f="No he podido comprobar el precio hoy. Míralo en PadelPROShop.",
     con_cod="con BOLAPADEL", pvp_l="PVP", en_tienda="En PadelPROShop", con_codigo="con el código BOLAPADEL (−10 %)",
-    ahorras="Te ahorras {} sobre el PVP.", agotada="Ahora mismo está agotada en la tienda.",
+    ahorras="Te ahorras {} sobre el PVP.", agotada="Ahora mismo está agotada en la tienda.", alt_h="Está agotada. Mira estas", alt_p="La {} no tiene stock ahora mismo. Estas tres se le parecen y sí las hay.",
     codigo="Código BOLAPADEL: 10 % de descuento", comparar_btn="Comparar",
     aff="Enlace de afiliado: si compras, PalaReview gana una comisión que hace viable el proyecto. A ti no te cuesta más.",
     og_h="Ponle un overgrip", og_sub="Una pala nueva pide un overgrip nuevo. Con mi código bolapadel10 tienes un 10 % menos en los de SAMO.",
@@ -181,7 +181,7 @@ T = {
     hora_hoy=", checked today at {} (Madrid time)", hora_dia=", checked on {} at {} (Madrid time)",
     sin_precio="See the price in the shop", sin_precio_f="I couldn't check the price today. See it at PadelPROShop.",
     con_cod="with BOLAPADEL", pvp_l="RRP", en_tienda="At PadelPROShop", con_codigo="with code BOLAPADEL (−10%)",
-    ahorras="You save {} on the RRP.", agotada="Out of stock in the shop right now.",
+    ahorras="You save {} on the RRP.", agotada="Out of stock in the shop right now.", alt_h="Out of stock. Try these", alt_p="The {} is out of stock right now. These three are similar and available.",
     codigo="Code BOLAPADEL: 10% off", comparar_btn="Compare",
     aff="Affiliate link: if you buy, PalaReview earns a commission that keeps the project going. It costs you nothing extra.",
     og_h="Add an overgrip", og_sub="A new racket needs a new overgrip. With my code bolapadel10 you get 10% off SAMO's.",
@@ -780,6 +780,32 @@ def p_palas(lang):
     cuerpo = bloque_rejilla(lang, cur, "h1")
     return cur, pagina(lang, "palas", None, cur, t["palas_t"], t["palas_d"], cuerpo, nav_key="palas", js=True)
 
+def seo_pala(p, lang):
+    """Título y texto de Google de cada ficha (Luis, 30/12, con los datos de Search Console: salían sin que nadie pulsara; decían «balance No publicado»).
+    Sin cifra de precio ni «agotada»: Google tarda días en releer y un dato viejo engaña. Sin texto propio, solo los datos."""
+    es = lang == "es"; n = p["name"]; j = p.get("jugador")
+    if j: op = [f"{n}: la pala de {j} y su precio", f"{n}: la pala de {j}"] if es else [f"{n}: {j}'s racket and its price", f"{n}: {j}'s racket"]
+    elif p["si"]: op = [f"{n}: para quién es y precio"] if es else [f"{n}: who it's for and price"]
+    else: op = [f"{n}: precio, forma y peso"] if es else [f"{n}: price, shape and weight"]
+    op = [op[0] + " · PalaReview"] + op
+    tit = next((x for x in op if len(x) <= 62), op[-1])
+    d = [FORMA[lang][p["forma"]], peso_txt(p)]
+    if p["mat"]: d.append(MATERIAL_LARGO[lang][p["mat"]])
+    d.append(("nivel " if es else "level: ") + tr(p["nivel"], lang).lower())
+    datos = ", ".join(d) + "."
+    si = f"{T[lang]['si']} {minus(tr(p['si'], lang), lang)} " if p["si"] else ""
+    fin = "Mira su precio de hoy con un 10 % de descuento." if es else "See today's price with 10% off."
+    return tit, f"{si}{datos} {fin}"
+
+def alternativas(p):
+    """Ficha agotada: tres palas con stock que se le parecen; primero las del mismo jugador o la misma línea y forma cercana. De más a menos precio."""
+    linea = p["modelo"].split()[0]
+    def dist(x):
+        return (abs(x["pow"] - p["pow"]) + abs(x["avg"] - p["avg"]) * .5 + (0 if tr(x["nivel"], "es") == tr(p["nivel"], "es") else 15)
+                - (30 if p.get("jugador") and x.get("jugador") == p["jugador"] else 0)
+                - (30 if x["marca"] == p["marca"] and x["modelo"].split()[0] == linea else 0) - (10 if x["marca"] == p["marca"] else 0) - x["prio_n"] * 8)
+    return sorted(sorted((x for x in PALAS if x is not p and x["hay"]), key=dist)[:3], key=lambda x: -x["precio"])
+
 def p_pala(p, lang):
     t = T[lang]; c = t["campos"]; cur = ruta(lang, "pala", p["slug"])
     filas = [("forma", FORMA[lang][p["forma"]]), ("peso", peso_txt(p)), ("balance", tr(p["balance"], lang)), ("cara", cara_txt(p, lang)),
@@ -796,9 +822,11 @@ def p_pala(p, lang):
     # ficha más corta (Luis, 4/12): sin dibujo de forma y balance si hay foto; la forma y el balance ya van en la ficha técnica
     plate = ft or dibujo(p["forma"], p["balance_mm"], p["name"], lang, 2)
     axes = f'<div class="axes">{ax(*t["ejes"][0], p["pow"], lang)}{ax(*t["ejes"][1], wpos(p), lang)}<p class="note">{t["ejes_nota_sin"] if p.get("bal_estimado") else t["ejes_nota"]}</p></div>'
+    # agotada: las alternativas con stock, arriba (Luis, 30/12); si no, «Parecidas» abajo, como siempre
+    alt = "" if p["hay"] else f'<section class="alt"><h2>{t["alt_h"]}</h2><p class="sub">{t["alt_p"].format(escape(p["name"]))}</p><div class="grid">{"".join(tarjeta(x, lang, cur, "agotada") for x in alternativas(p))}</div></section>'
     cuerpo = f"""<div class="band"><div class="in">
 <a class="back" href="{rel(cur, ruta(lang, 'palas'))}">{t['volver_palas']}</a>
-<div class="pg"><div class="plate">{plate}<p class="pc">{pc}</p></div>
+{alt}<div class="pg"><div class="plate">{plate}<p class="pc">{pc}</p></div>
 <div class="info"><p class="br">{escape(p['marca'])}</p><h1>{escape(p['modelo'])}</h1>{f'<p class="who">{escape(t["de_jug"].format(p["jugador"]))}</p>' if p.get('jugador') else ''}
 <div class="tags"><span>{FORMA[lang][p['forma']]}</span><span>{escape(tr(p['estilo'], lang))}</span><span>{escape(tr(p['nivel'], lang))}</span>{f"<span>{t['exclusiva']}</span>" if p.get('exclusiva') else ''}</div>
 <div class="buyrow"><div class="precios" data-h="{escape(p.get('handle') or '')}">{f'<p class="pv">{t["pvp_l"]} <s>{eur(p["pvp"], lang)}</s> · {t["en_tienda"]} {eur(p["venta"], lang)}</p>' if p['pvp'] else f'<p class="pv">{t["en_tienda"]} {eur(p["venta"], lang)}</p>'}
@@ -812,16 +840,16 @@ def p_pala(p, lang):
 {f"<h2>{t['asi']}</h2>" + ''.join(f'<p>{escape(x)}</p>' for x in p['texto'][lang]) if p['texto'][lang] else ''}
 {f'<div class="fit"><div><h3>{t["si"]}</h3><p>{escape(tr(p["si"], lang))}</p></div><div><h3>{t["no"]}</h3><p>{escape(tr(p["no"], lang))}</p></div></div>' if p['si'] else ''}
 <h2>{t['tecnica']}</h2><dl class="spec">{spec}</dl><p class="src">{t['datos'].format(escape(tr(p['fuentes'], lang)))}</p></div></div>
-<h2 class="simh">{t['parecidas']}</h2><div class="grid">{''.join(tarjeta(x, lang, cur) for x in sim)}</div>
+{'' if alt else f'<h2 class="simh">{t["parecidas"]}</h2><div class="grid">{"".join(tarjeta(x, lang, cur) for x in sim)}</div>'}
 </div></div>
 <div class="buybar"><div><b>{escape(p['modelo'])}</b>{pz(p, lang)}</div><a class="buy" href="{escape(compra(p, lang))}" target="_blank" rel="sponsored noopener">{t['ver']}</a></div>"""
-    desc = f"{FORMA[lang][p['forma']]} · {peso_txt(p)} · balance {tr(p['balance'], lang)}." + (f" {tr(p['si'], lang)}" if p['si'] else "")
+    tit, desc = seo_pala(p, lang)
     ld = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
         {"@type": "ListItem", "position": 1, "name": "PalaReview", "item": DOMINIO + "/" + ruta(lang, "home")},
         {"@type": "ListItem", "position": 2, "name": dict(t["nav"])["palas"], "item": DOMINIO + "/" + ruta(lang, "palas")},
         {"@type": "ListItem", "position": 3, "name": p["name"], "item": DOMINIO + "/" + cur}]}
     og = DOMINIO + "/" + f"img/palas/{p['handle']}.webp" if ft else None
-    return cur, pagina(lang, "pala", p["slug"], cur, t["pala_t"].format(p["name"]), desc, cuerpo, nav_key="palas", jsonld=ld, body_class="vp", og_img=og)
+    return cur, pagina(lang, "pala", p["slug"], cur, tit, desc, cuerpo, nav_key="palas", jsonld=ld, body_class="vp" if p["hay"] else "", og_img=og)   # agotada: sin la barra fija de comprar
 
 def p_comparar(lang):
     t = T[lang]; c = t["campos"]; cur = ruta(lang, "comparar")
@@ -1134,8 +1162,8 @@ def tienda_regalo(lang, k):
 
 RG = {
  "es": dict(
-    t="¿Qué pala regalo? Buscador de regalos · PalaReview",
-    d="Cuatro preguntas y te enseño las palas que puedes regalar: para él, para ella o para un peque, según cuánto juega y cuánto te quieres gastar.",
+    t="Pala de pádel para regalar: acierta en 4 preguntas",
+    d="¿Regalas una pala y no sabes cuál? Contesta cuatro preguntas y te enseño las que encajan: para él, para ella y según lo que te quieras gastar.",
     h="¿Qué le regalo?", lead="No hace falta que sepas de palas. Contéstame cuatro cosas y te enseño las que encajan.",
     paso="Pregunta {} de 4", atras="Atrás", otra="Empezar otra vez",
     qs=[("para", "¿Para quién es?", [("el", "Para él", "Tu pareja, tu padre, un amigo…"), ("ella", "Para ella", "Tu pareja, tu madre, una amiga…"), ("peque", "Para un peque", "Primeras palas y equipación")]),

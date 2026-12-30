@@ -443,3 +443,4 @@ table{font-size:13px}th,td{padding:6px 4px}
 .idi{text-align:center;padding:10px 16px;border-bottom:1px solid var(--line);font-weight:700}
 .idi a{color:var(--draw);display:inline-block;padding:6px}
 .qc{margin-block:34px}.qc h2{margin-bottom:14px}
+.alt{margin:6px 0 34px;padding-bottom:28px;border-bottom:1px solid var(--line)}.alt .sub{margin-bottom:16px}

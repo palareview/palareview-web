@@ -1,8 +1,8 @@
 {
- "comprobado": "2026-12-31T12:38+01:00",
+ "comprobado": "2026-12-31T20:03+01:00",
  "fecha": "2026-12-31",
  "fuente": "padelproshop.com/products.json",
- "hora": "12:38",
+ "hora": "20:03",
  "palas": {
   "metalbone-3-3": {
    "hay": true,
@@ -760,7 +760,7 @@
    "venta": 167.9
   },
   "pala-head-coello-team-2026": {
-   "hay": false,
+   "hay": true,
    "pvp": 219.95,
    "venta": 104.9
   },
@@ -1135,7 +1135,7 @@
    "venta": 179.0
   },
   "pala-nox-at10-genius-attack-12k-alum-xtrem-by-agustin-tapia-2026": {
-   "hay": true,
+   "hay": false,
    "pvp": 359.95,
    "venta": 139.9
   },
@@ -1145,7 +1145,7 @@
    "venta": 284.9
   },
   "pala-nox-at10-genius-attack-18k-alum-by-agustin-tapia": {
-   "hay": true,
+   "hay": false,
    "pvp": 359.95,
    "venta": 144.95
   },
@@ -1585,7 +1585,7 @@
    "venta": 183.15
   },
   "pala-starvie-kyra-2027": {
-   "hay": true,
+   "hay": false,
    "pvp": 110.0,
    "venta": 87.9
   },

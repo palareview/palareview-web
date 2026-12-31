@@ -1,8 +1,8 @@
 {
- "comprobado": "2026-12-30T23:58+01:00",
- "fecha": "2026-12-30",
+ "comprobado": "2026-12-31T04:36+01:00",
+ "fecha": "2026-12-31",
  "fuente": "padelproshop.com/products.json",
- "hora": "23:58",
+ "hora": "04:36",
  "palas": {
   "metalbone-3-3": {
    "hay": true,
@@ -760,7 +760,7 @@
    "venta": 167.9
   },
   "pala-head-coello-team-2026": {
-   "hay": true,
+   "hay": false,
    "pvp": 219.95,
    "venta": 104.9
   },
@@ -1490,7 +1490,7 @@
    "venta": 189.9
   },
   "pala-siux-obsidian-pro-black-2027": {
-   "hay": true,
+   "hay": false,
    "pvp": 359.9,
    "venta": 267.9
   },

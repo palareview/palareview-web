@@ -1,8 +1,8 @@
 {
- "comprobado": "2027-01-01T08:41+01:00",
+ "comprobado": "2027-01-01T17:07+01:00",
  "fecha": "2027-01-01",
  "fuente": "padelproshop.com/products.json",
- "hora": "08:41",
+ "hora": "17:07",
  "palas": {
   "metalbone-3-3": {
    "hay": true,
@@ -222,7 +222,7 @@
   "pala-adidas-metalbone-2027-ale-galan": {
    "hay": true,
    "pvp": 389.9,
-   "venta": 299.0
+   "venta": 292.0
   },
   "pala-adidas-metalbone-3-4-ale-galan": {
    "hay": true,

@@ -1,8 +1,8 @@
 {
- "comprobado": "2026-12-31T20:03+01:00",
- "fecha": "2026-12-31",
+ "comprobado": "2027-01-01T01:40+01:00",
+ "fecha": "2027-01-01",
  "fuente": "padelproshop.com/products.json",
- "hora": "20:03",
+ "hora": "01:40",
  "palas": {
   "metalbone-3-3": {
    "hay": true,
@@ -760,7 +760,7 @@
    "venta": 167.9
   },
   "pala-head-coello-team-2026": {
-   "hay": true,
+   "hay": false,
    "pvp": 219.95,
    "venta": 104.9
   },
@@ -1455,7 +1455,7 @@
    "venta": 129.95
   },
   "pala-siux-fenix-pro-black-2026": {
-   "hay": true,
+   "hay": false,
    "pvp": 349.95,
    "venta": 159.95
   },
